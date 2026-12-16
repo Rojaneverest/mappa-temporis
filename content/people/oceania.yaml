@@ -11,3 +11,7 @@ people:
   - { id: p-kate-sheppard, name: Kate Sheppard, lane: maori, life: "1847 – 1934 CE", role: "won New Zealand women the vote", themes: [women], prominence: 4, sources: [wikipedia:Kate_Sheppard] }
   - { id: p-vincent-lingiari, name: Vincent Lingiari, lane: aboriginal-australia, life: "1919 – 1988 CE", role: "led the Gurindji walk-off for land", themes: [government], prominence: 4, sources: [wikipedia:Vincent_Lingiari] }
   - { id: p-eddie-mabo, name: Eddie Mabo, lane: aboriginal-australia, life: "1936 – 1992 CE", role: "won native title in Australia's courts", themes: [government], prominence: 4, sources: [wikipedia:Eddie_Mabo] }
+  - { id: p-tupaia, name: Tupaia, lane: tahiti, life: "c. 1725 – 1770 CE", role: "navigator who sailed with Cook", themes: [exploration], prominence: 2, sources: [wikipedia:Tupaia_(navigator)] }
+  - { id: p-salamasina, name: Salamasina, lane: samoa, life: "c. 1480 – c. 1540 CE", role: "queen of all Samoa", themes: [women, government], prominence: 3, sources: [wikipedia:Salamasina] }
+  - { id: p-mau-piailug, name: Mau Piailug, lane: micronesia, life: "1932 – 2010 CE", role: "master of star navigation", themes: [exploration], prominence: 3, sources: [wikipedia:Mau_Piailug] }
+  - { id: p-roi-mata, name: Roi Mata, lane: melanesia, life: "c. 1550 – c. 1600 CE", role: "peacemaking chief of Vanuatu", themes: [government], prominence: 4, sources: [wikipedia:Roi_Mata] }

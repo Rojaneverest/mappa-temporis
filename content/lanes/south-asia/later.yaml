@@ -161,6 +161,7 @@ lanes:
       - { id: sati-banned, date: 1829 CE, label: "Sati, widow-burning, is banned", prominence: 4, themes: [women], sources: [wikipedia:Sati_(practice)] }
       - { id: macaulay-minute, date: 1835 CE, label: "Macaulay's Minute: English becomes the language of education", prominence: 4, themes: [ideas], sources: [wikipedia:Thomas_Babington_Macaulay] }
       - { id: vivekananda, date: 1893 CE, label: "Vivekananda speaks at the Parliament of Religions in Chicago", prominence: 4, themes: [religion], sources: [wikipedia:Swami_Vivekananda] }
+      - { id: phule, date: 1848 CE, label: "Savitribai Phule opens a school for girls in Pune", prominence: 3, themes: [women, ideas], sources: [wikipedia:Savitribai_Phule] }
     sources: [wikipedia:British_Raj]
 
   - id: india
@@ -184,6 +185,9 @@ lanes:
       - { id: bhopal, date: 1984 CE, label: "The Bhopal gas disaster", prominence: 4, sources: [wikipedia:Bhopal_disaster] }
       - { id: indira, date: 1966 CE, label: "Indira Gandhi becomes prime minister", prominence: 3, themes: [women, government], sources: [wikipedia:Indira_Gandhi] }
       - { id: pokhran-ii, date: 1998 CE, label: "India's Pokhran-II nuclear tests", prominence: 4, themes: [war, technology], sources: [wikipedia:Pokhran-II] }
+      - { id: bollywood, date: 1957 CE, label: "Mother India: the golden age of Hindi film", prominence: 2, themes: [art], sources: [wikipedia:Mother_India] }
+      - { id: mangalyaan, date: 2014 CE, label: "India's first probe to Mars arrives on a tiny budget", prominence: 3, themes: [sky, technology], sources: [wikipedia:Mars_Orbiter_Mission] }
+      - { id: babri, date: 1992 CE, label: "A Hindu mob tears down the Babri mosque in Ayodhya", prominence: 3, themes: [religion], sources: [wikipedia:Demolition_of_the_Babri_Masjid] }
     images:
       - { id: nehru-midnight, source: 'commons:File:Jawaharlal Nehru delivering his "tryst with destiny" speech.jpg', date: 1947 CE, prominence: 2, treatment: plate, caption: "Nehru speaks at midnight as India becomes free" }
     sources: [wikipedia:History_of_India_(1947–present)]
@@ -205,6 +209,7 @@ lanes:
       - { id: malala, date: 2014 CE, label: "Malala Yousafzai wins the Nobel Peace Prize", prominence: 4, themes: [women, ideas], sources: [wikipedia:Malala_Yousafzai] }
       - { id: chagai, date: 1998 CE, label: "Pakistan answers India's nuclear tests with its own", prominence: 4, themes: [war, technology], sources: [wikipedia:Chagai-I] }
       - { id: indo-pak-1965, date: 1965 CE, label: "The second war between India and Pakistan", prominence: 4, themes: [war], sources: [wikipedia:Indo-Pakistani_war_of_1965] }
+      - { id: indus-floods, date: 2022 CE, label: "Floods put a large part of Pakistan under water", prominence: 3, themes: [climate], sources: [wikipedia:2022_Pakistan_floods] }
     sources: [wikipedia:Pakistan]
 
   - id: bangladesh
@@ -360,6 +365,7 @@ lanes:
       - { id: tsunami-2004, date: 2004 CE, label: "The Indian Ocean tsunami kills 230,000 across 14 countries", prominence: 3, sources: [wikipedia:2004_Indian_Ocean_earthquake_and_tsunami] }
       - { id: ceylon-tea, date: 1867 CE, label: "Tea planting begins in Ceylon", prominence: 4, themes: [trade], sources: [wikipedia:Tea_production_in_Sri_Lanka] }
       - { id: sl-civil-war-ends, date: 2009 CE, label: "Sri Lanka's civil war ends", prominence: 4, themes: [war], sources: [wikipedia:Sri_Lankan_civil_war] }
+      - { id: ceylon-1948, date: 1948 CE, label: "Ceylon becomes independent", prominence: 3, themes: [government], sources: [wikipedia:Sri_Lankan_independence_movement] }
     sources: [wikipedia:Sri_Lanka]
 
   # ------------------------------------------------------------------ himalaya

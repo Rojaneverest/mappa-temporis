@@ -21,3 +21,15 @@ people:
   - { id: p-nkrumah, name: Kwame Nkrumah, lane: ashanti, life: "1909 – 1972 CE", role: "Ghana's first leader, pan-Africanist", themes: [government], prominence: 3, sources: [wikipedia:Kwame_Nkrumah] }
   - { id: p-mandela, name: Nelson Mandela, lane: south-africa, life: "1918 – 2013 CE", role: "prisoner for 27 years, then president", themes: [government], prominence: 2, sources: [wikipedia:Nelson_Mandela] }
   - { id: p-tutu, name: Desmond Tutu, lane: south-africa, life: "1931 – 2021 CE", role: "archbishop against apartheid", themes: [religion], prominence: 4, sources: [wikipedia:Desmond_Tutu] }
+  - { id: p-lumumba, name: Patrice Lumumba, lane: congo, life: "1925 – 1961 CE", role: "first prime minister of independent Congo", themes: [government], prominence: 2, sources: [wikipedia:Patrice_Lumumba] }
+  - { id: p-samori, name: Samori Ture, lane: senegal, life: "c. 1828 – 1900 CE", role: "empire-builder who fought the French", themes: [war], prominence: 3, sources: [wikipedia:Samori_Ture] }
+  - { id: p-senghor, name: Léopold Sédar Senghor, lane: senegal, life: "1906 – 2001 CE", role: "poet and president", themes: [art, government], prominence: 3, sources: [wikipedia:Léopold_Sédar_Senghor] }
+  - { id: p-sankara, name: Thomas Sankara, lane: senegal, life: "1949 – 1987 CE", role: "revolutionary who renamed Burkina Faso", themes: [government], prominence: 3, sources: [wikipedia:Thomas_Sankara] }
+  - { id: p-kenyatta, name: Jomo Kenyatta, lane: kenya, life: "c. 1897 – 1978 CE", role: "first president of Kenya", themes: [government], prominence: 3, sources: [wikipedia:Jomo_Kenyatta] }
+  - { id: p-nyerere, name: Julius Nyerere, lane: kenya, life: "1922 – 1999 CE", role: "teacher and founder of Tanzania", themes: [government, ideas], prominence: 3, sources: [wikipedia:Julius_Nyerere] }
+  - { id: p-maathai, name: Wangari Maathai, lane: kenya, life: "1940 – 2011 CE", role: "tree planter, Nobel Peace laureate", themes: [women, climate], prominence: 3, sources: [wikipedia:Wangari_Maathai] }
+  - { id: p-nzinga, name: Nzinga of Ndongo and Matamba, lane: angola-mozambique, life: "c. 1583 – 1663 CE", role: "queen who outlasted the Portuguese", themes: [women, government, war], prominence: 2, sources: [wikipedia:Nzinga_of_Ndongo_and_Matamba] }
+  - { id: p-mugabe, name: Robert Mugabe, lane: zimbabwe, life: "1924 – 2019 CE", role: "liberation leader, then autocrat", themes: [government], prominence: 4, sources: [wikipedia:Robert_Mugabe] }
+  - { id: p-abdelkader, name: Emir Abdelkader, lane: algeria, life: "1808 – 1883 CE", role: "scholar who fought the French", themes: [war, religion], prominence: 3, sources: [wikipedia:Emir_Abdelkader] }
+  - { id: p-fanon, name: Frantz Fanon, lane: algeria, life: "1925 – 1961 CE", role: "psychiatrist, thinker of decolonisation", themes: [ideas], prominence: 3, sources: [wikipedia:Frantz_Fanon] }
+  - { id: p-fela, name: Fela Kuti, lane: nigeria, life: "1938 – 1997 CE", role: "father of Afrobeat", themes: [art], prominence: 4, sources: [wikipedia:Fela_Kuti] }

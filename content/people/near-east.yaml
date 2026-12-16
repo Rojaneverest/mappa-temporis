@@ -41,3 +41,10 @@ people:
   - { id: p-umm-kulthum, name: Umm Kulthum, lane: modern-egypt, life: "1898 – 1975 CE", role: "singer, the voice of the Arab world", themes: [art, women], prominence: 4, sources: [wikipedia:Umm_Kulthum] }
   - { id: p-khomeini, name: Ruhollah Khomeini, lane: safavids, life: "1902 – 1989 CE", role: "leader of the Iranian Revolution", themes: [science, government], prominence: 3, sources: [wikipedia:Ruhollah_Khomeini] }
   - { id: p-nasser, name: Gamal Abdel Nasser, lane: modern-egypt, life: "1918 – 1970 CE", role: "president of Egypt, voice of Arab nationalism", themes: [government], prominence: 3, sources: [wikipedia:Gamal_Abdel_Nasser] }
+  - { id: p-zimri-lim, name: Zimri-Lim, lane: ebla-mari, life: "c. 1795 – 1761 BCE", role: "last king of Mari", themes: [government], prominence: 4, sources: [wikipedia:Zimri-Lim] }
+  - { id: p-tamar, name: Tamar of Georgia, lane: georgia, life: "c. 1160 – 1213 CE", role: "queen of Georgia's golden age", themes: [women, government], prominence: 2, sources: [wikipedia:Tamar_of_Georgia] }
+  - { id: p-rustaveli, name: Shota Rustaveli, lane: georgia, life: "c. 1160 – c. 1220 CE", role: "Georgia's national poet", themes: [art], prominence: 4, sources: [wikipedia:Shota_Rustaveli] }
+  - { id: p-hafez, name: Hafez, lane: turkmen, life: "c. 1325 – 1390 CE", role: "poet of Shiraz", themes: [art], prominence: 2, sources: [wikipedia:Hafez] }
+  - { id: p-al-sufi, name: Al-Sufi, lane: buyids, life: "903 – 986 CE", role: "astronomer of the fixed stars", themes: [sky, science], prominence: 3, sources: [wikipedia:Abd_al-Rahman_al-Sufi] }
+  - { id: p-arwa, name: Arwa al-Sulayhi, lane: yemen, life: "c. 1048 – 1138 CE", role: "queen of Yemen", themes: [women, government], prominence: 2, sources: [wikipedia:Arwa_al-Sulayhi] }
+  - { id: p-ibn-haytham, name: Ibn al-Haytham, lane: fatimids, life: "c. 965 – c. 1040 CE", role: "father of optics", themes: [science], prominence: 2, sources: [wikipedia:Ibn_al-Haytham] }

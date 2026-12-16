@@ -24,3 +24,6 @@ people:
   - { id: p-nehru, name: Jawaharlal Nehru, lane: india, life: "1889 – 1964 CE", role: "India's first prime minister", themes: [government], prominence: 3, sources: [wikipedia:Jawaharlal_Nehru] }
   - { id: p-ambedkar, name: B. R. Ambedkar, lane: british-raj, life: "1891 – 1956 CE", role: "Dalit leader, author of India's constitution", themes: [art, government], prominence: 3, sources: [wikipedia:B._R._Ambedkar] }
   - { id: p-indira-gandhi, name: Indira Gandhi, lane: india, life: "1917 – 1984 CE", role: "prime minister", themes: [government, women], prominence: 3, sources: [wikipedia:Indira_Gandhi] }
+  - { id: p-ramanuja, name: Ramanuja, lane: hoysala, life: "c. 1077 – 1157 CE", role: "philosopher of devotion", themes: [religion, ideas], prominence: 3, sources: [wikipedia:Ramanuja] }
+  - { id: p-tagore, name: Rabindranath Tagore, lane: british-raj, life: "1861 – 1941 CE", role: "poet of Bengal", themes: [art], prominence: 2, sources: [wikipedia:Rabindranath_Tagore] }
+  - { id: p-savitribai, name: Savitribai Phule, lane: british-raj, life: "1831 – 1897 CE", role: "teacher who opened schools to girls", themes: [women, ideas], prominence: 3, sources: [wikipedia:Savitribai_Phule] }

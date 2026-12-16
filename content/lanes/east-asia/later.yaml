@@ -215,6 +215,7 @@ lanes:
       - { id: taiwan-martial-law, date: 1987 CE, label: "Taiwan lifts 38 years of martial law", prominence: 4, themes: [government], sources: [wikipedia:Martial_law_in_Taiwan] }
       - { id: tsai-ing-wen, date: 2016 CE, label: "Tsai Ing-wen becomes Taiwan's first woman president", prominence: 4, themes: [women, government], sources: [wikipedia:Tsai_Ing-wen] }
       - { id: taiwan-marriage, date: 2019 CE, label: "Taiwan legalises same-sex marriage, the first in Asia", prominence: 4, themes: [government], sources: [wikipedia:Same-sex_marriage_in_Taiwan] }
+      - { id: tsmc, date: 1987 CE, label: "TSMC is founded; Taiwan will make most of the world's advanced chips", prominence: 3, themes: [technology, trade], sources: [wikipedia:TSMC] }
     sources: [wikipedia:Republic_of_China_(1912–1949)]
 
   - id: prc
@@ -243,6 +244,9 @@ lanes:
       - { id: nixon-china, date: 1972 CE, label: "Nixon visits Mao", prominence: 3, themes: [diplomacy], sources: [wikipedia:1972_visit_by_Richard_Nixon_to_China] }
       - { id: belt-and-road, date: 2013 CE, label: "The Belt and Road Initiative", prominence: 3, themes: [trade], sources: [wikipedia:Belt_and_Road_Initiative] }
       - { id: hong-kong-2019, date: 2019 CE, label: "Mass protests in Hong Kong", prominence: 4, themes: [government], sources: [wikipedia:2019–2020_Hong_Kong_protests] }
+      - { id: uyghurs-2017, date: 2017 CE, label: "China detains a million or more Uyghurs and other Muslims in camps", prominence: 2, themes: [government, religion], sources: [wikipedia:Xinjiang_internment_camps] }
+      - { id: tu-youyou, date: 1972 CE, label: "Tu Youyou draws a malaria drug from sweet wormwood", prominence: 3, themes: [science, disease, women], sources: [wikipedia:Tu_Youyou] }
+      - { id: tangshan, date: 1976 CE, label: "The Tangshan earthquake; Mao dies weeks later", prominence: 3, themes: [climate], sources: [wikipedia:1976_Tangshan_earthquake] }
     images:
       - { id: mao-1949, source: "commons:File:Mao Proclaiming New China.JPG", date: 1949 CE, prominence: 2, treatment: plate, caption: "Mao proclaims the People’s Republic, 1 October 1949" }
     sources: [wikipedia:People's_Republic_of_China]
@@ -487,4 +491,5 @@ lanes:
       - { id: japan-miracle, date: c. 1960 CE, label: "The Japanese economic miracle", prominence: 3, themes: [trade], sources: [wikipedia:Japanese_economic_miracle] }
       - { id: lost-decade, date: 1991 CE, label: "The bubble bursts: the Lost Decades", prominence: 4, themes: [trade], sources: [wikipedia:Lost_Decades] }
       - { id: kobe-quake, date: 1995 CE, label: "The Great Hanshin earthquake devastates Kobe", prominence: 4, themes: [climate], sources: [wikipedia:Great_Hanshin_earthquake] }
+      - { id: seven-samurai, date: 1954 CE, label: "Godzilla and Seven Samurai open in the same year", prominence: 3, themes: [art], sources: [wikipedia:Seven_Samurai] }
     sources: [wikipedia:Post-occupation_Japan]

@@ -1,0 +1,406 @@
+# Europe: states and peoples the first passes missed (Phase 5, missing history).
+lanes:
+  - id: roman-britain
+    name: "Iron Age & Roman Britain"
+    region: europe
+    group: british-isles
+    sphere: celtic-germanic
+    prominence: 3
+    span: c. 800 BCE – c. 450 CE
+    cliopatria: ["Britannia"]
+    segments:
+      - { name: Iron Age hillforts, span: 800 BCE – 43 CE }
+      - { name: Roman Britain, span: 43 – 410 CE }
+    relations:
+      - { type: becomes, lane: anglo-saxons, at: c. 450 CE }
+    events:
+      - { id: maiden-castle, date: c. 450 BCE, label: "Maiden Castle, the largest of Britain's hillforts", prominence: 3, themes: [war, art], sources: ["wikipedia:Maiden_Castle,_Dorset"] }
+      - { id: pytheas, date: c. 325 BCE, label: "Pytheas of Massalia sails round Britain and tells of the midnight sun", prominence: 3, themes: [exploration], sources: [wikipedia:Pytheas] }
+      - { id: caesar-britain, date: 55 BCE, label: "Caesar lands in Britain, twice, and leaves", prominence: 3, themes: [war], sources: ["wikipedia:Caesar's_invasions_of_Britain"] }
+      - { id: claudius-britain, date: 43 CE, label: "Claudius's legions conquer the southeast", prominence: 3, themes: [war], sources: [wikipedia:Roman_conquest_of_Britain] }
+      - { id: boudica, date: 60 CE, label: "Queen Boudica burns London, Colchester and St Albans", prominence: 2, themes: [war, women], sources: [wikipedia:Boudica] }
+      - { id: hadrians-wall, date: 122 CE, label: "Hadrian's Wall is begun, sea to sea", prominence: 2, themes: [war, art], sources: ["wikipedia:Hadrian's_Wall"] }
+      - { id: vindolanda, date: c. 100 CE, label: "A birthday invitation at Vindolanda: early Latin in a woman's hand", prominence: 3, themes: [women, ideas], sources: [wikipedia:Vindolanda_tablets] }
+      - { id: bath-sulis, date: c. 70 CE, label: "The baths of Sulis Minerva at Bath", prominence: 4, themes: [religion], sources: [wikipedia:Roman_Baths_(Bath)] }
+      - { id: britain-410, date: 410 CE, label: "Rome tells the Britons to look to their own defence", prominence: 3, themes: [government], sources: [wikipedia:End_of_Roman_rule_in_Britain] }
+    images:
+      - { id: hadrians-wall-view, source: "commons:File:Milecastle 39 on Hadrian's Wall.jpg", date: 122 CE, prominence: 2, treatment: plate, caption: "Hadrian's Wall" }
+    sources: [wikipedia:Roman_Britain]
+
+  - id: iberians
+    name: "Tartessos, Iberians & Hispania"
+    region: europe
+    group: iberia
+    sphere: italic
+    prominence: 3
+    span: c. 900 BCE – 418 CE
+    segments:
+      - { name: Tartessos & Iberians, span: 900 – 218 BCE }
+      - { name: Roman Hispania, span: 218 BCE – 418 CE }
+    relations:
+      - { type: becomes, lane: visigoths, at: 418 CE }
+    events:
+      - { id: gadir, date: c. 800 BCE, label: "Phoenicians build Gadir, today's Cádiz, for the silver of Tartessos", prominence: 3, themes: [trade], sources: [wikipedia:Cádiz] }
+      - { id: tartessos, date: c. 600 BCE, label: "Tartessos, the silver kingdom of Greek tales, at its height", prominence: 3, themes: [trade], sources: [wikipedia:Tartessos] }
+      - { id: lady-elche, date: c. 400 BCE, label: "An Iberian sculptor carves the Lady of Elche", prominence: 2, themes: [art, women], sources: [wikipedia:Lady_of_Elche] }
+      - { id: numantia, date: 133 BCE, label: "Numantia starves rather than yield to Rome", prominence: 3, themes: [war], sources: [wikipedia:Siege_of_Numantia] }
+      - { id: viriathus, date: 139 BCE, label: "Viriathus of the Lusitanians is murdered by his own envoys", prominence: 4, themes: [war], sources: [wikipedia:Viriathus] }
+      - { id: las-medulas, date: c. 77 CE, label: "Las Médulas: Rome washes a mountain away for its gold", prominence: 3, themes: [technology, trade], sources: [wikipedia:Las_Médulas] }
+      - { id: segovia, date: c. 112 CE, label: "The aqueduct of Segovia", prominence: 3, themes: [technology, art], sources: [wikipedia:Aqueduct_of_Segovia] }
+      - { id: suebi, date: 409 CE, label: "Suebi, Vandals and Alans cross the Pyrenees", prominence: 3, themes: [migration, war], sources: [wikipedia:Kingdom_of_the_Suebi] }
+    images:
+      - { id: lady-of-elche, source: "commons:File:Dama de Elche - MAN - 20241220e.jpg", date: c. 400 BCE, prominence: 2, treatment: cutout, caption: "The Lady of Elche" }
+    sources: [wikipedia:Hispania]
+
+  - id: nuragic
+    name: "Nuragic Sardinia"
+    region: europe
+    group: italy
+    sphere: italic
+    prominence: 3
+    span: c. 1800 – 238 BCE
+    events:
+      - { id: nuraghe-barumini, date: c. 1600 BCE, label: "Su Nuraxi: the stone towers of Sardinia, some 7,000 in all", prominence: 2, themes: [art, war], sources: [wikipedia:Su_Nuraxi_(Barumini)] }
+      - { id: nuragic-trade, date: c. 1250 BCE, label: "Sardinian pots reach Crete and Cyprus, for copper in return", prominence: 4, themes: [trade], sources: [wikipedia:Nuragic_civilization] }
+      - { id: mont-e-prama, date: c. 800 BCE, label: "The stone giants of Mont'e Prama", prominence: 3, themes: [art], sources: ["wikipedia:Giants_of_Mont'e_Prama"] }
+      - { id: nuragic-bronzes, date: c. 850 BCE, label: "Little bronzes of archers, chiefs and ships", prominence: 4, themes: [art], sources: [wikipedia:Nuragic_bronze_statuettes] }
+      - { id: sardinia-rome, date: 238 BCE, label: "Rome takes Sardinia from Carthage", prominence: 3, themes: [war], sources: [wikipedia:Sardinia_and_Corsica] }
+    images:
+      - { id: su-nuraxi, source: "commons:File:Nuraghe Su Nuraxi - Barumini - Sardinia - Italy - 07.jpg", date: c. 1500 BCE, prominence: 2, treatment: plate, caption: "Su Nuraxi, a nuraghe in Sardinia" }
+    sources: [wikipedia:Nuragic_civilization]
+
+  - id: magna-graecia
+    name: "Syracuse & Magna Graecia"
+    region: europe
+    group: italy
+    sphere: hellenic
+    prominence: 3
+    span: 733 – 212 BCE
+    relations:
+      - { type: merges-into, lane: roman-republic, at: 212 BCE, label: "Rome takes Syracuse" }
+    events:
+      - { id: syracuse-founded, date: 733 BCE, label: "Corinthians found Syracuse", prominence: 3, themes: [migration], sources: ["wikipedia:Syracuse,_Sicily"] }
+      - { id: pythagoras, date: c. 530 BCE, label: "Pythagoras teaches at Croton: all is number", prominence: 2, themes: [ideas, science], sources: [wikipedia:Pythagoras] }
+      - { id: paestum, date: c. 450 BCE, label: "The great Doric temples of Paestum", prominence: 3, themes: [art, religion], sources: [wikipedia:Paestum] }
+      - { id: parmenides, date: c. 475 BCE, label: "Parmenides of Elea: nothing comes from nothing", prominence: 3, themes: [ideas], sources: [wikipedia:Parmenides] }
+      - { id: sicilian-expedition, date: 413 BCE, label: "Athens loses its army and fleet before Syracuse", prominence: 2, themes: [war], sources: [wikipedia:Sicilian_Expedition] }
+      - { id: dionysius, date: 399 BCE, label: "Dionysius of Syracuse's engineers invent the catapult", prominence: 4, themes: [technology, war], sources: [wikipedia:Catapult] }
+      - { id: pyrrhus, date: 280 BCE, label: "Pyrrhus beats Rome, at ruinous cost: a 'Pyrrhic victory'", prominence: 3, themes: [war], sources: [wikipedia:Pyrrhic_War] }
+    images:
+      - { id: paestum-temples, source: "commons:File:Veduta di Paestum 2010.jpg", date: c. 450 BCE, prominence: 2, treatment: plate, caption: "The Greek temples of Paestum" }
+    sources: [wikipedia:Magna_Graecia]
+
+  - id: thracians-dacians
+    name: "Thracians & Dacians"
+    region: europe
+    group: greece
+    sphere: hellenic
+    prominence: 3
+    span: c. 1000 BCE – 271 CE
+    cliopatria: ["Odrysian Kingdom"]
+    segments:
+      - { name: Odrysian kingdom, span: 480 – 280 BCE }
+      - { name: Dacia, span: 82 BCE – 106 CE }
+      - { name: Roman Dacia, span: 106 – 271 CE }
+    events:
+      - { id: odrysian, date: c. 460 BCE, label: "Teres unites the Thracians in the Odrysian kingdom", prominence: 3, themes: [government], sources: [wikipedia:Odrysian_kingdom] }
+      - { id: panagyurishte, date: c. 300 BCE, label: "The Panagyurishte treasure: nine vessels of solid gold", prominence: 2, themes: [art], sources: [wikipedia:Panagyurishte_Treasure] }
+      - { id: kazanlak, date: c. 300 BCE, label: "Painted tomb of a Thracian noble couple at Kazanlak", prominence: 3, themes: [art], sources: [wikipedia:Thracian_Tomb_of_Kazanlak] }
+      - { id: burebista, date: 82 BCE, label: "Burebista unites the Dacian tribes", prominence: 3, themes: [government], sources: [wikipedia:Burebista] }
+      - { id: trajan-dacia, date: 106 CE, label: "Trajan conquers Dacia and its gold", prominence: 2, themes: [war], sources: ["wikipedia:Trajan's_Dacian_Wars"] }
+      - { id: dacia-abandoned, date: c. 271 CE, label: "Aurelian pulls Rome out of Dacia", prominence: 3, themes: [war], sources: [wikipedia:Roman_Dacia] }
+    images:
+      - { id: panagyurishte-gold, source: "commons:File:Sofia - Panagyurishte Thracian Gold Treasure.jpg", date: c. 300 BCE, prominence: 2, treatment: plate, caption: "The Panagyurishte treasure" }
+    sources: [wikipedia:Thracians]
+
+  - id: iceland-country
+    name: "Iceland"
+    region: europe
+    group: british-isles
+    sphere: celtic-germanic
+    prominence: 4
+    span: 930 – 2026 CE
+    cliopatria: ["Iceland", "Icelandic Commonwealth"]
+    events:
+      - { id: iceland-christian, date: 1000 CE, label: "The Althing votes to become Christian", prominence: 3, themes: [religion, government], sources: [wikipedia:Christianization_of_Iceland] }
+      - { id: snorri, date: c. 1220 CE, label: "Snorri Sturluson writes down the Norse myths in the Prose Edda", prominence: 2, themes: [art, religion], sources: [wikipedia:Prose_Edda] }
+      - { id: iceland-norway, date: 1262 CE, label: "Iceland submits to the king of Norway", prominence: 4, themes: [government], sources: [wikipedia:Icelandic_Commonwealth] }
+      - { id: laki, date: 1783 CE, label: "Laki erupts: a fifth of Icelanders die, and haze chokes Europe", prominence: 2, themes: [climate, disease], sources: [wikipedia:Laki] }
+      - { id: iceland-republic, date: 1944 CE, label: "Iceland becomes a republic", prominence: 4, themes: [government], sources: [wikipedia:Founding_of_the_Republic_of_Iceland] }
+      - { id: vigdis, date: 1980 CE, label: "Vigdís Finnbogadóttir: the first woman elected head of state", prominence: 3, themes: [women, government], sources: [wikipedia:Vigdís_Finnbogadóttir] }
+      - { id: iceland-2008, date: 2008 CE, label: "All three of Iceland's big banks fail in a week", prominence: 4, themes: [trade], sources: [wikipedia:2008–2011_Icelandic_financial_crisis] }
+    images:
+      - { id: edda-fenrir, source: "commons:File:SÁM 66, 78v, Fenrir and Týr.jpg", date: 1765 CE, prominence: 3, treatment: plate, caption: "Týr loses his hand to the wolf Fenrir: an Edda manuscript" }
+      - { id: vigdis-photo, source: "commons:File:Vigdis Finnbogadottir (1985).jpg", date: 1985 CE, prominence: 3, treatment: plate, caption: "President Vigdís Finnbogadóttir in 1985" }
+    sources: [wikipedia:History_of_Iceland]
+
+  - id: aragon
+    name: "Crown of Aragon"
+    region: europe
+    group: iberia
+    sphere: italic
+    prominence: 3
+    span: 1035 – 1479 CE
+    cliopatria: ["Kingdom of Aragon", "Crown of Aragon"]
+    relations:
+      - { type: merges-into, lane: spain, at: 1479 CE }
+    events:
+      - { id: aragon-union, date: 1137 CE, label: "Aragon and Barcelona are joined by marriage", prominence: 3, themes: [government], sources: [wikipedia:Crown_of_Aragon] }
+      - { id: valencia-1238, date: 1238 CE, label: "James the Conqueror takes Valencia", prominence: 3, themes: [war], sources: [wikipedia:James_I_of_Aragon] }
+      - { id: llull, date: c. 1305 CE, label: "Ramon Llull's wheels of logic, a dream of machine reasoning", prominence: 3, themes: [ideas], sources: [wikipedia:Ramon_Llull] }
+      - { id: consulate-sea, date: c. 1345 CE, label: "Barcelona's Consulate of the Sea sets rules for trade across the Mediterranean", prominence: 4, themes: [trade], sources: [wikipedia:Consulate_of_the_Sea] }
+      - { id: compromise-caspe, date: 1412 CE, label: "Nine judges choose a king: the Compromise of Caspe", prominence: 4, themes: [government], sources: [wikipedia:Compromise_of_Caspe] }
+    sources: [wikipedia:Crown_of_Aragon]
+
+  - id: flanders-belgium
+    name: "Flanders, Burgundy & Belgium"
+    region: europe
+    group: north-europe
+    sphere: celtic-germanic
+    prominence: 3
+    span: 862 – 2026 CE
+    cliopatria: ["County of Flanders", "Belgium", "Spanish Netherlands", "Austrian Netherlands"]
+    segments:
+      - { name: County of Flanders, span: 862 – 1384 CE }
+      - { name: Burgundian & Habsburg Netherlands, span: 1384 – 1794 CE }
+      - { name: Belgium, span: 1830 – 2026 CE }
+    events:
+      - { id: flemish-cloth, date: c. 1200 CE, label: "Bruges, Ghent and Ypres weave England's wool into Europe's cloth", prominence: 3, themes: [trade], sources: [wikipedia:County_of_Flanders] }
+      - { id: golden-spurs, date: 1302 CE, label: "Flemish townsmen on foot defeat French knights at Courtrai", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_the_Golden_Spurs] }
+      - { id: ghent-altarpiece, date: 1432 CE, label: "Jan van Eyck finishes the Ghent Altarpiece", prominence: 2, themes: [art, religion], sources: [wikipedia:Ghent_Altarpiece] }
+      - { id: antwerp-bourse, date: 1531 CE, label: "Antwerp's bourse, hub of the new world trade", prominence: 3, themes: [trade], sources: [wikipedia:Bourse_of_Antwerp] }
+      - { id: bruegel, date: 1565 CE, label: "Pieter Bruegel paints The Hunters in the Snow", prominence: 3, themes: [art, climate], sources: [wikipedia:The_Hunters_in_the_Snow] }
+      - { id: mercator, date: 1569 CE, label: "Mercator's world map, made for sailors", prominence: 2, themes: [science, exploration], sources: [wikipedia:Mercator_1569_world_map] }
+      - { id: vesalius, date: 1543 CE, label: "Vesalius maps the human body from his own dissections", prominence: 2, themes: [science], sources: [wikipedia:De_humani_corporis_fabrica] }
+      - { id: antwerp-sack, date: 1576 CE, label: "Unpaid Spanish troops sack Antwerp", prominence: 3, themes: [war], sources: [wikipedia:Sack_of_Antwerp] }
+      - { id: belgium-1830, date: 1830 CE, label: "The Belgian Revolution", prominence: 3, themes: [government], sources: [wikipedia:Belgian_Revolution] }
+      - { id: ypres-gas, date: 1915 CE, label: "Poison gas at Ypres", prominence: 3, themes: [war, science], sources: [wikipedia:Second_Battle_of_Ypres] }
+      - { id: lemaitre, date: 1927 CE, label: "Georges Lemaître, a priest, proposes the expanding universe", prominence: 3, themes: [science, religion], sources: [wikipedia:Georges_Lemaître] }
+      - { id: tintin, date: 1929 CE, label: "Hergé draws the first Tintin", prominence: 4, themes: [art], sources: [wikipedia:Tintin_in_the_Land_of_the_Soviets] }
+      - { id: nato-brussels, date: 1967 CE, label: "NATO moves its headquarters to Brussels", prominence: 4, themes: [diplomacy, war], sources: [wikipedia:NATO_headquarters] }
+    images:
+      - { id: hunters-snow, source: "commons:File:Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg", date: 1565 CE, prominence: 2, treatment: plate, caption: "Bruegel, The Hunters in the Snow" }
+    sources: [wikipedia:History_of_Belgium]
+
+  - id: switzerland
+    name: "Switzerland"
+    region: europe
+    group: central-europe
+    sphere: celtic-germanic
+    prominence: 3
+    span: 1291 – 2026 CE
+    cliopatria: ["Swiss Confederation"]
+    events:
+      - { id: swiss-charter, date: 1291 CE, label: "Three Alpine valleys swear to defend one another", prominence: 3, themes: [government], sources: [wikipedia:Federal_Charter_of_1291] }
+      - { id: morgarten, date: 1315 CE, label: "Swiss peasants ambush Habsburg knights at Morgarten", prominence: 4, themes: [war], sources: [wikipedia:Battle_of_Morgarten] }
+      - { id: zwingli, date: 1519 CE, label: "Zwingli begins the Reformation in Zürich", prominence: 3, themes: [religion], sources: [wikipedia:Huldrych_Zwingli] }
+      - { id: calvin, date: 1541 CE, label: "Calvin makes Geneva the 'Protestant Rome'", prominence: 2, themes: [religion], sources: [wikipedia:John_Calvin] }
+      - { id: euler, date: 1727 CE, label: "Leonhard Euler leaves Basel and rewrites mathematics", prominence: 3, themes: [science], sources: [wikipedia:Leonhard_Euler] }
+      - { id: rousseau, date: 1762 CE, label: "Rousseau of Geneva writes The Social Contract", prominence: 2, themes: [ideas, government], sources: [wikipedia:The_Social_Contract] }
+      - { id: red-cross, date: 1863 CE, label: "Henri Dunant and others found the Red Cross in Geneva", prominence: 2, themes: [war, ideas], sources: [wikipedia:International_Committee_of_the_Red_Cross] }
+      - { id: league-nations, date: 1920 CE, label: "The League of Nations: a first attempt to outlaw war, from Geneva", prominence: 1, themes: [diplomacy, war], sources: [wikipedia:League_of_Nations] }
+      - { id: swiss-women, date: 1971 CE, label: "Swiss women win the federal vote", prominence: 3, themes: [women, government], sources: ["wikipedia:Women's_suffrage_in_Switzerland"] }
+    sources: [wikipedia:History_of_Switzerland]
+
+  - id: bohemia
+    name: "Bohemia & Czechia"
+    endonym: { text: "Čechy · Česko", script: Latn }
+    region: europe
+    group: central-europe
+    sphere: celtic-germanic
+    prominence: 3
+    span: c. 870 – 2026 CE
+    cliopatria: ["Duchy of Bohemia", "Kingdom of Bohemia", "Czechoslovakia", "Czech Republic", "Czechia"]
+    segments:
+      - { name: Kingdom of Bohemia, span: 1198 – 1918 CE }
+      - { name: Czechoslovakia, span: 1918 – 1992 CE }
+      - { name: Czechia, span: 1993 – 2026 CE }
+    events:
+      - { id: wenceslas, date: 935 CE, label: "Good Duke Wenceslas is murdered by his brother", prominence: 4, themes: [government, religion], sources: ["wikipedia:Wenceslaus_I,_Duke_of_Bohemia"] }
+      - { id: charles-university, date: 1348 CE, label: "Charles IV founds a university and a new Prague", prominence: 3, themes: [ideas], sources: [wikipedia:Charles_University] }
+      - { id: jan-hus, date: 1415 CE, label: "Jan Hus is burned; his followers fight off five crusades", prominence: 2, themes: [religion, war], sources: [wikipedia:Jan_Hus] }
+      - { id: rudolf-prague, date: 1600 CE, label: "Tycho Brahe and Kepler meet at Rudolf II's court in Prague", prominence: 3, themes: [science, sky], sources: [wikipedia:Tycho_Brahe] }
+      - { id: white-mountain, date: 1620 CE, label: "White Mountain: Bohemia loses its freedom for 300 years", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_White_Mountain] }
+      - { id: comenius, date: 1658 CE, label: "Comenius's picture book teaches children the world", prominence: 4, themes: [ideas], sources: [wikipedia:Orbis_Pictus] }
+      - { id: dvorak, date: 1893 CE, label: "Dvořák's New World Symphony", prominence: 3, themes: [art], sources: [wikipedia:Symphony_No._9_(Dvořák)] }
+      - { id: kafka, date: 1915 CE, label: "Kafka publishes The Metamorphosis", prominence: 3, themes: [art], sources: [wikipedia:The_Metamorphosis] }
+      - { id: munich, date: 1938 CE, label: "Munich: Britain and France let Hitler carve up Czechoslovakia", prominence: 2, themes: [diplomacy, war], sources: [wikipedia:Munich_Agreement] }
+      - { id: prague-spring, date: 1968 CE, label: "Soviet tanks crush the Prague Spring", prominence: 2, themes: [government, war], sources: [wikipedia:Prague_Spring] }
+      - { id: velvet, date: 1989 CE, label: "The Velvet Revolution makes the playwright Havel president", prominence: 3, themes: [government], sources: [wikipedia:Velvet_Revolution] }
+    images:
+      - { id: prague-clock, source: "commons:File:Astronomical Clock (8341899828).jpg", date: 1410 CE, prominence: 2, treatment: plate, caption: "Prague's astronomical clock" }
+    sources: [wikipedia:Czech_lands]
+
+  - id: prussia
+    name: "Teutonic Order & Prussia"
+    region: europe
+    group: central-europe
+    sphere: celtic-germanic
+    prominence: 2
+    span: 1226 – 1871 CE
+    cliopatria: ["Teutonic Order", "Duchy of Prussia", "Brandenburg-Prussia", "Kingdom of Prussia"]
+    segments:
+      - { name: Teutonic Order, span: 1226 – 1525 CE }
+      - { name: Duchy of Prussia, span: 1525 – 1701 CE }
+      - { name: Kingdom of Prussia, span: 1701 – 1871 CE }
+    relations:
+      - { type: merges-into, lane: germany, at: 1871 CE, label: "Prussia forges the German Empire" }
+    events:
+      - { id: teutonic-prussia, date: 1226 CE, label: "The Teutonic Knights are invited to conquer the pagan Prussians", prominence: 3, themes: [war, religion], sources: [wikipedia:Teutonic_Order] }
+      - { id: marienburg, date: 1309 CE, label: "Marienburg, the world's largest brick castle, becomes their capital", prominence: 3, themes: [art, war], sources: [wikipedia:Malbork_Castle] }
+      - { id: prussia-1525, date: 1525 CE, label: "The last grand master turns Lutheran and makes Prussia a duchy", prominence: 3, themes: [religion, government], sources: [wikipedia:Prussian_Homage] }
+      - { id: great-elector, date: 1640 CE, label: "The Great Elector builds an army, and a state to feed it", prominence: 4, themes: [war, government], sources: ["wikipedia:Frederick_William,_the_Great_Elector"] }
+      - { id: prussia-1701, date: 1701 CE, label: "Frederick I crowns himself king in Prussia", prominence: 3, themes: [government], sources: [wikipedia:Frederick_I_of_Prussia] }
+      - { id: frederick-great, date: 1740 CE, label: "Frederick the Great seizes Silesia", prominence: 2, themes: [war], sources: [wikipedia:Frederick_the_Great] }
+      - { id: seven-years-war, date: 1756 CE, label: "The Seven Years' War is fought on five continents", prominence: 2, themes: [war], sources: ["wikipedia:Seven_Years'_War"] }
+      - { id: jena, date: 1806 CE, label: "Napoleon shatters Prussia at Jena", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Jena–Auerstedt] }
+      - { id: humboldt-university, date: 1810 CE, label: "Wilhelm von Humboldt's university in Berlin joins teaching to research", prominence: 3, themes: [ideas], sources: [wikipedia:Humboldt_University_of_Berlin] }
+      - { id: grimm, date: 1812 CE, label: "The Brothers Grimm publish their fairy tales", prominence: 3, themes: [art], sources: ["wikipedia:Grimms'_Fairy_Tales"] }
+      - { id: koniggratz, date: 1866 CE, label: "Prussia's needle guns beat Austria at Königgrätz", prominence: 3, themes: [war, technology], sources: [wikipedia:Battle_of_Königgrätz] }
+    images:
+      - { id: flute-concert, source: "commons:File:Adolph Menzel - Flötenkonzert Friedrichs des Großen in Sanssouci - Google Art Project.jpg", date: 1752 CE, prominence: 2, treatment: plate, caption: "Frederick the Great plays the flute (Menzel, 1852)", ofItsTime: false }
+    sources: [wikipedia:Prussia]
+
+  - id: sicily-naples
+    name: "Kingdoms of Sicily & Naples"
+    region: europe
+    group: italy
+    sphere: italic
+    prominence: 3
+    span: 1130 – 1861 CE
+    cliopatria: ["Kingdom of Sicily", "Kingdom of Naples", "Kingdom of the Two Sicilies"]
+    relations:
+      - { type: merges-into, lane: italy, at: 1861 CE }
+    events:
+      - { id: roger-ii, date: 1130 CE, label: "The Norman Roger II is crowned king of a Latin, Greek and Arab Sicily", prominence: 2, themes: [government], sources: [wikipedia:Roger_II_of_Sicily] }
+      - { id: tabula-rogeriana, date: 1154 CE, label: "Al-Idrisi's world map for King Roger", prominence: 2, themes: [science, exploration], sources: [wikipedia:Tabula_Rogeriana] }
+      - { id: salerno, date: c. 1170 CE, label: "Salerno's medical school, where women study too", prominence: 3, themes: [science, women], sources: [wikipedia:Schola_Medica_Salernitana] }
+      - { id: frederick-ii, date: 1231 CE, label: "Frederick II, 'wonder of the world', gives Sicily one code of law", prominence: 3, themes: [government, ideas], sources: [wikipedia:Constitutions_of_Melfi] }
+      - { id: sicilian-vespers, date: 1282 CE, label: "The Sicilian Vespers: Palermo rises against the French", prominence: 3, themes: [war], sources: [wikipedia:Sicilian_Vespers] }
+      - { id: naples-aragon, date: 1443 CE, label: "Alfonso of Aragon makes Naples a Renaissance capital", prominence: 4, themes: [art, government], sources: [wikipedia:Alfonso_V_of_Aragon] }
+      - { id: masaniello, date: 1647 CE, label: "A fisherman, Masaniello, leads Naples in revolt", prominence: 4, themes: [government], sources: [wikipedia:Masaniello] }
+      - { id: etna-1669, date: 1669 CE, label: "Etna's lava reaches Catania", prominence: 4, themes: [climate], sources: [wikipedia:1669_Etna_eruption] }
+      - { id: naples-1799, date: 1799 CE, label: "Naples' short-lived republic; Eleonora Fonseca Pimentel hangs", prominence: 4, themes: [government, women], sources: [wikipedia:Parthenopean_Republic] }
+      - { id: the-thousand, date: 1860 CE, label: "Garibaldi's Thousand land in Sicily", prominence: 2, themes: [war], sources: [wikipedia:Expedition_of_the_Thousand] }
+    images:
+      - { id: idrisi-map, source: "commons:File:89v 90r نزهة المشتاق Arabe 2221 BNF.jpg", date: 1154 CE, prominence: 2, treatment: plate, caption: "Al-Idrisi's map for Roger II, in a later copy", ofItsTime: false }
+    sources: [wikipedia:Kingdom_of_Sicily]
+
+  - id: croatia-bosnia
+    name: "Croatia & Bosnia"
+    region: europe
+    group: greece
+    sphere: roman
+    prominence: 4
+    span: 925 – 2026 CE
+    cliopatria: ["Kingdom of Croatia", "Croatia", "Bosnia", "Kingdom of Bosnia", "Bosnia and Herzegovina"]
+    events:
+      - { id: tomislav, date: 925 CE, label: "Tomislav is named king of the Croats", prominence: 4, themes: [government], sources: [wikipedia:Tomislav_of_Croatia] }
+      - { id: ragusa-slavery, date: 1416 CE, label: "Dubrovnik bans the slave trade", prominence: 3, themes: [trade, government], sources: [wikipedia:Republic_of_Ragusa] }
+      - { id: bosnia-1463, date: 1463 CE, label: "Mehmed II conquers Bosnia", prominence: 4, themes: [war], sources: [wikipedia:Kingdom_of_Bosnia] }
+      - { id: mostar, date: 1566 CE, label: "The Old Bridge of Mostar", prominence: 3, themes: [art, technology], sources: [wikipedia:Stari_Most] }
+      - { id: sarajevo-siege, date: 1992 CE, label: "Sarajevo is besieged for nearly four years", prominence: 2, themes: [war], sources: [wikipedia:Siege_of_Sarajevo] }
+      - { id: dayton, date: 1995 CE, label: "The Dayton Agreement ends the Bosnian war", prominence: 3, themes: [diplomacy], sources: [wikipedia:Dayton_Agreement] }
+    sources: [wikipedia:History_of_Croatia]
+
+  - id: romania
+    name: "Wallachia, Moldavia & Romania"
+    region: europe
+    group: eastern-europe
+    sphere: roman
+    prominence: 3
+    span: 1330 – 2026 CE
+    cliopatria: ["Wallachia", "Moldavia", "Romania", "Principality of Wallachia", "Principality of Moldavia"]
+    segments:
+      - { name: Wallachia & Moldavia, span: 1330 – 1859 CE }
+      - { name: Romania, span: 1859 – 2026 CE }
+    events:
+      - { id: posada, date: 1330 CE, label: "Wallachia beats Hungary at Posada and stands alone", prominence: 4, themes: [war], sources: [wikipedia:Battle_of_Posada] }
+      - { id: vlad, date: 1462 CE, label: "Vlad the Impaler raids Mehmed II's camp by night", prominence: 3, themes: [war], sources: [wikipedia:Vlad_the_Impaler] }
+      - { id: stephen-great, date: 1475 CE, label: "Stephen the Great of Moldavia defeats the Ottomans at Vaslui", prominence: 4, themes: [war], sources: [wikipedia:Battle_of_Vaslui] }
+      - { id: voronet, date: 1488 CE, label: "Voroneț, one of Moldavia's painted monasteries", prominence: 3, themes: [art, religion], sources: [wikipedia:Voroneț_Monastery] }
+      - { id: michael-brave, date: 1600 CE, label: "Michael the Brave briefly rules all three Romanian lands", prominence: 4, themes: [government, war], sources: [wikipedia:Michael_the_Brave] }
+      - { id: roma-slavery, date: 1856 CE, label: "Slavery of the Roma ends in Wallachia and Moldavia", prominence: 3, themes: [migration, government], sources: [wikipedia:Slavery_in_Romania] }
+      - { id: romania-1859, date: 1859 CE, label: "Wallachia and Moldavia elect the same prince: Romania", prominence: 3, themes: [government], sources: [wikipedia:Unification_of_Moldavia_and_Wallachia] }
+      - { id: ceausescu, date: 1989 CE, label: "Romania's revolution; the Ceaușescus are shot on Christmas Day", prominence: 2, themes: [government], sources: [wikipedia:Romanian_revolution] }
+    images:
+      - { id: voronet-wall, source: "commons:File:Voronet Intrare.JPG", date: 1547 CE, prominence: 3, treatment: plate, caption: "The painted walls of Voroneț Monastery" }
+    sources: [wikipedia:History_of_Romania]
+
+  - id: bulgaria-modern
+    name: "Modern Bulgaria"
+    region: europe
+    group: greece
+    sphere: roman
+    prominence: 4
+    span: 1878 – 2026 CE
+    cliopatria: ["Bulgaria", "Kingdom of Bulgaria"]
+    events:
+      - { id: bulgaria-1878, date: 1878 CE, label: "Russia's war frees Bulgaria after five centuries of Ottoman rule", prominence: 3, themes: [war], sources: [wikipedia:Liberation_of_Bulgaria] }
+      - { id: bulgarian-jews, date: 1943 CE, label: "Protest stops the deportation of Bulgaria's 48,000 Jews", prominence: 3, themes: [religion, government], sources: [wikipedia:Rescue_of_the_Bulgarian_Jews] }
+      - { id: zhivkov, date: 1989 CE, label: "Todor Zhivkov falls after 35 years", prominence: 4, themes: [government], sources: [wikipedia:Todor_Zhivkov] }
+    sources: [wikipedia:History_of_Bulgaria_(1878–1946)]
+
+  - id: finland-baltics
+    name: "Finland & the Baltic states"
+    region: europe
+    group: north-europe
+    sphere: celtic-germanic
+    prominence: 3
+    span: 1201 – 2026 CE
+    cliopatria: ["Finland", "Estonia", "Latvia", "Lithuania", "Livonian Order", "Terra Mariana", "Grand Duchy of Finland"]
+    segments:
+      - { name: Livonia, span: 1201 – 1561 CE }
+      - { name: Swedish & Russian rule, span: 1561 – 1917 CE }
+      - { name: Independent states, span: 1917 – 2026 CE }
+    events:
+      - { id: riga, date: 1201 CE, label: "Crusaders found Riga to convert the pagan Baltic", prominence: 3, themes: [religion, war], sources: [wikipedia:Livonian_Crusade] }
+      - { id: agricola, date: 1543 CE, label: "Mikael Agricola prints the first book in Finnish", prominence: 4, themes: [ideas, religion], sources: [wikipedia:Mikael_Agricola] }
+      - { id: kalevala, date: 1835 CE, label: "Lönnrot gathers old songs into the Kalevala", prominence: 3, themes: [art], sources: [wikipedia:Kalevala] }
+      - { id: finland-duchy, date: 1809 CE, label: "Sweden loses Finland to Russia", prominence: 4, themes: [war], sources: [wikipedia:Grand_Duchy_of_Finland] }
+      - { id: finnish-women, date: 1906 CE, label: "Finnish women: the first in Europe to vote", prominence: 2, themes: [women, government], sources: ["wikipedia:Women's_suffrage"] }
+      - { id: baltic-1918, date: 1918 CE, label: "Estonia, Latvia and Lithuania declare independence", prominence: 3, themes: [government], sources: [wikipedia:Estonian_Declaration_of_Independence] }
+      - { id: winter-war, date: 1939 CE, label: "The Winter War: Finland holds off the Red Army", prominence: 3, themes: [war], sources: [wikipedia:Winter_War] }
+      - { id: baltic-annexed, date: 1940 CE, label: "The Soviet Union annexes the Baltic states", prominence: 3, themes: [war], sources: [wikipedia:Soviet_occupation_of_the_Baltic_states_(1940)] }
+      - { id: baltic-way, date: 1989 CE, label: "Two million people join hands from Tallinn to Vilnius", prominence: 2, themes: [government], sources: [wikipedia:Baltic_Way] }
+      - { id: nokia, date: 1998 CE, label: "Nokia, once a paper mill, is the world's biggest phone maker", prominence: 4, themes: [technology, trade], sources: [wikipedia:Nokia] }
+    images:
+      - { id: sampo, source: "commons:File:Sammon puolustus.jpg", date: 1896 CE, prominence: 3, treatment: plate, caption: "The Defence of the Sampo, from the Kalevala (Gallen-Kallela, 1896)" }
+    sources: [wikipedia:History_of_Finland]
+
+  - id: ukraine
+    name: "Ukraine"
+    endonym: { text: "Україна", script: Cyrl, translit: "Ukraina" }
+    region: europe
+    group: eastern-europe
+    sphere: steppe
+    prominence: 2
+    span: 1199 – 2026 CE
+    cliopatria: ["Ukrainian People's Republic", "Zaporozhian Cossacks", "Ukraine"]
+    segments:
+      - { name: Galicia–Volhynia, span: 1199 – 1349 CE }
+      - { name: Poland–Lithuania & the Cossacks, span: 1349 – 1649 CE }
+      - { name: Cossack Hetmanate, span: 1649 – 1764 CE }
+      - { name: Imperial & Soviet rule, span: 1764 – 1991 CE }
+      - { name: Ukraine, span: 1991 – 2026 CE }
+    relations:
+      - { type: succeeds, lane: rus, at: 1199 CE }
+    events:
+      - { id: danylo, date: 1253 CE, label: "Danylo of Galicia is crowned king by the pope's envoy", prominence: 4, themes: [government], sources: [wikipedia:Daniel_of_Galicia] }
+      - { id: sich, date: c. 1552 CE, label: "Cossacks gather beyond the Dnipro rapids: the Zaporozhian Sich", prominence: 3, themes: [war, migration], sources: [wikipedia:Zaporozhian_Sich] }
+      - { id: brest-union, date: 1596 CE, label: "The Union of Brest: Orthodox bishops join Rome", prominence: 4, themes: [religion], sources: [wikipedia:Union_of_Brest] }
+      - { id: khmelnytsky, date: 1648 CE, label: "Khmelnytsky's Cossack rising; Jewish towns are massacred", prominence: 2, themes: [war], sources: [wikipedia:Khmelnytsky_Uprising] }
+      - { id: pereiaslav, date: 1654 CE, label: "Pereiaslav: the Cossacks swear allegiance to the tsar", prominence: 3, themes: [diplomacy], sources: [wikipedia:Pereiaslav_Agreement] }
+      - { id: mazepa, date: 1709 CE, label: "Hetman Mazepa joins Sweden and loses at Poltava", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Poltava] }
+      - { id: hetmanate-end, date: 1775 CE, label: "Catherine the Great destroys the Sich", prominence: 4, themes: [war], sources: [wikipedia:Liquidation_of_the_Zaporozhian_Sich] }
+      - { id: shevchenko, date: 1840 CE, label: "Taras Shevchenko, born a serf, publishes Kobzar", prominence: 2, themes: [art], sources: [wikipedia:Kobzar_(book)] }
+      - { id: ems, date: 1876 CE, label: "Russia bans printing in Ukrainian", prominence: 3, themes: [government, ideas], sources: [wikipedia:Ems_Ukaz] }
+      - { id: unr, date: 1917 CE, label: "The Ukrainian People's Republic; four years of war follow", prominence: 3, themes: [war, government], sources: ["wikipedia:Ukrainian_People's_Republic"] }
+      - { id: babi-yar, date: 1941 CE, label: "Babi Yar: 33,771 Jews are shot in two days", prominence: 2, themes: [war], sources: [wikipedia:Babi_Yar] }
+      - { id: crimean-tatars, date: 1944 CE, label: "Stalin deports the Crimean Tatars", prominence: 3, themes: [migration], sources: [wikipedia:Deportation_of_the_Crimean_Tatars] }
+      - { id: ukraine-1991, date: 1991 CE, label: "Over 90% of Ukrainians vote for independence", prominence: 2, themes: [government], sources: [wikipedia:1991_Ukrainian_independence_referendum] }
+      - { id: orange, date: 2004 CE, label: "The Orange Revolution overturns a rigged election", prominence: 3, themes: [government], sources: [wikipedia:Orange_Revolution] }
+      - { id: maidan, date: 2014 CE, label: "The Maidan protests topple Yanukovych; war begins in the Donbas", prominence: 3, themes: [government, war], sources: [wikipedia:Revolution_of_Dignity] }
+    images:
+      - { id: repin-cossacks, source: "commons:File:Ilja Jefimowitsch Repin - Reply of the Zaporozhian Cossacks - Yorck.jpg", date: 1676 CE, prominence: 2, treatment: plate, caption: "Cossacks write a rude reply to the sultan (Repin, 1891)", ofItsTime: false }
+    sources: [wikipedia:History_of_Ukraine]

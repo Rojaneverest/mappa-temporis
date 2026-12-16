@@ -36,3 +36,5 @@ people:
   - { id: p-lu-xun, name: Lu Xun, lane: roc, life: "1881 – 1936 CE", role: "writer", themes: [art], prominence: 4, sources: [wikipedia:Lu_Xun] }
   - { id: p-mao, name: Mao Zedong, lane: prc, life: "1893 – 1976 CE", role: "founder of the People's Republic", themes: [government], prominence: 2, sources: [wikipedia:Mao_Zedong] }
   - { id: p-deng-xiaoping, name: Deng Xiaoping, lane: prc, life: "1904 – 1997 CE", role: "architect of China's reforms", themes: [technology], prominence: 3, sources: [wikipedia:Deng_Xiaoping] }
+  - { id: p-shakushain, name: Shakushain, lane: ainu, life: "c. 1606 – 1669 CE", role: "Ainu chief", themes: [war], prominence: 4, sources: ["wikipedia:Shakushain's_revolt"] }
+  - { id: p-koxinga, name: Koxinga, lane: taiwan-early, life: "1624 – 1662 CE", role: "Ming loyalist who took Taiwan", themes: [war], prominence: 3, sources: [wikipedia:Koxinga] }

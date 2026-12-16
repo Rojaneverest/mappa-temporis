@@ -1,0 +1,119 @@
+# East Asia: states and peoples the first passes missed (Phase 5, missing history).
+lanes:
+  - id: hongshan
+    name: "Hongshan culture"
+    region: east-asia
+    group: china
+    sphere: sinic
+    prominence: 3
+    span: c. 4700 – c. 2900 BCE
+    events:
+      - { id: jade-dragon, date: c. 3500 BCE, label: "Hongshan carvers coil dragons out of jade", prominence: 2, themes: [art, religion], sources: [wikipedia:Pig_dragon] }
+      - { id: niuheliang, date: c. 3000 BCE, label: "Niuheliang's goddess temple: a clay face with jade eyes", prominence: 3, themes: [religion, art, women], sources: [wikipedia:Niuheliang] }
+    images:
+      - { id: hongshan-dragon, source: "commons:File:Hongshan Jade Pig-dragon.jpg", date: c. 3500 BCE, prominence: 2, treatment: cutout, caption: "A Hongshan 'pig dragon' in jade" }
+    sources: [wikipedia:Hongshan_culture]
+
+  - id: nanzhao
+    name: "Nanzhao & Dali"
+    region: east-asia
+    group: china
+    sphere: sinic
+    prominence: 3
+    span: 738 – 1253 CE
+    cliopatria: ["Nanzhao", "Dali Kingdom", "Kingdom of Dali"]
+    segments:
+      - { name: Nanzhao, span: 738 – 902 CE }
+      - { name: Kingdom of Dali, span: 937 – 1253 CE }
+    relations:
+      - { type: merges-into, lane: mongol-empire, at: 1253 CE, label: "Kublai takes Dali" }
+    events:
+      - { id: piluoge, date: 738 CE, label: "Piluoge unites six kingdoms around Erhai Lake as Nanzhao", prominence: 3, themes: [government], sources: [wikipedia:Nanzhao] }
+      - { id: nanzhao-tang, date: 754 CE, label: "Nanzhao, with Tibet, destroys a Tang army", prominence: 3, themes: [war], sources: [wikipedia:Tianbao_War] }
+      - { id: three-pagodas, date: c. 840 CE, label: "The tallest of Dali's Three Pagodas", prominence: 3, themes: [art, religion], sources: [wikipedia:Three_Pagodas] }
+      - { id: dali-mongols, date: 1253 CE, label: "Kublai crosses the mountains and takes Dali", prominence: 3, themes: [war], sources: [wikipedia:Dali_Kingdom] }
+    images:
+      - { id: dali-pagodas, source: "commons:File:Three Pagodas of the Chongsheng Temple.jpg", date: c. 840 CE, prominence: 3, treatment: plate, caption: "The Three Pagodas of Dali" }
+    sources: [wikipedia:Nanzhao]
+
+  - id: taiwan-early
+    name: "Indigenous & colonial Taiwan"
+    region: east-asia
+    group: china
+    sphere: sinic
+    prominence: 3
+    span: c. 3000 BCE – 1945 CE
+    segments:
+      - { name: Indigenous Taiwan, span: 3000 BCE – 1624 CE }
+      - { name: Dutch Formosa & Koxinga, span: 1624 – 1683 CE }
+      - { name: Qing Taiwan, span: 1683 – 1895 CE }
+      - { name: Japanese Taiwan, span: 1895 – 1945 CE }
+    relations:
+      - { type: merges-into, lane: roc, at: 1945 CE }
+    events:
+      - { id: shihsanhang, date: c. 200 CE, label: "Shihsanhang villagers smelt iron near today's Taipei", prominence: 4, themes: [technology, trade], sources: [wikipedia:Shihsanhang_Museum_of_Archaeology] }
+      - { id: beinan, date: c. 1000 BCE, label: "Beinan's slate coffins, filled with jade ornaments", prominence: 3, themes: [art, religion], sources: [wikipedia:Prehistory_of_Taiwan] }
+      - { id: fort-zeelandia, date: 1624 CE, label: "The Dutch build Fort Zeelandia", prominence: 3, themes: [trade], sources: [wikipedia:Dutch_Formosa] }
+      - { id: mudan, date: 1874 CE, label: "Japan lands troops in Taiwan after Paiwan men kill shipwrecked sailors", prominence: 4, themes: [war], sources: [wikipedia:Japanese_invasion_of_Taiwan_(1874)] }
+      - { id: formosa-republic, date: 1895 CE, label: "The Republic of Formosa lasts 151 days", prominence: 3, themes: [government], sources: [wikipedia:Republic_of_Formosa] }
+      - { id: wushe, date: 1930 CE, label: "The Seediq rise against Japan at Wushe", prominence: 3, themes: [war], sources: [wikipedia:Musha_Incident] }
+    sources: [wikipedia:History_of_Taiwan]
+
+  - id: hong-kong
+    name: "Macau & Hong Kong"
+    region: east-asia
+    group: china
+    sphere: sinic
+    prominence: 3
+    span: 1557 – 2026 CE
+    cliopatria: ["Hong Kong", "British Hong Kong", "Macau"]
+    events:
+      - { id: st-pauls-macau, date: 1640 CE, label: "Japanese Christians help carve the façade of St Paul's in Macau", prominence: 3, themes: [art, religion], sources: ["wikipedia:Ruins_of_Saint_Paul's"] }
+      - { id: hsbc, date: 1865 CE, label: "The Hongkong and Shanghai Bank opens", prominence: 4, themes: [trade], sources: [wikipedia:HSBC] }
+      - { id: plague-1894, date: 1894 CE, label: "Plague in Hong Kong: Yersin finds the bacterium", prominence: 2, themes: [disease, science], sources: [wikipedia:1894_Hong_Kong_plague] }
+      - { id: hk-occupied, date: 1941 CE, label: "Japan takes Hong Kong on Christmas Day", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Hong_Kong] }
+      - { id: bruce-lee, date: 1973 CE, label: "Bruce Lee's Enter the Dragon", prominence: 3, themes: [art], sources: [wikipedia:Enter_the_Dragon] }
+      - { id: macau-1999, date: 1999 CE, label: "Portugal hands back Macau, Europe's last colony in China", prominence: 4, themes: [government], sources: [wikipedia:Handover_of_Macau] }
+      - { id: hk-security, date: 2020 CE, label: "Beijing's security law silences Hong Kong's opposition", prominence: 3, themes: [government], sources: [wikipedia:2020_Hong_Kong_national_security_law] }
+    images:
+      - { id: st-pauls, source: "commons:File:大三巴牌坊.jpg", date: 1640 CE, prominence: 3, treatment: plate, caption: "The façade of St Paul's, Macau" }
+    sources: [wikipedia:History_of_Hong_Kong]
+
+  - id: ryukyu
+    name: "Ryūkyū Kingdom"
+    endonym: { text: "琉球國", script: Hant, translit: "Ruuchuu-kuku" }
+    region: east-asia
+    group: japan
+    sphere: korean-japanese
+    prominence: 3
+    span: 1429 – 1879 CE
+    cliopatria: ["Ryukyu Kingdom", "Ryukyu"]
+    relations:
+      - { type: merges-into, lane: empire-japan, at: 1879 CE, label: "Japan annexes Ryūkyū" }
+    events:
+      - { id: sho-hashi, date: 1429 CE, label: "Shō Hashi unites Okinawa", prominence: 3, themes: [government], sources: [wikipedia:Ryukyu_Kingdom] }
+      - { id: bridge-nations, date: 1458 CE, label: "A bell at Shuri Castle calls Ryūkyū the bridge between all nations", prominence: 2, themes: [trade, diplomacy], sources: [wikipedia:Bridge_of_Nations_Bell] }
+      - { id: satsuma-1609, date: 1609 CE, label: "Satsuma invades; Ryūkyū pays tribute to both China and Japan", prominence: 3, themes: [war, diplomacy], sources: [wikipedia:Invasion_of_Ryukyu] }
+      - { id: ryukyu-1879, date: 1879 CE, label: "Japan deposes the last king and makes Okinawa a prefecture", prominence: 3, themes: [government], sources: [wikipedia:Ryukyu_Disposition] }
+    images:
+      - { id: shuri-castle, source: "commons:File:Naha Okinawa Japan Shuri-Castle-01.jpg", date: c. 1500 CE, prominence: 3, treatment: plate, caption: "Shuri Castle, rebuilt in 1992, burned again in 2019", ofItsTime: false }
+    sources: [wikipedia:Ryukyu_Kingdom]
+
+  - id: ainu
+    name: "Ainu"
+    endonym: { text: "アイヌ", script: Jpan, translit: "Aynu" }
+    region: east-asia
+    group: japan
+    sphere: korean-japanese
+    prominence: 3
+    basis: people
+    span: c. 1200 – 2026 CE
+    events:
+      - { id: koshamain, date: 1457 CE, label: "Koshamain leads the Ainu against Japanese forts", prominence: 3, themes: [war], sources: ["wikipedia:Koshamain's_War"] }
+      - { id: shakushain, date: 1669 CE, label: "Shakushain's revolt: Hokkaido's last great Ainu war", prominence: 2, themes: [war], sources: ["wikipedia:Shakushain's_revolt"] }
+      - { id: ainu-act, date: 1899 CE, label: "Japan forces the Ainu to farm and to speak Japanese", prominence: 3, themes: [government], sources: [wikipedia:Hokkaido_Former_Aborigines_Protection_Act] }
+      - { id: chiri-yukie, date: 1923 CE, label: "Chiri Yukie's book of sung Ainu tales, published after her death at 19", prominence: 3, themes: [art, women], sources: [wikipedia:Yukie_Chiri] }
+      - { id: ainu-2019, date: 2019 CE, label: "Japan recognises the Ainu as an Indigenous people by law", prominence: 4, themes: [government], sources: [wikipedia:Ainu_people] }
+    images:
+      - { id: ainu-chief, source: "commons:File:Ishu Retsuzo Shonko by Kakizaki Hakyo (Hakodate City Central Library).jpg", date: 1790 CE, prominence: 2, treatment: plate, caption: "Shonko, an Ainu chief (Kakizaki Hakyō, 1790)" }
+    sources: [wikipedia:Ainu_people]

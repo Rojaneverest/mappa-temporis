@@ -278,4 +278,5 @@ lanes:
       - { id: drug-war, date: 2016 CE, label: "Duterte's drug war kills thousands", prominence: 4, themes: [government], sources: [wikipedia:Philippine_drug_war] }
       - { id: sangley-1603, date: 1603 CE, label: "Thousands of Chinese are massacred in Manila", prominence: 4, sources: [wikipedia:Sangley_Rebellion_(1603)] }
       - { id: bataan, date: 1942 CE, label: "The Bataan Death March", prominence: 4, themes: [war], sources: [wikipedia:Bataan_Death_March] }
+      - { id: banaue, date: c. 1600 CE, label: "Ifugao farmers shape mountains into rice terraces", prominence: 2, themes: [technology, art], confidence: disputed, sources: [wikipedia:Banaue_Rice_Terraces] }
     sources: [wikipedia:History_of_the_Philippines]

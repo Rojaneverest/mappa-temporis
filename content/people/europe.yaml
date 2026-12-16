@@ -51,3 +51,24 @@ people:
   - { id: p-einstein, name: Albert Einstein, lane: germany, life: "1879 – 1955 CE", role: "physicist, relativity", themes: [science], prominence: 2, sources: [wikipedia:Albert_Einstein] }
   - { id: p-hitler, name: Adolf Hitler, lane: germany, life: "1889 – 1945 CE", role: "Nazi dictator", themes: [government], prominence: 2, sources: [wikipedia:Adolf_Hitler] }
   - { id: p-gorbachev, name: Mikhail Gorbachev, lane: muscovy, life: "1931 – 2022 CE", role: "last Soviet leader", themes: [government], prominence: 3, sources: [wikipedia:Mikhail_Gorbachev] }
+  - { id: p-pythagoras, name: Pythagoras, lane: magna-graecia, life: "c. 570 – c. 495 BCE", role: "philosopher of number", themes: [ideas, science], prominence: 2, sources: [wikipedia:Pythagoras] }
+  - { id: p-boudica, name: Boudica, lane: roman-britain, life: "c. 30 – 61 CE", role: "queen who rose against Rome", themes: [women, war], prominence: 3, sources: [wikipedia:Boudica] }
+  - { id: p-roger-ii, name: Roger II, lane: sicily-naples, life: "1095 – 1154 CE", role: "Norman king of three cultures", themes: [government], prominence: 3, sources: [wikipedia:Roger_II_of_Sicily] }
+  - { id: p-frederick-ii, name: Frederick II, lane: sicily-naples, life: "1194 – 1250 CE", role: "emperor, falconer, sceptic", themes: [government, ideas], prominence: 3, sources: ["wikipedia:Frederick_II,_Holy_Roman_Emperor"] }
+  - { id: p-snorri, name: Snorri Sturluson, lane: iceland-country, life: "1179 – 1241 CE", role: "keeper of the Norse myths", themes: [art, religion], prominence: 3, sources: [wikipedia:Snorri_Sturluson] }
+  - { id: p-van-eyck, name: Jan van Eyck, lane: flanders-belgium, life: "c. 1390 – 1441 CE", role: "master of oil painting", themes: [art], prominence: 2, sources: [wikipedia:Jan_van_Eyck] }
+  - { id: p-bruegel, name: Pieter Bruegel the Elder, lane: flanders-belgium, life: "c. 1525 – 1569 CE", role: "painter of peasant life", themes: [art], prominence: 3, sources: [wikipedia:Pieter_Bruegel_the_Elder] }
+  - { id: p-mercator, name: Gerardus Mercator, lane: flanders-belgium, life: "1512 – 1594 CE", role: "mapmaker", themes: [science, exploration], prominence: 3, sources: [wikipedia:Gerardus_Mercator] }
+  - { id: p-hus, name: Jan Hus, lane: bohemia, life: "c. 1370 – 1415 CE", role: "preacher burned for reform", themes: [religion], prominence: 3, sources: [wikipedia:Jan_Hus] }
+  - { id: p-kafka, name: Franz Kafka, lane: bohemia, life: "1883 – 1924 CE", role: "novelist of the trapped", themes: [art], prominence: 3, sources: [wikipedia:Franz_Kafka] }
+  - { id: p-calvin, name: John Calvin, lane: switzerland, life: "1509 – 1564 CE", role: "reformer of Geneva", themes: [religion], prominence: 2, sources: [wikipedia:John_Calvin] }
+  - { id: p-rousseau, name: Jean-Jacques Rousseau, lane: switzerland, life: "1712 – 1778 CE", role: "philosopher of the social contract", themes: [ideas], prominence: 2, sources: [wikipedia:Jean-Jacques_Rousseau] }
+  - { id: p-frederick-great, name: Frederick the Great, lane: prussia, life: "1712 – 1786 CE", role: "king, general and flautist", themes: [war, government], prominence: 2, sources: [wikipedia:Frederick_the_Great] }
+  - { id: p-bismarck, name: Otto von Bismarck, lane: prussia, life: "1815 – 1898 CE", role: "the Iron Chancellor", themes: [government, diplomacy], prominence: 2, sources: [wikipedia:Otto_von_Bismarck] }
+  - { id: p-khmelnytsky, name: Bohdan Khmelnytsky, lane: ukraine, life: "c. 1595 – 1657 CE", role: "hetman of the Cossack rising", themes: [war], prominence: 3, sources: [wikipedia:Bohdan_Khmelnytsky] }
+  - { id: p-shevchenko, name: Taras Shevchenko, lane: ukraine, life: "1814 – 1861 CE", role: "Ukraine's national poet", themes: [art], prominence: 2, sources: [wikipedia:Taras_Shevchenko] }
+  - { id: p-vlad, name: Vlad the Impaler, lane: romania, life: "c. 1431 – c. 1476 CE", role: "prince behind the name Dracula", themes: [war], prominence: 4, sources: [wikipedia:Vlad_the_Impaler] }
+  - { id: p-pasteur, name: Louis Pasteur, lane: france, life: "1822 – 1895 CE", role: "founder of microbiology", themes: [science, disease], prominence: 2, sources: [wikipedia:Louis_Pasteur] }
+  - { id: p-maxwell, name: James Clerk Maxwell, lane: united-kingdom, life: "1831 – 1879 CE", role: "physicist of light and fields", themes: [science], prominence: 2, sources: [wikipedia:James_Clerk_Maxwell] }
+  - { id: p-linnaeus, name: Carl Linnaeus, lane: scandinavia, life: "1707 – 1778 CE", role: "namer of plants and animals", themes: [science], prominence: 3, sources: [wikipedia:Carl_Linnaeus] }
+  - { id: p-tolstoy, name: Leo Tolstoy, lane: muscovy, life: "1828 – 1910 CE", role: "novelist and moralist", themes: [art, ideas], prominence: 2, sources: [wikipedia:Leo_Tolstoy] }

@@ -26,6 +26,10 @@ lanes:
       - { id: domesday, date: 1086 CE, label: "The Domesday Book", prominence: 3, themes: [government], sources: [wikipedia:Domesday_Book] }
       - { id: chaucer, date: c. 1390 CE, label: "Chaucer's Canterbury Tales", prominence: 3, themes: [art], sources: [wikipedia:The_Canterbury_Tales] }
       - { id: royal-society, date: 1660 CE, label: "The Royal Society", prominence: 4, themes: [science], sources: [wikipedia:Royal_Society] }
+      - { id: oxford, date: 1167 CE, label: "Scholars gather at Oxford", prominence: 3, themes: [ideas], sources: [wikipedia:University_of_Oxford] }
+      - { id: gunpowder-plot, date: 1605 CE, label: "The Gunpowder Plot to blow up Parliament fails", prominence: 4, themes: [religion, government], sources: [wikipedia:Gunpowder_Plot] }
+      - { id: harvey, date: 1628 CE, label: "William Harvey shows that blood circulates", prominence: 3, themes: [science], sources: [wikipedia:William_Harvey] }
+      - { id: great-fire-london, date: 1666 CE, label: "The Great Fire of London, a year after the plague", prominence: 3, sources: [wikipedia:Great_Fire_of_London] }
     images:
       - { id: hereford-mappa, source: "commons:File:Hereford-Karte.jpg", date: c. 1300 CE, prominence: 3, treatment: plate, caption: "The Hereford Mappa Mundi: Jerusalem at the centre of the world" }
     sources: [wikipedia:Kingdom_of_England]
@@ -78,6 +82,11 @@ lanes:
       - { id: telegraph-cable, date: 1866 CE, label: "A telegraph cable crosses the Atlantic", prominence: 3, themes: [technology], sources: [wikipedia:Transatlantic_telegraph_cable] }
       - { id: somme, date: 1916 CE, label: "The Somme: 60,000 British casualties on the first day", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_the_Somme] }
       - { id: india-independence-uk, date: 1947 CE, label: "Britain leaves India; the empire unwinds", prominence: 3, themes: [government], sources: [wikipedia:Decolonisation_of_Asia] }
+      - { id: maxwell, date: 1865 CE, label: "Maxwell's equations: light is an electromagnetic wave", prominence: 2, themes: [science], sources: [wikipedia:James_Clerk_Maxwell] }
+      - { id: frankenstein, date: 1818 CE, label: "Mary Shelley's Frankenstein", prominence: 3, themes: [art, women], sources: [wikipedia:Frankenstein] }
+      - { id: snow-cholera, date: 1854 CE, label: "John Snow traces cholera to a London water pump", prominence: 3, themes: [disease, science], sources: [wikipedia:1854_Broad_Street_cholera_outbreak] }
+      - { id: dolly, date: 1996 CE, label: "Dolly the sheep, cloned from an adult cell", prominence: 3, themes: [science], sources: [wikipedia:Dolly_(sheep)] }
+      - { id: beatles, date: 1963 CE, label: "Beatlemania", prominence: 3, themes: [art], sources: [wikipedia:The_Beatles] }
     images:
       - { id: rain-steam-speed, source: "commons:File:Turner - Rain, Steam and Speed - National Gallery file.jpg", date: 1844 CE, prominence: 2, treatment: plate, caption: "Turner, Rain, Steam and Speed" }
     sources: [wikipedia:United_Kingdom]
@@ -95,6 +104,11 @@ lanes:
       - { id: irish-famine, date: 1845 CE, label: "The Great Famine: a million die, a million emigrate", prominence: 2, themes: [disease, migration], sources: [wikipedia:Great_Famine_(Ireland)] }
       - { id: irish-independence, date: 1922 CE, label: "The Irish Free State", prominence: 3, themes: [government], sources: [wikipedia:Irish_Free_State] }
       - { id: good-friday, date: 1998 CE, label: "The Good Friday Agreement ends the Troubles", prominence: 3, themes: [diplomacy], sources: [wikipedia:Good_Friday_Agreement] }
+      - { id: patrick, date: c. 432 CE, label: "Patrick preaches in Ireland (tradition)", prominence: 3, themes: [religion], sources: [wikipedia:Saint_Patrick] }
+      - { id: brian-boru, date: 1014 CE, label: "Brian Boru dies winning at Clontarf", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Clontarf] }
+      - { id: cromwell-ireland, date: 1649 CE, label: "Cromwell's army sacks Drogheda", prominence: 3, themes: [war], sources: [wikipedia:Cromwellian_conquest_of_Ireland] }
+      - { id: easter-rising, date: 1916 CE, label: "The Easter Rising", prominence: 2, themes: [war], sources: [wikipedia:Easter_Rising] }
+      - { id: ulysses, date: 1922 CE, label: "James Joyce's Ulysses", prominence: 3, themes: [art], sources: [wikipedia:Ulysses_(novel)] }
     sources: [wikipedia:History_of_Ireland]
 
   # ------------------------------------------------------------------ iberia
@@ -155,6 +169,9 @@ lanes:
       - { id: guernica, date: 1937 CE, label: "Guernica is bombed; Picasso paints it", prominence: 3, themes: [war, art], sources: [wikipedia:Guernica_(Picasso)] }
       - { id: goya, date: 1814 CE, label: "Goya's The Third of May 1808", prominence: 3, themes: [art, war], sources: [wikipedia:The_Third_of_May_1808] }
       - { id: catalan-referendum, date: 2017 CE, label: "Catalonia's disputed independence referendum", prominence: 4, themes: [government], sources: [wikipedia:2017_Catalan_independence_referendum] }
+      - { id: tordesillas, date: 1494 CE, label: "Spain and Portugal divide the world by a line in the ocean", prominence: 2, themes: [diplomacy, exploration], sources: [wikipedia:Treaty_of_Tordesillas] }
+      - { id: moriscos, date: 1609 CE, label: "Spain expels the Moriscos", prominence: 3, themes: [religion, migration], sources: [wikipedia:Expulsion_of_the_Moriscos] }
+      - { id: spain-1898, date: 1898 CE, label: "Spain loses Cuba, Puerto Rico and the Philippines to the US", prominence: 2, themes: [war], sources: [wikipedia:Spanish–American_War] }
     images:
       - { id: las-meninas, source: "commons:File:Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg", date: 1656 CE, prominence: 2, treatment: plate, caption: "Velázquez, Las Meninas" }
     sources: [wikipedia:Spain]
@@ -173,6 +190,7 @@ lanes:
       - { id: slave-voyage, date: 1526 CE, label: "The first direct slave voyage from Africa to the Americas: 12 million will follow", prominence: 1, themes: [migration, trade], sources: [wikipedia:Atlantic_slave_trade] }
       - { id: lisbon-quake, date: 1755 CE, label: "An earthquake and tsunami destroy Lisbon", prominence: 3, sources: [wikipedia:1755_Lisbon_earthquake] }
       - { id: carnation, date: 1974 CE, label: "The Carnation Revolution ends dictatorship and empire", prominence: 4, themes: [government], sources: [wikipedia:Carnation_Revolution] }
+      - { id: ceuta-1415, date: 1415 CE, label: "Portugal takes Ceuta: Europe's overseas empires begin", prominence: 2, themes: [war, exploration], sources: [wikipedia:Conquest_of_Ceuta] }
     sources: [wikipedia:Portugal]
 
   # ------------------------------------------------------------------ north
@@ -233,9 +251,18 @@ lanes:
       - { id: verdun-1916, date: 1916 CE, label: "Verdun", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Verdun] }
       - { id: d-day, date: 1944 CE, label: "D-Day", prominence: 2, themes: [war], sources: [wikipedia:Normandy_landings] }
       - { id: notre-dame-fire, date: 2019 CE, label: "Fire guts Notre-Dame de Paris", prominence: 4, themes: [art], sources: [wikipedia:Notre-Dame_fire] }
+      - { id: pasteur, date: 1885 CE, label: "Pasteur's rabies vaccine; germs cause disease", prominence: 1, themes: [science, disease], sources: [wikipedia:Louis_Pasteur] }
+      - { id: photography, date: 1839 CE, label: "Daguerre gives photography to the world", prominence: 2, themes: [technology, art], sources: [wikipedia:Daguerreotype] }
+      - { id: metric, date: 1795 CE, label: "The metric system", prominence: 2, themes: [science, trade], sources: [wikipedia:Metric_system] }
+      - { id: udhr, date: 1948 CE, label: "The Universal Declaration of Human Rights is adopted in Paris", prominence: 1, themes: [ideas, diplomacy], sources: [wikipedia:Universal_Declaration_of_Human_Rights] }
+      - { id: second-sex, date: 1949 CE, label: "Simone de Beauvoir's The Second Sex", prominence: 3, themes: [women, ideas], sources: [wikipedia:The_Second_Sex] }
+      - { id: versailles-treaty, date: 1919 CE, label: "The Treaty of Versailles", prominence: 2, themes: [diplomacy, war], sources: [wikipedia:Treaty_of_Versailles] }
+      - { id: olympe-de-gouges, date: 1791 CE, label: "Olympe de Gouges declares the rights of woman", prominence: 3, themes: [women, ideas], sources: [wikipedia:Olympe_de_Gouges] }
+      - { id: albigensian, date: 1209 CE, label: "A crusade is called against the Cathars of the south", prominence: 4, themes: [religion, war], sources: [wikipedia:Albigensian_Crusade] }
     images:
       - { id: notre-dame-paris, source: "commons:File:Notre-Dame de Paris 2013-07-24.jpg", date: 1260 CE, prominence: 2, treatment: plate, caption: "Notre-Dame de Paris" }
       - { id: eiffel-tower, source: "commons:File:Tour Eiffel Wikimedia Commons.jpg", date: 1889 CE, prominence: 3, treatment: plate, caption: "The Eiffel Tower, 1889" }
+      - { id: pasteur-nadar, source: "commons:File:Louis Pasteur, foto av Paul Nadar, Crisco edit.jpg", date: 1878 CE, prominence: 2, treatment: plate, caption: "Louis Pasteur, photographed by Nadar" }
     sources: [wikipedia:France]
 
   - id: vikings
@@ -269,6 +296,11 @@ lanes:
       - { id: nordic-model, date: c. 1950 CE, label: "The Nordic welfare state", prominence: 4, themes: [government], sources: [wikipedia:Nordic_model] }
       - { id: greta-strike, date: 2018 CE, label: "Greta Thunberg's school strike for the climate", prominence: 4, themes: [climate], sources: [wikipedia:Greta_Thunberg] }
       - { id: nordic-nato, date: 2022 CE, label: "Finland and Sweden apply to join NATO", prominence: 4, themes: [diplomacy], sources: [wikipedia:Enlargement_of_NATO] }
+      - { id: linnaeus, date: 1735 CE, label: "Linnaeus names and orders the living world", prominence: 2, themes: [science], sources: [wikipedia:Systema_Naturae] }
+      - { id: nobel, date: 1901 CE, label: "The first Nobel Prizes", prominence: 2, themes: [science, ideas], sources: [wikipedia:Nobel_Prize] }
+      - { id: bohr, date: 1913 CE, label: "Niels Bohr's model of the atom", prominence: 3, themes: [science], sources: [wikipedia:Bohr_model] }
+      - { id: ibsen, date: 1879 CE, label: "Ibsen's A Doll's House: Nora walks out", prominence: 3, themes: [art, women], sources: [wikipedia:A_Doll's_House] }
+      - { id: amundsen, date: 1911 CE, label: "Amundsen reaches the South Pole", prominence: 2, themes: [exploration], sources: [wikipedia:Amundsen's_South_Pole_expedition] }
     sources: [wikipedia:Scandinavia]
 
   - id: dutch
@@ -328,6 +360,7 @@ lanes:
       - { id: fibonacci, date: 1202 CE, label: "Fibonacci brings Hindu-Arabic numerals to Europe", prominence: 2, thread: numerals, themes: [science], sources: [wikipedia:Liber_Abaci] }
       - { id: medici-bank, date: 1397 CE, label: "The Medici Bank", prominence: 3, thread: money, themes: [trade], sources: [wikipedia:Medici_Bank] }
       - { id: venice-ghetto, date: 1516 CE, label: "The Venetian Ghetto", prominence: 4, sources: [wikipedia:Venetian_Ghetto] }
+      - { id: bologna, date: 1088 CE, label: "The university of Bologna, the oldest in Europe", prominence: 2, themes: [ideas], sources: [wikipedia:University_of_Bologna] }
     images:
       - { id: mona-lisa-painting, source: "commons:File:Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg", date: 1503 CE, prominence: 1, treatment: plate, caption: "Leonardo's Mona Lisa" }
       - { id: coin-ducat, source: "commons:File:Ducatus Venetus, Venetian ducat, of the reign of Ludovicus Manin Dux.jpg", date: c. 1790 CE, prominence: 3, treatment: coin, caption: "A Venetian ducat, unchanged in design since 1284" }
@@ -347,6 +380,7 @@ lanes:
       - { id: mussolini, date: 1922 CE, label: "Mussolini's March on Rome: the first fascist state", prominence: 2, themes: [government], sources: [wikipedia:March_on_Rome] }
       - { id: italy-republic, date: 1946 CE, label: "Italy votes to become a republic", prominence: 4, themes: [government], sources: [wikipedia:1946_Italian_institutional_referendum] }
       - { id: marconi, date: 1901 CE, label: "Marconi's radio crosses the Atlantic", prominence: 3, themes: [technology], sources: [wikipedia:Guglielmo_Marconi] }
+      - { id: vatican-ii, date: 1962 CE, label: "The Second Vatican Council opens the Church to the modern world", prominence: 3, themes: [religion], sources: [wikipedia:Second_Vatican_Council] }
     sources: [wikipedia:Italy]
 
   # ------------------------------------------------------------------ central europe
@@ -413,6 +447,11 @@ lanes:
       - { id: kristallnacht, date: 1938 CE, label: "Kristallnacht", prominence: 3, sources: [wikipedia:Kristallnacht] }
       - { id: nuremberg, date: 1945 CE, label: "The Nuremberg trials", prominence: 3, themes: [government], sources: [wikipedia:Nuremberg_trials] }
       - { id: refugees-2015, date: 2015 CE, label: "Germany takes in about a million refugees", prominence: 4, themes: [migration], sources: [wikipedia:European_migrant_crisis] }
+      - { id: rontgen, date: 1895 CE, label: "Röntgen discovers X-rays", prominence: 3, themes: [science], sources: [wikipedia:Wilhelm_Röntgen] }
+      - { id: fission, date: 1938 CE, label: "Hahn, Strassmann and Meitner discover nuclear fission", prominence: 2, themes: [science, women], sources: [wikipedia:Discovery_of_nuclear_fission] }
+      - { id: berlin-wall-built, date: 1961 CE, label: "The Berlin Wall goes up overnight", prominence: 2, themes: [government], sources: [wikipedia:Berlin_Wall] }
+      - { id: haber, date: 1909 CE, label: "Haber makes ammonia from air: fertiliser for billions, and explosives", prominence: 2, themes: [science, technology], sources: [wikipedia:Haber_process] }
+      - { id: noether, date: 1918 CE, label: "Emmy Noether ties symmetry to the laws of physics", prominence: 3, themes: [science, women], sources: [wikipedia:Noether's_theorem] }
     images:
       - { id: friedrich-wanderer, source: "commons:File:Caspar David Friedrich - Wanderer above the sea of fog.jpg", date: c. 1818 CE, prominence: 2, treatment: plate, caption: "Friedrich, Wanderer above the Sea of Fog" }
     sources: [wikipedia:Germany]
@@ -449,6 +488,7 @@ lanes:
       - { id: magyars, date: 895 CE, label: "Magyar horsemen settle the Carpathian Basin", prominence: 3, themes: [migration], sources: [wikipedia:Hungarian_conquest_of_the_Carpathian_Basin], threads: [horse] }
       - { id: mohacs, date: 1526 CE, label: "The Ottomans crush Hungary at Mohács", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Mohács] }
       - { id: hungary-1956, date: 1956 CE, label: "The Hungarian Revolution", prominence: 4, themes: [government], sources: [wikipedia:Hungarian_Revolution_of_1956] }
+      - { id: hungary-1848, date: 1848 CE, label: "Hungary's revolution is crushed with Russian help", prominence: 3, themes: [war], sources: [wikipedia:Hungarian_Revolution_of_1848] }
     sources: [wikipedia:History_of_Hungary]
 
   - id: poland
@@ -466,6 +506,10 @@ lanes:
       - { id: partitions, date: 1795 CE, label: "Poland is partitioned out of existence", prominence: 3, sources: [wikipedia:Partitions_of_Poland] }
       - { id: solidarity, date: 1980 CE, label: "Solidarity: a free trade union behind the Iron Curtain", prominence: 3, themes: [government], sources: [wikipedia:Solidarity_(Polish_trade_union)] }
       - { id: poland-constitution, date: 1791 CE, label: "Poland's Constitution of 3 May", prominence: 4, themes: [government], sources: [wikipedia:Constitution_of_3_May_1791] }
+      - { id: warsaw-uprising, date: 1944 CE, label: "The Warsaw Uprising", prominence: 2, themes: [war], sources: [wikipedia:Warsaw_Uprising] }
+      - { id: warsaw-ghetto, date: 1943 CE, label: "The Warsaw Ghetto fights back", prominence: 2, themes: [war, religion], sources: [wikipedia:Warsaw_Ghetto_Uprising] }
+      - { id: chopin, date: 1830 CE, label: "Chopin leaves Warsaw", prominence: 4, themes: [art], sources: [wikipedia:Frédéric_Chopin] }
+      - { id: legnica, date: 1241 CE, label: "Mongols destroy a Polish army at Legnica", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Legnica] }
     sources: [wikipedia:History_of_Poland]
 
   - id: european-union
@@ -560,6 +604,13 @@ lanes:
       - { id: tsar-bomba, date: 1961 CE, label: "The Tsar Bomba", prominence: 4, themes: [war, technology], sources: [wikipedia:Tsar_Bomba] }
       - { id: putin, date: 2000 CE, label: "Vladimir Putin becomes president", prominence: 3, themes: [government], sources: [wikipedia:Vladimir_Putin] }
       - { id: crimea-2014, date: 2014 CE, label: "Russia annexes Crimea", prominence: 3, themes: [war], sources: [wikipedia:Annexation_of_Crimea_by_the_Russian_Federation] }
+      - { id: pushkin, date: 1833 CE, label: "Pushkin's Eugene Onegin", prominence: 3, themes: [art], sources: [wikipedia:Eugene_Onegin] }
+      - { id: pogroms, date: 1881 CE, label: "Pogroms drive two million Jews out of the Russian Empire", prominence: 3, themes: [migration, religion], sources: [wikipedia:Pogroms_in_the_Russian_Empire] }
+      - { id: great-purge, date: 1937 CE, label: "Stalin's Great Purge", prominence: 2, themes: [government], sources: [wikipedia:Great_Purge] }
+      - { id: russia-1905, date: 1905 CE, label: "Bloody Sunday and the revolution of 1905", prominence: 3, themes: [government], sources: [wikipedia:Russian_Revolution_of_1905] }
+      - { id: tereshkova, date: 1963 CE, label: "Valentina Tereshkova, the first woman in space", prominence: 3, themes: [women, technology], sources: [wikipedia:Valentina_Tereshkova] }
+      - { id: time-of-troubles, date: 1598 CE, label: "The Time of Troubles: famine, pretenders and Polish invasion", prominence: 3, themes: [war, climate], sources: [wikipedia:Time_of_Troubles] }
+      - { id: pugachev, date: 1773 CE, label: "Pugachev's rebellion", prominence: 4, themes: [war], sources: [wikipedia:Pugachev's_Rebellion] }
     images:
       - { id: moscow-kremlin, source: "commons:File:Kremlin Moscow.jpg", date: c. 1500 CE, prominence: 3, treatment: plate, caption: "The Moscow Kremlin" }
     sources: [wikipedia:History_of_Russia]
@@ -602,6 +653,8 @@ lanes:
     cliopatria: ["Serbian Empire", "Grand Principality of Serbia", "Serbia", "Kingdom of Serbia"]
     events:
       - { id: kosovo-1389, date: 1389 CE, label: "The Battle of Kosovo", prominence: 4, themes: [war], sources: [wikipedia:Battle_of_Kosovo] }
+      - { id: stefan-dusan, date: 1346 CE, label: "Stefan Dušan is crowned emperor; his law code follows", prominence: 3, themes: [government], sources: [wikipedia:Dušan's_Code] }
+      - { id: kosovo-1999, date: 1999 CE, label: "NATO bombs Serbia to end the war in Kosovo", prominence: 3, themes: [war], sources: [wikipedia:NATO_bombing_of_Yugoslavia] }
     sources: [wikipedia:History_of_Serbia]
 
   - id: greece-modern
@@ -617,6 +670,8 @@ lanes:
       - { id: greek-independence, date: 1821 CE, label: "The Greek War of Independence", prominence: 3, themes: [war], sources: [wikipedia:Greek_War_of_Independence] }
       - { id: greece-1832, date: 1832 CE, label: "Independent Greece is recognised", prominence: 4, themes: [government], sources: [wikipedia:Treaty_of_Constantinople_(1832)] }
       - { id: greek-debt-crisis, date: 2010 CE, label: "The Greek debt crisis shakes the euro", prominence: 4, themes: [trade], sources: [wikipedia:Greek_government-debt_crisis] }
+      - { id: olympics-1896, date: 1896 CE, label: "The first modern Olympic Games, in Athens", prominence: 2, themes: [art], sources: [wikipedia:1896_Summer_Olympics] }
+      - { id: smyrna-exchange, date: 1923 CE, label: "Greece and Turkey exchange 1.6 million people", prominence: 3, themes: [migration], sources: [wikipedia:Population_exchange_between_Greece_and_Turkey] }
     sources: [wikipedia:Greece]
 
   - id: yugoslavia

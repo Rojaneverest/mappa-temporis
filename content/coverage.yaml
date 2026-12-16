@@ -30,7 +30,7 @@ overrides:
   africa/bronze: 6
   southeast-asia/neolithic: 3
   southeast-asia/early-bronze: 2
-  southeast-asia/bronze: 5
+  southeast-asia/bronze: 4      # the settling of the Marianas now counts under Oceania
   southeast-asia/iron-age: 4
   oceania/early-bronze: 1      # Australia and New Guinea before the Lapita voyages
   oceania/iron-age: 3
@@ -56,3 +56,13 @@ distinct:
   - [isis, mosul-2017]
   - [nigeria-independence, madagascar-independence]
   - [khiva-1873, geok-tepe]
+  - [venezuela-1811, carabobo]
+  - [warsaw-uprising, warsaw-ghetto]
+  - [nigeria-independence, uganda-independence]
+  - [algeria-civil-war, liberia-war]
+  - [madagascar-independence, congo-independence]
+  - [madagascar-independence, uganda-independence]
+  - [sudan-independence, tunisia-1956]
+  - [congo-independence, uganda-independence]
+  - [kaunda, uganda-independence]
+  - [uganda-independence, kenya-independence]

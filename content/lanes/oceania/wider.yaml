@@ -1,0 +1,92 @@
+# Oceania: states and peoples the first passes missed (Phase 5, missing history).
+lanes:
+  - id: samoa
+    name: "Samoa"
+    region: oceania
+    group: pacific
+    sphere: oceanian
+    prominence: 3
+    span: c. 1000 – 2026 CE
+    cliopatria: ["Samoa", "German Samoa", "Western Samoa"]
+    events:
+      - { id: star-mounds, date: c. 1300 CE, label: "Star-shaped stone mounds, where chiefs snared pigeons", prominence: 3, themes: [art, religion], confidence: probable, sources: [wikipedia:Tia_Seu_Lupe] }
+      - { id: salamasina, date: c. 1500 CE, label: "Salamasina holds all four of Samoa's highest titles", prominence: 2, themes: [women, government], sources: [wikipedia:Salamasina] }
+      - { id: samoa-mission, date: 1830 CE, label: "John Williams brings Christianity to Samoa", prominence: 3, themes: [religion], sources: [wikipedia:John_Williams_(missionary)] }
+      - { id: stevenson, date: 1890 CE, label: "Robert Louis Stevenson settles at Vailima", prominence: 4, themes: [art], sources: [wikipedia:Robert_Louis_Stevenson] }
+      - { id: samoa-1899, date: 1899 CE, label: "Germany and the United States split Samoa", prominence: 3, themes: [diplomacy], sources: [wikipedia:Tripartite_Convention] }
+      - { id: samoa-flu, date: 1918 CE, label: "A ship from Auckland brings influenza: over a fifth of Samoans die", prominence: 2, themes: [disease], sources: [wikipedia:SS_Talune] }
+      - { id: black-saturday, date: 1929 CE, label: "New Zealand police shoot unarmed Mau marchers in Apia", prominence: 3, themes: [government], sources: [wikipedia:Mau_movement] }
+      - { id: samoa-1962, date: 1962 CE, label: "Samoa, first Pacific island nation to regain independence", prominence: 2, themes: [government], sources: [wikipedia:Samoa] }
+    sources: [wikipedia:History_of_Samoa]
+
+  - id: tahiti
+    name: "Tahiti & French Polynesia"
+    region: oceania
+    group: pacific
+    sphere: oceanian
+    prominence: 3
+    span: c. 1000 – 2026 CE
+    cliopatria: ["Kingdom of Tahiti", "Tahiti", "French Polynesia"]
+    relations:
+      - { type: succeeds, lane: east-polynesia, at: c. 1000 CE }
+    events:
+      - { id: taputapuatea, date: c. 1350 CE, label: "Taputapuātea: canoes gather from islands across the ocean", prominence: 2, themes: [religion, exploration], sources: [wikipedia:Taputapuātea_marae] }
+      - { id: marquesas-me-ae, date: c. 1400 CE, label: "Marquesan carvers raise great stone tiki", prominence: 3, themes: [art, religion], sources: [wikipedia:Marquesas_Islands] }
+      - { id: tahiti-wallis, date: 1767 CE, label: "Captain Wallis anchors at Tahiti", prominence: 3, themes: [exploration], sources: [wikipedia:Samuel_Wallis] }
+      - { id: transit-venus, date: 1769 CE, label: "Cook watches Venus cross the Sun; Tupaia joins him as navigator", prominence: 2, themes: [sky, exploration], sources: [wikipedia:Tupaia_(navigator)] }
+      - { id: bounty, date: 1789 CE, label: "Mutiny on the Bounty", prominence: 3, themes: [war, exploration], sources: [wikipedia:Mutiny_on_the_Bounty] }
+      - { id: pomare, date: 1843 CE, label: "France forces Queen Pōmare IV under its protection", prominence: 3, themes: [women, government], sources: [wikipedia:Pōmare_IV] }
+      - { id: gauguin, date: 1897 CE, label: "Gauguin paints Where Do We Come From?", prominence: 3, themes: [art], sources: ["wikipedia:Where_Do_We_Come_From?_What_Are_We?_Where_Are_We_Going?"] }
+      - { id: moruroa, date: 1966 CE, label: "France begins nuclear tests at Moruroa", prominence: 3, themes: [war, science], sources: [wikipedia:Moruroa] }
+    images:
+      - { id: taputapu-marae, source: "commons:File:Taputapu marae Raiatea little man.jpg", date: c. 1400 CE, prominence: 3, treatment: plate, caption: "Taputapuātea marae, Raiatea" }
+    sources: [wikipedia:History_of_Tahiti]
+
+  - id: micronesia
+    name: "Micronesia"
+    region: oceania
+    group: pacific
+    sphere: oceanian
+    prominence: 3
+    basis: people
+    span: c. 1500 BCE – 2026 CE
+    cliopatria: ["Micronesia"]
+    events:
+      - { id: marianas-settled, date: c. 1500 BCE, label: "The Marianas are settled after over 2,000 km of open sea", prominence: 2, themes: [exploration, migration], sources: [wikipedia:Mariana_Islands] }
+      - { id: latte, date: c. 1000 CE, label: "Chamorro houses stand on latte stones", prominence: 2, themes: [art, technology], sources: [wikipedia:Latte_stone] }
+      - { id: rai, date: c. 1400 CE, label: "Yapese quarry giant stone money in Palau", prominence: 2, themes: [trade], confidence: probable, sources: [wikipedia:Rai_stones] }
+      - { id: guam-magellan, date: 1521 CE, label: "Magellan lands at Guam: blood is shed on the first day", prominence: 3, themes: [exploration, war], sources: [wikipedia:Guam] }
+      - { id: chamorro-wars, date: 1672 CE, label: "The Spanish–Chamorro Wars empty the Marianas", prominence: 3, themes: [war, disease], sources: [wikipedia:Spanish–Chamorro_Wars] }
+      - { id: stick-charts, date: c. 1860 CE, label: "Marshallese stick charts map the ocean swells", prominence: 2, themes: [exploration, science], sources: [wikipedia:Marshall_Islands_stick_chart] }
+      - { id: south-seas-mandate, date: 1919 CE, label: "Japan is given Germany's Micronesian islands", prominence: 4, themes: [government], sources: [wikipedia:South_Seas_Mandate] }
+      - { id: saipan, date: 1944 CE, label: "Saipan falls; Tokyo is in bomber range", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Saipan] }
+      - { id: bikini, date: 1954 CE, label: "The Castle Bravo bomb poisons Marshall Islanders", prominence: 2, themes: [war, science], sources: [wikipedia:Castle_Bravo] }
+      - { id: fsm, date: 1986 CE, label: "The Marshall Islands and the Federated States govern themselves", prominence: 4, themes: [government], sources: [wikipedia:Compact_of_Free_Association] }
+      - { id: mau-piailug, date: 1976 CE, label: "Mau Piailug steers Hōkūleʻa to Tahiti by stars and swell", prominence: 2, themes: [exploration, sky], sources: [wikipedia:Mau_Piailug] }
+      - { id: kiribati-seas, date: 2023 CE, label: "Nauru and Kiribati, two metres above the sea, plan for its rise", prominence: 4, themes: [climate], sources: [wikipedia:Climate_change_in_Kiribati] }
+    images:
+      - { id: stick-chart, source: "commons:File:Micronesian navigational chart.jpg", date: c. 1880 CE, prominence: 2, treatment: plate, caption: "A Marshallese stick chart: shells for islands, sticks for swells" }
+      - { id: yap-money, source: "commons:File:Yap Stone Money.jpg", date: c. 1400 CE, prominence: 3, treatment: plate, caption: "Stone money on Yap" }
+    sources: [wikipedia:Micronesia]
+
+  - id: melanesia
+    name: "Vanuatu, the Solomons & New Caledonia"
+    region: oceania
+    group: pacific
+    sphere: oceanian
+    prominence: 3
+    basis: people
+    span: c. 1000 BCE – 2026 CE
+    cliopatria: ["Vanuatu", "Solomon Islands"]
+    events:
+      - { id: roi-mata, date: c. 1600 CE, label: "Chief Roi Mata is buried with his court", prominence: 2, themes: [religion, government], sources: [wikipedia:Roi_Mata] }
+      - { id: kuwae, date: 1452 CE, label: "Kuwae, an undersea giant, erupts", prominence: 3, themes: [climate], sources: [wikipedia:Kuwae] }
+      - { id: mendana, date: 1568 CE, label: "Mendaña names the Solomon Islands, hoping for Solomon's gold", prominence: 3, themes: [exploration], sources: [wikipedia:Álvaro_de_Mendaña_de_Neira] }
+      - { id: new-caledonia-1853, date: 1853 CE, label: "France annexes New Caledonia and sends convicts", prominence: 3, themes: [government, migration], sources: [wikipedia:New_Caledonia] }
+      - { id: blackbirding, date: c. 1870 CE, label: "Blackbirders carry islanders to Queensland's cane fields", prominence: 2, themes: [migration, trade], sources: [wikipedia:Blackbirding] }
+      - { id: kanak-1878, date: 1878 CE, label: "High Chief Ataï leads a Kanak revolt", prominence: 3, themes: [war], sources: [wikipedia:1878_Kanak_revolt] }
+      - { id: guadalcanal, date: 1942 CE, label: "Guadalcanal: six months of jungle and sea battle", prominence: 2, themes: [war], sources: [wikipedia:Guadalcanal_campaign] }
+      - { id: john-frum, date: c. 1940 CE, label: "The John Frum movement on Tanna", prominence: 4, themes: [religion], sources: [wikipedia:John_Frum] }
+      - { id: vanuatu-1980, date: 1980 CE, label: "Vanuatu becomes independent of both Britain and France", prominence: 3, themes: [government], sources: [wikipedia:Vanuatu] }
+      - { id: vanuatu-icj, date: 2025 CE, label: "Vanuatu's case: the World Court says states must protect the climate", prominence: 3, themes: [climate, diplomacy], sources: [wikipedia:Obligations_of_States_in_respect_of_climate_change] }
+    sources: [wikipedia:Melanesia]

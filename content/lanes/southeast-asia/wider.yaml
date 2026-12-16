@@ -1,0 +1,126 @@
+# Southeast Asia: states and peoples the first passes missed (Phase 5, missing history).
+lanes:
+  - id: mon-dvaravati
+    name: "Dvaravati & the Mon"
+    region: southeast-asia
+    group: mainland
+    sphere: southeast-asian
+    prominence: 3
+    span: c. 500 – 1292 CE
+    cliopatria: ["Dvaravati", "Haripunjaya", "Hariphunchai"]
+    events:
+      - { id: dvaravati-wheel, date: c. 700 CE, label: "Dvaravati sculptors raise stone wheels of the Buddhist law", prominence: 2, themes: [art, religion], sources: [wikipedia:Dvaravati] }
+      - { id: haripunjaya, date: c. 660 CE, label: "Queen Camadevi rules Haripunjaya, says the chronicle", prominence: 3, themes: [women, government], confidence: legendary, sources: [wikipedia:Camadevi] }
+    sources: [wikipedia:Dvaravati]
+
+  - id: lan-na
+    name: "Lan Na & Chiang Mai"
+    region: southeast-asia
+    group: mainland
+    sphere: southeast-asian
+    prominence: 3
+    span: 1292 – 1899 CE
+    cliopatria: ["Lan Na", "Lanna"]
+    relations:
+      - { type: succeeds, lane: mon-dvaravati, at: 1292 CE }
+      - { type: merges-into, lane: siam, at: 1899 CE }
+    events:
+      - { id: chiang-mai, date: 1296 CE, label: "King Mangrai founds Chiang Mai", prominence: 3, themes: [government], sources: [wikipedia:Chiang_Mai] }
+      - { id: tilokaraj, date: 1477 CE, label: "A world Buddhist council meets at Chiang Mai", prominence: 4, themes: [religion], sources: [wikipedia:Wat_Chet_Yot] }
+      - { id: lanna-burma, date: 1558 CE, label: "Lan Na falls to Burma for two centuries", prominence: 3, themes: [war], sources: [wikipedia:Lan_Na] }
+    sources: [wikipedia:Lan_Na]
+
+  - id: arakan
+    name: "Arakan (Mrauk U)"
+    region: southeast-asia
+    group: mainland
+    sphere: southeast-asian
+    prominence: 4
+    span: 1429 – 1785 CE
+    cliopatria: ["Arakan", "Kingdom of Mrauk U", "Mrauk U"]
+    events:
+      - { id: mrauk-u, date: 1430 CE, label: "Mrauk U, a Buddhist capital whose kings also take Muslim titles", prominence: 3, themes: [government, religion], sources: [wikipedia:Mrauk_U] }
+      - { id: shitthaung, date: 1535 CE, label: "The Shitthaung, temple of 80,000 images", prominence: 3, themes: [art, religion], sources: [wikipedia:Shite-thaung_Temple] }
+      - { id: arakan-1785, date: 1785 CE, label: "Burma conquers Arakan and carries off the Mahamuni Buddha", prominence: 3, themes: [war], sources: [wikipedia:Konbaung_conquest_of_Arakan] }
+    sources: [wikipedia:Kingdom_of_Mrauk_U]
+
+  - id: tondo
+    name: "Tondo & early Philippines"
+    region: southeast-asia
+    group: islands
+    sphere: southeast-asian
+    prominence: 3
+    span: c. 900 – 1571 CE
+    cliopatria: ["Tondo", "Kingdom of Tondo"]
+    relations:
+      - { type: becomes, lane: philippines, at: 1571 CE }
+    events:
+      - { id: laguna-copperplate, date: 900 CE, label: "The Laguna Copperplate: a debt forgiven, in Old Malay", prominence: 2, themes: [trade, ideas], sources: [wikipedia:Laguna_Copperplate_Inscription] }
+      - { id: butuan, date: 1001 CE, label: "Butuan sends envoys to Song China", prominence: 4, themes: [diplomacy, trade], sources: [wikipedia:Rajahnate_of_Butuan] }
+      - { id: lapu-lapu, date: 1521 CE, label: "Lapulapu's warriors kill Magellan on Mactan", prominence: 2, themes: [war], sources: [wikipedia:Battle_of_Mactan] }
+    images:
+      - { id: laguna-plate, source: "commons:File:Laguna Copperplate Inscription in the National Museum of Anthropology.jpg", date: 900 CE, prominence: 3, treatment: plate, caption: "The Laguna Copperplate" }
+    sources: [wikipedia:Tondo_(historical_polity)]
+
+  - id: brunei-sulu
+    name: "Brunei & Sulu"
+    region: southeast-asia
+    group: islands
+    sphere: southeast-asian
+    prominence: 3
+    span: c. 1368 – 2026 CE
+    cliopatria: ["Brunei", "Bruneian Sultanate", "Sultanate of Sulu"]
+    events:
+      - { id: brunei-islam, date: c. 1368 CE, label: "Brunei's ruler becomes a Muslim sultan (tradition)", prominence: 4, themes: [religion], confidence: disputed, sources: [wikipedia:Muhammad_Shah_of_Brunei] }
+      - { id: sulu, date: c. 1457 CE, label: "The Sultanate of Sulu rules the pearl seas between Borneo and Mindanao", prominence: 3, themes: [government, trade], sources: [wikipedia:Sultanate_of_Sulu] }
+      - { id: bolkiah, date: c. 1500 CE, label: "Sultan Bolkiah's Brunei dominates Borneo's coasts", prominence: 3, themes: [government, war], sources: [wikipedia:Bolkiah] }
+      - { id: brooke, date: 1841 CE, label: "James Brooke, an English adventurer, becomes the White Rajah of Sarawak", prominence: 3, themes: [government], sources: [wikipedia:James_Brooke] }
+      - { id: seria-oil, date: 1929 CE, label: "Oil at Seria makes tiny Brunei rich", prominence: 3, themes: [trade], sources: [wikipedia:Seria] }
+      - { id: brunei-1984, date: 1984 CE, label: "Brunei becomes independent", prominence: 4, themes: [government], sources: [wikipedia:Brunei] }
+    sources: [wikipedia:History_of_Brunei]
+
+  - id: malaysia
+    name: "Johor, Malaya & Malaysia"
+    region: southeast-asia
+    group: islands
+    sphere: southeast-asian
+    prominence: 2
+    span: 1528 – 2026 CE
+    cliopatria: ["Johor Sultanate", "Sultanate of Johor", "Malaya", "Malaysia", "British Malaya"]
+    segments:
+      - { name: Johor sultanate, span: 1528 – 1824 CE }
+      - { name: British Malaya, span: 1824 – 1957 CE }
+      - { name: Malaysia, span: 1957 – 2026 CE }
+    relations:
+      - { type: succeeds, lane: malacca, at: 1528 CE }
+    events:
+      - { id: johor, date: 1528 CE, label: "The heirs of Malacca rule on from Johor", prominence: 3, themes: [government], sources: [wikipedia:Johor_Sultanate] }
+      - { id: sulalatus, date: 1612 CE, label: "The Malay Annals tell the story of Malacca's kings", prominence: 3, themes: [art, ideas], sources: [wikipedia:Malay_Annals] }
+      - { id: penang, date: 1786 CE, label: "Francis Light takes Penang for the East India Company", prominence: 3, themes: [trade], sources: [wikipedia:Penang] }
+      - { id: rubber-malaya, date: 1877 CE, label: "Rubber seedlings from Brazil, by way of Kew, reach Malaya", prominence: 2, themes: [trade, technology], sources: [wikipedia:Hevea_brasiliensis] }
+      - { id: kuala-lumpur, date: 1857 CE, label: "Tin miners found Kuala Lumpur", prominence: 3, themes: [trade, migration], sources: [wikipedia:Kuala_Lumpur] }
+      - { id: malaya-1941, date: 1941 CE, label: "Japan's bicycle troops overrun Malaya", prominence: 3, themes: [war], sources: [wikipedia:Malayan_campaign] }
+      - { id: malayan-emergency, date: 1948 CE, label: "The Malayan Emergency: Britain fights communist guerrillas", prominence: 3, themes: [war], sources: [wikipedia:Malayan_Emergency] }
+      - { id: merdeka, date: 1957 CE, label: "Merdeka! Malaya becomes independent", prominence: 2, themes: [government], sources: [wikipedia:Malayan_Declaration_of_Independence] }
+      - { id: may-13, date: 1969 CE, label: "Race riots in Kuala Lumpur reshape Malaysia's politics", prominence: 3, themes: [government], sources: [wikipedia:13_May_incident] }
+      - { id: petronas, date: 1998 CE, label: "The Petronas Towers, the world's tallest buildings", prominence: 3, themes: [art, technology], sources: [wikipedia:Petronas_Towers] }
+      - { id: mh370, date: 2014 CE, label: "Flight MH370 vanishes with 239 people aboard", prominence: 4, themes: [technology], sources: [wikipedia:Malaysia_Airlines_Flight_370] }
+    sources: [wikipedia:History_of_Malaysia]
+
+  - id: singapore
+    name: "Singapore"
+    region: southeast-asia
+    group: islands
+    sphere: southeast-asian
+    prominence: 3
+    span: 1819 – 2026 CE
+    cliopatria: ["Republic of Singapore"]
+    events:
+      - { id: raffles, date: 1819 CE, label: "Raffles founds a British port at Singapore", prominence: 2, themes: [trade], sources: [wikipedia:Founding_years_of_modern_Singapore] }
+      - { id: singapore-1942, date: 1942 CE, label: "Singapore falls: 80,000 British, Indian and Australian troops surrender", prominence: 2, themes: [war], sources: [wikipedia:Fall_of_Singapore] }
+      - { id: sook-ching, date: 1942 CE, label: "Sook Ching: the Japanese army murders Chinese men by the thousand", prominence: 3, themes: [war], sources: [wikipedia:Sook_Ching] }
+      - { id: singapore-1965, date: 1965 CE, label: "Singapore, expelled from Malaysia, stands alone under Lee Kuan Yew", prominence: 2, themes: [government], sources: [wikipedia:Independence_of_Singapore_Agreement_1965] }
+      - { id: hdb, date: 1960 CE, label: "Singapore begins to rehouse its people in public towers", prominence: 3, themes: [government, technology], sources: [wikipedia:Housing_and_Development_Board] }
+      - { id: container-port, date: 1972 CE, label: "Singapore's container port opens", prominence: 4, themes: [trade, technology], sources: [wikipedia:Port_of_Singapore] }
+      - { id: trump-kim, date: 2018 CE, label: "Trump and Kim Jong Un meet in Singapore", prominence: 4, themes: [diplomacy], sources: [wikipedia:2018_North_Korea–United_States_Singapore_Summit] }
+    sources: [wikipedia:History_of_Singapore]

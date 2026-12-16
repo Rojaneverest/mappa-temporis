@@ -12,3 +12,7 @@ people:
   - { id: p-sukarno, name: Sukarno, lane: dutch-east-indies, life: "1901 – 1970 CE", role: "first president of Indonesia", themes: [government], prominence: 3, sources: [wikipedia:Sukarno] }
   - { id: p-aung-san, name: Aung San, lane: pagan, life: "1915 – 1947 CE", role: "father of Burmese independence", themes: [government], prominence: 4, sources: [wikipedia:Aung_San] }
   - { id: p-pol-pot, name: Pol Pot, lane: cambodia, life: "1925 – 1998 CE", role: "Khmer Rouge leader", themes: [government], prominence: 3, sources: [wikipedia:Pol_Pot] }
+  - { id: p-lapulapu, name: Lapulapu, lane: tondo, life: "c. 1491 – 1542 CE", role: "chief who defeated Magellan", themes: [war], prominence: 3, sources: [wikipedia:Lapulapu] }
+  - { id: p-raffles, name: Stamford Raffles, lane: singapore, life: "1781 – 1826 CE", role: "founder of modern Singapore", themes: [trade, government], prominence: 3, sources: [wikipedia:Stamford_Raffles] }
+  - { id: p-lee-kuan-yew, name: Lee Kuan Yew, lane: singapore, life: "1923 – 2015 CE", role: "Singapore's first prime minister", themes: [government], prominence: 2, sources: [wikipedia:Lee_Kuan_Yew] }
+  - { id: p-tunku, name: Tunku Abdul Rahman, lane: malaysia, life: "1903 – 1990 CE", role: "Malaysia's founding prime minister", themes: [government], prominence: 3, sources: [wikipedia:Tunku_Abdul_Rahman] }

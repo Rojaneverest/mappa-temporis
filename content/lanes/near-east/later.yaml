@@ -80,6 +80,7 @@ lanes:
       - { id: egypt-railway, date: 1854 CE, label: "Africa's first railway: Alexandria to Cairo", prominence: 4, themes: [technology], sources: [wikipedia:Egyptian_National_Railways] }
       - { id: denshawai, date: 1906 CE, label: "The Denshawai incident inflames Egyptian nationalism", prominence: 4, themes: [government], sources: [wikipedia:Denshawai_incident] }
       - { id: morsi-ousted, date: 2013 CE, label: "The army ousts President Morsi", prominence: 4, themes: [government], sources: [wikipedia:2013_Egyptian_coup_d'état] }
+      - { id: sadat, date: 1981 CE, label: "President Sadat is assassinated", prominence: 3, themes: [government], sources: [wikipedia:Assassination_of_Anwar_Sadat] }
     sources: [wikipedia:History_of_Egypt]
 
   # ------------------------------------------------------------------ levant & arabia
@@ -139,6 +140,8 @@ lanes:
       - { id: gaza-war, date: 2023 CE, label: "October 7 and the war in Gaza", prominence: 3, themes: [war], sources: [wikipedia:Gaza_war] }
       - { id: camp-david, date: 1978 CE, label: "Camp David: Egypt and Israel agree to make peace", prominence: 3, themes: [diplomacy], sources: [wikipedia:Camp_David_Accords] }
       - { id: gaza-disengagement, date: 2005 CE, label: "Israel withdraws its settlers from Gaza", prominence: 4, themes: [government], sources: [wikipedia:Israeli_disengagement_from_Gaza] }
+      - { id: intifada, date: 1987 CE, label: "The first intifada", prominence: 3, themes: [war], sources: [wikipedia:First_Intifada] }
+      - { id: eichmann, date: 1961 CE, label: "Eichmann is tried in Jerusalem", prominence: 3, themes: [government], sources: [wikipedia:Eichmann_trial] }
     sources: [wikipedia:Israel]
 
   # ------------------------------------------------------------------ anatolia

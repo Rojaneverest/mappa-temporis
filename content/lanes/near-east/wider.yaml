@@ -1,0 +1,229 @@
+# The Near East: states and peoples the first passes missed (Phase 5, missing history).
+lanes:
+  - id: troy-city
+    name: "Troy"
+    region: near-east
+    group: anatolia
+    sphere: persian
+    prominence: 3
+    span: c. 3000 – c. 950 BCE
+    events:
+      - { id: troy-treasure, date: c. 2400 BCE, label: "Troy's gold, which Schliemann will call Priam's treasure", prominence: 2, themes: [art], sources: [wikipedia:Troy] }
+      - { id: troy-vi, date: c. 1700 BCE, label: "Troy VI: a walled trading city above the Dardanelles", prominence: 3, themes: [trade, war], sources: [wikipedia:Troy_VI] }
+      - { id: wilusa, date: c. 1280 BCE, label: "Hittite tablets name a king Alaksandu of Wilusa, perhaps Troy", prominence: 3, themes: [diplomacy], sources: [wikipedia:Wilusa] }
+      - { id: troy-vii, date: c. 1180 BCE, label: "Troy burns, with arrowheads in its streets; a smaller town rises on the ruins", prominence: 3, themes: [war], sources: [wikipedia:Troy_VII] }
+    images:
+      - { id: troy-gold, source: "commons:File:Sophia Schliemann wearing Treasure A, Troy.jpg", date: c. 2400 BCE, prominence: 2, treatment: plate, caption: "Troy's gold, worn by Sophia Schliemann in about 1873" }
+    sources: [wikipedia:Troy]
+
+  - id: ebla-mari
+    name: "Ebla & Mari"
+    region: near-east
+    group: levant
+    sphere: hebrew
+    prominence: 3
+    span: c. 3000 – 1759 BCE
+    events:
+      - { id: mari-founded, date: c. 2900 BCE, label: "Mari is laid out as a round city on the Euphrates", prominence: 4, themes: [government, trade], sources: ["wikipedia:Mari,_Syria"] }
+      - { id: ebla-archive, date: c. 2350 BCE, label: "Ebla's palace archive: thousands of tablets, baked by the fire that destroyed it", prominence: 2, themes: [ideas], sources: [wikipedia:Ebla_tablets] }
+      - { id: ebih-il, date: c. 2400 BCE, label: "A Mari official is carved at prayer, with eyes of lapis lazuli", prominence: 3, themes: [art, religion], sources: [wikipedia:Statue_of_Ebih-Il] }
+      - { id: zimri-lim, date: c. 1770 BCE, label: "Zimri-Lim's palace at Mari: some 260 rooms and 25,000 tablets", prominence: 3, themes: [government, art], sources: [wikipedia:Zimri-Lim] }
+      - { id: mari-falls, date: 1759 BCE, label: "Hammurabi destroys Mari", prominence: 3, themes: [war], sources: ["wikipedia:Mari,_Syria"] }
+    images:
+      - { id: ebih-il-statue, source: "commons:File:Ebih-Il Louvre AO17551 n01.jpg", date: c. 2400 BCE, prominence: 2, treatment: cutout, caption: "Ebih-Il of Mari at prayer" }
+    sources: [wikipedia:Ebla]
+
+  - id: dilmun
+    name: "Dilmun"
+    region: near-east
+    group: levant
+    sphere: arabian
+    prominence: 3
+    span: c. 3000 – 538 BCE
+    events:
+      - { id: dilmun-trade, date: c. 2050 BCE, label: "Dilmun's ships carry copper from Oman and goods from the Indus to Ur", prominence: 3, themes: [trade], sources: [wikipedia:Dilmun] }
+      - { id: dilmun-mounds, date: c. 1900 BCE, label: "Bahrain's burial mounds: over ten thousand on one small island", prominence: 3, themes: [religion, art], sources: [wikipedia:Dilmun_Burial_Mounds] }
+      - { id: magan, date: c. 2300 BCE, label: "Magan, today's Oman, smelts copper for Mesopotamia", prominence: 4, themes: [trade, technology], sources: [wikipedia:Magan_(civilization)] }
+      - { id: dilmun-assyria, date: c. 709 BCE, label: "King Uperi of Dilmun sends tribute to Assyria", prominence: 4, themes: [diplomacy], sources: [wikipedia:Dilmun] }
+    sources: [wikipedia:Dilmun]
+
+  - id: aram
+    name: "Aram-Damascus"
+    region: near-east
+    group: levant
+    sphere: hebrew
+    prominence: 4
+    span: c. 1000 – 732 BCE
+    events:
+      - { id: tel-dan, date: c. 840 BCE, label: "The Tel Dan stele: first mention of the 'House of David' outside the Bible", prominence: 2, themes: [ideas, war], sources: [wikipedia:Tel_Dan_stele] }
+      - { id: qarqar, date: 853 BCE, label: "Eleven kings stop Assyria at Qarqar; the first Arabs are named", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Qarqar] }
+      - { id: aramaic, date: c. 750 BCE, label: "Aramaic becomes the common tongue of the Near East", prominence: 2, themes: [ideas, trade], sources: [wikipedia:Aramaic] }
+      - { id: damascus-732, date: 732 BCE, label: "Assyria takes Damascus", prominence: 4, themes: [war], sources: [wikipedia:Tiglath-Pileser_III] }
+    sources: [wikipedia:Aram-Damascus]
+
+  - id: buyids
+    name: "Buyids & eastern Iran"
+    region: near-east
+    group: iran
+    sphere: persian
+    prominence: 3
+    span: 861 – 1062 CE
+    cliopatria: ["Buyid Dynasty", "Buyid dynasty", "Saffarid dynasty", "Saffarids"]
+    segments:
+      - { name: Saffarids, span: 861 – 934 CE }
+      - { name: Buyids, span: 934 – 1062 CE }
+    events:
+      - { id: yaqub, date: 867 CE, label: "Yaqub the Coppersmith, a soldier from Sistan, has poems made in Persian", prominence: 4, themes: [government, art], sources: ["wikipedia:Ya'qub_ibn_al-Layth_al-Saffar"] }
+      - { id: adud, date: 978 CE, label: "Adud al-Dawla revives the title 'king of kings'", prominence: 3, themes: [government], sources: ["wikipedia:'Adud_al-Dawla"] }
+      - { id: al-sufi, date: 964 CE, label: "Al-Sufi's Book of Fixed Stars records the Andromeda galaxy", prominence: 2, themes: [sky, science], sources: [wikipedia:The_Book_of_Fixed_Stars] }
+      - { id: adudi-hospital, date: 981 CE, label: "The Adudi hospital opens in Baghdad, with some two dozen doctors", prominence: 3, themes: [science, disease], sources: ["wikipedia:Al-'Adudi_Hospital"] }
+      - { id: tughril-baghdad, date: 1055 CE, label: "Tughril the Seljuk enters Baghdad and ends Buyid rule there", prominence: 4, themes: [war], sources: [wikipedia:Tughril_I] }
+    images:
+      - { id: fixed-stars, source: "commons:File:Unknown, Iraq - The Book of Fixed Stars - Google Art Project (cropped).jpg", date: 964 CE, prominence: 3, treatment: plate, caption: "Al-Sufi's Book of Fixed Stars, in a later copy", ofItsTime: false }
+    sources: [wikipedia:Buyid_dynasty]
+
+  - id: turkmen
+    name: "Qara Qoyunlu & Aq Qoyunlu"
+    region: near-east
+    group: iran
+    sphere: persian
+    prominence: 4
+    span: 1335 – 1501 CE
+    cliopatria: ["Qara Qoyunlu", "Aq Qoyunlu", "Jalayirid Sultanate", "Jalayirids"]
+    segments:
+      - { name: Jalayirids, span: 1335 – 1410 CE }
+      - { name: Qara Qoyunlu, span: 1410 – 1467 CE }
+      - { name: Aq Qoyunlu, span: 1467 – 1501 CE }
+    relations:
+      - { type: succeeds, lane: ilkhanate, at: 1335 CE }
+      - { type: becomes, lane: safavids, at: 1501 CE }
+    events:
+      - { id: hafez, date: c. 1370 CE, label: "Hafez of Shiraz writes his ghazals", prominence: 2, themes: [art], sources: [wikipedia:Hafez] }
+      - { id: jahan-shah, date: 1465 CE, label: "The Blue Mosque of Tabriz", prominence: 4, themes: [art, religion], sources: ["wikipedia:Blue_Mosque,_Tabriz"] }
+      - { id: otlukbeli, date: 1473 CE, label: "Ottoman guns break Uzun Hasan's cavalry at Otlukbeli", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Otlukbeli] }
+    sources: [wikipedia:Aq_Qoyunlu]
+
+  - id: cilicia
+    name: "Armenian Cilicia"
+    region: near-east
+    group: anatolia
+    sphere: persian
+    prominence: 4
+    span: 1080 – 1375 CE
+    cliopatria: ["Armenian Kingdom of Cilicia", "Kingdom of Cilicia", "Cilician Armenia"]
+    events:
+      - { id: levon, date: 1198 CE, label: "Levon I is crowned king of the Armenians by the Mediterranean", prominence: 3, themes: [government], sources: ["wikipedia:Leo_I,_King_of_Armenia"] }
+      - { id: toros-roslin, date: c. 1262 CE, label: "Toros Roslin paints the summit of Armenian manuscripts", prominence: 3, themes: [art, religion], sources: [wikipedia:Toros_Roslin] }
+      - { id: sis, date: 1375 CE, label: "The Mamluks take Sis: no Armenian state for 543 years", prominence: 3, themes: [war], sources: [wikipedia:Armenian_Kingdom_of_Cilicia] }
+    sources: [wikipedia:Armenian_Kingdom_of_Cilicia]
+
+  - id: georgia
+    name: "Georgia & the South Caucasus"
+    endonym: { text: "Sakartvelo", script: Latn }
+    region: near-east
+    group: anatolia
+    sphere: persian
+    prominence: 3
+    span: 1008 – 2026 CE
+    cliopatria: ["Kingdom of Georgia", "Georgia", "Armenia", "Azerbaijan", "Kingdom of Kartli-Kakheti"]
+    segments:
+      - { name: Kingdom of Georgia, span: 1008 – 1490 CE }
+      - { name: Divided kingdoms, span: 1490 – 1801 CE }
+      - { name: Russian & Soviet rule, span: 1801 – 1991 CE }
+      - { name: Three republics, span: 1991 – 2026 CE }
+    events:
+      - { id: bagrat, date: 1008 CE, label: "Bagrat III unites Georgia", prominence: 3, themes: [government], sources: [wikipedia:Bagrat_III_of_Georgia] }
+      - { id: didgori, date: 1121 CE, label: "David the Builder wins at Didgori and takes Tbilisi", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Didgori] }
+      - { id: tamar, date: 1184 CE, label: "Queen Tamar is crowned: Georgia's golden age", prominence: 2, themes: [women, government], sources: [wikipedia:Tamar_of_Georgia] }
+      - { id: rustaveli, date: c. 1200 CE, label: "Rustaveli writes The Knight in the Panther's Skin", prominence: 3, themes: [art], sources: ["wikipedia:The_Knight_in_the_Panther's_Skin"] }
+      - { id: krtsanisi, date: 1795 CE, label: "Persia burns Tbilisi; six years later Russia annexes Georgia", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Krtsanisi] }
+      - { id: baku-oil, date: 1901 CE, label: "Baku pumps half the world's oil", prominence: 2, themes: [trade, technology], sources: [wikipedia:Petroleum_industry_in_Azerbaijan] }
+      - { id: caucasus-1918, date: 1918 CE, label: "Georgia, Armenia and Azerbaijan declare independence", prominence: 3, themes: [government], sources: [wikipedia:Democratic_Republic_of_Georgia] }
+      - { id: armenia-quake, date: 1988 CE, label: "The Spitak earthquake kills at least 25,000 in Armenia", prominence: 3, themes: [climate], sources: [wikipedia:1988_Armenian_earthquake] }
+      - { id: rose-revolution, date: 2003 CE, label: "The Rose Revolution in Georgia", prominence: 4, themes: [government], sources: [wikipedia:Rose_Revolution] }
+      - { id: georgia-2008, date: 2008 CE, label: "Russia invades Georgia: five days of war", prominence: 3, themes: [war], sources: [wikipedia:Russo-Georgian_War] }
+      - { id: karabakh, date: 2023 CE, label: "Azerbaijan retakes Nagorno-Karabakh; over 100,000 Armenians flee", prominence: 3, themes: [war, migration], sources: [wikipedia:2023_Azerbaijani_offensive_in_Nagorno-Karabakh] }
+    images:
+      - { id: tamar-vardzia, source: "commons:File:Tamar's fresco at Vardzia.jpg", date: c. 1185 CE, prominence: 2, treatment: plate, caption: "Queen Tamar, painted in her lifetime at Vardzia" }
+    sources: [wikipedia:History_of_Georgia_(country)]
+
+  - id: kurds
+    name: "Kurdish peoples"
+    endonym: { text: "Kurd", script: Latn }
+    region: near-east
+    group: iran
+    sphere: persian
+    prominence: 3
+    basis: people
+    span: c. 950 – 2026 CE
+    events:
+      - { id: marwanids, date: 983 CE, label: "The Marwanids, a Kurdish dynasty, rule from Mayyafariqin", prominence: 4, themes: [government], sources: [wikipedia:Marwanids_(Diyar_Bakr)] }
+      - { id: sharafnama, date: 1597 CE, label: "The Sharafnama: the first history of the Kurds", prominence: 3, themes: [ideas], sources: [wikipedia:Sharafnama] }
+      - { id: mem-u-zin, date: 1692 CE, label: "Ehmedê Xanî writes Mem û Zîn, the Kurdish love epic", prominence: 3, themes: [art], sources: [wikipedia:Mem_and_Zin] }
+      - { id: sevres, date: 1920 CE, label: "The Treaty of Sèvres promises a Kurdish state that never comes", prominence: 3, themes: [diplomacy], sources: [wikipedia:Treaty_of_Sèvres] }
+      - { id: mahabad, date: 1946 CE, label: "The Republic of Mahabad lasts less than a year", prominence: 3, themes: [government], sources: [wikipedia:Republic_of_Mahabad] }
+      - { id: pkk, date: 1984 CE, label: "The PKK takes up arms against Turkey; it disbands in 2025", prominence: 3, themes: [war], sources: ["wikipedia:Kurdistan_Workers'_Party"] }
+      - { id: kobani, date: 2014 CE, label: "Kurdish women and men hold Kobani against ISIS", prominence: 3, themes: [war, women], sources: [wikipedia:Siege_of_Kobanî] }
+    sources: [wikipedia:History_of_the_Kurds]
+
+  - id: yemen
+    name: "Yemen"
+    region: near-east
+    group: levant
+    sphere: arabian
+    prominence: 3
+    span: 897 – 2026 CE
+    cliopatria: ["Rasulid Dynasty", "Imamate of Yemen", "North Yemen", "Republic of Yemen"]
+    segments:
+      - { name: Zaydi imams & Rasulids, span: 897 – 1538 CE }
+      - { name: Imams & Ottomans, span: 1538 – 1962 CE }
+      - { name: Republic, span: 1962 – 2026 CE }
+    events:
+      - { id: zaydi, date: 897 CE, label: "A Zaydi imam settles at Saada; his line rules, on and off, until 1962", prominence: 3, themes: [religion, government], sources: ["wikipedia:Al-Hadi_ila'l-Haqq_Yahya"] }
+      - { id: arwa, date: 1086 CE, label: "Queen Arwa al-Sulayhi rules Yemen for half a century", prominence: 2, themes: [women, government], sources: [wikipedia:Arwa_al-Sulayhi] }
+      - { id: rasulids, date: 1229 CE, label: "The Rasulids make Aden rich on the Indian Ocean trade", prominence: 3, themes: [trade], sources: [wikipedia:Rasulid_dynasty] }
+      - { id: shibam, date: c. 1535 CE, label: "Shibam, a city of mud-brick towers in the desert", prominence: 3, themes: [art], sources: [wikipedia:Shibam_Hadramawt] }
+      - { id: mocha, date: c. 1450 CE, label: "Sufis in Yemen drink coffee to stay awake for prayer", prominence: 2, themes: [trade, religion], sources: [wikipedia:History_of_coffee] }
+      - { id: aden-british, date: 1839 CE, label: "Britain seizes Aden, a coaling port for India", prominence: 3, themes: [war, trade], sources: [wikipedia:Aden_Colony] }
+      - { id: yemen-1962, date: 1962 CE, label: "The last imam falls; civil war draws in Egypt and Saudi Arabia", prominence: 3, themes: [war], sources: [wikipedia:North_Yemen_civil_war] }
+      - { id: yemen-1990, date: 1990 CE, label: "North and South Yemen unite", prominence: 3, themes: [government], sources: [wikipedia:Yemeni_unification] }
+      - { id: yemen-war, date: 2014 CE, label: "The Houthis take Sanaa; war brings famine", prominence: 2, themes: [war], sources: [wikipedia:Yemeni_civil_war_(2014–present)] }
+    images:
+      - { id: shibam-towers, source: "commons:File:مدينة شبام حضرموت.jpg", date: c. 1535 CE, prominence: 2, treatment: plate, caption: "Shibam, the mud-brick towers of Hadramaut" }
+    sources: [wikipedia:History_of_Yemen]
+
+  - id: gulf
+    name: "The Gulf states"
+    region: near-east
+    group: levant
+    sphere: arabian
+    prominence: 3
+    span: 1716 – 2026 CE
+    cliopatria: ["Kuwait", "Qatar", "Bahrain", "United Arab Emirates", "Trucial States"]
+    events:
+      - { id: kuwait-sabah, date: c. 1752 CE, label: "The Al Sabah family is chosen to rule Kuwait", prominence: 4, themes: [government], sources: [wikipedia:House_of_Al_Sabah] }
+      - { id: trucial, date: 1820 CE, label: "Britain makes the Gulf sheikhs sign a truce: the Trucial States", prominence: 3, themes: [diplomacy], sources: [wikipedia:General_Maritime_Treaty_of_1820] }
+      - { id: pearls, date: c. 1912 CE, label: "The last great pearl season; Japan's cultured pearls end the trade", prominence: 3, themes: [trade], sources: [wikipedia:Pearl_hunting] }
+      - { id: bahrain-oil, date: 1932 CE, label: "Oil is struck in Bahrain, the first on the Gulf's Arab side", prominence: 3, themes: [trade], sources: ["wikipedia:First_Oil_Well,_Bahrain"] }
+      - { id: uae, date: 1971 CE, label: "Seven emirates form the United Arab Emirates; Qatar and Bahrain go their own way", prominence: 2, themes: [government], sources: [wikipedia:United_Arab_Emirates] }
+      - { id: kuwait-1990, date: 1990 CE, label: "Iraq invades Kuwait", prominence: 3, themes: [war], sources: [wikipedia:Iraqi_invasion_of_Kuwait] }
+      - { id: al-jazeera, date: 1996 CE, label: "Al Jazeera goes on air from Doha", prominence: 3, themes: [ideas], sources: [wikipedia:Al_Jazeera_Media_Network] }
+      - { id: burj, date: 2010 CE, label: "The Burj Khalifa in Dubai, the world's tallest building", prominence: 3, themes: [art, technology], sources: [wikipedia:Burj_Khalifa] }
+      - { id: qatar-2022, date: 2022 CE, label: "Qatar hosts the World Cup", prominence: 4, themes: [art], sources: [wikipedia:2022_FIFA_World_Cup] }
+      - { id: abraham, date: 2020 CE, label: "The Abraham Accords: the UAE and Bahrain recognise Israel", prominence: 3, themes: [diplomacy], sources: [wikipedia:Abraham_Accords] }
+    sources: [wikipedia:Arab_states_of_the_Persian_Gulf]
+
+  - id: jordan
+    name: "Jordan"
+    region: near-east
+    group: levant
+    sphere: islamic
+    prominence: 4
+    span: 1921 – 2026 CE
+    cliopatria: ["Kingdom of Jordan"]
+    events:
+      - { id: transjordan, date: 1921 CE, label: "Britain makes the Hashemite Abdullah emir of Transjordan", prominence: 3, themes: [government], sources: [wikipedia:Emirate_of_Transjordan] }
+      - { id: black-september, date: 1970 CE, label: "Black September: Jordan's army drives out the PLO", prominence: 3, themes: [war], sources: [wikipedia:Black_September] }
+      - { id: jordan-peace, date: 1994 CE, label: "Jordan and Israel make peace", prominence: 4, themes: [diplomacy], sources: [wikipedia:Israel–Jordan_peace_treaty] }
+      - { id: zaatari, date: 2012 CE, label: "The Zaatari camp opens for Syria's refugees", prominence: 4, themes: [migration], sources: [wikipedia:Zaatari_refugee_camp] }
+    sources: [wikipedia:History_of_Jordan]

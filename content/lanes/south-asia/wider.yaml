@@ -1,0 +1,108 @@
+# South Asia: states and peoples the first passes missed (Phase 5, missing history).
+lanes:
+  - id: bengal-sultanate
+    name: "Bengal Sultanate"
+    region: south-asia
+    group: gangetic
+    sphere: indic
+    prominence: 3
+    span: 1352 – 1576 CE
+    cliopatria: ["Sultanate of Bengal"]
+    relations:
+      - { type: merges-into, lane: mughal, at: 1576 CE, label: "Akbar takes Bengal" }
+    events:
+      - { id: ilyas-shah, date: 1352 CE, label: "Ilyas Shah unites Bengal under one sultan", prominence: 3, themes: [government], sources: [wikipedia:Shamsuddin_Ilyas_Shah] }
+      - { id: bengal-giraffe, date: 1414 CE, label: "Bengal sends a giraffe to the Ming emperor", prominence: 2, themes: [diplomacy], sources: [wikipedia:Saifuddin_Hamza_Shah] }
+      - { id: sixty-dome, date: c. 1450 CE, label: "The Sixty Dome Mosque at Bagerhat", prominence: 3, themes: [art, religion], sources: [wikipedia:Sixty_Dome_Mosque] }
+      - { id: chaitanya, date: c. 1510 CE, label: "Chaitanya sings and dances Krishna's name through Bengal and Odisha", prominence: 3, themes: [religion], sources: [wikipedia:Chaitanya_Mahaprabhu] }
+    sources: [wikipedia:Bengal_Sultanate]
+
+  - id: odisha
+    name: "Eastern Gangas & Odisha"
+    region: south-asia
+    group: gangetic
+    sphere: indic
+    prominence: 3
+    span: c. 1078 – 1568 CE
+    cliopatria: ["Eastern Ganga Kingdom"]
+    events:
+      - { id: jagannath, date: c. 1150 CE, label: "The Jagannath temple rises at Puri", prominence: 3, themes: [religion, art], sources: ["wikipedia:Jagannath_Temple,_Puri"] }
+      - { id: konark, date: c. 1250 CE, label: "Konark: the Sun god's chariot in stone", prominence: 2, themes: [art, religion, sky], sources: [wikipedia:Konark_Sun_Temple] }
+      - { id: gajapati, date: 1434 CE, label: "Kapilendra founds the Gajapati empire of Odisha", prominence: 4, themes: [government], sources: [wikipedia:Gajapati_Empire] }
+    images:
+      - { id: konark-temple, source: "commons:File:Konarka Temple.jpg", date: c. 1250 CE, prominence: 2, treatment: plate, caption: "The Sun Temple at Konark" }
+    sources: [wikipedia:Eastern_Ganga_dynasty]
+
+  - id: ahom
+    name: "Ahom kingdom & Assam"
+    region: south-asia
+    group: himalaya
+    sphere: indic
+    prominence: 3
+    span: 1228 – 1826 CE
+    cliopatria: ["Ahom Kingdom", "Ahom kingdom"]
+    relations:
+      - { type: merges-into, lane: british-raj, at: 1826 CE }
+    events:
+      - { id: sukaphaa, date: 1228 CE, label: "Sukaphaa leads Tai settlers over the Patkai hills into Assam", prominence: 3, themes: [migration], sources: [wikipedia:Sukaphaa] }
+      - { id: charaideo, date: c. 1400 CE, label: "Ahom kings are buried under earth mounds at Charaideo", prominence: 4, themes: [religion, art], confidence: probable, sources: [wikipedia:Moidam] }
+      - { id: sankardev, date: c. 1500 CE, label: "Sankardev writes plays and founds a faith open to all castes", prominence: 3, themes: [religion, art], sources: [wikipedia:Sankardev] }
+      - { id: saraighat, date: 1671 CE, label: "Lachit Borphukan's river fleet stops the Mughals at Saraighat", prominence: 2, themes: [war], sources: [wikipedia:Battle_of_Saraighat] }
+      - { id: moamoria, date: 1769 CE, label: "The Moamoria rebellion drains the kingdom", prominence: 4, themes: [war], sources: [wikipedia:Moamoria_rebellion] }
+      - { id: assam-tea, date: 1826 CE, label: "Britain takes Assam; tea gardens follow", prominence: 3, themes: [trade, war], sources: [wikipedia:Treaty_of_Yandabo] }
+    images:
+      - { id: rang-ghar, source: "commons:File:Ranghar - Assam.jpg", date: 1746 CE, prominence: 3, treatment: plate, caption: "Rang Ghar, the Ahom kings' sports pavilion" }
+    sources: [wikipedia:Ahom_kingdom]
+
+  - id: hoysala
+    name: "Hoysalas & Kakatiyas"
+    region: south-asia
+    group: deccan-south
+    sphere: indic
+    prominence: 3
+    span: c. 1026 – 1346 CE
+    cliopatria: ["Hoysala Empire", "Hoysala Kingdom", "Kakatiya dynasty"]
+    events:
+      - { id: belur, date: 1117 CE, label: "The Chennakeshava temple at Belur: stone carved like lace", prominence: 3, themes: [art, religion], sources: ["wikipedia:Chennakeshava_Temple,_Belur"] }
+      - { id: ramanuja, date: c. 1100 CE, label: "Ramanuja teaches devotion to a personal god", prominence: 2, themes: [religion, ideas], sources: [wikipedia:Ramanuja] }
+      - { id: rudrama, date: c. 1262 CE, label: "Rudrama Devi rules the Kakatiyas as a king", prominence: 3, themes: [women, government], sources: [wikipedia:Rudrama_Devi] }
+      - { id: warangal-1323, date: 1323 CE, label: "Delhi's army takes Warangal", prominence: 4, themes: [war], sources: [wikipedia:Siege_of_Warangal_(1323)] }
+    images:
+      - { id: belur-court, source: "commons:File:The Courtyard of Chennakesava Temple - Belur.jpg", date: 1117 CE, prominence: 3, treatment: plate, caption: "The courtyard of the Chennakeshava temple, Belur" }
+    sources: [wikipedia:Hoysala_Kingdom]
+
+  - id: kashmir
+    name: "Kashmir"
+    region: south-asia
+    group: northwest
+    sphere: indic
+    prominence: 4
+    span: c. 625 – 1947 CE
+    cliopatria: ["Kashmir", "Kashmiri Sultanate", "Kashmir and Jammu"]
+    segments:
+      - { name: Karkotas & Hindu kings, span: 625 – 1339 CE }
+      - { name: Shah Mir sultans, span: 1339 – 1586 CE }
+      - { name: Mughal · Sikh · Dogra rule, span: 1586 – 1947 CE }
+    events:
+      - { id: lalitaditya, date: c. 740 CE, label: "Lalitaditya builds the Martand Sun Temple", prominence: 3, themes: [art, religion], sources: [wikipedia:Martand_Sun_Temple] }
+      - { id: rajatarangini, date: 1148 CE, label: "Kalhana writes the Rajatarangini, a chronicle of Kashmir's kings", prominence: 2, themes: [ideas], sources: [wikipedia:Rajatarangini] }
+      - { id: zain-abidin, date: 1420 CE, label: "Zain-ul-Abidin, tolerant patron of crafts and learning", prominence: 3, themes: [government, art], sources: [wikipedia:Zain-ul-Abidin] }
+      - { id: kashmir-1947, date: 1947 CE, label: "India and Pakistan go to war over Kashmir", prominence: 2, themes: [war], sources: [wikipedia:Indo-Pakistani_war_of_1947–1948] }
+    images:
+      - { id: martand, source: "commons:File:Martand Sun Temple Central shrine (6133772365).jpg", date: c. 750 CE, prominence: 3, treatment: plate, caption: "The Martand Sun Temple" }
+    sources: [wikipedia:History_of_Kashmir]
+
+  - id: maldives
+    name: "The Maldives"
+    region: south-asia
+    group: lanka
+    sphere: indic
+    prominence: 4
+    span: 1153 – 2026 CE
+    cliopatria: ["Maldives", "Sultanate of the Maldives"]
+    events:
+      - { id: maldives-islam, date: 1153 CE, label: "The Maldives' Buddhist king converts to Islam", prominence: 3, themes: [religion], sources: [wikipedia:Islam_in_the_Maldives] }
+      - { id: cowries, date: c. 1344 CE, label: "Ibn Battuta, judge in the Maldives, sees cowrie shells loaded as money", prominence: 3, themes: [trade], sources: [wikipedia:Ibn_Battuta] }
+      - { id: maldives-1965, date: 1965 CE, label: "The Maldives become independent", prominence: 4, themes: [government], sources: [wikipedia:Maldives] }
+      - { id: maldives-underwater, date: 2009 CE, label: "The cabinet meets underwater to warn of rising seas", prominence: 3, themes: [climate], sources: [wikipedia:Mohamed_Nasheed] }
+    sources: [wikipedia:History_of_the_Maldives]
