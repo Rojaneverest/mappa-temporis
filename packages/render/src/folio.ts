@@ -8,7 +8,7 @@ export interface FolioSource {
 
 export interface FolioEntry {
   id: string;
-  kind: 'lane' | 'event' | 'image' | 'thread' | 'era' | 'climate' | 'population' | 'person' | 'voice' | 'daily' | 'conflict' | 'turning-point';
+  kind: 'lane' | 'event' | 'image' | 'thread' | 'era' | 'climate' | 'population' | 'person' | 'voice' | 'daily' | 'conflict' | 'turning-point' | 'movement' | 'zone';
   title: string;
   /** Human-readable date or span. */
   dates: string;
@@ -33,7 +33,7 @@ export interface FolioEntry {
   consequence?: string;
   /** Conflicts: who fought whom. */
   sides?: string;
-  /** Conflicts: the lanes involved. */
+  /** Conflicts, movements and zones: the lanes involved. */
   involved?: { laneId: string; laneName: string }[];
   /** Forces at work (eras). */
   forces?: string[];

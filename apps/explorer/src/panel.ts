@@ -92,7 +92,7 @@ export class Panel {
   }
 
   private render(e: FolioEntry): string {
-    const kind = ({ lane: 'Civilization · state · period', event: 'Event', thread: 'Thread', image: 'Object', era: 'Era', climate: 'Climate', population: 'People', person: 'Person', voice: 'Voice', daily: 'Daily life', conflict: 'War', 'turning-point': 'Turning point in war' } as const)[e.kind];
+    const kind = ({ lane: 'Civilization · state · period', event: 'Event', thread: 'Thread', image: 'Object', era: 'Era', climate: 'Climate', population: 'People', person: 'Person', voice: 'Voice', daily: 'Daily life', conflict: 'War', 'turning-point': 'Turning point in war', movement: 'Movement', zone: 'Regional period' } as const)[e.kind];
     const parts: string[] = [this.followBar(e)];
     const laneLink = e.laneId ? ` · <a href="#" data-go="${esc(e.laneId)}">${esc(e.laneName)}</a>` : '';
     parts.push(`<div class="kicker">${kind} · ${esc(e.region)}${e.kind !== 'lane' ? laneLink : ''}</div>`);
@@ -101,7 +101,8 @@ export class Panel {
     // Daily-life cards live only here by design: no prominence, nothing "missing" from the chart.
     const badges = e.kind === 'daily' ? [] : [`<span class="badge p${e.prominence}">${PROMINENCE[e.prominence]}</span>`];
     if (e.confidence && e.confidence !== 'attested') badges.push(`<span class="badge warn">${esc(e.confidence)}</span>`);
-    if (e.basis && e.basis !== 'texts') badges.push(`<span class="badge warn">known from ${esc(e.basis)}</span>`);
+    if (e.basis === 'people') badges.push('<span class="badge">a people, not a state</span>');
+    else if (e.basis && e.basis !== 'texts') badges.push(`<span class="badge warn">known from ${esc(e.basis)}</span>`);
     if (!e.drawn && e.kind !== 'daily') badges.push('<span class="badge">not drawn on the chart</span>');
     parts.push(`<div class="dates">${esc(e.dates)} ${badges.join(' ')}</div>`);
     if (e.image) {
@@ -117,7 +118,7 @@ export class Panel {
     if (e.sides) parts.push(`<p class="sides">${esc(e.sides)}</p>`);
     if (e.cause) parts.push(`<h3>${e.kind === 'turning-point' ? 'Why it came about' : 'Why it was fought'}</h3><p class="note">${esc(e.cause)}</p>`);
     if (e.consequence) parts.push(`<h3>What it changed</h3><p class="note">${esc(e.consequence)}</p>`);
-    if (e.involved?.length) parts.push('<h3>Who was involved</h3><ul class="list">' + e.involved.map((l) => `<li><a href="#" data-go="${esc(l.laneId)}">${esc(l.laneName)}</a></li>`).join('') + '</ul>');
+    if (e.involved?.length) parts.push(`<h3>${e.kind === 'conflict' ? 'Who was involved' : 'Where'}</h3><ul class="list">` + e.involved.map((l) => `<li><a href="#" data-go="${esc(l.laneId)}">${esc(l.laneName)}</a></li>`).join('') + '</ul>');
     if (e.forces?.length) parts.push('<div class="forces">' + e.forces.map((f) => `<span class="force ${esc(f)}">${esc(f)}</span>`).join('') + '</div>');
     if (e.wikipedia) parts.push('<div class="wiki"><p class="loading">Loading summary…</p></div>');
     if (e.segments?.length) {

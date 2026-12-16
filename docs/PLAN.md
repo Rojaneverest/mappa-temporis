@@ -93,6 +93,8 @@ UsefulCharts DNA (warm paper, coloured lanes, cut-out artifacts) raised to museu
 - **Of its time vs. imagined later:** era-made objects get an "of its time" mark; later depictions are labelled ("imagined, 1866"). Monuments drawn by public-domain travel artists with a shared engraved look (Catherwood, David Roberts, Piranesi, the Daniells, Hokusai, Hiroshige).
 - **Colour = historical pigments.** Hue marks the cultural sphere so colour carries lineage (Rome's purple flows into Byzantium); lightness and width mark phase and prominence. Validated for neighbour contrast and colour-blind safety.
 
+  *(Brightened in Phase 5d, decision 60: the values in use are in `packages/core/src/palette.ts`.)*
+
   | Sphere | Pigment | | Sphere | Pigment |
   |---|---|---|---|---|
   | North America | Hopewell copper `#B06C3E` | | Mesopotamia & Persia | Lapis lazuli `#2E4B96` |

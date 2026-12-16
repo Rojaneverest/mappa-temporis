@@ -36,7 +36,7 @@ lanes:
     group: islands
     sphere: oceanian
     prominence: 2
-    basis: archaeology
+    basis: people
     span: c. 3500 – c. 500 BCE
     relations:
       - { type: influences, lane: lapita, at: c. 1600 BCE, label: "Austronesian sailors carry Lapita into the Pacific" }

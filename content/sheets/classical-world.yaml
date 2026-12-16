@@ -21,9 +21,9 @@ eras:
     name: Classical Antiquity
     span: 600 BCE – 500 CE
     forces: [ideas]
-    turningPoint: { label: The Axial Age — philosophies that still shape us, span: 600 – 500 BCE }
+    turningPoint: { title: The Axial Age, label: The Axial Age — philosophies that still shape us, span: 600 – 500 BCE }
   - id: middle-ages
     name: Middle Ages
     span: 501 – 1500
     forces: [climate, migration, disease]
-    turningPoint: { label: Volcanic winters of 536 · Plague of Justinian, span: 536 – 549 CE }
+    turningPoint: { title: Volcanic winter and plague, label: Volcanic winters of 536 · Plague of Justinian, span: 536 – 549 CE }

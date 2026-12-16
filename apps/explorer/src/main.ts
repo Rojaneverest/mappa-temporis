@@ -117,6 +117,14 @@ function menu(btnId: string, menuId: string) {
   btn.addEventListener('click', () => toggle());
   return { el, toggle };
 }
+// Escape closes an open menu first; only with none open does it reach the chart (and clear the selection).
+window.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const open = menus.filter(([, m]) => m.classList.contains('open'));
+  if (!open.length) return;
+  for (const [b, m] of open) { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }
+  e.stopImmediatePropagation();
+}, true);
 const hotkey = (keys: string, fn: () => void) => window.addEventListener('keydown', (e) => {
   if (keys.includes(e.key) && !e.metaKey && !e.ctrlKey && !(e.target as HTMLElement).closest?.('input, textarea')) fn();
 });

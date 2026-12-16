@@ -479,6 +479,25 @@ lanes:
     sources: [wikipedia:European_Union]
 
   # ------------------------------------------------------------------ eastern europe
+  - id: slavs
+    name: Slavic peoples
+    endonym: { text: "Словѣне", script: Cyrl, translit: "Slověne" }
+    region: europe
+    group: eastern-europe
+    sphere: celtic-germanic
+    prominence: 2
+    basis: people
+    span: c. 500 – c. 900 CE
+    relations:
+      - { type: splits-into, lanes: [rus], at: 862 CE }
+      - { type: splits-into, lanes: [poland], at: c. 900 CE }
+    events:
+      - { id: slavs-balkans, date: c. 580 CE, label: "Slavs settle the Balkans", prominence: 2, themes: [migration], sources: [wikipedia:Slavic_migrations_to_the_Balkans] }
+      - { id: samo, date: 623 CE, label: "Samo, a merchant, leads the first Slavic realm", prominence: 4, themes: [government], confidence: probable, sources: [wikipedia:Samo] }
+      - { id: cyril-methodius, date: 863 CE, label: "Cyril and Methodius write down Slavonic", prominence: 2, themes: [religion, ideas], threads: [alphabet], sources: [wikipedia:Saints_Cyril_and_Methodius] }
+      - { id: great-moravia, date: c. 833 CE, label: "Great Moravia unites Slavs on the Danube", prominence: 3, themes: [government], sources: [wikipedia:Great_Moravia] }
+    sources: [wikipedia:Early_Slavs, wikipedia:Slavs]
+
   - id: rus
     name: Kievan Rus'
     endonym: { text: "Русь", script: Cyrl, translit: "Rusʹ" }

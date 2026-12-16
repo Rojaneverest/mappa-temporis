@@ -55,6 +55,8 @@ export const ROLES: Record<TextRole, RoleStyle> = {
   subtitle: { families: ['Source Serif', ...FALLBACK], weight: 400, italic: true, tracking: 0, leading: 1.25 },
   era: { families: ['Cinzel', ...FALLBACK], weight: 600, italic: false, tracking: 0.22, leading: 1, wght: 600 },
   region: { families: ['Cinzel', ...FALLBACK], weight: 600, italic: false, tracking: 0.18, leading: 1, wght: 600 },
+  // Movements, zones and turning-point bands: quiet spaced capitals, as on a poster or a map of seas.
+  movement: sans(400, false, 0.26, 1.16),
   year: sans(400, false, 0.02, 1),
   'lane-major': sans(600, false, 0.01, 1),
   'lane-minor': sans(400, false, 0.01, 1),

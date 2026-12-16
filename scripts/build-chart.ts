@@ -14,7 +14,7 @@ import { createRequire } from 'node:module';
 import YAML from 'yaml';
 import subsetFont from 'subset-font';
 import type { CanvasKit, FontCollection } from 'canvaskit-wasm';
-import { AtmosphereFile, DailyFile, LaneFile, LensContent as LensContentSchema, LensFile, MarginsFile, PeopleFile, Sheet, ThreadFile, VoicesFile, type Lane, type LaneImage, type LensContent, type Person, type Prominence, type Voice } from '../packages/core/src/schema.ts';
+import { AtmosphereFile, DailyFile, FieldFile, LaneFile, LensContent as LensContentSchema, LensFile, MarginsFile, PeopleFile, Sheet, ThreadFile, VoicesFile, type Lane, type LaneImage, type LensContent, type Person, type Prominence, type Voice } from '../packages/core/src/schema.ts';
 import { loadSheet } from '../packages/core/src/sheet.ts';
 import { parseDate, parseSpan, formatDate, formatSpan, formatYear, roundYears } from '../packages/core/src/dates.ts';
 import { makeTimescale, yearToYOf, yToYearOf, upyAt } from '../packages/core/src/timescale.ts';
@@ -42,6 +42,8 @@ const FOOTER = 900;
 const REGION_GAP = 300;
 /** Lane width per weight step. */
 const WEIGHT_W = [0, 30, 110, 180, 300, 440, 620];
+/** Peoples and language families are a line of dots, so they keep one slim width (decision 60). */
+const PEOPLE_W: Record<Prominence, number> = { 1: 130, 2: 110, 3: 90, 4: 50, 5: 0 };
 const DEFAULT_WEIGHT: Record<Prominence, number> = { 1: 6, 2: 4, 3: 3, 4: 1, 5: 1 };
 /** Screen width (CSS px) landmark lanes never drop below when zoomed out (decision 29). */
 const LANE_MIN_PX: Partial<Record<Prominence, number>> = { 1: 7, 2: 3.5 };
@@ -136,6 +138,8 @@ for (const c of lensContents) {
 const eventNotes = new Map<string, { cause: string; consequence: string }>(lensContents.flatMap((c) => Object.entries(c.notes)));
 /** The receding tint of a lane colour under a lens it isn't part of: greyed and lightened, still solid. */
 const recede = (color: string) => mix(mix(color, INK_SOFT, 0.35), PAPER, 0.62);
+/** Movements and zones, the field between the lanes (decisions 52, 60). */
+const field = existsSync(join(ROOT, 'content/field.yaml')) ? FieldFile.parse(loadYaml(join(ROOT, 'content/field.yaml'))) : FieldFile.parse({});
 const lensCount = new Map<string, number>();
 const groupOf = (l: Lane) => l.group ?? l.region;
 const manifestPath = join(OUT, 'img/manifest.json');
@@ -241,7 +245,7 @@ const powerFile = existsSync(join(ROOT, 'content/power.json'))
 const powerCache = new Map<string, { peak: number; scale: number; at: (yr: number) => number } | null>();
 function powerOf(l: Lane) {
   if (powerCache.has(l.id)) return powerCache.get(l.id)!;
-  const rows = l.prominence <= 3 ? powerFile.lanes[l.id] : undefined;
+  const rows = l.prominence <= 3 && l.basis !== 'people' ? powerFile.lanes[l.id] : undefined;
   let out: { peak: number; scale: number; at: (yr: number) => number } | null = null;
   if (rows && rows.length >= 3) {
     // Smooth over ±20 years so a border redrawn in one decade doesn't make the lane twitch.
@@ -264,6 +268,7 @@ function powerOf(l: Lane) {
 
 /** Widest width a lane reaches in any of its segments. */
 function laneMaxW(l: Lane): number {
+  if (l.basis === 'people') return PEOPLE_W[l.prominence];
   const base = WEIGHT_W[DEFAULT_WEIGHT[l.prominence]]!;
   return Math.max(base, ...l.segments.map((s) => (s.weight ? WEIGHT_W[s.weight]! : base))) * Math.max(1, powerOf(l)?.scale ?? 1);
 }
@@ -477,12 +482,9 @@ for (const c of sheet.scale) {
     : text({ role: 'caption', text: c.label, size: 54, color: INK_SOFT, align: 'right', w: 1400, x: MARGIN_L - 1580, y: yy + 50 }));
 }
 
-/** The forces behind each turning point (docs/PLAN.md §3), each with its own quiet colour. */
-const FORCE_COLOR: Record<string, string> = {
-  climate: '#3C7A86', migration: '#8A6A34', disease: '#6E7F2E', war: '#9C2E2E', technology: '#4C5C7E', ideas: '#7A4C8C',
-};
 const eraBoxes: Record<string, [number, number, number, number]> = {};
 const eraRules: number[] = [];
+const turningTitles: { title: string; ref: string; y0: number; y1: number }[] = [];
 const TP_FADE: Fade = [0.07, 0.1];
 const eraMapEntries: FolioEntry[] = [];
 for (const era of sheet.eras) {
@@ -498,7 +500,6 @@ for (const era of sheet.eras) {
     eraRules.push(Y(a));
   }
   const len = Y(b) - Y(a);
-  let tpBottom: number | undefined;
   // Substrate: each era tints the paper very faintly; neighbours cross-fade over a feathered seam.
   if (era.tint) {
     const F = Math.min(900, len * 0.2);
@@ -524,30 +525,15 @@ for (const era of sheet.eras) {
     const tp = parseSpan(era.turningPoint.span);
     const ta = Y(Math.max(tp.start.year, year0));
     const tb = Y(Math.min(tp.end.year + 1, year1));
-    layers.bands.push({ k: 'rect', x: fullX0, y: ta, w: fullX1 - fullX0, h: tb - ta, fill: '#7A6A58', alpha: 0.075, multiply: true, b: [fullX0, ta, fullX1, tb] });
-    // The hinge, named in the left margin, with the forces that turned it as small coloured chips.
-    const colR = MARGIN_L - 1000;
-    const colW = sheet.margins ? 1700 : 700;
-    const head = text({ role: 'label-strong', text: era.turningPoint.label, size: 80, color: INK, align: 'right', w: colW, x: colR - colW, y: ta + 40, fade: TP_FADE, ref });
-    layers.text.push(head);
-    let cx = colR;
-    const chipY = ta + 40 + head.h + 22;
-    for (const f of [...era.forces].reverse()) {
-      const word = f.toUpperCase();
-      const tw = fitWidth({ role: 'label', text: word, size: 40, color: '#FFFFFF', align: 'left' });
-      const cw = tw + 48;
-      cx -= cw;
-      layers.text.push({ ...text({ role: 'label', text: word, size: 40, color: '#FFFDF6', align: 'center', w: cw, x: cx, y: chipY + 12, fade: TP_FADE, ref }) });
-      layers.bands.push({ k: 'rect', x: cx, y: chipY, w: cw, h: 68, r: 34, fill: FORCE_COLOR[f] ?? INK_SOFT, alpha: 0.9, fade: TP_FADE, ref, b: [cx, chipY, cx + cw, chipY + 68] });
-      cx -= 18;
-    }
-    tpBottom = chipY + 68;
+    layers.bands.push({ k: 'rect', x: fullX0, y: ta, w: fullX1 - fullX0, h: tb - ta, fill: '#7A6A58', alpha: 0.11, multiply: true, b: [fullX0, ta, fullX1, tb] });
+    // Named across the chart (decision 52); the titles are placed once the lanes are drawn.
+    turningTitles.push({ title: (era.turningPoint.title ?? era.turningPoint.label).toUpperCase(), ref, y0: ta, y1: tb });
   }
-  // "The world as they saw it": the era's map, printed into the left margin below the turning point.
+  // "The world as they saw it": the era's map, printed into the left margin.
   const asset = era.map && sheet.margins ? manifest[era.map.id] : undefined;
   if (era.map && asset) {
     const colR = MARGIN_L - 1000;
-    const top = (tpBottom ?? Y(a) + 200) + 180;
+    const top = Y(a) + 260;
     const avail = Y(b) - 420 - top;
     let w = 1700, h = (w * asset.height) / asset.width;
     if (h > avail) { h = avail; w = (h * asset.width) / asset.height; }
@@ -669,6 +655,33 @@ const placed = new Map<string, PlacedLane>();
 const SAMPLE_YEARS = 3;
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
+/** Archaeology: a lighter, solid tint of the same pigment; legend: lighter still (decision 58). */
+const basisTint = (color: string, basis: Lane['basis']) => (basis === 'archaeology' ? mix(color, PAPER, 0.35) : basis === 'legend' ? mix(color, PAPER, 0.5) : color);
+
+/** A people or language family (decision 60): a line of round dots with its name set into the line. */
+function drawPeople(lane: Lane, color: string, inLens: string[], cx: number, top: number, bottom: number, w: number): void {
+  const ink = mix(color, INK, 0.5);
+  const size = lane.prominence <= 2 ? 170 : 130;
+  const nameW = fitWidth({ role: 'lane-major', text: lane.name, size, color: ink, align: 'center' }) + 10;
+  const len = bottom - top;
+  const named = len > nameW + 500;
+  const ny = (top + bottom) / 2 - nameW / 2;
+  const line = (a: number, b: number) => `M ${r1(cx)} ${r1(a)} L ${r1(cx)} ${r1(b)}`;
+  const stretches: [number, number][] = named ? [[top + w / 2, ny - w], [ny + nameW + w, bottom - w / 2]] : [[top + w / 2, bottom - w / 2]];
+  for (const [a, b] of stretches) {
+    const box: [number, number, number, number] = [cx - w / 2, a - w / 2, cx + w / 2, b + w / 2];
+    layers.lanes.push({ k: 'path', d: line(a, b), stroke: color, sw: w, dash: [0.01, w * 1.75], ref: lane.id, lens: inLens, alt: recede(color), b: box });
+    grid.mark(box[0], box[1], w, box[3] - box[1], 14);
+  }
+  // Zoomed out, a finer dotted line keeps the people visible until the dots themselves are large enough.
+  const px = LANE_MIN_PX[lane.prominence] ?? 2;
+  layers.lanes.push({ k: 'path', d: line(top, bottom), stroke: color, sw: px * 0.8, hair: true, dash: [0.01, px * 1.6], lens: inLens, alt: recede(color), fadeOut: [px * 0.5 / w, px / w], b: [cx - 200, top, cx + 200, bottom] });
+  if (named) {
+    layers.text.push(text({ role: 'lane-major', text: lane.name, size, color: ink, align: 'center', w: nameW, x: cx - size / 2, y: ny, rot: -90, ref: lane.id }));
+    grid.mark(cx - size * 0.6, ny, size * 1.2, nameW, 14);
+  }
+}
+
 /** Smooth cubic path through points (Catmull–Rom), continuing an existing path. */
 function spline(pts: [number, number][]): string {
   const out: string[] = [];
@@ -690,7 +703,7 @@ for (const lane of visibleLanes) {
   const endY = Math.min(span.end.year + 1, year1);
   const top = Y(startY), bottom = Y(endY);
   const clippedTop = span.start.year < year0, clippedBottom = span.end.year + 1 > year1;
-  const defaultW = WEIGHT_W[DEFAULT_WEIGHT[lane.prominence]]!;
+  const defaultW = lane.basis === 'people' ? PEOPLE_W[lane.prominence] : WEIGHT_W[DEFAULT_WEIGHT[lane.prominence]]!;
   const segs = (lane.segments.length ? lane.segments : [{ name: lane.name, span: lane.span, style: 'normal' as const, weight: undefined }]).map((s) => {
     const sp = parseSpan(s.span);
     return { ...s, a: sp.start.year, b: sp.end.year + 1, w: s.weight ? WEIGHT_W[s.weight]! : defaultW };
@@ -750,8 +763,9 @@ for (const lane of visibleLanes) {
   // Known only from archaeology: a lighter, solid tint of the same pigment; legend: lighter still,
   // with a dotted edge.
   const baseColor = laneColor(lane.sphere, lane.prominence);
-  const color = lane.basis === 'archaeology' ? mix(baseColor, PAPER, 0.35) : lane.basis === 'legend' ? mix(baseColor, PAPER, 0.5) : baseColor;
+  const color = basisTint(baseColor, lane.basis);
   const inLens = lensLanes.get(lane.id) ?? [];
+  if (lane.basis === 'people') { drawPeople(lane, color, inLens, cxAt(top), top, bottom, defaultW); continue; }
   const lanePath: PathItem = { k: 'path', d, fill: color, ref: lane.id, lens: inLens, alt: recede(color), b: bbox };
   layers.lanes.push(lanePath);
   // Uncertain dates: the bar ends at the probable date and trails off in a few dots towards the
@@ -765,6 +779,7 @@ for (const lane of visibleLanes) {
       const y = from + dir * (i + 1) * step;
       return `M ${r1(cx - r)} ${r1(y)} a ${r1(r)} ${r1(r)} 0 1 0 ${r1(2 * r)} 0 a ${r1(r)} ${r1(r)} 0 1 0 ${r1(-2 * r)} 0`;
     }).join(' ');
+    grid.mark(cx - r, Math.min(from, to), 2 * r, Math.abs(to - from), 14);
     layers.lanes.push({ k: 'path', d: circles, fill: color, alpha: 0.85, ref: lane.id, lens: inLens, alt: recede(color), b: [cx - r, Math.min(from, to) - r, cx + r, Math.max(from, to) + r] });
   };
   if (span.start.circa && !clippedTop && span.start.earliest < span.start.year) dots(top, Math.max(Y(Math.max(year0, span.start.earliest)), top - 420), wTop);
@@ -795,7 +810,8 @@ for (const lane of visibleLanes) {
 
   // ---- names
   const pigment = PIGMENTS[lane.sphere]!.hex;
-  const onLane = luminance(color) < 0.22 ? PAPER : mix(pigment, INK, 0.62);
+  // White on the pigments, ink on the yellows and on pale (archaeology) tints.
+  const onLane = luminance(color) < 0.335 ? '#FFFDF6' : mix(pigment, INK, 0.75);
   let reservedTop = top + (rTop || 40);
   const chars = lane.endonym ? [...lane.endonym.text] : [];
   const sealSize = Math.min(wTop * 0.52, 160);
@@ -867,7 +883,12 @@ for (const lane of visibleLanes) {
         layers.text.push(text({ role: 'segment', text: subName, size: subSize, color: onLane, align: 'center', w: sw, x: x + size * 1.2 + gap, y: at.y + (w - sw) / 2, rot: -90, fade: [0.07, 0.11], alpha: 0.9, ref: lane.id }));
       }
     } else if (subName) {
-      const size = Math.min(s.w * 0.5, 110);
+      // Shrink a long name to its stretch rather than breaking it over two lines.
+      let size = Math.min(s.w * 0.5, 110);
+      const full = fitWidth({ role: 'segment', text: subName, size, color: onLane, align: 'center' }) + 10;
+      if (full > room) size *= (room / full) * 0.98;
+      // (A very short phase stays in the Folio: tiny print on the lane helps nobody.)
+      if (size < 44 && full > room) return;
       if (size < 24) return;
       const w = Math.min(room, fitWidth({ role: 'segment', text: subName, size, color: onLane, align: 'center' }) + 10);
       const at = steadiest(a, b, w);
@@ -907,7 +928,15 @@ function drawBranch(from: PlacedLane, to: PlacedLane, at: number): void {
   centre.delete();
   outline.delete();
   const x0 = Math.min(xa, xb) - w, x1 = Math.max(xa, xb) + w;
-  const ink = to.lane.basis === 'archaeology' ? mix(color, PAPER, 0.35) : to.lane.basis === 'legend' ? mix(color, PAPER, 0.5) : color;
+  const ink = basisTint(color, to.lane.basis);
+  // Out of a people (or into one) the branch is dotted, like the people's own line.
+  if (from.lane.basis === 'people' || to.lane.basis === 'people') {
+    const dot = Math.min(w, 70);
+    layers.links.push({ k: 'path', d: `M ${r1(xa)} ${r1(yBar)} L ${r1(xb - sgn * c)} ${r1(yBar)} L ${r1(xb)} ${r1(yBar + c)} L ${r1(xb)} ${r1(yEnd)}`, stroke: ink, sw: dot, dash: [0.01, dot * 1.75], ref: to.lane.id, lens: lensLanes.get(to.lane.id) ?? [], alt: recede(ink), b: [x0, yBar - w / 2, x1, yEnd] });
+    grid.mark(Math.min(xa, xb), yBar - dot / 2, Math.abs(dx), dot, 8);
+    grid.mark(xb - dot / 2, yBar, dot, yEnd - yBar, 8);
+    return;
+  }
   layers.links.push({ k: 'path', d, fill: ink, ref: to.lane.id, lens: lensLanes.get(to.lane.id) ?? [], alt: recede(ink), b: [x0, yBar - w / 2, x1, yEnd] });
   grid.mark(Math.min(xa, xb), yBar - w / 2, Math.abs(dx), w, 8);
   grid.mark(xb - w / 2, yBar, w, yEnd - yBar, 8);
@@ -977,6 +1006,134 @@ for (const p of placed.values()) {
 
 // Era rules: labels and pictures keep clear of them.
 for (const y of eraRules) grid.mark(MARGIN_L, y - 34, width - MARGIN_L - MARGIN_R, 68);
+// ---------------------------------------------------------------- the field: turning points, zones, movements
+// What fills the open paper between the lanes (decisions 52, 60). Titles are spaced capitals set
+// where the paper is free: turning points repeat across their band, a zone is a pale box named in its
+// own corner, and a movement floats among the lanes it touched.
+const FIELD_INK = mix(INK_SOFT, INK, 0.1);
+const fieldEntries: FolioEntry[] = [];
+/** Every field title placed so far: two never crowd each other, or they read as one. */
+const titleBoxes: [number, number, number, number][] = [];
+const crowds = (x: number, y: number, w: number, h: number) =>
+  titleBoxes.some(([bx, by, bw, bh]) => x < bx + bw + 500 && bx < x + w + 500 && y < by + bh + 420 && by < y + h + 420);
+/** Zone boxes, so a title sits inside one or outside it, never across its edge. */
+const zoneBoxes: [number, number, number, number][] = [];
+const straddles = (x: number, y: number, w: number, h: number) =>
+  zoneBoxes.some(([a, b, c, d]) => x < c && x + w > a && y < d && y + h > b && !(x >= a && x + w <= c && y >= b && y + h <= d));
+/**
+ * Set a title in the free paper of an area: the largest size that fits, on one line or stacked word by
+ * word, at the spot that scores best (`cost`, lower is better). Marks the grid it was placed on.
+ */
+function placeTitle(g: Grid, title: string, area: [number, number, number, number], sizes: number[], cost: (x: number, y: number, w: number, h: number) => number): { x: number; y: number; w: number; h: number; size: number } | null {
+  const words = title.split(/\s+/);
+  const [ax0, ay0, ax1, ay1] = area;
+  for (const size of sizes) {
+    const widthOf = (t: string) => fitWidth({ role: 'movement', text: t, size, color: INK, align: 'center' });
+    // Every way of breaking the title evenly, from one line to one word a line.
+    const wraps = new Map<number, number>();
+    for (let n = 1; n <= words.length; n++) {
+      const per = Math.ceil(words.length / n);
+      const lines = Array.from({ length: Math.ceil(words.length / per) }, (_, i) => words.slice(i * per, (i + 1) * per).join(' '));
+      const w = Math.ceil(Math.max(...lines.map(widthOf)) * 1.03) + 24;
+      const h = measure(ck, fonts, { role: 'movement', text: title, size, color: INK, align: 'center', w }).h;
+      if (!wraps.has(w)) wraps.set(w, h);
+    }
+    let best: { x: number; y: number; w: number; h: number; size: number; c: number } | null = null;
+    for (const [w, h] of wraps) {
+      for (let y = ay0; y + h <= ay1; y += 60) for (let x = ax0; x + w <= ax1; x += 80) {
+        const c = cost(x, y, w, h);
+        if (best && c >= best.c) continue;
+        if (crowds(x, y, w, h) || straddles(x, y, w, h)) continue;
+        if (g.isFree(x - 40, y - 20, w + 80, h + 40)) best = { x, y, w, h, size, c };
+      }
+    }
+    if (best) { g.mark(best.x, best.y, best.w, best.h, 40); titleBoxes.push([best.x, best.y, best.w, best.h]); return best; }
+  }
+  return null;
+}
+const fieldX0 = MARGIN_L + 40, fieldX1 = width - MARGIN_R - 40;
+
+// Turning points: the band's title, once every screen-width or so, inside the band or just under it.
+const BAND_EVERY = 13000;
+/** Titles that stay on under a lens, so the lens passes keep off them. */
+const fixedTitles: [number, number, number, number][] = [];
+function placeTurningTitles(): void { for (const t of turningTitles) {
+  const n = Math.max(1, Math.round((fieldX1 - fieldX0) / BAND_EVERY));
+  for (let i = 0; i < n; i++) {
+    const cx = fieldX0 + ((i + 0.5) / n) * (fieldX1 - fieldX0), reach = (BAND_EVERY / 2) * 0.8;
+    const spot = placeTitle(grid, t.title, [Math.max(fieldX0, cx - reach), t.y0 - 60, Math.min(fieldX1, cx + reach), Math.max(t.y1 + 260, t.y0 + 620)], [230, 190, 150],
+      (x, y, w, h) => Math.abs(x + w / 2 - cx) * 0.15 + Math.abs(y + h / 2 - (t.y0 + t.y1) / 2) + h * 0.5);
+    if (!spot) { if (process.env.VERBOSE) console.warn(`  ↓ no room for a "${t.title}" title near x ${Math.round(cx)}`); continue; }
+    layers.text.push(text({ role: 'movement', text: t.title, size: spot.size, color: mix(INK_SOFT, INK, 0.35), align: 'center', w: spot.w, x: spot.x, y: spot.y, ref: t.ref }));
+    fixedTitles.push([spot.x, spot.y, spot.w, spot.h]);
+  }
+} }
+
+/** How far a zone's box reaches past its outer lanes. */
+const ZONE_PAD = 950;
+/** Items of the field that fall in this sheet, with the box around the lanes they name. */
+function fieldArea(id: string, span: string, ids: string[], pad: number) {
+  const sp = parseSpan(span);
+  const a = Math.max(year0, sp.start.year), b = Math.min(year1, sp.end.year + 1);
+  const ps = ids.map((l) => placed.get(l)).filter((q): q is PlacedLane => !!q);
+  if (b <= a || !ps.length) return null;
+  const near = ps.filter((q) => q.top < Y(b) && q.bottom > Y(a));
+  if (!near.length) { console.warn(`  ! ${id}: none of its lanes is alive in ${span}`); return null; }
+  const x0 = Math.max(fieldX0, Math.min(...near.map((q) => q.cxAt(Y(a)) - q.halfAt(Y(a)))) - pad);
+  const x1 = Math.min(fieldX1, Math.max(...near.map((q) => q.cxAt(Y(a)) + q.halfAt(Y(a)))) + pad);
+  return { sp, x0, x1, ya: Y(a), yb: Y(b), ps: near };
+}
+for (const z of field.zones) { const at = fieldArea(z.id, z.span, z.lanes, ZONE_PAD); if (at) zoneBoxes.push([at.x0, at.ya, at.x1, at.yb]); }
+const fieldEntry = (m: { id: string; name: string; note: string; themes: string[]; sources: string[] }, kind: 'movement' | 'zone', prominence: number, at: NonNullable<ReturnType<typeof fieldArea>>, box: [number, number, number, number], drawn = true): FolioEntry => ({
+  id: m.id, kind, title: m.name, dates: formatSpan(at.sp), years: [at.sp.start.year, at.sp.end.year], region: kind === 'zone' ? at.ps[0]!.region.name : 'Across the chart', laneId: '', laneName: '',
+  prominence, drawn, note: m.note, themes: m.themes, involved: at.ps.map((q) => ({ laneId: q.lane.id, laneName: q.lane.name })),
+  wikipedia: m.sources.find((x) => x.startsWith('wikipedia:'))?.slice(10), sources: m.sources.map(sourceLink), box,
+});
+
+// Zones: a pale box behind a region's lanes for one period, named inside at the top.
+function placeZones(): void { for (const z of field.zones) {
+  const at = fieldArea(z.id, z.span, z.lanes, ZONE_PAD);
+  if (!at) continue;
+  const { x0, x1, ya, yb } = at;
+  const spot = placeTitle(grid, z.name.toUpperCase(), [x0 + 60, ya + 40, x1 - 60, yb - 30], [190, 160, 130, 105], (x, y, _w, h) => (y - ya) + h * 0.4 + (x - x0) * 0.05);
+  // A box nobody can read is only a grey patch: without room for its name a zone stays in the Folio.
+  if (!spot) { console.warn(`  ↓ no room for zone ${z.id}`); fieldEntries.push(fieldEntry(z, 'zone', 2, at, [x0, ya, x1 - x0, yb - ya], false)); continue; }
+  layers.bands.push({ k: 'path', d: `M ${r1(x0 + 60)} ${r1(ya)} H ${r1(x1 - 60)} Q ${r1(x1)} ${r1(ya)} ${r1(x1)} ${r1(ya + 60)} V ${r1(yb - 60)} Q ${r1(x1)} ${r1(yb)} ${r1(x1 - 60)} ${r1(yb)} H ${r1(x0 + 60)} Q ${r1(x0)} ${r1(yb)} ${r1(x0)} ${r1(yb - 60)} V ${r1(ya + 60)} Q ${r1(x0)} ${r1(ya)} ${r1(x0 + 60)} ${r1(ya)} Z`, fill: '#6B5F55', alpha: 0.1, ref: z.id, b: [x0, ya, x1, yb] });
+  layers.text.push(text({ role: 'movement', text: z.name.toUpperCase(), size: spot.size, color: FIELD_INK, align: 'center', w: spot.w, x: spot.x, y: spot.y, ref: z.id }));
+  fixedTitles.push([spot.x, spot.y, spot.w, spot.h]);
+  fieldEntries.push(fieldEntry(z, 'zone', 2, at, [x0, ya, x1 - x0, yb - ya]));
+} }
+
+// Movements: after the landmark labels and pictures, before the rest (called from the label loop).
+const MOVEMENT_SIZES: Record<1 | 2 | 3, number[]> = { 1: [380, 330, 280, 230, 190, 155, 130], 2: [270, 230, 190, 155, 130], 3: [200, 160, 130] };
+const movementBoxes: { box: [number, number, number, number]; lens: string[] }[] = [];
+function placeMovements(which: (p: number) => boolean): void {
+  for (const m of field.movements.filter((q) => which(q.prominence)).sort((a, b) => a.prominence - b.prominence)) {
+    const at = fieldArea(m.id, m.span, m.lanes, 1500);
+    if (!at) continue;
+    const { x0, x1, ya, yb } = at;
+    const cx = (x0 + x1) / 2, cy = (ya + yb) / 2;
+    // Beside one of its own lanes (two may have other regions between them), a little off the lane's
+    // edge so its labels keep their room, and near the middle of its time.
+    const beside = (x: number, w: number) => Math.min(...at.ps.map((q) => {
+      const d = Math.max(0, Math.abs(x + w / 2 - q.cxAt(cy)) - w / 2 - q.halfAt(cy));
+      return d < 350 ? (350 - d) * 0.6 : (d - 350) * 1.5;
+    }));
+    const title = m.name.toUpperCase();
+    const spot = placeTitle(grid, title, [x0, ya, x1, Math.max(yb, ya + 900)], MOVEMENT_SIZES[m.prominence], (x, y, w, h) => beside(x, w) + Math.abs(x + w / 2 - cx) * 0.08 + Math.abs(y + h / 2 - cy) * 0.6);
+    if (!spot) {
+      console.warn(`  ↓ no room for movement ${m.id}`);
+      fieldEntries.push(fieldEntry(m, 'movement', m.prominence, at, [x0, ya, x1 - x0, yb - ya], false));
+      continue;
+    }
+    const lens = lensesOf(m.themes);
+    layers.text.push({ ...text({ role: 'movement', text: title, size: spot.size, color: FIELD_INK, align: 'center', w: spot.w, x: spot.x, y: spot.y, ref: m.id }), lk: 'label', lens });
+    const box: [number, number, number, number] = [spot.x, spot.y, spot.w, spot.h];
+    movementBoxes.push({ box, lens });
+    fieldEntries.push(fieldEntry(m, 'movement', m.prominence, at, box));
+  }
+}
+
 /** The chart's structure before any label or picture: where the lens passes start from. */
 const structureGrid = grid.clone();
 
@@ -1050,7 +1207,10 @@ for (const v of voices) {
 // Words before pictures: P1–P2 labels, then P1–P2 images, then P3 labels, P3 images, P4 labels.
 const rank = (j: Job) => (j.kind === 'label' ? (j.prom <= 2 ? 0 : j.prom === 3 ? 2 : 4) : j.prom <= 2 ? 1 : 3);
 jobs.sort((a, b) => rank(a) - rank(b) || a.prom - b.prom || a.yy - b.yy);
+// The field's titles go in after the landmark labels and pictures, before everything quieter.
+let stage = 0;
 for (const job of jobs) {
+  if (stage < 1 && rank(job) >= 2) { placeMovements((p) => p === 1); placeZones(); placeTurningTitles(); placeMovements((p) => p > 1); stage = 1; }
   if (job.kind === 'label') placeLabel(job.lane, job.spec, job.yy, job.prom);
   else placeImage(job.lane, job.img, job.yy, job.prom);
 }
@@ -1199,7 +1359,8 @@ function placeImage(p: PlacedLane, img: LaneImage, yy: number, prom: Prominence,
     const top = yy - boxH / 2 + dy;
     const right = p.cxAt(yy) + p.halfAt(yy) + 60 + m;
     const left = p.cxAt(yy) - p.halfAt(yy) - 60 - m - boxW;
-    for (let dx = 0; dx <= 1600; dx += 50) {
+    // Beside a crowded lane (the United States) a picture may stand further out.
+    for (let dx = 0; dx <= 3200; dx += 50) {
       candidates.push({ x: right + dx, y: top, cost: Math.abs(dy) + dx * 0.6 });
       candidates.push({ x: left - dx, y: top, cost: Math.abs(dy) + dx * 0.6 + 120 });
     }
@@ -1275,6 +1436,8 @@ for (const c of lensContents) {
   const layer = `lens:${c.lens}`;
   const g = structureGrid.clone();
   for (const p of placements) if (p.kind === 'label' && p.lens?.includes(c.lens)) g.mark(p.box[0], p.box[1], p.box[2], p.box[3], 10);
+  for (const b of fixedTitles) g.mark(b[0], b[1], b[2], b[3], 20);
+  for (const m of movementBoxes) if (m.lens.includes(c.lens)) g.mark(m.box[0], m.box[1], m.box[2], m.box[3], 20);
   const ink = mix(def.color, INK, 0.35);
   const lensText = (spec: Parameters<typeof text>[0]) => ({ ...text(spec), layer } as Item);
 
@@ -1612,7 +1775,7 @@ for (const era of sheet.eras) {
     sources: era.sources.map(sourceLink), wikipedia: era.sources.find((s) => s.startsWith('wikipedia:'))?.slice(10), box: eraBoxes[era.id]!,
   };
 }
-for (const m of [...marginEntries, ...eraMapEntries, ...lensEntries]) folio.entries[m.id] = m;
+for (const m of [...marginEntries, ...eraMapEntries, ...fieldEntries, ...lensEntries]) folio.entries[m.id] = m;
 for (const th of threadsOut) {
   const evs = th.events.map((id) => folio.entries[id]!).filter(Boolean);
   folio.entries[`thread:${th.id}`] = {
@@ -1702,6 +1865,11 @@ function lint() {
       const life = parseSpan(who.life), d = parseDate(e.date);
       if (d.latest < life.start.earliest || d.earliest > life.end.latest) problems.push(`${e.id} (${e.date}) is outside ${who.name}'s life (${who.life})`);
     }
+  }
+  for (const f of [...field.movements, ...field.zones]) {
+    if (ids.has(f.id)) problems.push(`duplicate id "${f.id}"`);
+    ids.add(f.id);
+    for (const id of f.lanes) if (!laneById.has(id)) problems.push(`${f.id}: unknown lane "${id}"`);
   }
   for (const x of [...people, ...voices, ...dailyCards]) {
     if (ids.has(x.id)) problems.push(`duplicate id "${x.id}"`);

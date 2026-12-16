@@ -4,7 +4,7 @@ import { yearToYOf, yToYearOf, upyAt, type TimeSegment } from '../../core/src/ti
 // World units: 1 unit ≈ 1 screen pixel at "detail" zoom (scale 1).
 
 export type TextRole =
-  | 'title' | 'subtitle' | 'era' | 'region' | 'year'
+  | 'title' | 'subtitle' | 'era' | 'region' | 'year' | 'movement'
   | 'lane-major' | 'lane-minor' | 'segment' | 'endonym'
   | 'label-strong' | 'label' | 'whisper' | 'caption' | 'specimen';
 
