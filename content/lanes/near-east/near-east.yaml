@@ -123,6 +123,8 @@ lanes:
       - { id: jesus, date: c. 30 CE, label: "Jesus of Nazareth is crucified in Jerusalem", prominence: 1, confidence: probable, themes: [religion], sources: [wikipedia:Crucifixion_of_Jesus] }
       - { id: temple-70, date: 70 CE, label: "Rome destroys the Second Temple", prominence: 2, themes: [war, religion], sources: [wikipedia:Siege_of_Jerusalem_(70_CE)] }
       - { id: bar-kokhba, date: 132 CE, label: "The Bar Kokhba revolt", prominence: 4, themes: [war], sources: [wikipedia:Bar_Kokhba_revolt] }
+      - { id: dead-sea-scrolls, date: c. 100 BCE, label: "The Dead Sea Scrolls are copied and hidden at Qumran", prominence: 2, themes: [religion, ideas], sources: [wikipedia:Dead_Sea_Scrolls] }
+      - { id: paul-letters, date: c. 50 CE, label: "Paul's letters: the oldest Christian writings", prominence: 2, themes: [religion], sources: [wikipedia:Pauline_epistles] }
     sources: [wikipedia:Second_Temple_period]
 
   - id: nabataea
@@ -400,6 +402,8 @@ lanes:
       - { id: qadisiyyah, date: 636 CE, label: "Arab armies win at al-Qadisiyyah", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_al-Qadisiyyah] }
       - { id: yazdegerd, date: 651 CE, label: "Yazdegerd III, last shah, is killed; Persia falls to the Arabs", prominence: 2, sources: [wikipedia:Yazdegerd_III] }
       - { id: antioch-540, date: 540 CE, label: "Khosrow I sacks Antioch", prominence: 4, themes: [war], sources: [wikipedia:Khosrow_I] }
+      - { id: talmud, date: c. 500 CE, label: "The Babylonian Talmud takes shape in the academies of Iraq", prominence: 2, themes: [religion, ideas], sources: [wikipedia:Talmud] }
+      - { id: mazdak, date: c. 500 CE, label: "Mazdak preaches that wealth should be shared", prominence: 3, themes: [religion, ideas], sources: [wikipedia:Mazdak] }
     images:
       - { id: hunting-plate, source: "commons:File:Hunting king plate, 303-309 CE, silver, Sasanian, Cleveland Museum of Art.JPG", date: c. 306 CE, prominence: 2, treatment: cutout, caption: "Silver plate: a Sasanian king hunting" }
     sources: [wikipedia:Sasanian_Empire]

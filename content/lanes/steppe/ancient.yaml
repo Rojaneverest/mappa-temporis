@@ -54,6 +54,7 @@ lanes:
       - { id: chariot, date: c. 2000 BCE, label: "The spoked-wheel war chariot", prominence: 2, themes: [technology, war], sources: [wikipedia:Sintashta_culture], threads: [horse] }
       - { id: arkaim, date: c. 1900 BCE, label: "Arkaim, a fortified ring settlement", prominence: 4, sources: [wikipedia:Arkaim] }
       - { id: andronovo-spread, date: c. 1800 BCE, label: "Andronovo herders spread across Kazakhstan to the Altai", prominence: 4, themes: [migration], sources: [wikipedia:Andronovo_culture] }
+      - { id: zoroaster, date: c. 1200 BCE, label: "Zoroaster teaches of one wise lord and a war of truth and lie", prominence: 2, themes: [religion, ideas], confidence: disputed, sources: [wikipedia:Zoroaster] }
     sources: [wikipedia:Andronovo_culture]
 
   - id: afanasievo

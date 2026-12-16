@@ -1,0 +1,45 @@
+# The steppe: states and peoples the first passes missed (Phase 5, missing history).
+lanes:
+  - id: tarim
+    name: "Tarim oasis kingdoms"
+    region: steppe
+    group: steppe
+    sphere: steppe
+    prominence: 3
+    span: c. 2000 BCE – c. 1006 CE
+    cliopatria: ["Kingdom of Khotan"]
+    events:
+      - { id: tarim-mummies, date: c. 1800 BCE, label: "The 'Beauty of Loulan' is buried in wool and felt by a desert river", prominence: 2, themes: [art, women], sources: [wikipedia:Tarim_mummies] }
+      - { id: khotan-jade, date: c. 300 BCE, label: "Khotan's white jade travels east to China", prominence: 3, themes: [trade], sources: [wikipedia:Kingdom_of_Khotan] }
+      - { id: tarim-han, date: 60 BCE, label: "The Han set up a protectorate over the western oases", prominence: 3, themes: [government, war], sources: [wikipedia:Protectorate_of_the_Western_Regions] }
+      - { id: kumarajiva, date: 401 CE, label: "Kumarajiva of Kucha reaches Chang'an to translate the sutras", prominence: 2, themes: [religion, ideas], sources: [wikipedia:Kumārajīva] }
+      - { id: kizil, date: c. 500 CE, label: "Painted Buddhist caves at Kizil, blue with lapis lazuli", prominence: 3, themes: [art, religion], sources: [wikipedia:Kizil_Caves] }
+      - { id: tocharian, date: c. 650 CE, label: "Tocharian, an Indo-European tongue, is written at Kucha and Turfan", prominence: 3, themes: [ideas], sources: [wikipedia:Tocharian_languages] }
+      - { id: khotan-falls, date: c. 1006 CE, label: "The Muslim Kara-Khanids conquer Buddhist Khotan", prominence: 3, themes: [war, religion], sources: [wikipedia:Kingdom_of_Khotan] }
+    images:
+      - { id: kizil-cave, source: "commons:File:Kizil sky.jpg", date: c. 500 CE, prominence: 3, treatment: plate, caption: "The cliff of the Kizil cave temples" }
+    sources: [wikipedia:Tarim_Basin]
+
+  - id: siberia
+    name: "Peoples of Siberia"
+    region: steppe
+    group: steppe
+    sphere: steppe
+    prominence: 3
+    basis: people
+    span: c. 10000 BCE – 2026 CE
+    events:
+      - { id: shigir, date: c. 10000 BCE, label: "The Shigir Idol, the oldest wooden sculpture known", prominence: 2, themes: [art, religion], sources: [wikipedia:Shigir_Idol] }
+      - { id: wrangel, date: c. 2000 BCE, label: "The last mammoths die on Wrangel Island", prominence: 3, themes: [climate], sources: [wikipedia:Wrangel_Island] }
+      - { id: reindeer, date: c. 500 CE, label: "Nenets and Evenki ancestors ride and herd reindeer", prominence: 3, themes: [technology], sources: [wikipedia:Reindeer_herding] }
+      - { id: yermak, date: 1582 CE, label: "Yermak's Cossacks take Sibir: Russia's push east begins", prominence: 2, themes: [war, exploration], sources: [wikipedia:Russian_conquest_of_Siberia] }
+      - { id: okhotsk, date: 1639 CE, label: "Ivan Moskvitin's Cossacks reach the Pacific", prominence: 3, themes: [exploration], sources: [wikipedia:Ivan_Moskvitin] }
+      - { id: bering, date: 1741 CE, label: "Bering sights Alaska from the west", prominence: 3, themes: [exploration], sources: [wikipedia:Vitus_Bering] }
+      - { id: trans-siberian, date: 1891 CE, label: "Building starts on the Trans-Siberian Railway", prominence: 2, themes: [technology, migration], sources: [wikipedia:Trans-Siberian_Railway] }
+      - { id: tunguska, date: 1908 CE, label: "An asteroid explodes over Tunguska and flattens 2,000 km² of forest", prominence: 2, themes: [sky, climate], sources: [wikipedia:Tunguska_event] }
+      - { id: kolyma, date: 1932 CE, label: "The Kolyma gold camps: the coldest islands of the Gulag", prominence: 2, themes: [migration, government], sources: [wikipedia:Kolyma] }
+      - { id: akademgorodok, date: 1957 CE, label: "Akademgorodok, a city of science in the Siberian forest", prominence: 4, themes: [science], sources: [wikipedia:Akademgorodok] }
+      - { id: batagay, date: 2020 CE, label: "Verkhoyansk reaches 38 °C, a record north of the Arctic Circle", prominence: 3, themes: [climate], sources: [wikipedia:Verkhoyansk] }
+    images:
+      - { id: shigir-photo, source: "commons:File:Shigir Idol 21.jpg", date: c. 10000 BCE, prominence: 2, treatment: cutout, caption: "The Shigir Idol, carved from a larch" }
+    sources: [wikipedia:Indigenous_peoples_of_Siberia]

@@ -84,6 +84,7 @@ lanes:
       - { id: ghana-independence, date: 1957 CE, label: "Ghana: the first sub-Saharan colony to win independence", prominence: 2, themes: [government], sources: [wikipedia:Ghana] }
       - { id: golden-stool, date: c. 1701 CE, label: "The Golden Stool descends from the sky to unite the Asante", prominence: 3, confidence: legendary, themes: [religion, government], sources: [wikipedia:Golden_Stool] }
       - { id: yaa-asantewaa, date: 1900 CE, label: "Queen Mother Yaa Asantewaa leads the War of the Golden Stool", prominence: 3, themes: [women, war], sources: [wikipedia:Yaa_Asantewaa] }
+      - { id: nkrumah-falls, date: 1966 CE, label: "Nkrumah is overthrown while abroad", prominence: 4, themes: [government], sources: [wikipedia:Kwame_Nkrumah] }
     sources: [wikipedia:Ashanti_Empire]
 
   - id: nigeria
@@ -103,6 +104,8 @@ lanes:
       - { id: soyinka, date: 1986 CE, label: "Wole Soyinka, the first African Nobel laureate in literature", prominence: 4, themes: [art], sources: [wikipedia:Wole_Soyinka] }
       - { id: nigeria-1999, date: 1999 CE, label: "Nigeria returns to civilian rule", prominence: 4, themes: [government], sources: [wikipedia:Fourth_Nigerian_Republic] }
       - { id: chibok, date: 2014 CE, label: "Boko Haram abducts 276 schoolgirls at Chibok", prominence: 4, themes: [war, women], sources: [wikipedia:Chibok_schoolgirls_kidnapping] }
+      - { id: womens-war, date: 1929 CE, label: "The Women's War: Igbo women rise against colonial taxes", prominence: 3, themes: [women, government], sources: [wikipedia:Women's_War] }
+      - { id: fela, date: 1977 CE, label: "Fela Kuti's Afrobeat mocks the generals; soldiers burn his home", prominence: 3, themes: [art, government], sources: [wikipedia:Fela_Kuti] }
     sources: [wikipedia:Nigeria]
 
   # ------------------------------------------------------------------ central & southern africa
@@ -211,6 +214,7 @@ lanes:
       - { id: cape-british, date: 1795 CE, label: "Britain takes the Cape from the Dutch", prominence: 4, themes: [war], sources: [wikipedia:Invasion_of_the_Cape_Colony] }
       - { id: union-south-africa, date: 1910 CE, label: "The Union of South Africa", prominence: 3, themes: [government], sources: [wikipedia:Union_of_South_Africa] }
       - { id: anc-founded, date: 1912 CE, label: "The African National Congress is founded", prominence: 3, themes: [government], sources: [wikipedia:African_National_Congress] }
+      - { id: barnard, date: 1967 CE, label: "Christiaan Barnard transplants a human heart in Cape Town", prominence: 3, themes: [science], sources: [wikipedia:Christiaan_Barnard] }
     sources: [wikipedia:History_of_South_Africa]
 
   - id: colonial-africa
@@ -344,15 +348,25 @@ lanes:
     sources: [wikipedia:History_of_Morocco]
 
   - id: algeria
-    name: Algeria
+    name: Algiers & Algeria
     region: africa
     group: maghreb
     sphere: islamic
-    prominence: 4
-    span: 1962 – 2026 CE
+    prominence: 3
+    span: 1516 – 2026 CE
+    cliopatria: ["Algeria", "Regency of Algiers"]
+    segments:
+      - { name: Regency of Algiers, span: 1516 – 1830 CE }
+      - { name: French Algeria, span: 1830 – 1962 CE }
+      - { name: Algeria, span: 1962 – 2026 CE }
     events:
       - { id: algeria-war, date: 1962 CE, label: "After a brutal war, Algeria wins independence from France", prominence: 3, themes: [war], sources: [wikipedia:Algerian_War] }
       - { id: algeria-civil-war, date: 1991 CE, label: "The Algerian Civil War", prominence: 4, themes: [war], sources: [wikipedia:Algerian_Civil_War] }
+      - { id: oruc-barbarossa, date: 1516 CE, label: "The corsair Oruç Barbarossa seizes Algiers", prominence: 3, themes: [war, trade], sources: [wikipedia:Oruç_Barbarossa] }
+      - { id: algiers-captives, date: 1575 CE, label: "Cervantes is sold as a slave in Algiers", prominence: 3, themes: [trade, art], sources: [wikipedia:Barbary_slave_trade] }
+      - { id: abdelkader, date: 1832 CE, label: "Emir Abdelkader leads fifteen years of resistance to France", prominence: 2, themes: [war], sources: [wikipedia:Emir_Abdelkader] }
+      - { id: setif, date: 1945 CE, label: "French forces kill thousands at Sétif and Guelma", prominence: 3, themes: [war], sources: [wikipedia:Sétif_and_Guelma_massacre] }
+      - { id: hirak, date: 2019 CE, label: "The Hirak protests force out President Bouteflika", prominence: 4, themes: [government], sources: [wikipedia:Hirak_(Algeria)] }
     sources: [wikipedia:Algeria]
 
   - id: atlantic-slave-trade

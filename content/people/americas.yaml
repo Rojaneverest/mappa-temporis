@@ -27,3 +27,18 @@ people:
   - { id: p-eva-peron, name: Eva Perón, lane: argentina, life: "1919 – 1952 CE", role: "first lady and champion of the poor", themes: [government, women], prominence: 4, sources: [wikipedia:Eva_Perón] }
   - { id: p-castro, name: Fidel Castro, lane: cuba, life: "1926 – 2016 CE", role: "leader of the Cuban Revolution", themes: [science, government], prominence: 3, sources: [wikipedia:Fidel_Castro] }
   - { id: p-mlk, name: Martin Luther King Jr., lane: united-states, life: "1929 – 1968 CE", role: "leader of the civil rights movement", themes: [government], prominence: 2, sources: [wikipedia:Martin_Luther_King_Jr.] }
+  - { id: p-eight-deer, name: Eight Deer Jaguar Claw, lane: mixtec, life: "1063 – 1115 CE", role: "conqueror of the Mixtec towns", themes: [war, government], prominence: 3, sources: [wikipedia:Eight_Deer_Jaguar_Claw] }
+  - { id: p-lautaro, name: Lautaro, lane: chile, life: "c. 1534 – 1557 CE", role: "Mapuche war leader", themes: [war], prominence: 3, sources: [wikipedia:Lautaro] }
+  - { id: p-red-cloud, name: Red Cloud, lane: plains-peoples, life: "1822 – 1909 CE", role: "Lakota leader who won his war", themes: [war, diplomacy], prominence: 3, sources: [wikipedia:Red_Cloud] }
+  - { id: p-crazy-horse, name: Crazy Horse, lane: plains-peoples, life: "c. 1840 – 1877 CE", role: "Lakota war leader", themes: [war], prominence: 3, sources: [wikipedia:Crazy_Horse] }
+  - { id: p-marti, name: José Martí, lane: cuba, life: "1853 – 1895 CE", role: "poet of Cuban independence", themes: [art, government], prominence: 3, sources: [wikipedia:José_Martí] }
+  - { id: p-santander, name: Francisco de Paula Santander, lane: colombia, life: "1792 – 1840 CE", role: "Bolívar's general, then his rival", themes: [government], prominence: 4, sources: [wikipedia:Francisco_de_Paula_Santander] }
+  - { id: p-garcia-marquez, name: Gabriel García Márquez, lane: colombia, life: "1927 – 2014 CE", role: "novelist of Macondo", themes: [art], prominence: 2, sources: [wikipedia:Gabriel_García_Márquez] }
+  - { id: p-mistral, name: Gabriela Mistral, lane: chile, life: "1889 – 1957 CE", role: "poet and teacher", themes: [art, women], prominence: 3, sources: [wikipedia:Gabriela_Mistral] }
+  - { id: p-neruda, name: Pablo Neruda, lane: chile, life: "1904 – 1973 CE", role: "poet", themes: [art], prominence: 3, sources: [wikipedia:Pablo_Neruda] }
+  - { id: p-allende, name: Salvador Allende, lane: chile, life: "1908 – 1973 CE", role: "elected Marxist, toppled by a coup", themes: [government], prominence: 4, sources: [wikipedia:Salvador_Allende] }
+  - { id: p-chavez, name: Hugo Chávez, lane: venezuela, life: "1954 – 2013 CE", role: "president of the Bolivarian revolution", themes: [government], prominence: 3, sources: [wikipedia:Hugo_Chávez] }
+  - { id: p-ruben-dario, name: Rubén Darío, lane: central-america, life: "1867 – 1916 CE", role: "Nicaraguan poet who remade Spanish verse", themes: [art], prominence: 3, sources: [wikipedia:Rubén_Darío] }
+  - { id: p-nanny, name: Nanny of the Maroons, lane: jamaica, life: "c. 1686 – c. 1760 CE", role: "leader of Jamaica's free Maroons", themes: [women, war], prominence: 3, sources: [wikipedia:Nanny_of_the_Maroons] }
+  - { id: p-garvey, name: Marcus Garvey, lane: jamaica, life: "1887 – 1940 CE", role: "leader of Black pride", themes: [ideas], prominence: 3, sources: [wikipedia:Marcus_Garvey] }
+  - { id: p-marley, name: Bob Marley, lane: jamaica, life: "1945 – 1981 CE", role: "voice of reggae", themes: [art], prominence: 2, sources: [wikipedia:Bob_Marley] }

@@ -113,6 +113,18 @@ lanes:
       - { id: silent-spring, date: 1962 CE, label: "Silent Spring and the environmental movement", prominence: 3, themes: [climate, ideas], sources: [wikipedia:Silent_Spring] }
       - { id: gps, date: 1993 CE, label: "GPS reaches full operation", prominence: 4, themes: [technology], sources: [wikipedia:Global_Positioning_System] }
       - { id: obama, date: 2008 CE, label: "Barack Obama is elected", prominence: 4, themes: [government], sources: [wikipedia:Barack_Obama] }
+      - { id: jazz, date: 1917 CE, label: "Jazz, born in Black New Orleans, is first recorded", prominence: 2, themes: [art], sources: [wikipedia:Jazz] }
+      - { id: montgomery, date: 1955 CE, label: "Rosa Parks keeps her seat; Montgomery boycotts its buses", prominence: 2, themes: [government, women], sources: [wikipedia:Montgomery_bus_boycott] }
+      - { id: talkies, date: 1927 CE, label: "The Jazz Singer: films begin to talk", prominence: 3, themes: [art, technology], sources: [wikipedia:The_Jazz_Singer] }
+      - { id: watergate, date: 1974 CE, label: "Watergate: President Nixon resigns", prominence: 3, themes: [government], sources: [wikipedia:Watergate_scandal] }
+      - { id: stonewall, date: 1969 CE, label: "The Stonewall uprising begins the gay liberation movement", prominence: 3, themes: [government], sources: [wikipedia:Stonewall_riots] }
+      - { id: apple-pc, date: 1977 CE, label: "The Apple II: a computer for the home", prominence: 3, themes: [technology], sources: [wikipedia:Apple_II] }
+      - { id: lincoln-shot, date: 1865 CE, label: "Lincoln is assassinated", prominence: 3, themes: [government], sources: [wikipedia:Assassination_of_Abraham_Lincoln] }
+      - { id: war-1812, date: 1812 CE, label: "War with Britain; Washington is burned two years later", prominence: 3, themes: [war], sources: [wikipedia:War_of_1812] }
+      - { id: dust-bowl, date: 1935 CE, label: "The Dust Bowl drives farmers off the Plains", prominence: 3, themes: [climate, migration], sources: [wikipedia:Dust_Bowl] }
+      - { id: japanese-internment, date: 1942 CE, label: "The US interns 120,000 Japanese Americans", prominence: 3, themes: [migration, government], sources: [wikipedia:Internment_of_Japanese_Americans] }
+      - { id: webb, date: 2021 CE, label: "The James Webb telescope looks back to the first galaxies", prominence: 3, themes: [sky, science], sources: [wikipedia:James_Webb_Space_Telescope] }
+      - { id: capitol, date: 2021 CE, label: "A mob storms the US Capitol", prominence: 3, themes: [government], sources: [wikipedia:January_6_United_States_Capitol_attack] }
     images:
       - { id: statue-of-liberty, source: "commons:File:Liberty-statue-from-below.jpg", date: 1886 CE, prominence: 3, treatment: plate, caption: "The Statue of Liberty, 1886" }
       - { id: earthrise, source: "commons:File:NASA-Apollo8-Dec24-Earthrise.jpg", date: 1968 CE, prominence: 1, treatment: plate, caption: "Earthrise, photographed from Apollo 8" }
@@ -133,6 +145,9 @@ lanes:
       - { id: plains-abraham, date: 1759 CE, label: "The Plains of Abraham: Britain takes Quebec", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_the_Plains_of_Abraham] }
       - { id: residential-schools, date: 1883 CE, label: "Residential schools take Indigenous children from their families", prominence: 4, sources: [wikipedia:Canadian_Indian_residential_school_system] }
       - { id: insulin, date: 1922 CE, label: "Banting and Best: insulin", prominence: 3, themes: [science, disease], sources: [wikipedia:Insulin] }
+      - { id: montreal-1701, date: 1701 CE, label: "The Great Peace of Montreal: thirty-nine nations and New France", prominence: 3, themes: [diplomacy], sources: [wikipedia:Great_Peace_of_Montreal] }
+      - { id: quebec-1995, date: 1995 CE, label: "Quebec votes to stay in Canada, by one point", prominence: 4, themes: [government], sources: [wikipedia:1995_Quebec_referendum] }
+      - { id: acadians, date: 1755 CE, label: "Britain deports the Acadians", prominence: 3, themes: [migration], sources: [wikipedia:Expulsion_of_the_Acadians] }
     sources: [wikipedia:History_of_Canada]
 
   # ------------------------------------------------------------------ mesoamerica
@@ -198,6 +213,7 @@ lanes:
       - { id: florentine-codex, date: 1577 CE, label: "Sahagún's Florentine Codex records Nahua life in Nahuatl", prominence: 4, themes: [ideas], sources: [wikipedia:Florentine_Codex] }
       - { id: tlatelolco, date: 1968 CE, label: "The Tlatelolco massacre", prominence: 4, sources: [wikipedia:Tlatelolco_massacre] }
       - { id: nafta, date: 1994 CE, label: "NAFTA; the Zapatista uprising", prominence: 4, themes: [trade], sources: [wikipedia:Zapatista_Army_of_National_Liberation] }
+      - { id: oil-1938, date: 1938 CE, label: "Mexico takes over its oil from foreign companies", prominence: 3, themes: [trade, government], sources: [wikipedia:Mexican_oil_expropriation] }
     sources: [wikipedia:New_Spain]
 
   # ------------------------------------------------------------------ caribbean
@@ -229,6 +245,8 @@ lanes:
       - { id: haiti-2010, date: 2010 CE, label: "An earthquake devastates Haiti", prominence: 4, sources: [wikipedia:2010_Haiti_earthquake] }
       - { id: haiti-independence, date: 1804 CE, label: "Haiti, the first Black republic, declares independence", prominence: 2, themes: [government], sources: [wikipedia:Haitian_Declaration_of_Independence] }
       - { id: haiti-indemnity, date: 1825 CE, label: "France forces Haiti to pay for its own freedom", prominence: 4, themes: [trade], sources: [wikipedia:Haiti_indemnity_controversy] }
+      - { id: duvalier, date: 1957 CE, label: "'Papa Doc' Duvalier begins 29 years of family dictatorship", prominence: 3, themes: [government], sources: [wikipedia:François_Duvalier] }
+      - { id: haiti-occupied, date: 1915 CE, label: "US Marines occupy Haiti for nineteen years", prominence: 3, themes: [war], sources: [wikipedia:United_States_occupation_of_Haiti] }
     sources: [wikipedia:Haiti]
 
   - id: cuba
@@ -237,12 +255,20 @@ lanes:
     group: caribbean
     sphere: italic
     prominence: 3
-    span: 1902 – 2026 CE
+    span: 1511 – 2026 CE
     cliopatria: ["Cuba", "Republic of Cuba"]
+    segments:
+      - { name: Spanish Cuba, span: 1511 – 1898 CE }
+      - { name: Cuba, span: 1902 – 2026 CE }
     events:
       - { id: cuban-revolution, date: 1959 CE, label: "The Cuban Revolution", prominence: 3, themes: [government], sources: [wikipedia:Cuban_Revolution] }
       - { id: missile-crisis, date: 1962 CE, label: "The Cuban Missile Crisis — the closest the world came to nuclear war", prominence: 2, themes: [war], sources: [wikipedia:Cuban_Missile_Crisis] }
       - { id: cuba-sugar, date: 1902 CE, label: "An independent Cuba under US influence", prominence: 4, themes: [government], sources: [wikipedia:Republic_of_Cuba_(1902–1959)] }
+      - { id: havana-1511, date: 1511 CE, label: "Velázquez conquers Cuba; the rebel Hatuey is burned", prominence: 3, themes: [war], sources: [wikipedia:Hatuey] }
+      - { id: havana-1762, date: 1762 CE, label: "Britain captures Havana and trades it for Florida", prominence: 4, themes: [war], sources: [wikipedia:Siege_of_Havana] }
+      - { id: ten-years, date: 1868 CE, label: "Céspedes frees his slaves and begins Cuba's wars of independence", prominence: 3, themes: [war], sources: [wikipedia:Ten_Years'_War] }
+      - { id: marti, date: 1895 CE, label: "José Martí, poet of Cuban freedom, falls in battle", prominence: 2, themes: [art, war], sources: [wikipedia:José_Martí] }
+      - { id: mariel, date: 1980 CE, label: "The Mariel boatlift: 125,000 Cubans leave for Florida", prominence: 4, themes: [migration], sources: [wikipedia:Mariel_boatlift] }
     sources: [wikipedia:Cuba]
 
   # ------------------------------------------------------------------ andes & south america
@@ -308,6 +334,9 @@ lanes:
       - { id: vilcabamba, date: 1572 CE, label: "Túpac Amaru, the last Inca, is executed", prominence: 4, themes: [war], sources: [wikipedia:Túpac_Amaru] }
       - { id: chile-coup, date: 1973 CE, label: "Pinochet's coup in Chile", prominence: 4, themes: [government], sources: [wikipedia:1973_Chilean_coup_d'état] }
       - { id: hiram-bingham, date: 1911 CE, label: "Machu Picchu reaches the world's newspapers", prominence: 4, sources: [wikipedia:Hiram_Bingham_III] }
+      - { id: shining-path, date: 1980 CE, label: "Shining Path's war: some 70,000 Peruvians die", prominence: 3, themes: [war], sources: [wikipedia:Internal_conflict_in_Peru] }
+      - { id: evo, date: 2006 CE, label: "Evo Morales, Bolivia's first Indigenous president", prominence: 3, themes: [government], sources: [wikipedia:Evo_Morales] }
+      - { id: bolivia-1952, date: 1952 CE, label: "Bolivia's revolution gives land and votes to its Indigenous majority", prominence: 3, themes: [government], sources: [wikipedia:Bolivian_National_Revolution] }
     images:
       - { id: coin-eight-reales, source: "commons:File:8 reales de 1651 (Potosí) - anverso.jpg", date: 1651 CE, prominence: 3, treatment: coin, caption: "A Potosí piece of eight: the first global currency" }
     sources: [wikipedia:Viceroyalty_of_Peru]
@@ -336,6 +365,9 @@ lanes:
       - { id: brazil-coffee, date: c. 1850 CE, label: "Brazil grows half the world's coffee", prominence: 4, themes: [trade], sources: [wikipedia:Coffee_production_in_Brazil] }
       - { id: rio-summit, date: 1992 CE, label: "The Rio Earth Summit", prominence: 4, themes: [climate], sources: [wikipedia:Earth_Summit] }
       - { id: amazon-fires, date: 2019 CE, label: "Fires sweep the Brazilian Amazon", prominence: 4, themes: [climate], sources: [wikipedia:2019_Amazon_rainforest_wildfires] }
+      - { id: vaccine-revolt, date: 1904 CE, label: "Rio rises against compulsory smallpox vaccination", prominence: 4, themes: [disease], sources: [wikipedia:Vaccine_Revolt] }
+      - { id: modern-art-week, date: 1922 CE, label: "Modern Art Week in São Paulo", prominence: 4, themes: [art], sources: [wikipedia:Modern_Art_Week] }
+      - { id: bossa-nova, date: 1958 CE, label: "Bossa nova, and Pelé's first World Cup", prominence: 3, themes: [art], sources: [wikipedia:Bossa_nova] }
     sources: [wikipedia:History_of_Brazil]
 
   - id: argentina
@@ -352,4 +384,8 @@ lanes:
       - { id: peron, date: 1946 CE, label: "Juan and Eva Perón", prominence: 4, themes: [government], sources: [wikipedia:Juan_Perón] }
       - { id: falklands, date: 1982 CE, label: "The Falklands War", prominence: 4, themes: [war], sources: [wikipedia:Falklands_War] }
       - { id: argentina-2001, date: 2001 CE, label: "Argentina defaults on its debt amid riots", prominence: 4, themes: [trade], sources: [wikipedia:1998–2002_Argentine_great_depression] }
+      - { id: dirty-war, date: 1976 CE, label: "A junta 'disappears' thousands; their mothers march in the plaza", prominence: 2, themes: [government, women], sources: [wikipedia:Dirty_War] }
+      - { id: tango, date: c. 1890 CE, label: "Tango is born in the ports of the Río de la Plata", prominence: 3, themes: [art], sources: [wikipedia:Tango] }
+      - { id: uruguay-1828, date: 1828 CE, label: "Uruguay becomes independent between two giants", prominence: 4, themes: [government], sources: [wikipedia:Uruguay] }
+      - { id: world-cup-1930, date: 1930 CE, label: "Uruguay hosts and wins the first World Cup", prominence: 3, themes: [art], sources: [wikipedia:1930_FIFA_World_Cup] }
     sources: [wikipedia:History_of_Argentina]

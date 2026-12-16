@@ -175,6 +175,9 @@ lanes:
       - { id: edict-milan, date: 313 CE, label: "Edict of Milan tolerates Christianity", prominence: 2, themes: [religion], sources: [wikipedia:Edict_of_Milan] }
       - { id: constantinople-founded, date: 330 CE, label: "Constantine refounds Byzantium as Constantinople", prominence: 2, sources: [wikipedia:Constantinople] }
       - { id: christian-state, date: 380 CE, label: "Christianity becomes the state religion", prominence: 3, themes: [religion], sources: [wikipedia:Edict_of_Thessalonica] }
+      - { id: nicaea, date: 325 CE, label: "The Council of Nicaea: one creed for the Christian empire", prominence: 2, themes: [religion], sources: [wikipedia:First_Council_of_Nicaea] }
+      - { id: galen, date: c. 170 CE, label: "Galen of Pergamon: the doctor the world followed for 1,300 years", prominence: 3, themes: [science], sources: [wikipedia:Galen] }
+      - { id: pantheon, date: c. 126 CE, label: "The Pantheon, still the largest dome of plain concrete", prominence: 2, themes: [art, technology, religion], sources: ["wikipedia:Pantheon,_Rome"] }
     images:
       - { id: augustus-portrait, source: "met:247993", date: c. 20 CE, prominence: 2, treatment: cutout, caption: "Portrait of the emperor Augustus" }
       - { id: coin-augustus, source: "commons:File:Augustus denarius obverse (FindID 59835).jpg", date: c. 1 CE, prominence: 3, treatment: coin, caption: "A denarius of Augustus" }
@@ -355,6 +358,8 @@ lanes:
       - { id: basil-ii, date: 1018 CE, label: "Basil II, 'the Bulgar-slayer', takes the empire to its medieval height", prominence: 4, themes: [war], sources: [wikipedia:Basil_II] }
       - { id: fourth-crusade, date: 1204 CE, label: "The Fourth Crusade sacks Constantinople", prominence: 2, themes: [war], sources: [wikipedia:Sack_of_Constantinople] }
       - { id: greek-scholars-italy, date: c. 1400 CE, label: "Greek scholars carry Plato to Florence", prominence: 4, themes: [ideas], sources: [wikipedia:Greek_scholars_in_the_Renaissance] }
+      - { id: chalcedon, date: 451 CE, label: "Chalcedon divides the eastern churches from Constantinople", prominence: 3, themes: [religion], sources: [wikipedia:Council_of_Chalcedon] }
+      - { id: nika, date: 532 CE, label: "The Nika riots: half of Constantinople burns", prominence: 3, themes: [war], sources: [wikipedia:Nika_riots] }
     images:
       - { id: hagia-sophia-view, source: "commons:File:Hagia Sophia Mars 2013.jpg", date: 537 CE, prominence: 1, treatment: plate, caption: "Hagia Sophia, Constantinople" }
       - { id: coin-justinian, source: "commons:File:Gold Solidus of Justinian I (527–65) MET DP100644.jpg", date: c. 540 CE, prominence: 3, treatment: coin, caption: "Justinian's gold solidus" }

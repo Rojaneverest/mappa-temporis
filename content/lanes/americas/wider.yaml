@@ -1,0 +1,299 @@
+# The Americas: states and peoples the first passes missed (Phase 5, missing history).
+lanes:
+  - id: arctic-peoples
+    name: "Arctic peoples: Dorset & Inuit"
+    endonym: { text: "Inuit Nunangat", script: Latn }
+    region: americas
+    group: north-america
+    sphere: north-american
+    prominence: 3
+    basis: people
+    span: c. 2500 BCE – 2026 CE
+    events:
+      - { id: paleo-inuit, date: c. 2500 BCE, label: "Paleo-Inuit hunters spread from Alaska to Greenland", prominence: 3, themes: [migration], sources: [wikipedia:Saqqaq_culture] }
+      - { id: dorset, date: c. 500 BCE, label: "The Dorset hunt seals through the ice and carve ivory bears and masks", prominence: 3, themes: [art, technology], sources: [wikipedia:Dorset_culture] }
+      - { id: old-bering-sea, date: c. 200 CE, label: "Old Bering Sea hunters carve winged ivory harpoon counterweights", prominence: 4, themes: [art, technology], sources: [wikipedia:Old_Bering_Sea] }
+      - { id: thule, date: c. 1000 CE, label: "Thule whalers, ancestors of the Inuit, sweep east with dogs and umiaks", prominence: 2, themes: [migration, technology], sources: [wikipedia:Thule_people] }
+      - { id: norse-greenland, date: 986 CE, label: "Erik the Red settles Greenland; the Norse stay for over 400 years", prominence: 3, themes: [migration, exploration], sources: [wikipedia:Norse_settlements_in_Greenland] }
+      - { id: frobisher, date: 1576 CE, label: "Frobisher meets Inuit while seeking a Northwest Passage", prominence: 4, themes: [exploration], sources: [wikipedia:Martin_Frobisher] }
+      - { id: egede, date: 1721 CE, label: "Hans Egede's mission begins Danish rule in Greenland", prominence: 4, themes: [religion], sources: [wikipedia:Hans_Egede] }
+      - { id: franklin, date: 1845 CE, label: "Franklin's ships vanish; Inuit know where his men starved", prominence: 3, themes: [exploration], sources: ["wikipedia:Franklin's_lost_expedition"] }
+      - { id: norge-pole, date: 1926 CE, label: "Amundsen, Ellsworth and Nobile fly over the North Pole", prominence: 4, themes: [exploration], sources: [wikipedia:Norge_(airship)] }
+      - { id: high-arctic-move, date: 1953 CE, label: "Canada moves Inuit families to the High Arctic", prominence: 4, themes: [migration], sources: [wikipedia:High_Arctic_relocation] }
+      - { id: nunavut, date: 1999 CE, label: "Nunavut: Inuit govern a fifth of Canada", prominence: 2, themes: [government], sources: [wikipedia:Nunavut] }
+      - { id: arctic-ice, date: 2012 CE, label: "Summer sea ice in the Arctic shrinks to a record low", prominence: 3, themes: [climate], sources: [wikipedia:Arctic_sea_ice_decline] }
+    images:
+      - { id: dorset-bear, source: "commons:File:Ours nageant (Musée du quai Branly) (3034045389) (cropped).jpg", date: c. 500 CE, prominence: 2, treatment: cutout, caption: "A swimming bear, carved by a Dorset hunter" }
+    sources: [wikipedia:Inuit]
+
+  - id: northwest-coast
+    name: "Northwest Coast peoples"
+    region: americas
+    group: north-america
+    sphere: north-american
+    prominence: 3
+    basis: people
+    span: c. 3000 BCE – 2026 CE
+    events:
+      - { id: nw-salmon, date: c. 2000 BCE, label: "Salmon, cedar and stored fish feed large villages without farming", prominence: 4, themes: [technology], sources: [wikipedia:Indigenous_peoples_of_the_Pacific_Northwest_Coast] }
+      - { id: marpole, date: c. 500 BCE, label: "Plank houses and rank: the Marpole villages of the Fraser delta", prominence: 4, themes: [government, art], sources: [wikipedia:Marpole_Midden] }
+      - { id: ozette, date: c. 1560 CE, label: "A mudslide buries the Makah village of Ozette and preserves it", prominence: 3, themes: [climate, art], sources: [wikipedia:Ozette_Indian_Village_Archeological_Site] }
+      - { id: cascadia-1700, date: 1700 CE, label: "The Cascadia earthquake; its wave reaches Japan", prominence: 3, themes: [climate], sources: [wikipedia:1700_Cascadia_earthquake] }
+      - { id: nootka-cook, date: 1778 CE, label: "Cook trades for sea-otter pelts at Nootka Sound", prominence: 3, themes: [trade, exploration], sources: [wikipedia:Nootka_Sound] }
+      - { id: potlatch-ban, date: 1885 CE, label: "Canada bans the potlatch, the great gift-giving feast", prominence: 3, themes: [government, religion], sources: [wikipedia:Potlatch_ban] }
+      - { id: haida-gwaii-smallpox, date: 1862 CE, label: "Smallpox kills about half the coast's Native people in a year", prominence: 3, themes: [disease], sources: [wikipedia:1862_Pacific_Northwest_smallpox_epidemic] }
+      - { id: delgamuukw, date: 1997 CE, label: "Delgamuukw: a court accepts oral history as proof of title", prominence: 4, themes: [government], sources: [wikipedia:Delgamuukw_v_British_Columbia] }
+    images:
+      - { id: transformation-mask, source: "commons:File:Kwakwaka'wakw transformation mask.jpg", date: c. 1880 CE, prominence: 2, treatment: cutout, caption: "A Kwakwaka'wakw transformation mask" }
+    sources: [wikipedia:Indigenous_peoples_of_the_Pacific_Northwest_Coast]
+
+  - id: plains-peoples
+    name: "Peoples of the Great Plains"
+    region: americas
+    group: north-america
+    sphere: north-american
+    prominence: 3
+    basis: people
+    span: c. 1000 – 2026 CE
+    events:
+      - { id: plains-villages, date: c. 1100 CE, label: "Mandan farmers build earth-lodge towns on the Missouri", prominence: 3, themes: [technology], sources: [wikipedia:Mandan] }
+      - { id: head-smashed-in, date: c. 1200 CE, label: "Whole herds of bison are driven over the cliffs at Head-Smashed-In", prominence: 3, themes: [technology], sources: [wikipedia:Head-Smashed-In_Buffalo_Jump] }
+      - { id: plains-horse, date: c. 1700 CE, label: "The horse reaches the Plains and remakes every nation on them", prominence: 2, themes: [technology, migration], sources: [wikipedia:Plains_Indians] }
+      - { id: comanche, date: c. 1750 CE, label: "The Comanche dominate the southern Plains by horse and trade", prominence: 3, themes: [war, trade], sources: [wikipedia:Comancheria] }
+      - { id: plains-smallpox, date: 1837 CE, label: "Smallpox nearly wipes out the Mandan", prominence: 3, themes: [disease], sources: [wikipedia:1837_Great_Plains_smallpox_epidemic] }
+      - { id: fort-laramie, date: 1868 CE, label: "The Fort Laramie treaty promises the Black Hills to the Lakota", prominence: 3, themes: [diplomacy], sources: [wikipedia:Treaty_of_Fort_Laramie_(1868)] }
+      - { id: little-bighorn, date: 1876 CE, label: "Lakota, Cheyenne and Arapaho destroy Custer at the Little Bighorn", prominence: 2, themes: [war], sources: [wikipedia:Battle_of_the_Little_Bighorn] }
+      - { id: bison-slaughter, date: c. 1883 CE, label: "The bison, once tens of millions, are hunted almost to nothing", prominence: 2, themes: [climate, trade], sources: [wikipedia:American_bison] }
+      - { id: aim-1973, date: 1973 CE, label: "The American Indian Movement occupies Wounded Knee", prominence: 3, themes: [government], sources: [wikipedia:Wounded_Knee_Occupation] }
+      - { id: standing-rock, date: 2016 CE, label: "Standing Rock: thousands gather against an oil pipeline", prominence: 3, themes: [climate, government], sources: [wikipedia:Dakota_Access_Pipeline_protests] }
+    images:
+      - { id: red-cloud-photo, source: "commons:File:Red Cloud by John K Hillers circa 1880.jpg", date: c. 1880 CE, prominence: 3, treatment: plate, caption: "Red Cloud of the Oglala Lakota" }
+    sources: [wikipedia:Plains_Indians]
+
+  - id: hohokam
+    name: "Hohokam"
+    region: americas
+    group: north-america
+    sphere: north-american
+    prominence: 3
+    span: c. 300 – c. 1450 CE
+    events:
+      - { id: hohokam-canals, date: c. 600 CE, label: "Hundreds of kilometres of canals water the Sonoran Desert", prominence: 2, themes: [technology], sources: [wikipedia:Hohokam] }
+      - { id: snaketown, date: c. 900 CE, label: "Snaketown: ball courts and shells etched with cactus acid", prominence: 3, themes: [art, trade], sources: ["wikipedia:Snaketown,_Arizona"] }
+      - { id: casa-grande, date: c. 1350 CE, label: "The Great House at Casa Grande", prominence: 3, themes: [art, sky], sources: [wikipedia:Casa_Grande_Ruins_National_Monument] }
+    images:
+      - { id: casa-grande-ruin, source: "commons:File:CasaGrandeRuin.jpg", date: c. 1350 CE, prominence: 3, treatment: plate, caption: "The Great House at Casa Grande, Arizona" }
+    sources: [wikipedia:Hohokam]
+
+  - id: mixtec
+    name: "Mixtecs"
+    region: americas
+    group: mesoamerica
+    sphere: mesoamerican
+    prominence: 3
+    span: c. 900 – 1522 CE
+    events:
+      - { id: eight-deer, date: 1063 CE, label: "Birth of Eight Deer Jaguar Claw, conqueror of the Mixtec towns", prominence: 3, themes: [war, government], sources: [wikipedia:Eight_Deer_Jaguar_Claw] }
+      - { id: mixtec-codices, date: c. 1350 CE, label: "Painted deerskin books record Mixtec kings back to the 10th century", prominence: 2, themes: [art, ideas], sources: [wikipedia:Codex_Zouche-Nuttall] }
+      - { id: monte-alban-tomb7, date: c. 1400 CE, label: "Mixtec gold fills Tomb 7 at Monte Albán", prominence: 3, themes: [art], sources: [wikipedia:Monte_Albán] }
+    images:
+      - { id: zouche-nuttall, source: "commons:File:Codex Zouche-Nuttall Page 75.png", date: c. 1400 CE, prominence: 2, treatment: plate, caption: "Eight Deer's canoes, Codex Zouche-Nuttall (1902 facsimile)", ofItsTime: false }
+    sources: [wikipedia:Mixtec]
+
+  - id: tarascan
+    name: "Tarascan (Purépecha) state"
+    region: americas
+    group: mesoamerica
+    sphere: mesoamerican
+    prominence: 3
+    span: c. 1300 – 1530 CE
+    relations:
+      - { type: merges-into, lane: new-spain, at: 1530 CE }
+    events:
+      - { id: tariacuri, date: c. 1350 CE, label: "Tariácuri unites the towns around Lake Pátzcuaro", prominence: 4, themes: [government], sources: [wikipedia:Purépecha_Empire] }
+      - { id: tzintzuntzan, date: c. 1450 CE, label: "Tzintzuntzan: round-ended temples and the best bronze in Mesoamerica", prominence: 3, themes: [art, technology], sources: [wikipedia:Tzintzuntzan_(Mesoamerican_site)] }
+      - { id: tarascan-aztec, date: c. 1478 CE, label: "The Tarascans crush an Aztec invasion", prominence: 3, themes: [war], sources: [wikipedia:Axayacatl] }
+      - { id: tangaxuan, date: 1530 CE, label: "Nuño de Guzmán has Tangaxuan II, the last ruler, executed", prominence: 4, themes: [war], sources: [wikipedia:Tangaxuan_II] }
+    sources: [wikipedia:Purépecha_Empire]
+
+  - id: central-america
+    name: "Central America"
+    region: americas
+    group: mesoamerica
+    sphere: italic
+    prominence: 3
+    span: 1513 – 2026 CE
+    cliopatria: ["Guatemala", "Federal Republic of Central America", "Honduras", "Nicaragua", "El Salvador", "Costa Rica", "Panama"]
+    segments:
+      - { name: Captaincy of Guatemala, span: 1609 – 1821 CE }
+      - { name: Seven republics, span: 1838 – 2026 CE }
+    events:
+      - { id: alvarado, date: 1524 CE, label: "Pedro de Alvarado conquers the K'iche' Maya", prominence: 3, themes: [war], sources: [wikipedia:Spanish_conquest_of_Guatemala] }
+      - { id: balboa, date: 1513 CE, label: "Balboa crosses Panama and sees the Pacific", prominence: 3, themes: [exploration], sources: [wikipedia:Vasco_Núñez_de_Balboa] }
+      - { id: morgan-panama, date: 1671 CE, label: "Henry Morgan's buccaneers burn Panama City", prominence: 4, themes: [war], sources: ["wikipedia:Henry_Morgan's_Panama_expedition"] }
+      - { id: popol-vuh, date: c. 1702 CE, label: "A friar copies the Popol Vuh, the K'iche' story of creation", prominence: 2, themes: [religion, ideas], sources: [wikipedia:Popol_Vuh] }
+      - { id: santiago-quake, date: 1773 CE, label: "Earthquakes wreck Antigua; Guatemala's capital is moved", prominence: 4, themes: [climate], sources: [wikipedia:1773_Guatemala_earthquake] }
+      - { id: central-america-1821, date: 1821 CE, label: "Central America declares independence from Spain", prominence: 3, themes: [government], sources: [wikipedia:Act_of_Independence_of_Central_America] }
+      - { id: william-walker, date: 1856 CE, label: "The American adventurer William Walker makes himself president of Nicaragua", prominence: 4, themes: [war], sources: [wikipedia:William_Walker_(filibuster)] }
+      - { id: panama-canal, date: 1914 CE, label: "The Panama Canal joins two oceans", prominence: 1, themes: [technology, trade], sources: [wikipedia:Panama_Canal] }
+      - { id: la-matanza, date: 1932 CE, label: "La Matanza: El Salvador's army kills thousands of Pipil peasants", prominence: 4, themes: [war], sources: [wikipedia:La_Matanza] }
+      - { id: guatemala-1954, date: 1954 CE, label: "A CIA-backed coup ends Guatemala's land reform", prominence: 3, themes: [government], sources: ["wikipedia:1954_Guatemalan_coup_d'état"] }
+      - { id: costa-rica-army, date: 1948 CE, label: "Costa Rica abolishes its army", prominence: 3, themes: [government], sources: [wikipedia:José_Figueres_Ferrer] }
+      - { id: sandinistas, date: 1979 CE, label: "The Sandinistas overthrow Somoza in Nicaragua", prominence: 3, themes: [war, government], sources: [wikipedia:Nicaraguan_Revolution] }
+      - { id: romero, date: 1980 CE, label: "Archbishop Óscar Romero is shot at the altar in San Salvador", prominence: 3, themes: [religion], sources: [wikipedia:Óscar_Romero] }
+      - { id: maya-genocide, date: 1982 CE, label: "Guatemala's army massacres tens of thousands of Maya", prominence: 2, themes: [war], sources: [wikipedia:Guatemalan_genocide] }
+      - { id: menchu, date: 1992 CE, label: "Rigoberta Menchú, a K'iche' Maya, wins the Nobel Peace Prize", prominence: 3, themes: [women, government], sources: [wikipedia:Rigoberta_Menchú] }
+      - { id: hurricane-mitch, date: 1998 CE, label: "Hurricane Mitch kills some 11,000 in Honduras and Nicaragua", prominence: 4, themes: [climate], sources: [wikipedia:Hurricane_Mitch] }
+    images:
+      - { id: culebra-cut, source: "commons:File:FMIB 38668 Steam Shovels Meeting at Bottom of Culebra Cut; L K Rourke.jpg", date: 1913 CE, prominence: 2, treatment: plate, caption: "Steam shovels meet at the bottom of the Panama Canal, 1913" }
+    sources: [wikipedia:History_of_Central_America]
+
+  - id: jamaica
+    name: "Jamaica & the Caribbean islands"
+    region: americas
+    group: caribbean
+    sphere: italic
+    prominence: 3
+    span: 1494 – 2026 CE
+    cliopatria: ["Jamaica"]
+    relations:
+      - { type: succeeds, lane: taino, at: 1494 CE }
+    events:
+      - { id: barbados-code, date: 1661 CE, label: "The Barbados Slave Code, model for slave laws across the Americas", prominence: 3, themes: [government, trade], sources: [wikipedia:Barbados_Slave_Code] }
+      - { id: jamaica-1655, date: 1655 CE, label: "England seizes Jamaica from Spain", prominence: 3, themes: [war], sources: [wikipedia:Invasion_of_Jamaica] }
+      - { id: port-royal, date: 1692 CE, label: "An earthquake drops Port Royal, the pirates' port, into the sea", prominence: 3, themes: [climate], sources: [wikipedia:1692_Jamaica_earthquake] }
+      - { id: nanny-maroons, date: 1739 CE, label: "Jamaica's Maroons force Britain to sign a treaty of freedom", prominence: 3, themes: [war, women], sources: [wikipedia:First_Maroon_War] }
+      - { id: sugar-islands, date: c. 1770 CE, label: "Sugar islands: the richest and deadliest colonies on Earth", prominence: 3, themes: [trade], sources: [wikipedia:Sugar_plantations_in_the_Caribbean] }
+      - { id: baptist-war, date: 1831 CE, label: "Sam Sharpe's rising of 60,000 enslaved Jamaicans hastens abolition", prominence: 3, themes: [war], sources: [wikipedia:Baptist_War] }
+      - { id: emancipation-1838, date: 1838 CE, label: "The enslaved of the British Caribbean are fully free", prominence: 2, themes: [government], sources: [wikipedia:Slavery_Abolition_Act_1833] }
+      - { id: dominican-1844, date: 1844 CE, label: "The Dominican Republic breaks away from Haiti", prominence: 4, themes: [government], sources: [wikipedia:Dominican_War_of_Independence] }
+      - { id: puerto-rico-1898, date: 1898 CE, label: "The US takes Puerto Rico from Spain", prominence: 3, themes: [war], sources: [wikipedia:Puerto_Rico] }
+      - { id: garvey, date: 1914 CE, label: "Marcus Garvey founds the Universal Negro Improvement Association", prominence: 3, themes: [ideas], sources: [wikipedia:Marcus_Garvey] }
+      - { id: trujillo, date: 1937 CE, label: "Trujillo's troops massacre Haitians along the border", prominence: 4, themes: [war], sources: [wikipedia:Parsley_massacre] }
+      - { id: windrush, date: 1948 CE, label: "The Empire Windrush carries West Indians to Britain", prominence: 3, themes: [migration], sources: [wikipedia:HMT_Empire_Windrush] }
+      - { id: jamaica-1962, date: 1962 CE, label: "Jamaica and Trinidad become independent", prominence: 3, themes: [government], sources: [wikipedia:Jamaica] }
+      - { id: marley, date: 1977 CE, label: "Bob Marley's Exodus carries reggae around the world", prominence: 2, themes: [art, religion], sources: [wikipedia:Bob_Marley] }
+      - { id: grenada-1983, date: 1983 CE, label: "The US invades Grenada", prominence: 4, themes: [war], sources: [wikipedia:United_States_invasion_of_Grenada] }
+      - { id: barbados-republic, date: 2021 CE, label: "Barbados removes the British queen as head of state", prominence: 4, themes: [government], sources: [wikipedia:Barbados] }
+    images:
+      - { id: marley-1980, source: "commons:File:Bob Marley in 1980.jpg", date: 1980 CE, prominence: 2, treatment: plate, caption: "Bob Marley on stage in 1980" }
+    sources: [wikipedia:History_of_the_Caribbean]
+
+  - id: valdivia
+    name: "Valdivia & coastal Ecuador"
+    region: americas
+    group: andes
+    sphere: andean
+    prominence: 3
+    span: c. 3800 – c. 500 BCE
+    events:
+      - { id: valdivia-pottery, date: c. 3500 BCE, label: "Valdivia potters make some of the oldest ceramics in the Americas", prominence: 3, themes: [art, technology], sources: [wikipedia:Valdivia_culture] }
+      - { id: valdivia-venus, date: c. 2300 BCE, label: "Small clay 'Venus' figures with elaborate hair", prominence: 3, themes: [art, women], sources: [wikipedia:Valdivia_culture] }
+      - { id: machalilla, date: c. 1300 BCE, label: "Chorrera potters set the style of the northern Andes", prominence: 4, themes: [art], sources: [wikipedia:Chorrera_culture] }
+    sources: [wikipedia:Valdivia_culture]
+
+  - id: muisca
+    name: "Muisca & the gold of Colombia"
+    region: americas
+    group: andes
+    sphere: andean
+    prominence: 3
+    span: c. 600 BCE – 1540 CE
+    relations:
+      - { type: becomes, lane: colombia, at: 1540 CE }
+    events:
+      - { id: san-agustin, date: c. 100 CE, label: "San Agustín: hundreds of carved stone guardians stand over the tombs", prominence: 2, themes: [art, religion], sources: [wikipedia:San_Agustín_Archaeological_Park] }
+      - { id: tairona, date: c. 800 CE, label: "The Tairona build Ciudad Perdida, a stone city in the jungle", prominence: 3, themes: [art], sources: [wikipedia:Ciudad_Perdida] }
+      - { id: quimbaya, date: c. 600 CE, label: "Quimbaya smiths cast golden kings by the lost-wax method", prominence: 3, themes: [art, technology], sources: [wikipedia:Quimbaya_civilization] }
+      - { id: el-dorado, date: c. 1400 CE, label: "A Muisca ruler, dusted in gold, dives into Lake Guatavita: El Dorado", prominence: 2, themes: [religion, art], sources: [wikipedia:El_Dorado] }
+      - { id: quesada, date: 1537 CE, label: "Jiménez de Quesada conquers the Muisca and founds Bogotá the next year", prominence: 3, themes: [war], sources: [wikipedia:Spanish_conquest_of_the_Muisca] }
+    images:
+      - { id: muisca-raft, source: "commons:File:Gold Museum, Bogota (36145671394).jpg", date: c. 1350 CE, prominence: 2, treatment: cutout, caption: "The Muisca raft: El Dorado in gold" }
+    sources: [wikipedia:Muisca]
+
+  - id: colombia
+    name: "New Granada & Colombia"
+    region: americas
+    group: andes
+    sphere: italic
+    prominence: 3
+    span: 1538 – 2026 CE
+    cliopatria: ["New Granada", "Viceroyalty of New Granada", "Gran Colombia", "Colombia"]
+    events:
+      - { id: cartagena, date: 1741 CE, label: "Cartagena beats off Admiral Vernon's huge British fleet", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Cartagena_de_Indias] }
+      - { id: palenque, date: c. 1605 CE, label: "Benkos Biohó's runaways hold San Basilio de Palenque", prominence: 3, themes: [government, migration], sources: [wikipedia:San_Basilio_de_Palenque] }
+      - { id: mutis, date: 1783 CE, label: "Mutis's Royal Botanical Expedition paints 6,000 plants", prominence: 4, themes: [science, art], sources: [wikipedia:Royal_Botanical_Expedition_to_New_Granada] }
+      - { id: boyaca, date: 1819 CE, label: "Bolívar crosses the Andes and wins at Boyacá; Gran Colombia is born", prominence: 2, themes: [war], sources: [wikipedia:Battle_of_Boyacá] }
+      - { id: panama-1903, date: 1903 CE, label: "Panama breaks away from Colombia with US help", prominence: 3, themes: [government], sources: [wikipedia:Separation_of_Panama_from_Colombia] }
+      - { id: banana-massacre, date: 1928 CE, label: "Troops fire on striking banana workers", prominence: 4, themes: [trade, war], sources: [wikipedia:Banana_Massacre] }
+      - { id: bogotazo, date: 1948 CE, label: "Gaitán is murdered; La Violencia kills some 200,000", prominence: 3, themes: [war], sources: [wikipedia:La_Violencia] }
+      - { id: hundred-years-solitude, date: 1967 CE, label: "García Márquez publishes One Hundred Years of Solitude", prominence: 2, themes: [art], sources: [wikipedia:One_Hundred_Years_of_Solitude] }
+      - { id: farc, date: 1964 CE, label: "FARC guerrillas begin a war that lasts half a century", prominence: 3, themes: [war], sources: [wikipedia:Revolutionary_Armed_Forces_of_Colombia] }
+      - { id: escobar, date: 1993 CE, label: "Pablo Escobar is killed in Medellín", prominence: 3, themes: [trade, war], sources: [wikipedia:Pablo_Escobar] }
+      - { id: colombia-peace, date: 2016 CE, label: "The Colombian government and FARC sign a peace agreement", prominence: 3, themes: [diplomacy], sources: [wikipedia:Colombian_peace_process] }
+    sources: [wikipedia:History_of_Colombia]
+
+  - id: venezuela
+    name: "Venezuela"
+    region: americas
+    group: andes
+    sphere: italic
+    prominence: 3
+    span: 1567 – 2026 CE
+    cliopatria: ["Venezuela", "Captaincy General of Venezuela"]
+    events:
+      - { id: caracas, date: 1567 CE, label: "Caracas is founded", prominence: 4, themes: [government], sources: [wikipedia:Caracas] }
+      - { id: venezuela-1811, date: 1811 CE, label: "Venezuela is the first Spanish American colony to declare independence", prominence: 3, themes: [government], sources: [wikipedia:First_Republic_of_Venezuela] }
+      - { id: carabobo, date: 1821 CE, label: "Carabobo seals Venezuela's independence", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Carabobo] }
+      - { id: maracaibo-oil, date: 1922 CE, label: "A gusher near Lake Maracaibo makes Venezuela an oil giant", prominence: 3, themes: [trade], sources: [wikipedia:History_of_the_Venezuelan_oil_industry] }
+      - { id: caracazo, date: 1989 CE, label: "The Caracazo: riots over prices leave hundreds dead", prominence: 4, themes: [government], sources: [wikipedia:Caracazo] }
+      - { id: chavez, date: 1999 CE, label: "Hugo Chávez begins his 'Bolivarian revolution'", prominence: 3, themes: [government], sources: [wikipedia:Hugo_Chávez] }
+      - { id: venezuela-exodus, date: 2018 CE, label: "Collapse drives millions of Venezuelans abroad", prominence: 2, themes: [migration], sources: [wikipedia:Venezuelan_refugee_crisis] }
+      - { id: maduro-2026, date: 2026 CE, label: "US forces seize President Nicolás Maduro in Caracas", prominence: 3, themes: [war], sources: [wikipedia:2026_United_States_strikes_in_Venezuela] }
+    sources: [wikipedia:History_of_Venezuela]
+
+  - id: chile
+    name: "Mapuche & Chile"
+    region: americas
+    group: south-america
+    sphere: italic
+    prominence: 3
+    span: c. 500 BCE – 2026 CE
+    cliopatria: ["Republic of Chile"]
+    segments:
+      - { name: Mapuche, span: 500 BCE – 1541 CE }
+      - { name: Captaincy of Chile, span: 1541 – 1818 CE }
+      - { name: Chile, span: 1818 – 2026 CE }
+    events:
+      - { id: pitren, date: c. 400 CE, label: "Pitrén potters, ancestors of the Mapuche, farm the southern forests", prominence: 4, themes: [art], sources: [wikipedia:Origin_of_the_Mapuche] }
+      - { id: lautaro, date: 1553 CE, label: "Lautaro's Mapuche kill the governor, Valdivia, at Tucapel", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Tucapel] }
+      - { id: curalaba, date: 1598 CE, label: "Curalaba: the Mapuche drive Spain out of the south for nearly 300 years", prominence: 2, themes: [war], sources: [wikipedia:Battle_of_Curalaba] }
+      - { id: quillin, date: 1641 CE, label: "Spain recognises the Mapuche frontier at the Bío Bío river", prominence: 3, themes: [diplomacy], sources: [wikipedia:Parliament_of_Quillín_(1641)] }
+      - { id: maipu, date: 1818 CE, label: "San Martín and O'Higgins win Chile's independence at Maipú", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Maipú] }
+      - { id: araucania, date: 1861 CE, label: "Chile begins the occupation of Araucanía", prominence: 3, themes: [war], sources: [wikipedia:Occupation_of_Araucanía] }
+      - { id: mistral, date: 1945 CE, label: "Gabriela Mistral: Latin America's first Nobel laureate in literature", prominence: 3, themes: [art, women], sources: [wikipedia:Gabriela_Mistral] }
+      - { id: valdivia-quake, date: 1960 CE, label: "The Valdivia earthquake, the strongest ever measured", prominence: 2, themes: [climate], sources: [wikipedia:1960_Valdivia_earthquake] }
+      - { id: allende, date: 1970 CE, label: "Salvador Allende is elected president", prominence: 3, themes: [government], sources: [wikipedia:Salvador_Allende] }
+      - { id: chile-1990, date: 1990 CE, label: "Chile votes Pinochet out; democracy returns", prominence: 3, themes: [government], sources: [wikipedia:Chilean_transition_to_democracy] }
+      - { id: chile-miners, date: 2010 CE, label: "Thirty-three miners are rescued after 69 days underground", prominence: 4, themes: [technology], sources: [wikipedia:2010_Copiapó_mining_accident] }
+    images:
+      - { id: quillin-print, source: "commons:File:Parlamento de Quilin 1641 - Alonso de Ovalle.JPG", date: 1641 CE, prominence: 3, treatment: plate, caption: "The Mapuche and the Spanish make peace at Quillín, 1641" }
+    sources: [wikipedia:History_of_Chile]
+
+  - id: paraguay
+    name: "Guaraní & Paraguay"
+    region: americas
+    group: south-america
+    sphere: italic
+    prominence: 4
+    span: 1537 – 2026 CE
+    cliopatria: ["Paraguay"]
+    events:
+      - { id: jesuit-missions, date: 1609 CE, label: "Jesuits gather the Guaraní into mission towns", prominence: 3, themes: [religion], sources: [wikipedia:Jesuit_missions_among_the_Guaraní] }
+      - { id: guarani-war, date: 1756 CE, label: "The Guaraní fight Spain and Portugal to keep their missions", prominence: 4, themes: [war], sources: [wikipedia:Guaraní_War] }
+      - { id: francia, date: 1814 CE, label: "Dr Francia seals Paraguay off from the world", prominence: 4, themes: [government], sources: [wikipedia:José_Gaspar_Rodríguez_de_Francia] }
+      - { id: paraguayan-war, date: 1864 CE, label: "The War of the Triple Alliance kills over half of Paraguay's people", prominence: 2, themes: [war], sources: [wikipedia:Paraguayan_War] }
+      - { id: chaco-war, date: 1932 CE, label: "Paraguay and Bolivia fight over the dry Chaco", prominence: 3, themes: [war], sources: [wikipedia:Chaco_War] }
+      - { id: stroessner, date: 1954 CE, label: "Stroessner begins 35 years of dictatorship", prominence: 4, themes: [government], sources: [wikipedia:Alfredo_Stroessner] }
+      - { id: itaipu, date: 1984 CE, label: "The Itaipú Dam begins to generate power", prominence: 3, themes: [technology], sources: [wikipedia:Itaipu_Dam] }
+    sources: [wikipedia:History_of_Paraguay]

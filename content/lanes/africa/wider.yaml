@@ -1,0 +1,247 @@
+# Africa: states and peoples the first passes missed (Phase 5, missing history).
+lanes:
+  - id: hausa
+    name: "Hausa city-states"
+    region: africa
+    group: west-africa
+    sphere: african
+    prominence: 3
+    span: c. 1000 – 1804 CE
+    relations:
+      - { type: becomes, lane: nigeria, at: 1804 CE }
+    events:
+      - { id: kano-walls, date: c. 1095 CE, label: "Work begins on the great earthen walls of Kano", prominence: 3, themes: [art, war], sources: [wikipedia:Ancient_Kano_City_Walls] }
+      - { id: hausa-islam, date: c. 1350 CE, label: "Wangara scholars from Mali bring Islam to Kano's court", prominence: 3, themes: [religion], sources: [wikipedia:Yaji_I] }
+      - { id: amina-zazzau, date: c. 1576 CE, label: "Queen Amina of Zazzau leads her cavalry to war (tradition)", prominence: 3, themes: [war, women], sources: [wikipedia:Amina] }
+      - { id: rumfa, date: 1463 CE, label: "Muhammad Rumfa of Kano builds a palace and market still in use", prominence: 4, themes: [government, trade], sources: [wikipedia:Muhammad_Rumfa] }
+    sources: [wikipedia:Hausa_Kingdoms]
+
+  - id: senegal
+    name: "Jolof, Senegal & the Sahel"
+    region: africa
+    group: west-africa
+    sphere: african
+    prominence: 3
+    span: c. 1350 – 2026 CE
+    cliopatria: ["Republic of Senegal"]
+    events:
+      - { id: jolof, date: c. 1350 CE, label: "Ndiadiane Ndiaye unites the Wolof states as the Jolof Empire (tradition)", prominence: 3, themes: [government], sources: [wikipedia:Jolof_Empire] }
+      - { id: danki, date: 1549 CE, label: "Kayor breaks away at the Battle of Danki; Jolof falls apart", prominence: 4, themes: [war], sources: [wikipedia:Battle_of_Danki] }
+      - { id: saint-louis-senegal, date: 1659 CE, label: "The French found Saint-Louis at the mouth of the Senegal", prominence: 3, themes: [trade], sources: ["wikipedia:Saint-Louis,_Senegal"] }
+      - { id: futa-toro, date: 1776 CE, label: "Muslim clerics take power in Futa Toro and bar the sale of Muslims", prominence: 4, themes: [religion, government], sources: [wikipedia:Imamate_of_Futa_Toro] }
+      - { id: umar-tall, date: 1852 CE, label: "El Hadj Umar Tall launches his jihad from the upper Senegal", prominence: 4, themes: [war, religion], sources: [wikipedia:Omar_Saidou_Tall] }
+      - { id: samori, date: 1898 CE, label: "France captures Samori Ture after a sixteen-year war", prominence: 3, themes: [war], sources: [wikipedia:Samori_Ture] }
+      - { id: touba, date: 1887 CE, label: "Amadou Bamba founds Touba, the Mourides' holy city", prominence: 4, themes: [religion], sources: ["wikipedia:Touba,_Senegal"] }
+      - { id: senghor, date: 1960 CE, label: "The poet Léopold Sédar Senghor becomes Senegal's first president", prominence: 3, themes: [government, art], sources: [wikipedia:Léopold_Sédar_Senghor] }
+      - { id: sahel-drought, date: 1968 CE, label: "Drought grips the Sahel: famine, and herds lost from Senegal to Chad", prominence: 3, themes: [climate], sources: [wikipedia:Sahel_drought] }
+      - { id: sankara, date: 1983 CE, label: "Thomas Sankara's revolution in Upper Volta, renamed Burkina Faso", prominence: 3, themes: [government], sources: [wikipedia:Thomas_Sankara] }
+      - { id: sahel-war-2012, date: 2012 CE, label: "War breaks out in northern Mali and spreads across the Sahel", prominence: 3, themes: [war], sources: [wikipedia:Mali_War] }
+      - { id: aes-2023, date: 2023 CE, label: "Mali, Burkina Faso and Niger, all under juntas, form their own alliance", prominence: 4, themes: [diplomacy], sources: [wikipedia:Alliance_of_Sahel_States] }
+    images:
+      - { id: touba-mosque, source: "commons:File:Touba (senegal) 2006.JPG", date: 1963 CE, prominence: 3, treatment: plate, caption: "The Great Mosque of Touba" }
+    sources: [wikipedia:History_of_Senegal]
+
+  - id: liberia-sierra-leone
+    name: "Sierra Leone & Liberia"
+    region: africa
+    group: west-africa
+    sphere: african
+    prominence: 4
+    span: 1787 – 2026 CE
+    cliopatria: ["Republic of Liberia", "Sierra Leone"]
+    events:
+      - { id: freetown, date: 1792 CE, label: "Freed Black Loyalists found Freetown", prominence: 3, themes: [migration], sources: [wikipedia:Freetown] }
+      - { id: liberia-1847, date: 1847 CE, label: "Liberia, settled by free Black Americans, declares independence", prominence: 3, themes: [government, migration], sources: [wikipedia:Liberian_Declaration_of_Independence] }
+      - { id: fourah-bay, date: 1827 CE, label: "Fourah Bay College opens in Freetown", prominence: 4, themes: [ideas], sources: [wikipedia:Fourah_Bay_College] }
+      - { id: liberia-war, date: 1989 CE, label: "Civil war in Liberia; Sierra Leone follows in 1991", prominence: 3, themes: [war], sources: [wikipedia:First_Liberian_Civil_War] }
+      - { id: sirleaf, date: 2006 CE, label: "Ellen Johnson Sirleaf: Africa's first elected woman president", prominence: 3, themes: [women, government], sources: [wikipedia:Ellen_Johnson_Sirleaf] }
+      - { id: ebola-2014, date: 2014 CE, label: "Ebola kills over 11,000 in Guinea, Liberia and Sierra Leone", prominence: 3, themes: [disease], sources: [wikipedia:Western_African_Ebola_epidemic] }
+    sources: [wikipedia:History_of_Sierra_Leone]
+
+  - id: luba-lunda
+    name: "Luba & Lunda kingdoms"
+    region: africa
+    group: central-south
+    sphere: african
+    prominence: 3
+    span: c. 1585 – 1891 CE
+    cliopatria: ["Kingdom of Lunda"]
+    events:
+      - { id: kalala-ilunga, date: c. 1585 CE, label: "Kalala Ilunga founds the Luba kingdom (tradition)", prominence: 3, themes: [government], sources: [wikipedia:Kingdom_of_Luba] }
+      - { id: lunda-empire, date: c. 1665 CE, label: "The Lunda kingdom expands under its first Mwata Yamvo", prominence: 4, themes: [government], sources: [wikipedia:Kingdom_of_Lunda] }
+      - { id: kazembe, date: c. 1740 CE, label: "The Kazembe kingdom grows rich on copper and salt by Lake Mweru", prominence: 4, themes: [trade], sources: [wikipedia:Kazembe] }
+      - { id: lukasa, date: c. 1800 CE, label: "Luba memory boards: beads and pins that hold the history of kings", prominence: 4, themes: [art, ideas], confidence: probable, sources: [wikipedia:Lukasa_(Luba)] }
+      - { id: msiri, date: 1891 CE, label: "Msiri of Katanga is shot dead as Leopold's agents seize his copper country", prominence: 4, themes: [war], sources: [wikipedia:Msiri] }
+    images:
+      - { id: lukasa-board, source: "commons:File:Brooklyn Museum 76.20.4 Lukasa Memory Board.jpg", date: c. 1880 CE, prominence: 3, treatment: cutout, caption: "A Luba lukasa: a history of kings to be read by touch" }
+    sources: [wikipedia:Kingdom_of_Lunda]
+
+  - id: congo
+    name: "DR Congo"
+    endonym: { text: "République démocratique du Congo", script: Latn }
+    region: africa
+    group: central-south
+    sphere: african
+    prominence: 2
+    span: 1885 – 2026 CE
+    cliopatria: ["Belgian Congo", "Democratic Republic of the Congo"]
+    segments:
+      - { name: Congo Free State, span: 1885 – 1908 CE }
+      - { name: Belgian Congo, span: 1908 – 1960 CE }
+      - { name: Congo · Zaire, span: 1960 – 2026 CE }
+    events:
+      - { id: morel-casement, date: 1904 CE, label: "Casement's report exposes the terror behind Congo rubber", prominence: 2, themes: [ideas, trade], sources: [wikipedia:Casement_Report] }
+      - { id: belgian-congo, date: 1908 CE, label: "Belgium takes the Congo out of Leopold's hands", prominence: 4, themes: [government], sources: [wikipedia:Belgian_Congo] }
+      - { id: kimbangu, date: 1921 CE, label: "Simon Kimbangu preaches and heals; Belgium jails him for life", prominence: 4, themes: [religion], sources: [wikipedia:Simon_Kimbangu] }
+      - { id: congo-uranium, date: 1915 CE, label: "Uranium is found at Shinkolobwe; it will fuel the Hiroshima bomb", prominence: 3, themes: [science, war], sources: [wikipedia:Shinkolobwe] }
+      - { id: congo-independence, date: 1960 CE, label: "The Congo becomes independent; within days it breaks apart", prominence: 2, themes: [government], sources: [wikipedia:Congo_Crisis] }
+      - { id: mobutu, date: 1965 CE, label: "Mobutu seizes power and rules for 32 years", prominence: 3, themes: [government], sources: [wikipedia:Mobutu_Sese_Seko] }
+      - { id: rumble-jungle, date: 1974 CE, label: "The Rumble in the Jungle: Ali beats Foreman in Kinshasa", prominence: 3, themes: [art], sources: [wikipedia:The_Rumble_in_the_Jungle] }
+      - { id: ebola-1976, date: 1976 CE, label: "A new virus is named after the Ebola river", prominence: 3, themes: [disease, science], sources: [wikipedia:Ebola] }
+      - { id: kabila, date: 1997 CE, label: "Rebels backed by Rwanda and Uganda topple Mobutu", prominence: 3, themes: [war], sources: [wikipedia:First_Congo_War] }
+      - { id: second-congo-war, date: 1998 CE, label: "The Second Congo War draws in nine countries; millions die, mostly of hunger and disease", prominence: 2, themes: [war], sources: [wikipedia:Second_Congo_War] }
+      - { id: mukwege, date: 2018 CE, label: "The surgeon Denis Mukwege shares the Nobel Peace Prize", prominence: 4, themes: [women, science], sources: [wikipedia:Denis_Mukwege] }
+      - { id: goma-2025, date: 2025 CE, label: "M23 rebels, backed by Rwanda, take Goma", prominence: 3, themes: [war], sources: [wikipedia:2025_Goma_offensive] }
+    images:
+      - { id: lumumba-1960, source: "commons:File:Patrice Lumumba in 1960.jpg", date: 1960 CE, prominence: 2, treatment: plate, caption: "Patrice Lumumba in January 1960, five months before independence" }
+    sources: [wikipedia:History_of_the_Democratic_Republic_of_the_Congo]
+
+  - id: angola-mozambique
+    name: "Angola & Mozambique"
+    region: africa
+    group: central-south
+    sphere: african
+    prominence: 3
+    span: 1575 – 2026 CE
+    cliopatria: ["People's Republic of Angola"]
+    events:
+      - { id: prazos, date: c. 1650 CE, label: "Portuguese estate-holders on the Zambezi become African chiefs", prominence: 4, themes: [trade, government], sources: [wikipedia:Prazeros] }
+      - { id: angola-war, date: 1961 CE, label: "Revolt in Angola opens thirteen years of colonial war", prominence: 3, themes: [war], sources: [wikipedia:Angolan_War_of_Independence] }
+      - { id: mondlane, date: 1962 CE, label: "Eduardo Mondlane leads FRELIMO, Mozambique's freedom movement", prominence: 4, themes: [government, war], sources: [wikipedia:Eduardo_Mondlane] }
+      - { id: lusophone-1975, date: 1975 CE, label: "Angola and Mozambique win independence and slide into civil war", prominence: 2, themes: [war, government], sources: [wikipedia:Angolan_Civil_War] }
+      - { id: cuito, date: 1988 CE, label: "Cuito Cuanavale: the largest battle in Africa since 1945", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Cuito_Cuanavale] }
+      - { id: savimbi, date: 2002 CE, label: "Savimbi is killed; Angola's 27-year war ends", prominence: 4, themes: [war], sources: [wikipedia:Jonas_Savimbi] }
+      - { id: cyclone-idai, date: 2019 CE, label: "Cyclone Idai drowns Beira in Mozambique", prominence: 4, themes: [climate], sources: [wikipedia:Cyclone_Idai] }
+    sources: [wikipedia:History_of_Angola]
+
+  - id: zimbabwe
+    name: "Rhodesia, Zimbabwe & Zambia"
+    region: africa
+    group: central-south
+    sphere: african
+    prominence: 3
+    span: 1840 – 2026 CE
+    cliopatria: ["Zimbabwe", "Southern Rhodesia", "Rhodesia"]
+    segments:
+      - { name: Ndebele kingdom, span: 1840 – 1894 CE }
+      - { name: Rhodesia, span: 1894 – 1980 CE }
+      - { name: Zimbabwe, span: 1980 – 2026 CE }
+    events:
+      - { id: livingstone-falls, date: 1855 CE, label: "Livingstone sees Mosi-oa-Tunya and calls it Victoria Falls", prominence: 3, themes: [exploration], sources: [wikipedia:Victoria_Falls] }
+      - { id: first-chimurenga, date: 1896 CE, label: "The Ndebele and Shona rise against Rhodes's company", prominence: 3, themes: [war], sources: [wikipedia:Second_Matabele_War] }
+      - { id: kaunda, date: 1964 CE, label: "Zambia becomes independent under Kenneth Kaunda", prominence: 3, themes: [government], sources: [wikipedia:Kenneth_Kaunda] }
+      - { id: rhodesia-udi, date: 1965 CE, label: "White-ruled Rhodesia declares independence rather than share power", prominence: 3, themes: [government], sources: ["wikipedia:Rhodesia's_Unilateral_Declaration_of_Independence"] }
+      - { id: zimbabwe-1980, date: 1980 CE, label: "Zimbabwe becomes independent; Robert Mugabe wins power", prominence: 2, themes: [government], sources: [wikipedia:Robert_Mugabe] }
+      - { id: gukurahundi, date: 1983 CE, label: "The army kills thousands of Ndebele civilians in Matabeleland", prominence: 3, themes: [war], sources: [wikipedia:Gukurahundi] }
+      - { id: zim-inflation, date: 2008 CE, label: "Hyperinflation: Zimbabwe prints a 100-trillion-dollar note", prominence: 3, themes: [trade], sources: [wikipedia:Hyperinflation_in_Zimbabwe] }
+    images:
+      - { id: trillion-note, source: "commons:File:Zimbabwe $100 trillion 2009 Obverse.jpg", date: 2009 CE, prominence: 3, treatment: plate, caption: "Zimbabwe's 100-trillion-dollar note" }
+    sources: [wikipedia:History_of_Zimbabwe]
+
+  - id: buganda
+    name: "Buganda & Uganda"
+    region: africa
+    group: nile-horn
+    sphere: african
+    prominence: 3
+    span: c. 1300 – 2026 CE
+    cliopatria: ["Republic of Uganda"]
+    events:
+      - { id: bigo, date: c. 1350 CE, label: "Bigo bya Mugenyi: miles of ditches around a cattle kings' capital", prominence: 4, themes: [government, war], sources: [wikipedia:Bigo_bya_Mugenyi] }
+      - { id: kintu, date: c. 1300 CE, label: "Kato Kintu founds Buganda on Lake Victoria (tradition)", prominence: 3, themes: [government], confidence: legendary, sources: [wikipedia:Kintu] }
+      - { id: kabaka-mutesa, date: 1862 CE, label: "Speke meets Kabaka Mutesa I and names the Nile's great source", prominence: 3, themes: [exploration], sources: [wikipedia:Muteesa_I_of_Buganda] }
+      - { id: uganda-martyrs, date: 1886 CE, label: "Kabaka Mwanga burns Christian pages at Namugongo", prominence: 3, themes: [religion], sources: [wikipedia:Uganda_Martyrs] }
+      - { id: uganda-independence, date: 1962 CE, label: "Uganda becomes independent", prominence: 3, themes: [government], sources: [wikipedia:Uganda] }
+      - { id: idi-amin, date: 1971 CE, label: "Idi Amin seizes power; he expels 50,000 Asians the next year", prominence: 3, themes: [government, migration], sources: [wikipedia:Idi_Amin] }
+      - { id: museveni, date: 1986 CE, label: "Museveni's guerrillas take Kampala; he is still president", prominence: 4, themes: [government, war], sources: [wikipedia:Yoweri_Museveni] }
+      - { id: lra, date: 1987 CE, label: "Joseph Kony's army terrorises the north and abducts children", prominence: 4, themes: [war], sources: ["wikipedia:Lord's_Resistance_Army"] }
+    images:
+      - { id: kasubi, source: "commons:File:Kampala Kasubi Tombs.jpg", date: 1882 CE, prominence: 3, treatment: plate, caption: "The thatched tombs of Buganda's kings at Kasubi" }
+    sources: [wikipedia:History_of_Uganda]
+
+  - id: kenya
+    name: "Kenya & Tanzania"
+    region: africa
+    group: nile-horn
+    sphere: african
+    prominence: 3
+    span: 1885 – 2026 CE
+    cliopatria: ["Kenya", "Tanzania", "Tanganyika"]
+    events:
+      - { id: uganda-railway, date: 1901 CE, label: "The Uganda Railway links Mombasa to Lake Victoria; Nairobi grows beside it", prominence: 3, themes: [technology, trade], sources: [wikipedia:Uganda_Railway] }
+      - { id: lettow-vorbeck, date: 1914 CE, label: "East Africa's war: carriers die in their tens of thousands", prominence: 4, themes: [war], sources: [wikipedia:East_African_campaign_(World_War_I)] }
+      - { id: olduvai, date: 1959 CE, label: "Mary Leakey finds a 1.75-million-year-old skull at Olduvai", prominence: 3, themes: [science, women], sources: [wikipedia:Mary_Leakey] }
+      - { id: kenya-independence, date: 1963 CE, label: "Kenya becomes independent under Jomo Kenyatta", prominence: 2, themes: [government], sources: [wikipedia:Jomo_Kenyatta] }
+      - { id: arusha, date: 1967 CE, label: "Nyerere's Arusha Declaration: African socialism in Tanzania", prominence: 3, themes: [government, ideas], sources: [wikipedia:Arusha_Declaration] }
+      - { id: keino, date: 1968 CE, label: "Kip Keino's Olympic gold begins Kenya's running dynasty", prominence: 4, themes: [art], sources: [wikipedia:Kip_Keino] }
+      - { id: green-belt, date: 1977 CE, label: "Wangari Maathai's Green Belt Movement plants millions of trees", prominence: 2, themes: [women, climate], sources: [wikipedia:Wangari_Maathai] }
+      - { id: nairobi-bombing, date: 1998 CE, label: "Al-Qaeda bombs the US embassies in Nairobi and Dar es Salaam", prominence: 3, themes: [war], sources: [wikipedia:1998_United_States_embassy_bombings] }
+      - { id: mpesa, date: 2007 CE, label: "M-Pesa turns the mobile phone into a bank", prominence: 2, themes: [technology, trade], sources: [wikipedia:M-Pesa] }
+    images:
+      - { id: maathai-photo, source: "commons:File:Wangari Maathai in 2001.jpg", date: 2001 CE, prominence: 2, treatment: plate, caption: "Wangari Maathai in 2001" }
+    sources: [wikipedia:History_of_Kenya]
+
+  - id: somalia
+    name: "Adal & Somalia"
+    region: africa
+    group: nile-horn
+    sphere: islamic
+    prominence: 3
+    span: 1415 – 2026 CE
+    cliopatria: ["Adal Sultanate", "Somalia", "Ajuran Sultanate"]
+    events:
+      - { id: adal, date: 1415 CE, label: "Adal rises from the ruins of Ifat as a sultanate on the Red Sea", prominence: 3, themes: [government, religion], sources: [wikipedia:Adal_Sultanate] }
+      - { id: ajuran, date: c. 1550 CE, label: "The Ajuran Sultanate rules the wells, rivers and ports of southern Somalia", prominence: 3, themes: [trade, government], sources: [wikipedia:Ajuran_Sultanate] }
+      - { id: dervish, date: 1899 CE, label: "The Dervish movement begins two decades of war against Britain, Italy and Ethiopia", prominence: 3, themes: [war, religion], sources: [wikipedia:Dervish_movement_(Somali)] }
+      - { id: somalia-1960, date: 1960 CE, label: "British and Italian Somaliland unite as an independent Somalia", prominence: 3, themes: [government], sources: [wikipedia:Somali_Republic] }
+      - { id: ogaden, date: 1977 CE, label: "Somalia invades Ethiopia's Ogaden and loses", prominence: 3, themes: [war], sources: [wikipedia:Ogaden_War] }
+      - { id: somalia-collapse, date: 1991 CE, label: "Siad Barre falls; Somalia's state collapses and Somaliland breaks away", prominence: 3, themes: [war], sources: [wikipedia:Somali_Civil_War] }
+      - { id: black-hawk, date: 1993 CE, label: "US helicopters are shot down over Mogadishu", prominence: 4, themes: [war], sources: [wikipedia:Battle_of_Mogadishu_(1993)] }
+      - { id: somali-piracy, date: 2008 CE, label: "Pirates off Somalia disrupt world shipping", prominence: 4, themes: [trade], sources: [wikipedia:Piracy_off_the_coast_of_Somalia] }
+    sources: [wikipedia:History_of_Somalia]
+
+  - id: ifriqiya
+    name: "Ifriqiya: Tunisia & Libya"
+    region: africa
+    group: maghreb
+    sphere: islamic
+    prominence: 3
+    span: 670 – 2026 CE
+    cliopatria: ["Aghlabid Dynasty", "Hafsid Dynasty", "Beylik of Tunis", "Republic of Tunisia"]
+    segments:
+      - { name: Aghlabids, span: 800 – 909 CE }
+      - { name: Zirids, span: 972 – 1148 CE }
+      - { name: Hafsids, span: 1229 – 1574 CE }
+      - { name: Ottoman regencies, span: 1574 – 1881 CE }
+      - { name: Tunisia & Libya, span: 1881 – 2026 CE }
+    events:
+      - { id: kairouan, date: 670 CE, label: "Uqba ibn Nafi founds Kairouan, with North Africa's first great mosque", prominence: 2, themes: [religion, art], sources: [wikipedia:Great_Mosque_of_Kairouan] }
+      - { id: kahina, date: c. 700 CE, label: "The Berber queen al-Kahina falls fighting the Arab conquest", prominence: 3, themes: [war, women], sources: [wikipedia:Kahina] }
+      - { id: aghlabid-sicily, date: 827 CE, label: "The Aghlabids begin the conquest of Sicily", prominence: 3, themes: [war], sources: [wikipedia:Muslim_conquest_of_Sicily] }
+      - { id: zaytuna, date: c. 864 CE, label: "The Zaytuna Mosque is rebuilt; its school will teach Ibn Khaldun", prominence: 4, themes: [religion, ideas], sources: [wikipedia:Al-Zaytuna_Mosque] }
+      - { id: banu-hilal, date: 1057 CE, label: "The Banu Hilal overrun Ifriqiya; its rulers abandon Kairouan", prominence: 3, themes: [migration, war], sources: [wikipedia:Banu_Hilal] }
+      - { id: hafsids, date: 1229 CE, label: "The Hafsids make Tunis a capital of trade and learning", prominence: 3, themes: [trade, ideas], sources: [wikipedia:Hafsid_dynasty] }
+      - { id: louis-ix-tunis, date: 1270 CE, label: "Louis IX of France dies on crusade at Tunis", prominence: 4, themes: [war, disease], sources: [wikipedia:Eighth_Crusade] }
+      - { id: tunis-1574, date: 1574 CE, label: "The Ottomans take Tunis from Spain for good", prominence: 4, themes: [war], sources: [wikipedia:Conquest_of_Tunis_(1574)] }
+      - { id: tripoli-war, date: 1801 CE, label: "The Barbary War: the young US fights Tripoli over tribute", prominence: 4, themes: [war, trade], sources: [wikipedia:First_Barbary_War] }
+      - { id: tunis-slavery, date: 1846 CE, label: "Ahmad Bey abolishes slavery in Tunisia, before France or the US", prominence: 3, themes: [government], sources: [wikipedia:Ahmad_I_ibn_Mustafa] }
+      - { id: omar-mukhtar, date: 1931 CE, label: "Italy hangs Omar al-Mukhtar, leader of Libya's resistance", prominence: 3, themes: [war], sources: [wikipedia:Omar_al-Mukhtar] }
+      - { id: el-alamein-tobruk, date: 1941 CE, label: "The siege of Tobruk in the desert war", prominence: 4, themes: [war], sources: [wikipedia:Siege_of_Tobruk] }
+      - { id: libya-1951, date: 1951 CE, label: "Libya becomes independent under King Idris", prominence: 4, themes: [government], sources: [wikipedia:Kingdom_of_Libya] }
+      - { id: tunisia-1956, date: 1956 CE, label: "Tunisia becomes independent; Bourguiba bans polygamy", prominence: 3, themes: [government, women], sources: [wikipedia:Habib_Bourguiba] }
+      - { id: gaddafi, date: 1969 CE, label: "Muammar Gaddafi overthrows Libya's king", prominence: 3, themes: [government], sources: [wikipedia:Muammar_Gaddafi] }
+      - { id: bouazizi, date: 2010 CE, label: "Mohamed Bouazizi's death in Tunisia sets off the Arab Spring", prominence: 2, themes: [government], sources: [wikipedia:Tunisian_revolution] }
+      - { id: libya-2011, date: 2011 CE, label: "Gaddafi is killed; Libya splits between rival governments", prominence: 3, themes: [war], sources: [wikipedia:First_Libyan_Civil_War] }
+    images:
+      - { id: kairouan-mosque, source: "commons:File:Courtyard and minaret of the Great Mosque of Kairouan, Tunisia.jpg", date: c. 836 CE, prominence: 2, treatment: plate, caption: "The Great Mosque of Kairouan" }
+    sources: [wikipedia:History_of_Tunisia]

@@ -69,6 +69,8 @@ const PICTURE_TRIES: [number, number][] = [[1, 0], [0.8, 0], [0.64, 0], [0.5, 0]
 /** Share of its labels' full width a lane reserves beside it (decision 62). Less than 1, because labels find
  *  free paper further out by themselves; at 1 the sheet is a fifth wider and half of that room stays empty. */
 const LABEL_ROOM = 0.8;
+/** The least room beside a stretch of lane with a major (P1–P2) event: tick, gap and a 320-unit wrap. */
+const MAJOR_LABEL_ROOM = 430;
 /** How far a quiet label may slide from its date, in units; landmark and major labels a quarter further. */
 const LABEL_SLIDE = 450;
 /** How far from its lane a label may stand, joined by a leader line. */
@@ -236,13 +238,13 @@ const visibleLanes = lanes.filter((l) => {
 });
 
 /** Room a lane needs beside it: a little for a bare lane, more where its labels crowd, enough for a big image. */
-function labelDemand(l: Lane): { right: number; left: number } {
+function labelDemand(l: Lane, from = year0, to = year1): { right: number; left: number } {
   const sp = parseSpan(l.span);
-  const a = Math.max(year0, sp.start.year), b = Math.min(year1, sp.end.year + 1);
+  const a = Math.max(from, sp.start.year), b = Math.min(to, sp.end.year + 1);
   if (b <= a) return { right: 60, left: 0 };
   const inside = (d: string) => { const y = parseDate(d).year; return y >= a && y <= b; };
   const count = l.events.filter((e) => e.prominence <= 4 && inside(e.date)).length
-    + (peopleOnLane.get(l.id) ?? 0) + (voicesOnLane.get(l.id) ?? 0)
+    + ((peopleOnLane.get(l.id) ?? 0) + (voicesOnLane.get(l.id) ?? 0)) * (b - a) / Math.max(1, Math.min(year1, sp.end.year + 1) - Math.max(year0, sp.start.year))
     + 2 * l.images.filter((i) => manifest[i.id] && i.prominence <= 3 && inside(i.date)).length;
   // Labels per century of sheet height: a side holds ~3.5 three-line labels a century at the main scale.
   const perCentury = count / ((Y(b) - Y(a)) / (100 * UNITS_PER_YEAR));
@@ -256,8 +258,10 @@ function labelDemand(l: Lane): { right: number; left: number } {
     const long = IMAGE_LONG[i.prominence];
     return asset.width >= asset.height ? long : long * (asset.width / asset.height);
   }));
+  // A major label needs the narrowest wrap that still reads, or it has nowhere to stand beside its lane.
+  const major = l.events.some((e) => e.prominence <= 2 && inside(e.date)) ? MAJOR_LABEL_ROOM : 0;
   // Pictures may spill into open paper, so they only ask for part of their width.
-  return { right: Math.max(forLabels, LABEL_ROOM * Math.min(bigImage * 0.5, LABEL_SPACE[l.prominence]), LABEL_ROOM * LABEL_SPACE[l.prominence] * 0.5), left: left * LABEL_ROOM };
+  return { right: Math.max(forLabels, major, LABEL_ROOM * Math.min(bigImage * 0.5, LABEL_SPACE[l.prominence]), LABEL_ROOM * LABEL_SPACE[l.prominence] * 0.5), left: left * LABEL_ROOM };
 }
 
 /**
@@ -315,17 +319,23 @@ const columns: Column[] = [];
 const colItems: ColumnItem[] = [];
 // Slid labels and rounded ends reach past a lane's dates; columns keep clear of that too.
 const COLUMN_PAD = MAX_SLIDE_YEARS * 0.3 * UNITS_PER_YEAR;
+/** Where a long lane's label room is worked out afresh: the changes of time scale, and two in antiquity. */
+const DEMAND_CUTS = [-1000, 0, 1000, 1500, 1800, 1900];
 /** The column of some successive lanes, and the room it asks for over time. */
 function makeColumn(id: string, chain: string, region: string, ri: number, members: Lane[], order = 0): { col: Column; item: ColumnItem } {
   const laneW = Math.max(...members.map(laneMaxW));
-  const leftRoom = Math.max(...members.map((l) => labelDemand(l).left));
-  const spans = members.map((l) => {
+  // A long life is asked stretch by stretch: a people with one event a millennium may have ten in the 20th century.
+  const stretches = members.flatMap((l) => {
     const sp = parseSpan(l.span);
-    return {
-      y0: Y(Math.max(year0, sp.start.year)) - COLUMN_PAD, y1: Y(Math.min(year1, sp.end.year + 1)) + COLUMN_PAD,
-      need: TRACK_MARGIN + leftRoom + laneW + TRACK_GAP + labelDemand(l).right,
-    };
+    const a = Math.max(year0, sp.start.year), b = Math.min(year1, sp.end.year + 1);
+    const cuts = [a, ...DEMAND_CUTS.filter((y) => y > a + 40 && y < b - 40), b];
+    return cuts.slice(1).map((to, i) => ({ a: cuts[i]!, b: to, demand: labelDemand(l, cuts[i]!, to) }));
   });
+  const leftRoom = Math.max(...stretches.map((s) => s.demand.left));
+  const spans = stretches.map((s) => ({
+    y0: Y(s.a) - COLUMN_PAD, y1: Y(s.b) + COLUMN_PAD,
+    need: TRACK_MARGIN + leftRoom + laneW + TRACK_GAP + s.demand.right,
+  }));
   const life = members.reduce((n, l) => { const sp = parseSpan(l.span); return n + Math.min(year1, sp.end.year) - Math.max(year0, sp.start.year); }, 0);
   return { col: { id, region, laneW, lanes: members, leftRoom }, item: { id, chain, order, region: ri, group: groupOf(members[0]!), spans, weight: 1 + Math.max(0, life) / 400 } };
 }

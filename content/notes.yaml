@@ -201,6 +201,25 @@ lanes:
     The largest land empire in history, built by a people of perhaps a million. Its conquests killed millions
     and levelled great cities. Then, for about a century, goods, ideas, craftsmen and probably the Black Death
     could travel from China to the Black Sea under one family's rule.
+
+  # ---------------- The wider map (Phase 5, missing history)
+  congo: >-
+    The second-largest country in Africa, around the second-largest rainforest on Earth. Leopold II of Belgium ran
+    it as a private estate, and forced labour for rubber killed millions. Its copper, uranium and cobalt have
+    drawn outsiders ever since, and wars fed by its neighbours have not fully ended.
+  prussia: >-
+    A crusading order's state on the Baltic became a duchy, then a kingdom known for its army, its schools and its
+    civil service. Under Frederick the Great it became a great power; under Bismarck it united Germany around
+    itself. The Allies formally abolished it in 1947.
+  ukraine: >-
+    The lands around Kyiv were heir to the old Rus', then divided for centuries between Lithuania, Poland, the
+    Ottomans and Russia. Cossacks, poets and peasants kept a separate identity alive through bans and famine. Over
+    90% voted for independence in 1991.
+  malaysia: >-
+    Johor's sultans carried on the line of Malacca while the Portuguese, Dutch and British fought over the straits.
+    British tin mines and rubber estates brought in Chinese and Indian workers, and made the mixed country that
+    became independent in 1957.
+
 events:
   # ---------------- Africa
   black-pharaohs: >-
@@ -473,3 +492,21 @@ events:
   pax-mongolica: >-
     With one family in charge from end to end, merchants and envoys could cross Asia in relative safety. Marco Polo
     was one of many. Gunpowder, mathematics, textiles and probably plague travelled the same roads.
+
+  # ---------------- The wider map (Phase 5, missing history)
+  panama-canal: >-
+    Ships no longer had to round Cape Horn, which cut the voyage from New York to San Francisco by more than half.
+    Building it cost thousands of lives, first under the French and then the Americans, until mosquito control
+    beat yellow fever. Panama took it over at the end of 1999.
+  pasteur: >-
+    Pasteur had shown that microbes cause fermentation and disease. In 1885 he gave his rabies vaccine to a
+    nine-year-old boy bitten by a dog, and the boy lived. Germ theory turned medicine, surgery and the milk supply
+    into matters of science.
+  league-nations: >-
+    The first world organisation meant to keep the peace. It settled some small disputes and helped refugees, but
+    the United States never joined, and it could not stop Japan, Italy or Germany in the 1930s. The United Nations
+    was built on its lessons.
+  udhr: >-
+    The first statement by the world's governments that every person has the same basic rights. A committee chaired
+    by Eleanor Roosevelt drafted it after the Second World War. Forty-eight countries voted for it, none against,
+    and eight abstained. It is not a treaty, but many later ones rest on it.

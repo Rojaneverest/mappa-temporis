@@ -18,3 +18,4 @@ people:
   - { id: p-ablai-khan, name: Ablai Khan, lane: kazakh-khanate, life: "1711 – 1781 CE", role: "khan who held off the Dzungars", themes: [government], prominence: 4, sources: [wikipedia:Ablai_Khan] }
   - { id: p-abai, name: Abai Kunanbaev, lane: kazakh-khanate, life: "1845 – 1904 CE", role: "Kazakh poet and thinker", themes: [art, ideas], prominence: 4, sources: [wikipedia:Abai_Qunanbaiuly] }
   - { id: p-sukhbaatar, name: Damdin Sükhbaatar, lane: mongolia, life: "1893 – 1923 CE", role: "leader of Mongolia's revolution", themes: [science, government], prominence: 4, sources: [wikipedia:Damdin_Sükhbaatar] }
+  - { id: p-kumarajiva, name: Kumarajiva, lane: tarim, life: "344 – 413 CE", role: "translator of the sutras", themes: [religion, ideas], prominence: 3, sources: [wikipedia:Kumārajīva] }
