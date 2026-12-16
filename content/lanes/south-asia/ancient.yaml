@@ -51,6 +51,7 @@ lanes:
     group: gangetic
     sphere: indic
     prominence: 3
+    basis: people
     span: c. 1500 – c. 1100 BCE
     relations:
       - { type: becomes, lane: vedic, at: c. 1100 BCE }

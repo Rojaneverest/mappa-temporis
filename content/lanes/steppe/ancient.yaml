@@ -6,7 +6,7 @@ lanes:
     group: western-steppe
     sphere: steppe
     prominence: 2
-    basis: archaeology
+    basis: people
     span: c. 3300 – c. 2600 BCE
     relations:
       - { type: influences, lane: neolithic-europe, at: c. 2900 BCE, label: "Steppe herders spread into Europe" }

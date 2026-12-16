@@ -38,6 +38,7 @@ lanes:
     group: north-europe
     sphere: celtic-germanic
     prominence: 2
+    basis: people
     span: c. 500 BCE – 500 CE
     cliopatria: ["Goths", "Saxons", "Ripuarian Franks", "Salian Franks", "Burgundians"]
     relations:

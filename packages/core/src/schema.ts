@@ -7,8 +7,9 @@ export const Prominence = z.union([z.literal(1), z.literal(2), z.literal(3), z.l
 export type Prominence = z.infer<typeof Prominence>;
 
 export const Confidence = z.enum(['attested', 'probable', 'disputed', 'legendary']);
-/** How we know a lane exists — drives its texture (texts: plain, archaeology: stone, legend: mist). */
-export const Basis = z.enum(['texts', 'archaeology', 'legend']);
+/** How we know a lane exists — drives its texture (texts: plain, archaeology: lighter, legend: lighter still).
+ *  `people`: a people or language family rather than a state, drawn as a line of dots (decision 52). */
+export const Basis = z.enum(['texts', 'archaeology', 'legend', 'people']);
 
 const DateText = z.string().refine((s) => { try { parseDate(s); return true; } catch { return false; } }, 'unparseable date');
 const SpanText = z.string().refine((s) => { try { parseSpan(s); return true; } catch { return false; } }, 'unparseable span');
@@ -106,7 +107,8 @@ export const Era = z.object({
   name: z.string(),
   span: SpanText,
   forces: z.array(z.enum(['climate', 'migration', 'disease', 'war', 'technology', 'ideas'])).default([]),
-  turningPoint: z.object({ label: z.string(), span: SpanText }).optional(),
+  /** `title` is what the band across the chart says (a few words); `label` is the fuller Folio line. */
+  turningPoint: z.object({ title: z.string().max(32).optional(), label: z.string(), span: SpanText }).optional(),
   /** "The world as they saw it": a map made in (or about) this era, printed into the left margin. */
   map: LaneImage.optional(),
   /** Paper tint for the era's substrate band (very faint). */
@@ -172,6 +174,25 @@ export const MarginsFile = z.object({
 export type MarginsFile = z.infer<typeof MarginsFile>;
 
 export const ThreadFile = z.object({ threads: z.array(Thread) });
+
+/** What fills the open field between the lanes (decisions 52, 60; content/field.yaml). */
+const FieldItem = {
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string().max(34),
+  span: SpanText,
+  /** The lanes it touched: they say where on the sheet it belongs. */
+  lanes: z.array(z.string()).min(1),
+  themes: z.array(z.string()).default([]),
+  note: z.string().max(420),
+  sources: z.array(z.string()).min(1),
+};
+/** A current that crosses many lanes ("The Axial Age"): spaced capitals in the open paper. */
+export const Movement = z.object({ ...FieldItem, prominence: z.union([z.literal(1), z.literal(2), z.literal(3)]) });
+export type Movement = z.infer<typeof Movement>;
+/** A region-period ("Greek Dark Ages"): a pale box behind its lanes. */
+export const Zone = z.object(FieldItem);
+export type Zone = z.infer<typeof Zone>;
+export const FieldFile = z.object({ movements: z.array(Movement).default([]), zones: z.array(Zone).default([]) });
 
 /** Atmosphere: a faint ink-printed engraving in the open paper of an era × region (decisions 30–31).
  *  Decoration, not information: no prominence, never clickable, credited like every image. */

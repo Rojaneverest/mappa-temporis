@@ -20,7 +20,7 @@ const READABLE_PX = 8;
 const TARGET = { labels: [150, 250], images: [15, 25], openMax: 0.2 };
 
 /** Content text, as opposed to the rulers and margins. */
-const CONTENT_ROLES = new Set(['label', 'label-strong', 'whisper', 'caption', 'lane-major', 'lane-minor', 'segment', 'endonym']);
+const CONTENT_ROLES = new Set(['label', 'movement', 'label-strong', 'whisper', 'caption', 'lane-major', 'lane-minor', 'segment', 'endonym']);
 const DECOR = /^(atm-|map-)/;
 
 function alphaAt(it: Item, s: number): number {

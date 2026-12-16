@@ -20,12 +20,12 @@ lanes:
     sources: [wikipedia:Nok_culture]
 
   - id: bantu-expansion
-    name: Bantu expansion
+    name: Bantu-speaking peoples
     region: africa
     group: west-africa
     sphere: african
     prominence: 2
-    basis: archaeology
+    basis: people
     span: c. 1000 BCE – c. 500 CE
     events:
       - { id: bantu-south, date: c. 300 CE, label: "Bantu-speaking farmers reach southern Africa", prominence: 3, themes: [migration], confidence: probable, sources: [wikipedia:Bantu_expansion] }

@@ -1,5 +1,6 @@
 // Colour system: every cultural sphere is a historical pigment (docs/PLAN.md §4).
-// Prominence controls how strongly the pigment is laid on the paper.
+// Lightened to the flat, bright tones of a poster (decision 52): P1–P3 lanes are equally strong, so width
+// and name size carry importance; only P4 is a pale tint.
 import type { Prominence } from './schema.ts';
 
 export const PAPER = '#EFE6D2';
@@ -7,26 +8,26 @@ export const INK = '#2B2420';
 export const INK_SOFT = '#6B5F55';
 
 export const PIGMENTS: Record<string, { name: string; hex: string }> = {
-  'north-american': { name: 'Hopewell copper', hex: '#B06C3E' },
-  mesoamerican: { name: 'Maya blue', hex: '#3B92AD' },
-  andean: { name: 'Cochineal', hex: '#9C2541' },
-  african: { name: 'Red ochre', hex: '#9A4632' },
-  'celtic-germanic': { name: 'Woad', hex: '#56748F' },
-  roman: { name: 'Tyrian purple', hex: '#6C2D5F' },
-  hellenic: { name: 'Egyptian blue', hex: '#3D78BE' },
-  egyptian: { name: 'Orpiment', hex: '#E0B83A' },
-  punic: { name: 'Kermes', hex: '#A63D55' },
-  hebrew: { name: 'Tekhelet', hex: '#3F6290' },
-  arabian: { name: 'Frankincense', hex: '#B89357' },
-  italic: { name: 'Etruscan red', hex: '#A9533B' },
-  persian: { name: 'Lapis lazuli', hex: '#2E4B96' },
-  islamic: { name: 'Malachite', hex: '#2E8A5C' },
-  steppe: { name: 'Scythian gold', hex: '#A88432' },
-  indic: { name: 'Saffron', hex: '#DD7F2E' },
-  sinic: { name: 'Cinnabar', hex: '#B8392D' },
-  'korean-japanese': { name: 'Indigo', hex: '#34476F' },
-  'southeast-asian': { name: 'Celadon', hex: '#82AF96' },
-  oceanian: { name: 'Tapa', hex: '#8A5B3C' },
+  'north-american': { name: 'Hopewell copper', hex: '#BC7A48' },
+  mesoamerican: { name: 'Maya blue', hex: '#3A9AB6' },
+  andean: { name: 'Cochineal', hex: '#BB4F6C' },
+  african: { name: 'Red ochre', hex: '#BC6147' },
+  'celtic-germanic': { name: 'Woad', hex: '#6189AC' },
+  roman: { name: 'Tyrian purple', hex: '#9068A8' },
+  hellenic: { name: 'Egyptian blue', hex: '#4A90D2' },
+  egyptian: { name: 'Orpiment', hex: '#EAC444' },
+  punic: { name: 'Kermes', hex: '#BE5874' },
+  hebrew: { name: 'Tekhelet', hex: '#5580B8' },
+  arabian: { name: 'Frankincense', hex: '#C4A063' },
+  italic: { name: 'Etruscan red', hex: '#C0715A' },
+  persian: { name: 'Lapis lazuli', hex: '#546EC0' },
+  islamic: { name: 'Malachite', hex: '#3F9E6D' },
+  steppe: { name: 'Scythian gold', hex: '#B4913A' },
+  indic: { name: 'Saffron', hex: '#E58A33' },
+  sinic: { name: 'Cinnabar', hex: '#CF5045' },
+  'korean-japanese': { name: 'Indigo', hex: '#5670A8' },
+  'southeast-asian': { name: 'Celadon', hex: '#5FA587' },
+  oceanian: { name: 'Tapa', hex: '#A0734C' },
 };
 
 type RGB = [number, number, number];
@@ -48,7 +49,7 @@ export function mix(a: string, b: string, t: number): string {
 }
 
 /** How much paper shows through the pigment at each prominence. */
-const WASH: Record<Prominence, number> = { 1: 0, 2: 0.08, 3: 0.38, 4: 0.62, 5: 1 };
+const WASH: Record<Prominence, number> = { 1: 0, 2: 0, 3: 0, 4: 0.5, 5: 1 };
 
 export function laneColor(sphere: string, p: Prominence): string {
   const pigment = PIGMENTS[sphere];
