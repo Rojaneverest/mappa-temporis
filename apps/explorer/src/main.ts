@@ -26,21 +26,25 @@ document.title = `Mappa Temporis — ${dl.title}`;
 const viewer = new Viewer(document.getElementById('view') as HTMLCanvasElement, dl, folio, chartBytes, document.getElementById('status')!);
 const panel = new Panel(document.getElementById('folio')!, folio, (id, fly) => select(id || null, fly));
 
-function select(id: string | null, fly = false) {
+function select(id: string | null, fly: boolean | 'instant' = false) {
   viewer.select(id);
   panel.show(id);
   if (id && fly) {
     const e = folio.entries[id]!;
+    if (e.kind === 'thread' && !on.has(id)) { on.add(id); applyLayers(); } // nothing to see there otherwise
     // Land with some surroundings in view: about a century around an event, more around a lane.
     const [x, y, w, h] = e.box;
     const pad = e.kind === 'lane' || e.kind === 'thread' ? [400, 200] : [900, 700];
-    viewer.flyTo([x - pad[0]!, y - pad[1]!, w + 2 * pad[0]!, h + 2 * pad[1]!], { panel: true, maxZ: e.kind === 'event' || e.kind === 'image' ? 11 : 5 });
+    viewer.flyTo([x - pad[0]!, y - pad[1]!, w + 2 * pad[0]!, h + 2 * pad[1]!], { panel: true, maxZ: e.kind === 'event' || e.kind === 'image' ? 11 : 5, instant: fly === 'instant' });
   }
   writeHash();
 }
 viewer.onPick = (ref) => select(ref);
 
-// ---- deep links: #v=<cx>,<cy>,<zoom>&s=<id>
+// ---- deep links: #v=<cx>,<cy>,<zoom>&s=<id>&at=<x>,<y>
+// `at` is where the item stood when the link was made. Every build can move things, so a link's view
+// is only trusted while its item is still there; otherwise the link goes to wherever the item is now.
+const placeOf = (id: string) => folio.entries[id]!.box.slice(0, 2).map(Math.round).join(',');
 let hashTimer = 0;
 function writeHash() {
   clearTimeout(hashTimer);
@@ -48,16 +52,18 @@ function writeHash() {
     const v = viewer.view;
     const parts = [`v=${Math.round(v.cx)},${Math.round(v.cy)},${v.z.toFixed(2)}`];
     if (panel.current) parts.push(`s=${encodeURIComponent(panel.current)}`);
+    if (panel.current && folio.entries[panel.current]) parts.push(`at=${placeOf(panel.current)}`);
     history.replaceState(null, '', `#${parts.join('&')}`);
   }, 250);
 }
 viewer.onViewChange = writeHash;
 
-function readHash() {
+function readHash(opening = false) {
   const params = new URLSearchParams(location.hash.slice(1));
   const v = params.get('v')?.split(',').map(Number);
   if (v && v.length === 3 && v.every(Number.isFinite)) viewer.setView({ cx: v[0]!, cy: v[1]!, z: v[2]! } satisfies ViewState);
   const s = params.get('s');
+  if (s && folio.entries[s] && (!v || params.get('at') !== placeOf(s))) { select(s, opening ? 'instant' : true); return; }
   if (s?.startsWith('meanwhile:') && Number.isFinite(Number(s.slice(10)))) { showMeanwhile(Number(s.slice(10))); return; }
   viewer.select(s && folio.entries[s] ? s : null);
   panel.show(s && folio.entries[s] ? s : null);
@@ -221,9 +227,9 @@ document.getElementById('meanwhile-btn')!.addEventListener('click', () => showMe
 hotkey('yY', () => showMeanwhile(cursorYear ?? viewer.centerYear));
 
 applyLayers();
-readHash();
+readHash(true);
 // Pasted links and back/forward (our own replaceState writes don't fire this).
-window.addEventListener('hashchange', readHash);
+window.addEventListener('hashchange', () => readHash());
 
 // ---- atlas: the world in the year under the cursor
 const atlasEl = document.getElementById('atlas')!;
@@ -247,11 +253,7 @@ atlasBtn.addEventListener('click', () => setAtlas(atlasEl.classList.contains('hi
 window.addEventListener('keydown', (e) => { if ((e.key === 'a' || e.key === 'A') && !(e.target as HTMLElement).closest?.('input')) setAtlas(atlasEl.classList.contains('hidden')); });
 
 // ---- search
-const search = new Search(document.getElementById('search')!, folio, (id) => {
-  const e = folio.entries[id]!;
-  if (e.kind === 'thread' && !on.has(id)) { on.add(id); applyLayers(); }
-  select(id, true);
-});
+const search = new Search(document.getElementById('search')!, folio, (id) => select(id, true));
 document.getElementById('search-btn')!.addEventListener('click', () => search.open());
 
 // Handy for debugging from the console.

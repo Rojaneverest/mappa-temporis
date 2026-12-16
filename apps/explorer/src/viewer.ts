@@ -166,6 +166,7 @@ export class Viewer {
   }
 
   setView(v: ViewState) {
+    if (this.flight) { cancelAnimationFrame(this.flight); this.flight = null; }
     this.s = Math.min(MAX_SCALE, Math.max(this.fitScale, v.z * this.fitScale));
     this.x0 = v.cx - this.cssW / 2 / this.s;
     this.y0 = v.cy - this.cssH / 2 / this.s;
@@ -197,9 +198,12 @@ export class Viewer {
     this.moved();
   }
 
-  /** Smoothly fly so that the world box [x, y, w, h] fills a comfortable part of the screen. */
-  flyTo(box: [number, number, number, number], opts: { maxZ?: number; panel?: boolean } = {}) {
-    const usableW = this.cssW - RULER_W - (opts.panel ? 400 : 0) - 80;
+  /** Smoothly fly (or, with `instant`, jump) so that the world box [x, y, w, h] fills a comfortable part of the screen. */
+  flyTo(box: [number, number, number, number], opts: { maxZ?: number; panel?: boolean; instant?: boolean } = {}) {
+    // Keep clear of the side panel, unless the screen is so narrow (a phone) that it covers the chart anyway.
+    const room = this.cssW - RULER_W - 80;
+    const panelW = opts.panel && room - 400 >= 200 ? 400 : 0;
+    const usableW = room - panelW;
     const usableH = this.cssH - HEADER_H - LANE_HEADER_H - 80;
     let s = Math.min(usableW / Math.max(box[2], 1), usableH / Math.max(box[3], 1));
     s = Math.min(MAX_SCALE, (opts.maxZ ?? 40) * this.fitScale, Math.max(this.fitScale, s));
@@ -208,7 +212,7 @@ export class Viewer {
       cx: box[0] + box[2] / 2,
       cy: box[1] + box[3] / 2,
     };
-    const offsetX = (RULER_W - (opts.panel ? 400 : 0)) / 2;
+    const offsetX = (RULER_W - panelW) / 2;
     const from = { s: this.s, cx: this.x0 + (this.cssW / 2 + offsetX) / this.s, cy: this.y0 + (this.cssH / 2) / this.s };
     // Zoom out a little mid-flight when travelling far, like a map.
     const dist = Math.hypot(target.cx - from.cx, target.cy - from.cy);
@@ -229,7 +233,8 @@ export class Viewer {
       if (t < 1) this.flight = requestAnimationFrame(step);
       else { this.flight = null; this.moved(); }
     };
-    this.flight = requestAnimationFrame(step);
+    if (opts.instant) step(Infinity);
+    else this.flight = requestAnimationFrame(step);
   }
 
   setLayers(layers: Iterable<string>) {
