@@ -88,7 +88,7 @@ lanes:
         confidence: probable
         sources: [wikipedia:Göktürk_civil_war]
       - { id: orkhon, date: 732 CE, label: "The Orkhon inscriptions: the oldest Turkic writing", prominence: 3, thread: scripts, sources: [wikipedia:Orkhon_inscriptions] }
-    sources: [wikipedia:Turkic_Khaganate]
+    sources: [wikipedia:Göktürks]
 
   - id: southern-xiongnu
     name: Southern Xiongnu

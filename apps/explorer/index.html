@@ -16,10 +16,10 @@
       }
       #loading { position: fixed; inset: 0; display: grid; place-items: center; font: italic 18px Georgia, serif; color: #6b5f55; }
       #folio {
-        position: fixed; top: 76px; right: 14px; bottom: 56px; width: 372px; overflow: auto;
+        position: fixed; top: 76px; right: 14px; bottom: 56px; width: 414px; overflow: auto;
         background: #f7f1e3; border: 1px solid rgba(107, 95, 85, 0.35); border-radius: 10px;
         box-shadow: 0 12px 32px rgba(60, 40, 20, 0.18); padding: 18px 20px 22px;
-        transform: translateX(420px); transition: transform 0.28s cubic-bezier(.2,.7,.2,1); z-index: 5;
+        box-sizing: border-box; transform: translateX(calc(100% + 60px)); transition: transform 0.28s cubic-bezier(.2,.7,.2,1); z-index: 5;
       }
       #folio.open { transform: none; }
       #folio .close { position: sticky; top: 0; float: right; margin: -8px -10px 0 0; border: 0; background: none; font-size: 22px; color: #6b5f55; cursor: pointer; }

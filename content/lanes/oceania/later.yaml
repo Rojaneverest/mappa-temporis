@@ -86,7 +86,7 @@ lanes:
       - { id: hawaii-annexed, date: 1898 CE, label: "After a coup by planters, the US annexes Hawaiʻi", prominence: 4, themes: [government], sources: [wikipedia:Overthrow_of_the_Hawaiian_Kingdom] }
       - { id: hawaii-settled, date: c. 1250 CE, label: "Polynesians settle Hawaiʻi", prominence: 3, themes: [migration], sources: [wikipedia:History_of_Hawaii] }
       - { id: liliuokalani, date: 1893 CE, label: "Queen Liliʻuokalani is overthrown", prominence: 3, themes: [women, government], sources: [wikipedia:Liliʻuokalani], people: [p-liliuokalani] }
-      - { id: hawaiian-fishponds, date: c. 1400 CE, label: "Hawaiians build stone-walled fishponds", prominence: 4, themes: [technology], confidence: probable, sources: [wikipedia:Hawaiian_fishpond] }
+      - { id: hawaiian-fishponds, date: c. 1400 CE, label: "Hawaiians build stone-walled fishponds", prominence: 4, themes: [technology], confidence: probable, sources: [wikipedia:Ancient_Hawaiian_aquaculture] }
       - { id: umi-a-liloa, date: c. 1500 CE, label: "ʻUmi-a-Līloa unites the island of Hawaiʻi", prominence: 4, themes: [government], confidence: probable, sources: [wikipedia:ʻUmi-a-Līloa] }
     sources: [wikipedia:History_of_Hawaii]
 

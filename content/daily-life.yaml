@@ -13,7 +13,7 @@ cards:
     span: c. 3100 – c. 2334 BCE
     title: Bread, beer and barley wages
     text: "Most people in Sumer worked the land or for a temple, and were paid in rations of barley, oil and wool. Beer, thick and drunk through straws, was a daily food; a hymn to the goddess Ninkasi doubles as a recipe. Scribes recorded every ration on clay tablets."
-    sources: [wikipedia:Beer_in_ancient_Mesopotamia]
+    sources: [wikipedia:History_of_beer]
   - id: d-deir-el-medina
     lane: egypt-new-kingdom
     span: 1550 – 1069 BCE
@@ -193,13 +193,13 @@ cards:
     span: 1206 – 1368 CE
     title: The nomad's year
     text: "Herding families moved between summer and winter pastures with their sheep, goats, horses, cattle and camels, living in felt gers that could be packed onto a cart. They lived on meat and milk: fermented mare's milk, airag, was the summer drink. Children rode almost before they walked."
-    sources: [wikipedia:Mongolian_nomadic_life]
+    sources: [wikipedia:Yurt]
   - id: d-sogdian-merchants
     lane: sogdians
     span: c. 300 – 750 CE
     title: Sogdian merchant families
     text: "Sogdian families ran trading houses from Samarkand to Chang'an, sending sons along the caravan routes with silk, silver, musk and slaves. A bundle of letters lost around 313 CE includes a wife's complaint that her husband had left her stranded in China."
-    sources: [wikipedia:Ancient_Letters]
+    sources: [wikipedia:Sogdia]
 
   # ---------------- Southeast Asia
   - id: d-angkor-reservoirs

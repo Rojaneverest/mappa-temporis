@@ -71,9 +71,9 @@ lanes:
     span: c. 2500 BCE – c. 300 CE
     events:
       - { id: pearl-millet, date: c. 2500 BCE, label: "Pearl millet is domesticated in the Sahel", prominence: 3, themes: [technology], confidence: probable, sources: [wikipedia:Pearl_millet] }
-      - { id: kintampo, date: c. 2000 BCE, label: "Kintampo villagers at the forest edge of Ghana farm and herd goats", prominence: 4, confidence: probable, sources: [wikipedia:Kintampo_complex] }
+      - { id: kintampo, date: c. 2000 BCE, label: "Kintampo villagers at the forest edge of Ghana farm and herd goats", prominence: 4, confidence: probable, sources: [wikipedia:Kintampo_Complex] }
       - { id: jenne-jeno, date: c. 250 BCE, label: "Jenne-Jeno, one of West Africa's first cities", prominence: 3, themes: [trade], sources: [wikipedia:Djenné-Djenno] }
-    sources: [wikipedia:Kintampo_complex]
+    sources: [wikipedia:Kintampo_Complex]
 
   - id: east-african-herders
     name: East African herders

@@ -86,7 +86,7 @@ lanes:
     span: c. 5500 – c. 2750 BCE
     events:
       - { id: mega-settlements, date: c. 3900 BCE, label: "Mega-settlements of 10,000 people, larger than the first cities", prominence: 3, sources: [wikipedia:Cucuteni–Trypillia_culture] }
-      - { id: megasites, date: c. 4000 BCE, label: "Trypillia mega-sites of 10,000 people, burned and rebuilt", prominence: 3, sources: [wikipedia:Cucuteni–Trypillia_culture] }
+      - { id: megasites, date: c. 4500 BCE, label: "Every few generations, whole Trypillia villages are burned and rebuilt", prominence: 3, sources: [wikipedia:Burned_house_horizon] }
     sources: [wikipedia:Cucuteni–Trypillia_culture]
 
   - id: malta-temples

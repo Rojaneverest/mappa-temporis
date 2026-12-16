@@ -1,0 +1,475 @@
+# Our own words on the landmarks: the first thing the side panel says, above the Wikipedia summary.
+# `lanes` says what a civilization was and why it matters; `events` says why a moment matters.
+# Keyed by lane or event id. Every P1 lane needs a note here, and every P1 event needs one unless a
+# lens already explains its cause and consequence (the build checks both).
+lanes:
+  # ---------------- Africa
+  kush: >-
+    Nubia's great kingdom on the middle Nile, south of Egypt. It ruled Egypt itself for about a century, then
+    outlasted the pharaohs, building its own pyramids at Meroë, smelting iron and writing its own language in a
+    script that is still only partly understood.
+  mali: >-
+    The empire that controlled the gold and salt trade of the Niger bend. At its height it stretched from the
+    Atlantic to beyond Timbuktu, was known from Cairo to Catalonia for its wealth, and made Timbuktu a city of
+    mosques and scholars.
+
+  # ---------------- The Americas
+  teotihuacan: >-
+    The largest city of the ancient Americas, laid out on a grid around a great avenue and two giant pyramids.
+    Its goods and gods reached as far as the Maya cities. We don't know what its people called it: the name
+    comes from the Aztecs, who found it in ruins centuries later.
+  maya: >-
+    Never one empire but dozens of rival city-states, linked by language, gods and the most complete writing
+    system of the ancient Americas. Maya astronomers tracked Venus and used a zero. The southern cities emptied
+    in the 9th century, but the Maya did not vanish: millions speak Mayan languages today.
+  aztec: >-
+    An alliance of three cities, led by the Mexica of Tenochtitlan, that took tribute from much of central
+    Mexico. Its island capital was bigger than almost any city in Europe. The resentment of the peoples it taxed
+    gave Cortés the allies without whom he could not have won.
+  inca: >-
+    The largest empire of the Americas before Europeans came, strung along the Andes by 40,000 km of roads. It
+    ran without iron, wheeled vehicles or money: people paid the state in labour, and its records were kept in
+    knotted cords. It had been an empire for barely a century when Pizarro arrived.
+  united-states: >-
+    Founded on the claim that all men are created equal while holding a fifth of its people in slavery, it has
+    argued over that contradiction ever since. It grew from thirteen Atlantic colonies to a continent, and after
+    1945 became the leading military, economic and cultural power in the world.
+
+  # ---------------- East Asia
+  shang: >-
+    The first Chinese dynasty we can read. Its kings asked their ancestors about war, weather and childbirth by
+    cracking heated bones and carving the questions beside the cracks. That writing is the direct ancestor of
+    today's Chinese characters.
+  han: >-
+    Four centuries that set the pattern of imperial China: one emperor, a salaried bureaucracy and Confucian
+    learning as the road to office. It opened the routes west that became the Silk Road. China's majority people
+    still call themselves Han.
+  tang: >-
+    Often remembered as China's golden age. Its capital Chang'an drew Persians, Sogdians, Koreans and Japanese,
+    and its law, script and city plans were copied across East Asia. A rebellion in 755 broke its power, though
+    the dynasty lasted another 150 years.
+  song: >-
+    Perhaps the most inventive society of its day: paper money, movable type, gunpowder weapons and the
+    magnetic compass all appear here. Cities and trade boomed, and exams filled the government with scholars.
+    But it lost the north to the Jurchen in 1127, and the rest to the Mongols.
+  yuan: >-
+    China under Mongol rule, founded by Genghis Khan's grandson Kublai. For the first time one foreign dynasty
+    held all of China, and it made Beijing the capital of the whole country. Merchants and envoys crossed Asia under its protection.
+    Floods, plague and revolt drove it back to the steppe in 1368.
+  ming: >-
+    Founded by a peasant turned rebel who drove out the Mongols. It built the Forbidden City and most of the
+    Great Wall we see today, and sent huge fleets to Africa before abandoning them. Silver from Japan and the
+    Americas later paid for its silk and porcelain, and tied it to a world economy.
+  qing: >-
+    The last imperial dynasty, founded by Manchus from beyond the Great Wall. It doubled China's territory,
+    including Tibet, Xinjiang and Mongolia, and its population more than doubled too. From 1839, foreign wars and
+    vast rebellions wore it down until it fell in 1912.
+  prc: >-
+    Born of civil war in 1949, it went through famine and the Cultural Revolution under Mao, then changed course
+    in 1978. Its opening to markets brought one of the fastest rises out of poverty ever recorded, while the
+    Communist Party kept its hold on power. It is now the world's second-largest economy.
+  empire-japan: >-
+    In one generation Japan went from samurai rule to railways, factories and a modern army, to avoid being
+    colonised. It then built an empire of its own in Taiwan, Korea and China. That war widened across the Pacific
+    and ended in 1945 with its cities in ruins.
+
+  # ---------------- Europe
+  roman-republic: >-
+    A city that threw out its kings and shared power among elected magistrates, a senate and citizen assemblies.
+    It conquered the Mediterranean, but the wealth and armies of conquest broke its politics: a century of civil
+    wars ended with one man, Augustus, in charge.
+  roman-empire: >-
+    The whole Mediterranean under one government, the only time that has ever happened. Its roads, law, cities
+    and Latin language shaped Europe and beyond, and Christianity spread along its trade routes. After 395 it was
+    ruled in two halves, and the eastern one lived on for another thousand years.
+  athens: >-
+    A city-state of perhaps 250,000 people that tried something new: ordinary male citizens voting on laws and serving
+    in office, often by lot. Women, foreigners and the enslaved were left out. In two centuries it produced the
+    tragedies, the Parthenon, Socrates, Plato and Aristotle.
+  alexander-empire: >-
+    In thirteen years Alexander of Macedon conquered everything from Greece to the Indus. The empire broke up
+    when he died, but the effect lasted: for centuries Greek was the shared language of cities from Egypt to
+    Afghanistan, and Greek, Persian and Indian ideas mixed there.
+  eastern-roman: >-
+    The half of the Roman Empire that did not fall. Its people spoke Greek, but called themselves Romans to the
+    end. From Constantinople it preserved Greek learning and Roman law, gave the Orthodox Church its shape and
+    helped the Slavs write, until the Ottomans took the city in 1453.
+  united-kingdom: >-
+    The first industrial nation. Coal, steam and cotton made it the workshop of the world, and its navy held
+    together the largest empire in history, with nearly a quarter of humanity under its rule by 1913. Most of that
+    empire became independent within thirty years of 1945.
+  spain: >-
+    Two crowns joined by marriage in 1479 and, within fifty years, ruling much of Europe and the Americas. Silver
+    mined by forced labour at Potosí and in Mexico paid for its wars. Spanish is now the first language of nearly
+    500 million people, most of them in the Americas.
+  carolingians: >-
+    Charlemagne's family brought most of western Europe under one ruler for the first time since Rome. Its
+    scholars copied the Latin books we still read, in a clear new handwriting. In 843 his grandsons split it in
+    three, and from the western and eastern parts grew France and Germany.
+  france: >-
+    From a small royal domain around Paris it grew into Europe's most populous and centralised kingdom. Its
+    revolution of 1789 put rights, citizenship and the nation at the centre of politics, and Napoleon's armies
+    carried those ideas, and his law code, across the continent.
+  holy-roman-empire: >-
+    For nearly a thousand years, central Europe's answer to Rome: an elected emperor over hundreds of duchies,
+    bishoprics and free cities that mostly ran themselves. Because no one could impose a single will, printing
+    and the Reformation could take root here. Napoleon ended it in 1806.
+  germany: >-
+    Dozens of states joined by customs union, railways and Prussian wars into one nation in 1871. It led the
+    world in science and industry, then twice went to war with most of it, and murdered six million Jews. Divided
+    for forty years, it reunited in 1990 at the centre of the European Union.
+  muscovy: >-
+    It began as a small principality paying tribute to the Mongols and became the largest country on Earth,
+    reaching the Pacific by 1639. Tsars ruled until 1917, then the Soviet Union, which industrialised by force,
+    did most to defeat Nazi Germany on land, and opened the space age.
+
+  # ---------------- Near East
+  egypt-old-kingdom: >-
+    The age of the great pyramids. A king thought to be a living god could organise the whole Nile valley to
+    feed, house and supply tens of thousands of builders. The state weakened as local governors grew strong and
+    the Nile floods failed, and Egypt split for over a century.
+  egypt-new-kingdom: >-
+    Egypt as an empire, ruling from Nubia to Syria and writing to other great kings as equals. This is the Egypt
+    of Hatshepsut, Akhenaten, Tutankhamun and Ramesses II, of Karnak and the Valley of the Kings. It shrank back
+    to the Nile after the Bronze Age collapse.
+  sumer: >-
+    A dozen or so city-states in the marshes of southern Iraq that gave the world its first writing and some of
+    its first cities, schools and recorded laws. Their language has no known relatives. We still count minutes
+    and seconds by their sixties.
+  akkad: >-
+    Often called the first empire: one king ruling many conquered cities through his own governors and a
+    standing army. It lasted less than two centuries, but Sargon's name was a legend for two thousand years, and
+    his language, Akkadian, became the diplomatic language of the Near East.
+  old-babylon: >-
+    Hammurabi turned a minor town into the capital of all Mesopotamia and had his laws carved in stone for
+    everyone to see. The empire shrank soon after him, but Babylon stayed the region's holy and learned city.
+    Its schools were solving quadratic equations over a thousand years before the Greeks.
+  ottoman: >-
+    A small band of frontier warriors that came to rule three continents for six centuries. It took
+    Constantinople in 1453, held Mecca and Jerusalem, and twice besieged Vienna. Its subjects followed many faiths
+    under their own religious leaders. It broke up after the First World War into much of today's Middle East.
+  abbasid: >-
+    The caliphs who moved the centre of Islam to Baghdad, soon one of the largest cities on Earth. Scholars there
+    translated Greek, Persian and Indian works and went beyond them: algebra, optics and medicine all carry their
+    mark. Real power slipped away long before the Mongols sacked the city in 1258.
+  safavids: >-
+    The Safavids reunited Iran in 1501 and made it Shi'a, as it still is. Their capital Isfahan was one of the
+    great cities of the age. Later dynasties lost ground to Russia and Britain, and oil brought new
+    interference, until the revolution of 1979 replaced the shah with an Islamic republic.
+  neo-assyria: >-
+    The largest empire the world had yet seen, built by a professional army with iron weapons and siege engines.
+    It moved whole conquered peoples across its lands, spreading Aramaic as a common language. Its last great
+    king collected the library that saved Gilgamesh. Nineveh, its capital, fell within twenty years of his death.
+  achaemenid: >-
+    The first Persian Empire, stretching from the Balkans to the Indus and ruling perhaps a third of humanity,
+    though such estimates vary. It let its peoples keep their gods, languages and local laws, and tied them
+    together with royal roads, couriers and coins. Alexander conquered it, then copied it.
+  sasanian: >-
+    Rome's equal and rival for four centuries. It made Zoroastrianism the faith of the state, sheltered scholars
+    and traded from China to Arabia. A long last war left both empires exhausted, and within twenty-five years Arab armies had taken all of Persia. Its court culture lived on under the caliphs.
+
+  # ---------------- South Asia
+  indus-valley: >-
+    One of the world's earliest urban civilizations, and the most widespread of its time. Its cities had straight streets,
+    standard bricks and weights, and covered drains, yet no clear sign of palaces or kings. Its
+    script has never been read, so its people cannot yet speak for themselves.
+  maurya: >-
+    The first empire to unite most of the Indian subcontinent. After a bloody conquest its third king, Ashoka,
+    turned to Buddhism and had messages about kindness and tolerance cut into rocks across the land. His
+    missionaries helped turn a regional teaching into a world religion.
+  gupta: >-
+    Often called India's classical age. Mathematicians here used place value and worked towards zero as a number,
+    Aryabhata explained the turning of the Earth, and Kalidasa wrote the most admired plays in Sanskrit. The
+    numerals the whole world now uses descend from those of this age.
+  mughal: >-
+    Descendants of Timur and Genghis Khan who ruled most of India, at their peak one of the richest states on Earth.
+    Persian, Central Asian and Indian traditions met in their painting, food, gardens and buildings. After 1707
+    it broke into rival powers, and the East India Company moved into the gap.
+  india: >-
+    Independence in 1947 came with a partition that uprooted some 15 million people. With most of its people poor
+    and unable to read, India gave every adult the vote at once. It remains the world's largest democracy and,
+    since 2023, its most populous country.
+
+  # ---------------- Southeast Asia
+  khmer: >-
+    Masters of water. Huge reservoirs and canals helped feed Angkor, which spread over more ground than any
+    other city before the industrial age. Its kings built temples as models of the universe, first Hindu, then
+    Buddhist. Drought, floods and wars with Siam ended it, but Angkor Wat still flies on Cambodia's flag.
+
+  # ---------------- The steppe
+  mongol-empire: >-
+    The largest land empire in history, built by a people of perhaps a million. Its conquests killed millions
+    and levelled great cities. Then, for about a century, goods, ideas, craftsmen and probably the Black Death
+    could travel from China to the Black Sea under one family's rule.
+events:
+  # ---------------- Africa
+  black-pharaohs: >-
+    For centuries Egypt had ruled Nubia; now a Nubian king ruled Egypt. Piye and his heirs saw themselves as
+    restorers of the old faith, not foreign conquerors. They revived pyramid building and held Egypt until the
+    Assyrians drove them back south.
+  mansa-musa: >-
+    His caravan put West Africa on the map, literally: the Catalan Atlas of 1375 shows him holding a gold nugget.
+    Tradition says he brought home scholars and an architect; over the next two centuries Timbuktu became a centre of learning.
+  zimbabwe-walls: >-
+    The largest ancient stone buildings south of the Sahara, raised without mortar by the ancestors of the Shona.
+    Colonial writers refused to believe Africans had built them. The modern country took its name from them in 1980.
+  mandela: >-
+    Millions queued for hours to vote for the first time. A white-minority state that had built nuclear weapons gave way through negotiation rather than the civil war many expected.
+
+  # ---------------- The Americas
+  chichen-itza: >-
+    Power among the Maya moved north to Yucatán after the southern cities emptied. Around the equinoxes the sun still throws a serpent of light and shadow down the steps of El Castillo.
+  nazca-lines: >-
+    Hundreds of figures and lines up to several kilometres long, made by clearing dark stones from pale ground.
+    Their purpose is debated: processions, prayers for water and links to the sky have all been proposed.
+  maize: >-
+    Thousands of years of choosing the best seeds turned a wild grass with a few hard kernels into the crop that
+    fed the Olmecs, the Maya, the Aztecs and Cahokia. Today the world grows more of it than any other grain.
+  caral: >-
+    Built in the same centuries as Egypt's great pyramids, with no known contact with any other civilization.
+    Cities were not invented once and copied; they arose independently in several parts of the world.
+  cahokia: >-
+    Its central mound covers about as much ground as the Great Pyramid. The city was abandoned before Europeans came,
+    which helped later settlers believe, wrongly, that the mounds could not be the work of Native Americans.
+  declaration: >-
+    It turned a tax dispute into a claim about all people: that governments exist by consent and may be replaced.
+    Movements from Haiti to Vietnam later quoted its words, often against those who had not lived up to them.
+  civil-war: >-
+    About 700,000 people died, more Americans than in both world wars together. It ended slavery for four million
+    people and settled that states could not leave. The promise of equal rights was soon broken, and took another
+    century to win back in law.
+  wright: >-
+    The first flight lasted 12 seconds and covered 37 metres. Sixty-six years later people walked on the Moon.
+  moon-landing: >-
+    The first time humans stood on another world, watched by around 600 million people. The race began as Cold War
+    rivalry, but the photographs of a small blue Earth may have been its most lasting result.
+  columbus-lands: >-
+    Two halves of the world that had been apart for over 10,000 years were joined for good. Maize, potatoes and
+    silver went east; wheat, horses, enslaved Africans and smallpox went west. Disease and conquest killed most
+    of the Americas' people within a century or so.
+  machu-picchu: >-
+    Probably an estate of the emperor Pachacuti, its stones cut to fit without mortar and its terraces drained
+    against landslides. The Spanish seem never to have found it, so it was never torn down or built over.
+
+  # ---------------- East Asia
+  rice: >-
+    Rice in the south and millet in the north gave China two separate beginnings of farming. Rice feeds more
+    people per field than almost any other crop, and it still feeds about half the world.
+  oracle-bones: >-
+    Some 150,000 pieces survive. For centuries farmers dug them up and sold them as 'dragon bones' for medicine,
+    until scholars recognised the writing in 1899 and proved that the Shang kings of legend were real.
+  qin-unifies: >-
+    The dynasty collapsed within fifteen years, but the idea of one China under one ruler never went away.
+    A shared script mattered most: people who could not understand each other's speech could read the same page.
+  zhang-qian-west: >-
+    Sent to find allies against the Xiongnu, he came home after thirteen years without an alliance but with news
+    of rich lands to the west. Trade followed his reports, and within about a century silk was being worn in Rome.
+  cai-lun-paper: >-
+    Cheap, light paper replaced bamboo strips and costly silk. The craft took about a thousand years to reach
+    Europe, by way of Samarkand, Baghdad and Spain. Without it, printing would have had little to print on.
+  paper-money: >-
+    Sichuan's merchants were tired of carrying heavy iron coins and traded deposit slips instead; the state took
+    the idea over. It also discovered what comes next: print too many, and they lose their value.
+  forbidden-city: >-
+    Around a million workers are said to have built it, in about fourteen years. From here 24 emperors ruled China
+    until 1912, behind walls that ordinary people could not pass. Today it is one of the most visited museums on Earth.
+  zheng-he: >-
+    Seven voyages with fleets of up to 27,000 men reached India, Arabia and East Africa, decades before the
+    Portuguese. Then the court stopped them as a waste of money. What might have happened otherwise is one of
+    history's favourite questions.
+  prc-founded: >-
+    It ended more than a century of invasion, warlords and civil war on the mainland, and put about a fifth of humanity under communist rule. The defeated Nationalists withdrew to Taiwan, and the two sides have never
+    signed a peace.
+  reform-opening: >-
+    Farmers were allowed to sell what they grew, and a fishing district called Shenzhen was opened to foreign
+    factories. Politics stayed closed. The result changed what the whole world buys, and where it is made.
+  hangul: >-
+    Scholars had written in Chinese characters, which took years to learn. Sejong's letters were meant to be
+    learned in days, and their shapes show how the mouth makes each sound. The elite resisted for centuries; today
+    all of Korea uses them.
+  genji: >-
+    Written by a lady of the Heian court for other women there, it follows its characters' inner lives over
+    fifty-four chapters and decades of story time. Few works anywhere had yet done anything like it.
+  great-wave: >-
+    A cheap print for ordinary buyers, made with a new blue pigment from Europe.
+    When Japan opened to trade, prints like it changed how Monet, Degas and Van Gogh saw.
+  meiji: >-
+    Young samurai overthrew the shogun in the emperor's name, then abolished their own class. Within forty years
+    Japan had railways, schools for all and a constitution, and had beaten Russia in war.
+
+  # ---------------- Europe
+  stonehenge-sarsens: >-
+    The sarsens weigh about 25 tonnes each and came some 25 km; most of the smaller bluestones came from Wales. The circle
+    lines up with midsummer sunrise and midwinter sunset. Its builders left no writing, only the stones.
+  caesar-assassinated: >-
+    The killers meant to save the Republic from a king. Instead they set off the civil wars that finished it, and within fifteen years Caesar's adopted son ruled alone. His family name became a title: kaiser and tsar both
+    come from it.
+  fall-west: >-
+    Few people at the time seem to have noticed an ending: Odoacer ruled Italy much as before, and the eastern
+    empire went on. Only later did this become the line between the ancient world and the Middle Ages.
+  cleisthenes: >-
+    By mixing citizens from city, coast and inland into new tribes, he broke the grip of the great families. The
+    system lasted, with interruptions, for nearly two centuries. The Greeks came to call it demokratia, rule by the people.
+  parthenon: >-
+    Paid for in part with money from Athens's allies, it celebrated both a goddess and an empire. It has since
+    been a church, a mosque and an ammunition store, which blew up in 1687. Half its surviving sculptures are in
+    London, and Greece wants them back.
+  alexander-dies: >-
+    He named no clear heir. His generals fought for forty years over the pieces, and founded the Greek-speaking
+    kingdoms of Egypt, Syria and Macedon that lasted until Rome swallowed them.
+  hagia-sophia: >-
+    Built in under six years, its dome seemed to contemporaries to hang from heaven. It was the largest church in
+    the world for more than five hundred years, then the model for the great Ottoman mosques. It has been a church, a mosque, a
+    museum and, since 2020, a mosque again.
+  magna-carta: >-
+    It was a peace deal between a bad king and angry barons, and it failed within weeks. But it was reissued, and
+    one idea survived: no free man could be punished except by the law of the land.
+  newton: >-
+    The same force that pulls an apple down keeps the Moon in orbit. For the first time, a few mathematical laws
+    explained motion on Earth and in the heavens together, and showed what science could do.
+  watt: >-
+    Steam pumps already existed, but wasted most of their fuel. Watt's separate condenser cut the coal needed by
+    more than half, so steam could move from the mines to mills, ships and railways. For the first time, power no
+    longer depended on muscle, wind or water.
+  darwin: >-
+    He sat on the idea for twenty years, until a letter from Alfred Russel Wallace proposed the same thing. All
+    life is related, and changes by natural selection: no other idea has so altered how humans see their own place.
+  www: >-
+    Written so that physicists could share documents, then given away free in 1993. The Internet already linked
+    computers; the Web gave everyone a way to use it.
+  columbus-sails: >-
+    He was looking for Asia, and had badly underestimated the size of the Earth. Others had turned him down for
+    good reason. He died still insisting he had reached the Indies.
+  da-gama: >-
+    Pepper could now reach Europe without passing through Venice or Cairo. With guns on their ships the Portuguese
+    forced their way into the world's richest trade, the first European power to do so.
+  slave-voyage: >-
+    Earlier captives had been taken by way of Europe. The direct crossing grew into the largest forced migration
+    in history: about 12.5 million people were shipped, and well over a million died on the way.
+  charlemagne: >-
+    Three centuries after the last western emperor, a Frankish king took the title. It bound the papacy to northern
+    Europe and offended Constantinople, which thought it already had the only Roman emperor.
+  french-revolution: >-
+    A bankrupt king called a parliament, and lost control of it. In a few years France abolished feudal dues, the
+    monarchy and for a time Christianity. 'Left' and 'right' in politics come from where its deputies sat.
+  black-death-europe: >-
+    Carried mainly by fleas, it killed a third or more of Europe, and perhaps as many in the
+    Middle East. With so few workers left, the survivors could demand better pay, which helped to loosen serfdom
+    in the west.
+  mona-lisa: >-
+    Leonardo kept it with him for years and never delivered it. He built the face from thin layers of glaze with
+    no hard outlines. It was not especially famous outside the art world until it was stolen in 1911.
+  gutenberg: >-
+    Movable type was already known in China and Korea. Gutenberg's metal letters, oily ink and press made it fast,
+    and an alphabet of few signs made it cheap. By 1500 Europe had printed millions of books.
+  luther: >-
+    A professor's protest against selling forgiveness would once have stayed local. Printed, it crossed Germany in
+    weeks. Western Christianity split for good, and over a century of religious wars followed.
+  einstein: >-
+    Four papers, written while he worked as a patent clerk in Bern. They showed that light comes in packets, that
+    atoms are real, that time runs differently for moving clocks, and that mass is a form of energy.
+  holocaust: >-
+    The Nazis and their collaborators shot, starved and gassed two of every three Jews in Europe, and murdered Roma,
+    disabled people and others too. It was done by a modern state, with lists, trains and factories. The word
+    'genocide' was coined in 1944 to name such crimes.
+  berlin-wall: >-
+    A spokesman misread a note at a press conference, crowds went to the gates, and the guards let them through.
+    Germany was one country again within a year, and communist rule across eastern Europe was collapsing.
+  copernicus: >-
+    He received the first printed copy, the story goes, on the day he died. Moving the Earth out of the centre
+    simplified the heavens and unsettled everything else. It took Kepler, Galileo and Newton to prove him right.
+  russian-revolution: >-
+    War, hunger and a failed monarchy brought down the tsar in March; in November the Bolsheviks seized power. They
+    created the first lasting communist state, a model for some and a threat to others for the rest of the century.
+  sputnik: >-
+    A polished metal ball that did nothing but beep, heard on radios around the world. It shocked the United States
+    into founding NASA and pouring money into science teaching.
+  ussr-ends: >-
+    A superpower with thousands of nuclear weapons came apart with little fighting at the time. Fifteen countries
+    took its place. Some of the borders it left behind are still being fought over, above all in Ukraine.
+
+  # ---------------- Near East
+  narmer-palette: >-
+    One king wears the crowns of both north and south: one of the oldest pictures of a named ruler in action. The
+    united kingdom it celebrates lasted, with breaks, for three thousand years.
+  great-pyramid: >-
+    About 2.3 million blocks, set within a few centimetres of a perfect square. Its builders were not slaves but
+    paid and fed workers, whose villages, bakeries and tombs have been found nearby.
+  first-farming: >-
+    Farming fed more people and tied them to one place. Villages, property, beer, epidemics and eventually states
+    all followed. It happened separately in several parts of the world, and here first.
+  proto-sinaitic: >-
+    Workers who knew of hieroglyphs borrowed a few signs to write the sounds of their own language. Nearly every
+    alphabet in use, including Latin, Greek, Arabic, Hebrew and probably the scripts of India, descends from this.
+  gobekli-pillars: >-
+    Archaeologists had assumed that farming came first, then towns, then temples. Here people who still lived by
+    hunting carved and raised pillars of up to 10 tonnes. Perhaps gathering to build and feast helped start farming.
+  cuneiform-first: >-
+    The first texts are not poems or prayers but receipts: so much barley, so many sheep. Only after some centuries
+    were the same wedges used for letters, laws and stories. With writing, history in the strict sense begins.
+  hammurabi: >-
+    Not the first law code, but the most complete early one: 282 rulings on wages, divorce, theft and bad building
+    work. Justice was not equal. The penalty depended on whether you were a noble, a commoner or a slave.
+  al-khwarizmi: >-
+    His book on 'al-jabr' taught how to solve equations step by step, for inheritances and land as much as theory.
+    Another, on Indian numerals, reached Europe in Latin and helped replace Roman numbers.
+  jesus: >-
+    Rome executed a provincial preacher, and his followers said he had risen. Within three centuries the empire that
+    killed him had adopted his faith. About a third of humanity is Christian today, and much of the world counts its
+    years from his birth.
+  hijra: >-
+    Driven out of Mecca, Muhammad became the leader of a community in Medina, not only its prophet. Muslims count
+    their years from this move. Within a hundred years their rule reached from Spain to the Indus.
+  first-coins: >-
+    Lumps of metal stamped by the state did not need to be weighed or tested at every sale. The idea spread through
+    the Greek cities and Persia within a century. India and China arrived at coins of their own at about the same time.
+
+  # ---------------- Oceania
+  polynesian-triangle: >-
+    Hawaiʻi, Rapa Nui and Aotearoa are each thousands of kilometres apart. Navigators found them by stars, swells,
+    clouds and birds, without instruments, and carried whole farms aboard: taro, breadfruit, pigs, dogs and chickens.
+  moai: >-
+    Carved from volcanic rock in one quarry and moved up to 18 km, perhaps 'walked' upright with ropes. They stood
+    for ancestors watching over their villages, which is why most face away from the sea.
+
+  # ---------------- South Asia
+  mohenjo-daro: >-
+    Brick-lined drains ran under the streets, and many houses had their own well and bathing floor. Few cities
+    anywhere would match its plumbing until Rome.
+  akbar: >-
+    A Muslim emperor ruling a mostly Hindu land, he dropped the tax on non-Muslims, married Rajput princesses and
+    had scholars of every faith debate before him. That settlement held his empire together for a century.
+  taj-mahal: >-
+    Shah Jahan built it for his wife Mumtaz Mahal, who died in childbirth. Some 20,000 people worked on it, with
+    stones from as far as Tibet and Sri Lanka. His own son later locked him in a fort within sight of it.
+  salt-march: >-
+    British law taxed salt and banned Indians from making it. Gandhi walked 390 km to the sea to pick up a handful,
+    and tens of thousands were jailed for following him. It showed how to defeat an empire's law without violence.
+  partition: >-
+    The border was drawn in about five weeks by a lawyer who had never been to India. Violence on both sides killed
+    between several hundred thousand and two million people. India and Pakistan have fought several wars since.
+  everest-1953: >-
+    A Sherpa and a New Zealander, on a British expedition, reached the highest point on Earth together. For years
+    they declined to say who stepped up first. Climbing has since changed the life of the Khumbu valley.
+  buddha: >-
+    He taught that suffering comes from craving and can be ended by anyone, whatever their birth. Merchants and
+    monks carried the teaching across Asia. It faded in India itself, but about half a billion people follow it today.
+
+  # ---------------- Southeast Asia
+  angkor-wat: >-
+    Built as a Hindu temple to Vishnu and soon used by Buddhists, it has never been wholly abandoned. Its towers stand
+    for Mount Meru, home of the gods, and its galleries hold hundreds of metres of carved stories.
+  borobudur: >-
+    Pilgrims climb through carved galleries from the world of desire to open terraces at the top: the path to
+    enlightenment, in stone. It was later abandoned under ash and jungle, and cleared again from 1814.
+
+  # ---------------- The steppe
+  sputnik-baikonur: >-
+    The launch site on the Kazakh steppe was chosen for its empty land and clear skies, and kept secret under a
+    misleading name. Gagarin left from here too. Russia still rents it from Kazakhstan.
+  genghis: >-
+    Cast out as a boy when his father was killed, he later broke up the old clans and rebuilt them as one army, with promotion by loyalty and
+    skill rather than birth. Within seventy years his family ruled from Korea to the edge of eastern Europe.
+  pax-mongolica: >-
+    With one family in charge from end to end, merchants and envoys could cross Asia in relative safety. Marco Polo
+    was one of many. Gunpowder, mathematics, textiles and probably plague travelled the same roads.

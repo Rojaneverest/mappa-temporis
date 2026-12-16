@@ -61,7 +61,7 @@ lanes:
       - { type: becomes, lane: xia, at: c. 1900 BCE }
     events:
       - { id: taosi, date: c. 2300 BCE, label: "Taosi: a walled city with a solar observatory", prominence: 3, themes: [sky], sources: [wikipedia:Taosi] }
-      - { id: shimao, date: c. 2000 BCE, label: "Shimao's stone walls, decorated with carved faces", prominence: 4, sources: [wikipedia:Shimao_(site)] }
+      - { id: shimao, date: c. 2000 BCE, label: "Shimao's stone walls, decorated with carved faces", prominence: 4, sources: [wikipedia:Shimao] }
       - { id: eggshell-pottery, date: c. 2500 BCE, label: "Longshan potters throw black eggshell-thin cups", prominence: 4, themes: [art], sources: [wikipedia:Longshan_culture] }
     sources: [wikipedia:Longshan_culture]
 
@@ -112,6 +112,8 @@ lanes:
       - { id: fu-hao, date: c. 1200 BCE, label: "Fu Hao, queen and general, buried with 1,600 objects", prominence: 2, themes: [women, war], sources: [wikipedia:Fu_Hao] }
       - { id: erligang, date: c. 1600 BCE, label: "Erligang: a walled Shang capital at Zhengzhou", prominence: 3, sources: [wikipedia:Erligang_culture] }
       - { id: chariots-china, date: c. 1200 BCE, label: "Horse chariots reach China from the steppe", prominence: 3, themes: [technology, war], sources: [wikipedia:Chariot], threads: [horse] }
+    images:
+      - { id: houmuwu-ding, source: "commons:File:HouMuWuDingFullView.jpg", date: c. 1200 BCE, prominence: 2, treatment: cutout, caption: "The Houmuwu ding: over 800 kg of bronze, cast for a king’s mother" }
     sources: [wikipedia:Shang_dynasty]
 
   - id: western-zhou
@@ -144,5 +146,5 @@ lanes:
       - { type: becomes, lane: gojoseon, at: c. 400 BCE }
     events:
       - { id: mumun-rice, date: c. 1500 BCE, label: "Rice farming and the first large villages of Korea", prominence: 3, themes: [technology], sources: [wikipedia:Mumun_pottery_period] }
-      - { id: korean-dolmens, date: c. 800 BCE, label: "Korea raises dolmens: nearly half the world's total", prominence: 4, themes: [religion], sources: [wikipedia:Gochang, _Hwasun_and_Ganghwa_Dolmen_Sites] }
+      - { id: korean-dolmens, date: c. 800 BCE, label: "Korea raises dolmens: nearly half the world's total", prominence: 4, themes: [religion], sources: ["wikipedia:Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites"] }
     sources: [wikipedia:Mumun_pottery_period]

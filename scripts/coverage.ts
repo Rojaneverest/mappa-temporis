@@ -60,11 +60,15 @@ const dupes: string[] = [];
 for (const l of lanes) {
   for (let i = 0; i < l.events.length; i++) for (let j = i + 1; j < l.events.length; j++) {
     const a = l.events[i]!, b = l.events[j]!;
-    if (Math.abs(parseDate(a.date).year - parseDate(b.date).year) > 10 || distinct.has(`${a.id}|${b.id}`)) continue;
+    const gap = Math.abs(parseDate(a.date).year - parseDate(b.date).year);
+    // The same article cited twice in one lane deserves a wider look: dates may be a century apart.
+    const sameSource = a.sources[0] === b.sources[0];
+    if (gap > (sameSource ? Math.max(50, Math.abs(parseDate(a.date).year) * 0.05) : 10) || distinct.has(`${a.id}|${b.id}`)) continue;
     const wa = words(a.label), wb = words(b.label);
     const shared = [...wa].filter((w) => wb.has(w)).length;
-    const close = Math.abs(parseDate(a.date).year - parseDate(b.date).year) <= 2;
-    if (shared / Math.min(wa.size, wb.size) >= (close ? 0.34 : 0.5)) dupes.push(`  ${l.id}: ${a.id} "${a.label}"  ≈  ${b.id} "${b.label}"`);
+    if (gap > 10 && shared < 2) continue;
+    const close = gap <= 2;
+    if (shared / Math.min(wa.size, wb.size) >= (sameSource ? 0.25 : close ? 0.34 : 0.5)) dupes.push(`  ${l.id}: ${a.id} "${a.label}"  ≈  ${b.id} "${b.label}"`);
   }
 }
 // Across lanes of one region: the same story told twice (same or adjacent year, most words shared).

@@ -1843,7 +1843,7 @@
   "atm-giza-pyramids": {
     "id": "atm-giza-pyramids",
     "source": "commons:File:Planche 7 Memphis Et Environs, Pyramides de Memphis. Vue Générale Des Pyramides, Prise Du Sud-Est. Antiquites Tome Cinquieme. (IA dr planche-7-memphis-et-environs-pyramides-de-memphis-vue-gnrale-des-pyram-10404355).jpg",
-    "title": "Planche 7 Memphis Et Environs, Pyramides de Memphis. Vue Générale Des Pyramides, Prise Du Sud-Est. Antiquites Tome Cinquieme.",
+    "title": "Planche 7 Memphis Et Environs, Pyramides de Memphis",
     "date": "",
     "culture": "",
     "credit": "Panckoucke, C. L. F. (Charles Louis Fleury), 1780-1844 France. Commission des sciences et arts d'Egypte Conte, Nicolas / Wikimedia Commons",
@@ -2196,7 +2196,7 @@
   "atm-easter-island": {
     "id": "atm-easter-island",
     "source": "commons:File:Monuments in Easter Island. Drawn from nature by W. Hodges. Engraved by W. Woollett. No. XLIX. Published Feb. 1st (IA dr monuments-in-easter-island-drawn-from-nature-by-w-hodges-engraved-by-w-00874095).jpg",
-    "title": "Monuments in Easter Island. Drawn from nature by W. Hodges. Engraved by W. Woollett. No. XLIX. Published Feb. 1st, 1777 by W. Strahan, New Street, Shoe Lane &amp; Thos. Cadell in the Strand, London.",
+    "title": "Monuments in Easter Island",
     "date": "",
     "culture": "",
     "credit": "Cook, James, 1728-1779 Hodges, William, 1744-1797 Woollett, W. / Wikimedia Commons",
@@ -3777,6 +3777,404 @@
       512,
       1024,
       2048
+    ]
+  },
+  "aztec-sun-stone": {
+    "id": "aztec-sun-stone",
+    "source": "commons:File:Aztec Sun Stone or Calendar Stone.jpg",
+    "title": "Aztec Sun Stone or Calendar Stone",
+    "date": "2012-07-04 04:20:45",
+    "culture": "",
+    "credit": "Gary Todd / Wikimedia Commons",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Aztec_Sun_Stone_or_Calendar_Stone.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Aztec_Sun_Stone_or_Calendar_Stone.jpg/3840px-Aztec_Sun_Stone_or_Calendar_Stone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "plate",
+    "width": 2048,
+    "height": 1365,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "houmuwu-ding": {
+    "id": "houmuwu-ding",
+    "source": "commons:File:HouMuWuDingFullView.jpg",
+    "title": "HouMuWuDingFullView",
+    "date": "2011-08-07",
+    "culture": "",
+    "credit": "Mlogic / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:HouMuWuDingFullView.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/HouMuWuDingFullView.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "cutout",
+    "width": 1633,
+    "height": 2048,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "kublai-portrait": {
+    "id": "kublai-portrait",
+    "source": "commons:File:YuanEmperorAlbumKhubilaiPortrait.jpg",
+    "title": "YuanEmperorAlbumKhubilaiPortrait",
+    "date": "circa February 1294date QS:P571,+1294-02-00T00:00:00Z/10,P1480,Q5727902",
+    "culture": "",
+    "credit": "Araniko / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumKhubilaiPortrait.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/YuanEmperorAlbumKhubilaiPortrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "plate",
+    "width": 1642,
+    "height": 2048,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "qianlong-horseback": {
+    "id": "qianlong-horseback",
+    "source": "commons:File:The Qianlong Emperor in Ceremonial Armour on Horseback.jpg",
+    "title": "The Qianlong Emperor in Ceremonial Armour on Horseback",
+    "date": "1739date QS:P571,+1739-00-00T00:00:00Z/9",
+    "culture": "",
+    "credit": "Giuseppe Castiglione / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Qianlong_Emperor_in_Ceremonial_Armour_on_Horseback.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/The_Qianlong_Emperor_in_Ceremonial_Armour_on_Horseback.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "plate",
+    "width": 1468,
+    "height": 2048,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "mao-1949": {
+    "id": "mao-1949",
+    "source": "commons:File:Mao Proclaiming New China.JPG",
+    "title": "Mao Proclaiming New China",
+    "date": "1949-10-01",
+    "culture": "",
+    "credit": "Orihara1 / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Mao_Proclaiming_New_China.JPG",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Mao_Proclaiming_New_China.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "plate",
+    "width": 771,
+    "height": 566,
+    "sizes": [
+      128,
+      256,
+      512,
+      771
+    ]
+  },
+  "rain-steam-speed": {
+    "id": "rain-steam-speed",
+    "source": "commons:File:Turner - Rain, Steam and Speed - National Gallery file.jpg",
+    "title": "Rain, Steam and Speed - The Great Western Railway",
+    "date": "1844date QS:P571,+1844-00-00T00:00:00Z/9",
+    "culture": "",
+    "credit": "J. M. W. Turner / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Turner_-_Rain,_Steam_and_Speed_-_National_Gallery_file.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Turner_-_Rain%2C_Steam_and_Speed_-_National_Gallery_file.jpg/3840px-Turner_-_Rain%2C_Steam_and_Speed_-_National_Gallery_file.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "plate",
+    "width": 2048,
+    "height": 1529,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "las-meninas": {
+    "id": "las-meninas",
+    "source": "commons:File:Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg",
+    "title": "The Maids of Honour",
+    "date": "between 1656 and 1657date QS:P571,+1656-00-00T00:00:00Z/8,P1319,+1656-00-00T00:00:00Z/9,P1326,+1657-00-00T00:00:00Z/9",
+    "culture": "",
+    "credit": "Diego Velázquez / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Las_Meninas,_by_Diego_Vel%C3%A1zquez,_from_Prado_in_Google_Earth.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/3840px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "plate",
+    "width": 1779,
+    "height": 2048,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "friedrich-wanderer": {
+    "id": "friedrich-wanderer",
+    "source": "commons:File:Caspar David Friedrich - Wanderer above the sea of fog.jpg",
+    "title": "The hiker above the sea of fog",
+    "date": "circa 1817date QS:P571,+1817-00-00T00:00:00Z/9,P1480,Q5727902",
+    "culture": "",
+    "credit": "Caspar David Friedrich / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "plate",
+    "width": 1599,
+    "height": 2048,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "tutankhamun-mask": {
+    "id": "tutankhamun-mask",
+    "source": "commons:File:CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
+    "title": "CairoEgMuseumTaaMaskMostlyPhotographed",
+    "date": "2016-01-01",
+    "culture": "",
+    "credit": "Roland Unger / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/CairoEgMuseumTaaMaskMostlyPhotographed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "cutout",
+    "width": 1423,
+    "height": 2048,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "standard-of-ur": {
+    "id": "standard-of-ur",
+    "source": "commons:File:Denis Bourez - British Museum, London (8747049029) (2).jpg",
+    "title": "Denis Bourez - British Museum, London (8747049029) (2)",
+    "date": "2013-04-27 12:59",
+    "culture": "",
+    "credit": "Denis Bourez from France / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Denis_Bourez_-_British_Museum,_London_(8747049029)_(2).jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Denis_Bourez_-_British_Museum%2C_London_%288747049029%29_%282%29.jpg/3840px-Denis_Bourez_-_British_Museum%2C_London_%288747049029%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "plate",
+    "width": 2048,
+    "height": 1536,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "hammurabi-stele": {
+    "id": "hammurabi-stele",
+    "source": "commons:File:F0182 Louvre Code Hammourabi Bas-relief Sb8 rwk.jpg",
+    "title": "F0182 Louvre Code Hammourabi Bas-relief Sb8 rwk",
+    "date": "2016-06-16 04:21:56",
+    "culture": "",
+    "credit": "Mbzt / Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:F0182_Louvre_Code_Hammourabi_Bas-relief_Sb8_rwk.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/F0182_Louvre_Code_Hammourabi_Bas-relief_Sb8_rwk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "plate",
+    "width": 1855,
+    "height": 2048,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "tughra-suleiman": {
+    "id": "tughra-suleiman",
+    "source": "met:449533",
+    "title": "Tughra (Insignia) of Sultan Süleiman the Magnificent (r. 1520–66)",
+    "date": "ca. 1555–60",
+    "culture": "",
+    "credit": "The Metropolitan Museum of Art, Rogers Fund, 1938",
+    "license": "CC0 (Met Open Access)",
+    "url": "https://www.metmuseum.org/art/collection/search/449533",
+    "downloadUrl": "https://images.metmuseum.org/CRDImages/is/original/DP251197.jpg",
+    "treatment": "plate",
+    "width": 2048,
+    "height": 1653,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "maqamat-wasiti": {
+    "id": "maqamat-wasiti",
+    "source": "commons:File:Yahyâ ibn Mahmûd al-Wâsitî 005.jpg",
+    "title": "Caravan of pilgrims in Ramleh (31st Maqamat)",
+    "date": "634 H. / 1236-1237 AD.",
+    "culture": "",
+    "credit": "Yahya ibn Mahmud al-Wasiti / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Yahy%C3%A2_ibn_Mahm%C3%BBd_al-W%C3%A2sit%C3%AE_005.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Yahy%C3%A2_ibn_Mahm%C3%BBd_al-W%C3%A2sit%C3%AE_005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "plate",
+    "width": 2024,
+    "height": 2009,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2024
+    ]
+  },
+  "shah-mosque": {
+    "id": "shah-mosque",
+    "source": "commons:File:Shah Mosque (Isfahan).jpg",
+    "title": "Shah Mosque (Isfahan)",
+    "date": "2019-09-30",
+    "culture": "",
+    "credit": "Amir Pashaei / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Shah_Mosque_(Isfahan).jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Shah_Mosque_%28Isfahan%29.jpg/3840px-Shah_Mosque_%28Isfahan%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "plate",
+    "width": 2048,
+    "height": 1353,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "nehru-midnight": {
+    "id": "nehru-midnight",
+    "source": "commons:File:Jawaharlal Nehru delivering his \"tryst with destiny\" speech.jpg",
+    "title": "Jawaharlal Nehru delivering his \"tryst with destiny\" speech",
+    "date": "1947-08-15",
+    "culture": "",
+    "credit": "Unknown author / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_delivering_his_%22tryst_with_destiny%22_speech.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Jawaharlal_Nehru_delivering_his_%22tryst_with_destiny%22_speech.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "plate",
+    "width": 2048,
+    "height": 1380,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "genghis-portrait": {
+    "id": "genghis-portrait",
+    "source": "commons:File:YuanEmperorAlbumGenghisPortrait.jpg",
+    "title": "YuanEmperorAlbumGenghisPortrait",
+    "date": "14th centurydate QS:P571,+1350-00-00T00:00:00Z/7",
+    "culture": "",
+    "credit": "Unknown author / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/YuanEmperorAlbumGenghisPortrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "plate",
+    "width": 1612,
+    "height": 2048,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "qingming-bridge": {
+    "id": "qingming-bridge",
+    "source": "commons:File:Along the River During the Qingming Festival (detail of original).jpg",
+    "title": "Along the River During the Qingming Festival",
+    "date": "1085",
+    "culture": "",
+    "credit": "Zhang Zeduan / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Along_the_River_During_the_Qingming_Festival_%28detail_of_original%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "plate",
+    "width": 2048,
+    "height": 1024,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "meiji-emperor": {
+    "id": "meiji-emperor",
+    "source": "commons:File:Meiji Emperor.jpg",
+    "title": "Meiji Emperor",
+    "date": "1873date QS:P571,+1873-00-00T00:00:00Z/9",
+    "culture": "",
+    "credit": "Uchida Kuichi / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Meiji_Emperor.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Meiji_Emperor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "plate",
+    "width": 1424,
+    "height": 1884,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1884
+    ]
+  },
+  "akkadian-head": {
+    "id": "akkadian-head",
+    "source": "commons:File:Sargon of Akkad.jpg",
+    "title": "Sargon of Akkad",
+    "date": "Sculpture: Akkadian period, c. 2300 BC. Photograph: Spring 1936",
+    "culture": "",
+    "credit": "Unknown author / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Sargon_of_Akkad.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Sargon_of_Akkad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "cutout",
+    "width": 743,
+    "height": 1286,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1286
     ]
   }
 }

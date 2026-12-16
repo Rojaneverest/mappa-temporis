@@ -44,11 +44,10 @@ lanes:
     relations:
       - { type: becomes, lane: egypt-first-intermediate, at: 2181 BCE }
     events:
-      - { id: step-pyramid, date: c. 2650 BCE, label: "Imhotep builds Djoser's Step Pyramid", prominence: 2, themes: [art], sources: [wikipedia:Pyramid_of_Djoser] }
+      - { id: step-pyramid, date: c. 2650 BCE, label: "Imhotep builds Djoser's Step Pyramid", prominence: 2, themes: [art, technology], sources: [wikipedia:Pyramid_of_Djoser] }
       - { id: great-pyramid, date: c. 2560 BCE, label: "The Great Pyramid of Giza — the tallest building on Earth for 3,800 years", prominence: 1, themes: [art, technology], sources: [wikipedia:Great_Pyramid_of_Giza] }
       - { id: sphinx, date: c. 2500 BCE, label: "The Great Sphinx is carved", prominence: 3, themes: [art], confidence: probable, sources: [wikipedia:Great_Sphinx_of_Giza] }
       - { id: old-kingdom-collapse, date: c. 2181 BCE, label: "Low Nile floods and famine: the Old Kingdom collapses", prominence: 3, themes: [climate], confidence: probable, sources: [wikipedia:4.2-kiloyear_event] }
-      - { id: djoser, date: c. 2670 BCE, label: "Imhotep's Step Pyramid for Djoser", prominence: 2, themes: [art, technology], sources: [wikipedia:Pyramid_of_Djoser] }
       - { id: pyramid-texts, date: c. 2350 BCE, label: "The Pyramid Texts", prominence: 3, themes: [religion], sources: [wikipedia:Pyramid_Texts] }
     images:
       - { id: giza-pyramids, source: "commons:File:All Gizah Pyramids.jpg", date: c. 2560 BCE, prominence: 1, treatment: plate, caption: "The pyramids of Giza" }
@@ -113,11 +112,13 @@ lanes:
       - { id: amarna-letters, date: c. 1350 BCE, label: "The Amarna letters: great kings write to each other as 'brothers'", prominence: 3, themes: [diplomacy], sources: [wikipedia:Amarna_letters] }
       - { id: akhenaten, date: c. 1346 BCE, label: "Akhenaten worships one god, the sun-disc Aten", prominence: 2, themes: [religion], sources: [wikipedia:Akhenaten] }
       - { id: tutankhamun, date: c. 1323 BCE, label: "The boy-king Tutankhamun is buried with his golden mask", prominence: 2, themes: [art], sources: [wikipedia:Tutankhamun] }
-      - { id: kadesh, date: 1274 BCE, label: "Ramesses II fights the Hittites at Kadesh; the first known peace treaty follows", prominence: 2, themes: [war, diplomacy], sources: [wikipedia:Battle_of_Kadesh] }
+      - { id: kadesh, date: 1274 BCE, label: "Ramesses II fights the Hittites at Kadesh; fifteen years later they make peace", prominence: 2, themes: [war, diplomacy], sources: [wikipedia:Battle_of_Kadesh] }
       - { id: sea-peoples, date: c. 1177 BCE, label: "Ramesses III repels the Sea Peoples", prominence: 2, themes: [war, migration], sources: [wikipedia:Sea_Peoples] }
       - { id: valley-kings, date: c. 1500 BCE, label: "Pharaohs are buried in the Valley of the Kings", prominence: 3, sources: [wikipedia:Valley_of_the_Kings] }
       - { id: abu-simbel, date: c. 1264 BCE, label: "Abu Simbel", prominence: 2, themes: [art], sources: [wikipedia:Abu_Simbel] }
       - { id: deir-el-medina-strike, date: c. 1157 BCE, label: "The first recorded strike: unpaid tomb-builders down tools", prominence: 3, sources: [wikipedia:Deir_el-Medina] }
+    images:
+      - { id: tutankhamun-mask, source: "commons:File:CairoEgMuseumTaaMaskMostlyPhotographed.jpg", date: c. 1323 BCE, prominence: 2, treatment: cutout, caption: "The gold mask of Tutankhamun" }
     sources: [wikipedia:New_Kingdom_of_Egypt]
 
   # ------------------------------------------------------------------ levant
@@ -147,7 +148,7 @@ lanes:
       - { id: first-farming, date: c. 9500 BCE, label: "Wheat, barley and lentils are domesticated in the Fertile Crescent", prominence: 1, themes: [technology], sources: [wikipedia:Neolithic_Revolution] }
       - { id: jericho-tower, date: c. 8000 BCE, label: "Jericho raises a stone tower and walls", prominence: 3, themes: [art], sources: [wikipedia:Tower_of_Jericho] }
       - { id: plastered-skulls, date: c. 7000 BCE, label: "Plastered ancestor skulls", prominence: 4, themes: [religion, art], sources: [wikipedia:Plastered_human_skulls] }
-      - { id: einkorn, date: c. 9000 BCE, label: "Wheat, barley, lentils, then sheep and goats are domesticated", prominence: 2, themes: [technology], sources: [wikipedia:Neolithic_founder_crops] }
+      - { id: einkorn, date: c. 8500 BCE, label: "Herders domesticate sheep and goats", prominence: 2, themes: [technology], sources: [wikipedia:History_of_the_domestic_sheep] }
     sources: [wikipedia:Pre-Pottery_Neolithic_A]
 
   - id: canaan
@@ -202,7 +203,6 @@ lanes:
     basis: archaeology
     span: c. 7100 – c. 5700 BCE
     events:
-      - { id: catalhoyuk-town, date: c. 7000 BCE, label: "A town of thousands with doors in the roofs", prominence: 3, sources: [wikipedia:Çatalhöyük] }
       - { id: catalhoyuk-houses, date: c. 6700 BCE, label: "Çatalhöyük: 5,000 people, entering their houses by the roof", prominence: 3, sources: [wikipedia:Çatalhöyük] }
     sources: [wikipedia:Çatalhöyük]
 
@@ -219,7 +219,7 @@ lanes:
       - { id: babylon-sacked-1595, date: 1595 BCE, label: "Mursili I sacks Babylon", prominence: 3, themes: [war], sources: [wikipedia:Mursili_I] }
       - { id: hittite-collapse, date: c. 1180 BCE, label: "Hattusa is abandoned as the Bronze Age world collapses", prominence: 2, themes: [war, climate], sources: [wikipedia:Late_Bronze_Age_collapse] }
       - { id: hattusa, date: c. 1600 BCE, label: "Hattusa, the Hittite capital", prominence: 3, sources: [wikipedia:Hattusa] }
-      - { id: kadesh-treaty, date: 1259 BCE, label: "The first known peace treaty, with Egypt", prominence: 2, themes: [government], sources: [wikipedia:Egyptian–Hittite_peace_treaty] }
+      - { id: kadesh-treaty, date: 1259 BCE, label: "A peace treaty with Egypt, the oldest to survive in both sides' words", prominence: 2, themes: [government], sources: [wikipedia:Egyptian–Hittite_peace_treaty] }
     sources: [wikipedia:Hittites]
 
   # ------------------------------------------------------------------ mesopotamia & iran
@@ -269,6 +269,8 @@ lanes:
       - { id: gilgamesh-king, date: c. 2700 BCE, label: "Gilgamesh rules Uruk — later the hero of the world's oldest epic", prominence: 3, confidence: legendary, themes: [art], sources: [wikipedia:Gilgamesh] }
       - { id: ur-royal-tombs, date: c. 2600 BCE, label: "The Royal Tombs of Ur, full of gold and lapis lazuli", prominence: 2, themes: [art], sources: [wikipedia:Royal_Cemetery_at_Ur] }
       - { id: sexagesimal, date: c. 2500 BCE, label: "Counting in sixties — why we still have 60 minutes", prominence: 3, thread: numerals, themes: [ideas], confidence: probable, sources: [wikipedia:Sexagesimal] }
+    images:
+      - { id: standard-of-ur, source: "commons:File:Denis Bourez - British Museum, London (8747049029) (2).jpg", date: c. 2500 BCE, prominence: 2, treatment: plate, caption: "The Standard of Ur: a feast in shell and lapis lazuli" }
     sources: [wikipedia:Sumer]
 
   - id: akkad
@@ -286,6 +288,8 @@ lanes:
       - { id: sargon, date: c. 2334 BCE, label: "Sargon of Akkad builds the world's first empire", prominence: 1, themes: [war, government], sources: [wikipedia:Sargon_of_Akkad] }
       - { id: enheduanna, date: c. 2285 BCE, label: "Enheduanna, priestess of Ur, the first author known by name", prominence: 2, themes: [women, art], sources: [wikipedia:Enheduanna] }
       - { id: akkad-collapse, date: c. 2154 BCE, label: "Drought and invaders bring Akkad down", prominence: 3, themes: [climate, migration], confidence: probable, sources: [wikipedia:4.2-kiloyear_event] }
+    images:
+      - { id: akkadian-head, source: "commons:File:Sargon of Akkad.jpg", date: c. 2250 BCE, prominence: 2, treatment: cutout, caption: "Copper head of an Akkadian king, found at Nineveh" }
     sources: [wikipedia:Akkadian_Empire]
 
   - id: ur-iii
@@ -321,6 +325,8 @@ lanes:
       - { id: hammurabi, date: c. 1754 BCE, label: "Hammurabi's law code: an eye for an eye", prominence: 1, themes: [government], sources: [wikipedia:Code_of_Hammurabi] }
       - { id: ea-nasir, date: c. 1750 BCE, label: "Nanni writes to complain about Ea-nasir's bad copper — the oldest known customer complaint", prominence: 4, themes: [trade], sources: [wikipedia:Complaint_tablet_to_Ea-nasir] }
       - { id: plimpton-322, date: c. 1800 BCE, label: "Plimpton 322: a table of Pythagorean triples, 1,200 years before Pythagoras", prominence: 3, thread: numerals, themes: [ideas], sources: [wikipedia:Plimpton_322] }
+    images:
+      - { id: hammurabi-stele, source: "commons:File:F0182 Louvre Code Hammourabi Bas-relief Sb8 rwk.jpg", date: c. 1754 BCE, prominence: 2, treatment: plate, caption: "Hammurabi before the sun god, atop his laws" }
     sources: [wikipedia:First_Babylonian_dynasty]
 
   - id: kassite-babylon

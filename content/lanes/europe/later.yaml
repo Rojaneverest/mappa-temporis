@@ -78,6 +78,8 @@ lanes:
       - { id: telegraph-cable, date: 1866 CE, label: "A telegraph cable crosses the Atlantic", prominence: 3, themes: [technology], sources: [wikipedia:Transatlantic_telegraph_cable] }
       - { id: somme, date: 1916 CE, label: "The Somme: 60,000 British casualties on the first day", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_the_Somme] }
       - { id: india-independence-uk, date: 1947 CE, label: "Britain leaves India; the empire unwinds", prominence: 3, themes: [government], sources: [wikipedia:Decolonisation_of_Asia] }
+    images:
+      - { id: rain-steam-speed, source: "commons:File:Turner - Rain, Steam and Speed - National Gallery file.jpg", date: 1844 CE, prominence: 2, treatment: plate, caption: "Turner, Rain, Steam and Speed" }
     sources: [wikipedia:United_Kingdom]
 
   - id: gaelic-ireland
@@ -153,6 +155,8 @@ lanes:
       - { id: guernica, date: 1937 CE, label: "Guernica is bombed; Picasso paints it", prominence: 3, themes: [war, art], sources: [wikipedia:Guernica_(Picasso)] }
       - { id: goya, date: 1814 CE, label: "Goya's The Third of May 1808", prominence: 3, themes: [art, war], sources: [wikipedia:The_Third_of_May_1808] }
       - { id: catalan-referendum, date: 2017 CE, label: "Catalonia's disputed independence referendum", prominence: 4, themes: [government], sources: [wikipedia:2017_Catalan_independence_referendum] }
+    images:
+      - { id: las-meninas, source: "commons:File:Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg", date: 1656 CE, prominence: 2, treatment: plate, caption: "Velázquez, Las Meninas" }
     sources: [wikipedia:Spain]
 
   - id: portugal
@@ -405,10 +409,12 @@ lanes:
       - { id: weimar, date: 1919 CE, label: "The Weimar Republic", prominence: 4, themes: [government], sources: [wikipedia:Weimar_Republic] }
       - { id: reunification, date: 1990 CE, label: "Germany reunified", prominence: 3, themes: [government], sources: [wikipedia:German_reunification] }
       - { id: humboldt, date: 1845 CE, label: "Alexander von Humboldt's Cosmos", prominence: 4, themes: [science], sources: [wikipedia:Kosmos_(Humboldt)] }
-      - { id: bismarck-welfare, date: 1883 CE, label: "Bismarck's health insurance: the first welfare state", prominence: 3, themes: [government], sources: [wikipedia:Health_Insurance_Act_of_1883] }
+      - { id: bismarck-welfare, date: 1883 CE, label: "Bismarck's health insurance: the first welfare state", prominence: 3, themes: [government], sources: [wikipedia:State_Socialism_(Germany)] }
       - { id: kristallnacht, date: 1938 CE, label: "Kristallnacht", prominence: 3, sources: [wikipedia:Kristallnacht] }
       - { id: nuremberg, date: 1945 CE, label: "The Nuremberg trials", prominence: 3, themes: [government], sources: [wikipedia:Nuremberg_trials] }
       - { id: refugees-2015, date: 2015 CE, label: "Germany takes in about a million refugees", prominence: 4, themes: [migration], sources: [wikipedia:European_migrant_crisis] }
+    images:
+      - { id: friedrich-wanderer, source: "commons:File:Caspar David Friedrich - Wanderer above the sea of fog.jpg", date: c. 1818 CE, prominence: 2, treatment: plate, caption: "Friedrich, Wanderer above the Sea of Fog" }
     sources: [wikipedia:Germany]
 
   - id: habsburg-austria
@@ -543,7 +549,7 @@ lanes:
       - { id: chernobyl, date: 1986 CE, label: "The Chernobyl disaster", prominence: 3, themes: [technology], sources: [wikipedia:Chernobyl_disaster] }
       - { id: ussr-ends, date: 1991 CE, label: "The Soviet Union dissolves into fifteen countries", prominence: 1, themes: [government], sources: [wikipedia:Dissolution_of_the_Soviet_Union] }
       - { id: ukraine-invasion, date: 2022 CE, label: "Russia launches a full-scale invasion of Ukraine", prominence: 2, themes: [war], sources: [wikipedia:Russian_invasion_of_Ukraine] }
-      - { id: third-rome, date: 1510 CE, label: "Moscow, 'the Third Rome'", prominence: 4, themes: [religion], sources: [wikipedia:Moscow,_third_Rome] }
+      - { id: third-rome, date: 1510 CE, label: "Moscow, 'the Third Rome'", prominence: 4, themes: [religion], sources: ["wikipedia:Moscow,_Third_Rome"] }
       - { id: peter-great, date: 1682 CE, label: "Peter the Great", prominence: 3, sources: [wikipedia:Peter_the_Great] }
       - { id: tolstoy, date: 1869 CE, label: "Tolstoy's War and Peace", prominence: 3, themes: [art], sources: [wikipedia:War_and_Peace] }
       - { id: mendeleev, date: 1869 CE, label: "Mendeleev's periodic table", prominence: 3, themes: [science], sources: [wikipedia:Periodic_table] }
@@ -584,7 +590,7 @@ lanes:
     cliopatria: ["First Bulgarian Empire", "Second Bulgarian Empire"]
     events:
       - { id: cyrillic, date: c. 893 CE, label: "The Cyrillic alphabet is created at Preslav", prominence: 2, thread: alphabet, sources: [wikipedia:Cyrillic_script] }
-    sources: [wikipedia:Bulgarian_Empire]
+    sources: [wikipedia:First_Bulgarian_Empire]
 
   - id: serbia
     name: Serbia

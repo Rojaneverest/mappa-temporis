@@ -74,4 +74,4 @@ lanes:
     events:
       - { id: sanganakallu, date: c. 2000 BCE, label: "Deccan herders burn cattle dung into great ash mounds", prominence: 4, sources: [wikipedia:Sanganakallu] }
       - { id: south-megaliths, date: c. 1000 BCE, label: "Iron and megalithic burials spread across South India", prominence: 4, themes: [technology, religion], sources: [wikipedia:Iron_Age_in_India] }
-    sources: [wikipedia:South_Indian_Neolithic]
+    sources: [wikipedia:South_Asian_Stone_Age]

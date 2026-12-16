@@ -39,6 +39,10 @@ overrides:
   oceania/early-modern: 12
 # Pairs the duplicate check flags that are really different events.
 distinct:
+  - [khosrow, antioch-540]
+  - [galdan, galdan-tarim]
+  - [kongo-baptism, afonso-kongo]
+  - [nader-shah, nader-killed]
   - [cuban-revolution, missile-crisis]
   - [hong-kong-1997, shenzhou-5]
   - [wto-china, shenzhou-5]

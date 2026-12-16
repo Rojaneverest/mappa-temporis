@@ -85,7 +85,7 @@ lanes:
     span: c. 550 – 802 CE
     events:
       - { id: sambor-prei-kuk, date: c. 620 CE, label: "Sambor Prei Kuk, Chenla's temple city", prominence: 3, themes: [art, religion], sources: [wikipedia:Sambor_Prei_Kuk] }
-      - { id: khmer-zero, date: 683 CE, label: "A Khmer inscription bears one of the oldest written zeros", prominence: 3, thread: numerals, sources: [wikipedia:Sambor_inscription] }
+      - { id: khmer-zero, date: 683 CE, label: "A Khmer inscription bears one of the oldest written zeros", prominence: 3, thread: numerals, sources: [wikipedia:Khmer_numerals] }
     sources: [wikipedia:Chenla]
 
   - id: champa
@@ -127,7 +127,7 @@ lanes:
     span: c. 358 – 669 CE
     cliopatria: ["Tarumanagara"]
     events:
-      - { id: kutai-yupa, date: c. 400 CE, label: "Sanskrit pillar inscriptions at Kutai, the oldest in Indonesia", prominence: 4, thread: scripts, sources: [wikipedia:Kutai_Martadipura] }
+      - { id: kutai-yupa, date: c. 400 CE, label: "Sanskrit pillar inscriptions at Kutai, the oldest in Indonesia", prominence: 4, thread: scripts, sources: [wikipedia:Kutai] }
       - { id: tugu, date: c. 450 CE, label: "The Tugu inscription: a king's canal in Java", prominence: 4, themes: [technology], sources: [wikipedia:Tugu_inscription] }
       - { id: faxian-java, date: 414 CE, label: "The pilgrim Faxian stops in Java on his voyage home from India", prominence: 4, themes: [religion, exploration], sources: [wikipedia:Faxian] }
     sources: [wikipedia:Tarumanagara]

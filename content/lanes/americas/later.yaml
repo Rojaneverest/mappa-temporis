@@ -60,7 +60,7 @@ lanes:
     relations:
       - { type: becomes, lane: united-states, at: 1776 CE }
     events:
-      - { id: jamestown, date: 1607 CE, label: "Jamestown, the first lasting English colony", prominence: 3, themes: [migration], sources: [wikipedia:Jamestown,_Virginia] }
+      - { id: jamestown, date: 1607 CE, label: "Jamestown, the first lasting English colony", prominence: 3, themes: [migration], sources: ["wikipedia:Jamestown,_Virginia"] }
       - { id: virginia-1619, date: 1619 CE, label: "Enslaved Africans arrive in Virginia", prominence: 2, themes: [migration], sources: [wikipedia:1619_Project] }
       - { id: plymouth, date: 1620 CE, label: "The Mayflower lands at Plymouth", prominence: 3, themes: [migration, religion], sources: [wikipedia:Plymouth_Colony] }
       - { id: salem, date: 1692 CE, label: "The Salem witch trials", prominence: 4, themes: [religion], sources: [wikipedia:Salem_witch_trials] }
@@ -169,6 +169,8 @@ lanes:
       - { id: chinampas, date: c. 1400 CE, label: "Chinampas: floating gardens feed a city of 200,000", prominence: 3, themes: [technology], sources: [wikipedia:Chinampa] }
       - { id: templo-mayor, date: 1487 CE, label: "The Templo Mayor is rededicated", prominence: 3, themes: [religion], sources: [wikipedia:Templo_Mayor] }
       - { id: nezahualcoyotl, date: 1431 CE, label: "Nezahualcoyotl, poet-king of Texcoco", prominence: 4, themes: [art], sources: [wikipedia:Nezahualcoyotl_(tlatoani)] }
+    images:
+      - { id: aztec-sun-stone, source: "commons:File:Aztec Sun Stone or Calendar Stone.jpg", date: c. 1500 CE, prominence: 2, treatment: plate, caption: "The Sun Stone of Tenochtitlan, 3.6 m across" }
     sources: [wikipedia:Aztec_Empire]
 
   - id: new-spain

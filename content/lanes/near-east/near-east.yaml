@@ -239,7 +239,7 @@ lanes:
     prominence: 3
     span: c. 680 – 546 BCE
     events:
-      - { id: first-coins, date: c. 600 BCE, label: "Lydia strikes the world's first coins, in electrum", prominence: 1, themes: [trade], thread: money, sources: [wikipedia:Lydian_coinage] }
+      - { id: first-coins, date: c. 600 BCE, label: "Lydia strikes the world's first coins, in electrum", prominence: 1, themes: [trade], thread: money, sources: [wikipedia:Croeseid] }
       - { id: croesus, date: 546 BCE, label: "Cyrus defeats Croesus, the proverbially rich", prominence: 3, themes: [war], sources: [wikipedia:Croesus] }
     images:
       - { id: coin-croesus, source: "commons:File:Lydia - king Kroisos - 561-546 BC - gold stater - foreparts of lion and bull - two quadrata incusa - München SMS.jpg", date: c. 550 BCE, prominence: 3, treatment: coin, caption: "Croesus's gold stater: lion meets bull" }
@@ -399,7 +399,7 @@ lanes:
       - { id: last-war, date: 602 CE, label: "The last great Roman–Persian war exhausts both empires", prominence: 3, themes: [war], sources: [wikipedia:Byzantine–Sasanian_War_of_602–628] }
       - { id: qadisiyyah, date: 636 CE, label: "Arab armies win at al-Qadisiyyah", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_al-Qadisiyyah] }
       - { id: yazdegerd, date: 651 CE, label: "Yazdegerd III, last shah, is killed; Persia falls to the Arabs", prominence: 2, sources: [wikipedia:Yazdegerd_III] }
-      - { id: antioch-540, date: 540 CE, label: "Khosrow I sacks Antioch", prominence: 4, themes: [war], sources: [wikipedia:Siege_of_Antioch_(540)] }
+      - { id: antioch-540, date: 540 CE, label: "Khosrow I sacks Antioch", prominence: 4, themes: [war], sources: [wikipedia:Khosrow_I] }
     images:
       - { id: hunting-plate, source: "commons:File:Hunting king plate, 303-309 CE, silver, Sasanian, Cleveland Museum of Art.JPG", date: c. 306 CE, prominence: 2, treatment: cutout, caption: "Silver plate: a Sasanian king hunting" }
     sources: [wikipedia:Sasanian_Empire]

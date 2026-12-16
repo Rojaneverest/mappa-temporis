@@ -106,8 +106,10 @@ export class Panel {
     if (!e.drawn && e.kind !== 'daily') badges.push('<span class="badge">not drawn on the chart</span>');
     parts.push(`<div class="dates">${esc(e.dates)} ${badges.join(' ')}</div>`);
     if (e.image) {
+      // Some Commons works are titled only by their file name ("HouMuWuDingFullView"): leave that out.
+      const title = /\s/.test(e.image.title) ? e.image.title : '';
       const size = e.image.sizes.find((z) => z >= 900) ?? e.image.sizes[e.image.sizes.length - 1];
-      parts.push(`<figure class="${e.image.treatment}"><img src="${import.meta.env.BASE_URL}img/${esc(e.id)}/${size}.webp" alt="${esc(e.image.caption)}"><figcaption>${esc(e.image.title)}<br><span>${esc(e.image.credit)} · ${esc(e.image.license)}</span></figcaption></figure>`);
+      parts.push(`<figure class="${e.image.treatment}"><img src="${import.meta.env.BASE_URL}img/${esc(e.id)}/${size}.webp" alt="${esc(e.image.caption)}"><figcaption>${title ? `${esc(title)}<br>` : ''}<span>${esc(e.image.credit)} · ${esc(e.image.license)}</span></figcaption></figure>`);
     }
     if (e.role) parts.push(`<p class="note">${esc(e.role[0]!.toUpperCase() + e.role.slice(1))}.</p>`);
     if (e.quote) {
