@@ -32,4 +32,4 @@ Decision 62. The chart looked empty, yet about 340 labels had no room. Both had 
 ## Still open
 - The era view is at 61 labels, 6.7 pictures and 56% open, still short of the new targets (75 / 8 / 50%). The emptiest places are the Americas, Africa and anything before 600 BCE: they need content, not layout.
 - On the world sheet the Warlord Era and Iron Curtain zones have no room; on the classical-world sheet three zones do not.
-- Old bookmarks to a place on the chart (`#v=…`) now land somewhere else; links to an item (`#s=…`) still work.
+- Old bookmarks to a place on the chart (`#v=…`) now land somewhere else; links to an item (`#s=…`) follow the item (fixed later, decision 64).
