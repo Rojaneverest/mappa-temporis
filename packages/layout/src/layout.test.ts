@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { assignTracks, flowTracks, type TrackLane } from './tracks.ts';
 import { overBudget, type BudgetMark } from './budget.ts';
 import { Grid } from './grid.ts';
-import { layoutColumns, overlaps, packedWidth, type ColumnItem } from './columns.ts';
+import { criticalPath, layoutColumns, overlaps, packedWidth, type ColumnItem } from './columns.ts';
 
 const lane = (id: string, start: number, end: number, extra: Partial<TrackLane> = {}): TrackLane =>
   ({ id, group: 'g', start, end, weight: 1, relations: [], ...extra });
@@ -121,5 +121,24 @@ describe('layoutColumns (decision 48)', () => {
     expect(out.packed).toBeCloseTo(packedWidth(items, { regionGap: 50, groupGap: 20 }), 3);
     // Columns that never meet share the same stretch of paper: narrower than every column side by side.
     expect(out.width).toBeLessThan(items.reduce((s, c) => s + c.spans[0]!.need, 0));
+  });
+  it('names the columns that set the width', () => {
+    const { width, path } = criticalPath(items, { regionGap: 50, groupGap: 20 });
+    expect(width).toBeCloseTo(out.packed, 3);
+    expect(path[0]).toBe('a');
+    // Each column on the path meets the next one in time: that is why neither can give way.
+    for (let i = 1; i < path.length; i++) {
+      const a = items.find((c) => c.id === path[i - 1])!, b = items.find((c) => c.id === path[i])!;
+      expect(a.spans.some((p) => b.spans.some((q) => p.y0 < q.y1 && q.y0 < p.y1))).toBe(true);
+    }
+  });
+  it('lets a chain step sideways at a handover, where that narrows the sheet (decision 62)', () => {
+    const gaps = { regionGap: 0, groupGap: 0 };
+    const early = col('p', 1, 0, [[0, 980, 300]]), late = col('q', 3, 0, [[1020, 2000, 300]]);
+    const chain = { early: col('m', 2, 0, [[0, 1010, 100]]), late: col('m/2', 2, 0, [[990, 2000, 100]]) };
+    const whole = packedWidth([early, col('m', 2, 0, [[0, 1010, 100], [990, 2000, 100]]), late], gaps);
+    const cut = packedWidth([early, { ...chain.early, chain: 'm' }, { ...chain.late, chain: 'm' }, late], gaps);
+    expect(whole).toBe(700);
+    expect(cut).toBe(400);
   });
 });

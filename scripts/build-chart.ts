@@ -24,7 +24,7 @@ import { measure, type TextSpec } from '../packages/render/src/text.ts';
 import { fadeAt } from '../packages/render/src/painter.ts';
 import type { DisplayList, Fade, ImageItem, Item, PathItem, TextItem, TextRole } from '../packages/render/src/displaylist.ts';
 import { assignTracks, type RelationKind, type TrackLane } from '../packages/layout/src/tracks.ts';
-import { layoutColumns, packedWidth, type ColumnItem } from '../packages/layout/src/columns.ts';
+import { criticalPath, layoutColumns, packedWidth, type ColumnItem } from '../packages/layout/src/columns.ts';
 import { Grid } from '../packages/layout/src/grid.ts';
 import { overBudget, type BudgetMark } from '../packages/layout/src/budget.ts';
 import { sourceLink, type Folio, type FolioEntry } from '../packages/render/src/folio.ts';
@@ -36,10 +36,11 @@ const SHEET_ID = process.argv[2] ?? 'classical-world';
 const require = createRequire(import.meta.url);
 
 // ---------------------------------------------------------------- design constants (world units)
-const UNITS_PER_YEAR = 12;
+const UNITS_PER_YEAR = 10;
 const HEADER = 2400;
 const FOOTER = 900;
-const REGION_GAP = 300;
+const REGION_GAP = 200;
+const GROUP_GAP = 80;
 /** Lane width per weight step. */
 const WEIGHT_W = [0, 30, 110, 180, 300, 440, 620];
 /** Peoples and language families are a line of dots, so they keep one slim width (decision 60). */
@@ -48,12 +49,12 @@ const DEFAULT_WEIGHT: Record<Prominence, number> = { 1: 6, 2: 4, 3: 3, 4: 1, 5: 
 /** Screen width (CSS px) landmark lanes never drop below when zoomed out (decision 29). */
 const LANE_MIN_PX: Partial<Record<Prominence, number>> = { 1: 7, 2: 3.5 };
 /** Atmosphere engravings (decisions 30, 40): longest side per size, faint ink, visible at every zoom. */
-const ENGRAVING_SIZE = { s: 3400, m: 5000, l: 7000 };
+const ENGRAVING_SIZE = { s: 2400, m: 3500, l: 5000 };
 const ENGRAVING_ALPHA = 0.13;
 /** Most of an engraving's box must be open paper. */
 const ENGRAVING_MAX_OCCUPIED = 0.1;
 /** A track is: margin, its widest lane, a gap, then label space. Thin lanes get thin tracks. */
-const TRACK_MARGIN = 60;
+const TRACK_MARGIN = 40;
 const TRACK_GAP = 50;
 // Rich by default (decisions 46–47): one event-text size band, readable (≥ 9 px) at the era view
 // (s = 0.1); labels wrap narrow, 3–5 words a line. Below ~5 px the painter greeks text, so nothing
@@ -64,7 +65,16 @@ const LABEL_MAX_W: Record<Prominence, number> = { 1: 880, 2: 800, 3: 720, 4: 600
 const IMAGE_LONG: Record<Prominence, number> = { 1: 2000, 2: 1400, 3: 900, 4: 0, 5: 0 };
 /** A picture belongs beside its own lane: with another lane in between, it seems to be the neighbour's.
  *  So a smaller picture on the right side of the fence beats a large one across it: [size, lanes crossed]. */
-const PICTURE_TRIES: [number, number][] = [[1, 0], [0.8, 0], [0.64, 0], [0.5, 0], [1, 1], [0.8, 1], [0.64, 1], [1, 99], [0.8, 99], [0.64, 99], [0.5, 99], [0.4, 99], [0.3, 99]];
+const PICTURE_TRIES: [number, number][] = [[1, 0], [0.8, 0], [0.64, 0], [0.5, 0], [0.4, 0], [0.32, 0], [0.8, 1], [0.64, 1], [0.5, 1], [0.4, 1], [0.8, 99], [0.64, 99], [0.5, 99], [0.4, 99], [0.3, 99]];
+/** Share of its labels' full width a lane reserves beside it (decision 62). Less than 1, because labels find
+ *  free paper further out by themselves; at 1 the sheet is a fifth wider and half of that room stays empty. */
+const LABEL_ROOM = 0.8;
+/** How far a quiet label may slide from its date, in units; landmark and major labels a quarter further. */
+const LABEL_SLIDE = 450;
+/** How far from its lane a label may stand, joined by a leader line. */
+const LABEL_REACHES = [0, 200, 450, 800, 1200, 1700, 2200];
+const slides: number[] = [];
+const triesCache = new Map<number, { reach: number; dy: number }[]>();
 /** Voices are set smaller than events of the same prominence. */
 const VOICE_SCALE = 0.72;
 const CAPTION_SIZE: Record<Prominence, number> = { 1: 64, 2: 54, 3: 46, 4: 0, 5: 0 };
@@ -238,7 +248,7 @@ function labelDemand(l: Lane): { right: number; left: number } {
   const perCentury = count / ((Y(b) - Y(a)) / (100 * UNITS_PER_YEAR));
   const wanted = count === 0 ? 60 : 100 + 230 * perCentury;
   const side = LABEL_MAX_W[l.prominence] + 80;
-  const forLabels = Math.min(side, wanted);
+  const forLabels = Math.min(side, wanted) * LABEL_ROOM;
   // The busiest lanes (a modern state, Athens) also keep room on their left.
   const left = Math.min(side, Math.max(0, wanted - side));
   const bigImage = Math.max(0, ...l.images.filter((i) => manifest[i.id] && i.prominence <= 3).map((i) => {
@@ -247,7 +257,7 @@ function labelDemand(l: Lane): { right: number; left: number } {
     return asset.width >= asset.height ? long : long * (asset.width / asset.height);
   }));
   // Pictures may spill into open paper, so they only ask for part of their width.
-  return { right: Math.max(forLabels, Math.min(bigImage * 0.5, LABEL_SPACE[l.prominence]), LABEL_SPACE[l.prominence] * 0.5), left };
+  return { right: Math.max(forLabels, LABEL_ROOM * Math.min(bigImage * 0.5, LABEL_SPACE[l.prominence]), LABEL_ROOM * LABEL_SPACE[l.prominence] * 0.5), left: left * LABEL_ROOM };
 }
 
 /**
@@ -305,6 +315,20 @@ const columns: Column[] = [];
 const colItems: ColumnItem[] = [];
 // Slid labels and rounded ends reach past a lane's dates; columns keep clear of that too.
 const COLUMN_PAD = MAX_SLIDE_YEARS * 0.3 * UNITS_PER_YEAR;
+/** The column of some successive lanes, and the room it asks for over time. */
+function makeColumn(id: string, chain: string, region: string, ri: number, members: Lane[], order = 0): { col: Column; item: ColumnItem } {
+  const laneW = Math.max(...members.map(laneMaxW));
+  const leftRoom = Math.max(...members.map((l) => labelDemand(l).left));
+  const spans = members.map((l) => {
+    const sp = parseSpan(l.span);
+    return {
+      y0: Y(Math.max(year0, sp.start.year)) - COLUMN_PAD, y1: Y(Math.min(year1, sp.end.year + 1)) + COLUMN_PAD,
+      need: TRACK_MARGIN + leftRoom + laneW + TRACK_GAP + labelDemand(l).right,
+    };
+  });
+  const life = members.reduce((n, l) => { const sp = parseSpan(l.span); return n + Math.min(year1, sp.end.year) - Math.max(year0, sp.start.year); }, 0);
+  return { col: { id, region, laneW, lanes: members, leftRoom }, item: { id, chain, order, region: ri, group: groupOf(members[0]!), spans, weight: 1 + Math.max(0, life) / 400 } };
+}
 sheet.regions.forEach((r, ri) => {
   const rl = visibleLanes.filter((l) => l.region === r.id);
   if (!rl.length) return;
@@ -328,21 +352,11 @@ sheet.regions.forEach((r, ri) => {
     byChain.get(c)!.push(laneById.get(id)!);
   }
   for (const [chain, members] of byChain) {
-    const laneW = Math.max(...members.map(laneMaxW));
-    const leftRoom = Math.max(...members.map((l) => labelDemand(l).left));
-    const col: Column = { id: `${r.id}#${chain}`, region: r.id, laneW, lanes: members, leftRoom };
+    const id = `${r.id}#${chain}`;
+    const { col, item } = makeColumn(id, id, r.id, ri, [...members].sort((a, b) => parseSpan(a.span).start.year - parseSpan(b.span).start.year));
     columns.push(col);
     for (const l of members) columnOf.set(l.id, col);
-    const track = assignment.trackOf.get(members[0]!.id)!;
-    const spans = members.map((l) => {
-      const sp = parseSpan(l.span);
-      return {
-        y0: Y(Math.max(year0, sp.start.year)) - COLUMN_PAD, y1: Y(Math.min(year1, sp.end.year + 1)) + COLUMN_PAD,
-        need: TRACK_MARGIN + leftRoom + laneW + TRACK_GAP + labelDemand(l).right,
-      };
-    });
-    const life = members.reduce((n, l) => { const sp = parseSpan(l.span); return n + Math.min(year1, sp.end.year) - Math.max(year0, sp.start.year); }, 0);
-    regionItems.push({ track, item: { id: col.id, order: 0, region: ri, group: groupOf(members[0]!), spans, weight: 1 + Math.max(0, life) / 400 } });
+    regionItems.push({ track: assignment.trackOf.get(members[0]!.id)!, item });
   }
   // Tracks were ordered for relations (related lanes side by side). Straight columns in a fixed order
   // form staircases, so after that, move single columns wherever that narrows the region a lot. Related
@@ -371,7 +385,7 @@ sheet.regions.forEach((r, ri) => {
   const keyed = (order: ColumnItem[]) => order.map((item, i) => ({ ...item, order: (ri * 1000 + i) * 1e5 }));
   const cost = (order: ColumnItem[]) => {
     const pos = new Map(order.map((it, i) => [it.id, i]));
-    let c = packedWidth(keyed(order), { regionGap: REGION_GAP, groupGap: 180 }) + 90 * order.reduce((acc, it, i) => acc + Math.abs(i - home.get(it.id)!), 0);
+    let c = packedWidth(keyed(order), { regionGap: REGION_GAP, groupGap: GROUP_GAP }) + 90 * order.reduce((acc, it, i) => acc + Math.abs(i - home.get(it.id)!), 0);
     for (const [key, w] of pairs) { const [a, b] = key.split('|') as [string, string]; c += 220 * w * Math.max(0, Math.abs(pos.get(a)! - pos.get(b)!) - 1); }
     for (const [id, w] of pull) c += 140 * Math.abs(w) * (w > 0 ? order.length - 1 - pos.get(id)! : pos.get(id)!);
     return c;
@@ -392,6 +406,31 @@ sheet.regions.forEach((r, ri) => {
   }
   colItems.push(...keyed(seq));
 });
+// A straight column for every chain makes staircases: one long chain holds its place for two thousand
+// years and everything east of it steps around it. Where a chain lies on the path that sets the sheet's
+// width, it may step sideways at a handover (Qin → Han), drawn as a branch (decision 62). Each cut must
+// earn its bend by narrowing the sheet.
+const JOG_MIN_GAIN = 250;
+const gaps = { regionGap: REGION_GAP, groupGap: GROUP_GAP };
+for (let cuts = 0; cuts < 120; cuts++) {
+  const { width: now, path } = criticalPath(colItems, gaps);
+  let best: { gain: number; at: number; parts: ReturnType<typeof makeColumn>[] } | null = null;
+  for (const id of path) {
+    const at = colItems.findIndex((c) => c.id === id), item = colItems[at]!, col = columns.find((c) => c.id === id)!;
+    for (let k = 1; k < col.lanes.length; k++) {
+      const parts = [col.lanes.slice(0, k), col.lanes.slice(k)].map((m, i) => makeColumn(`${id}${i ? `/${m[0]!.id}` : ''}`, item.chain!, col.region, item.region, m, item.order + i));
+      const next = [...colItems.slice(0, at), ...parts.map((p) => p.item), ...colItems.slice(at + 1)];
+      const gain = now - packedWidth(next, gaps);
+      if (!best || gain > best.gain) best = { gain, at, parts };
+    }
+  }
+  if (!best || best.gain < JOG_MIN_GAIN) break;
+  const old = colItems[best.at]!.id;
+  colItems.splice(best.at, 1, ...best.parts.map((p) => p.item));
+  columns.splice(columns.findIndex((c) => c.id === old), 1, ...best.parts.map((p) => p.col));
+  for (const { col } of best.parts) for (const l of col.lanes) columnOf.set(l.id, col);
+  if (process.env.VERBOSE) console.log(`  jog before ${best.parts[1]!.col.lanes[0]!.id}: −${Math.round(best.gain)} units (${Math.round(now - best.gain)} wide)`);
+}
 // Columns joined by a split or a succession sit side by side where the layout allows (decision 56).
 const colPairs: [string, string, number][] = [];
 for (const l of visibleLanes) for (const rel of l.relations) for (const t of rel.lanes ?? (rel.lane ? [rel.lane] : [])) {
@@ -399,9 +438,9 @@ for (const l of visibleLanes) for (const rel of l.relations) for (const t of rel
   if (!a || !b || a === b) continue;
   colPairs.push([a.id, b.id, rel.type === 'conquers' || rel.type === 'influences' ? 0.25 : 0.8]);
 }
-const colLayout = layoutColumns({ items: colItems, regionGap: REGION_GAP, groupGap: 180, step: 300, pairs: colPairs });
+const colLayout = layoutColumns({ items: colItems, regionGap: REGION_GAP, groupGap: GROUP_GAP, step: 300, pairs: colPairs });
 if (process.env.DIAG) sheet.regions.forEach((r, ri) => {
-  const l = layoutColumns({ items: colItems.filter((c) => c.region === ri), regionGap: REGION_GAP, groupGap: 180, step: 300 });
+  const l = layoutColumns({ items: colItems.filter((c) => c.region === ri), regionGap: REGION_GAP, groupGap: GROUP_GAP, step: 300 });
   console.log(`  ${r.id.padEnd(16)} busiest ${Math.round(l.busiest)} packed ${Math.round(l.packed)}`);
 });
 const colX = new Map([...colLayout.x].map(([id, x]) => [id, MARGIN_L + x]));
@@ -433,7 +472,7 @@ const regionById = new Map(regionLayouts.map((r) => [r.id, r]));
 
 const grid = new Grid(width, height, 16);
 const layers = { substrate: [] as Item[], atmosphere: [] as Item[], grid: [] as Item[], bands: [] as Item[], links: [] as Item[], lanes: [] as Item[], images: [] as Item[], marks: [] as Item[], text: [] as Item[], lens: [] as Item[], threads: [] as Item[] };
-const stats = { lanes: visibleLanes.length, events: 0, drawnEvents: 0, images: 0, drawnImages: 0, picturesAtHome: 0, slid: 0, demoted: 0, archived: 0, budgetDemotions: 0, engravings: 0, engravingsSkipped: 0, people: 0, voices: 0, drawnPeople: 0, drawnVoices: 0 };
+const stats = { lanes: visibleLanes.length, events: 0, drawnEvents: 0, images: 0, drawnImages: 0, picturesAtHome: 0, grown: 0, slid: 0, demoted: 0, archived: 0, budgetDemotions: 0, engravings: 0, engravingsSkipped: 0, people: 0, voices: 0, drawnPeople: 0, drawnVoices: 0 };
 
 function text(spec: TextSpec & { x: number; y: number; rot?: 0 | -90; fade?: Fade; alpha?: number; ref?: string; layer?: string }): TextItem {
   const m = measure(ck, fonts, spec);
@@ -464,6 +503,8 @@ for (const r of regionLayouts) {
 }
 grid.mark(0, yTop, MARGIN_L - 10, yBottom - yTop);
 grid.mark(width - MARGIN_R + 10, yTop, MARGIN_R, yBottom - yTop);
+// Nothing hangs below today.
+grid.mark(0, yBottom + 20, width, FOOTER - 20);
 
 const fullX0 = MARGIN_L - 260;
 const fullX1 = width - MARGIN_R + 200;
@@ -531,9 +572,11 @@ for (const era of sheet.eras) {
     });
   }
   const name = era.name.toUpperCase();
-  const size = Math.min(300, len * 0.07);
+  // One line, shrunk to the era's height: a second line would run over the era's map beside it.
+  const eraW = (z: number) => fitWidth({ role: 'era', text: name, size: z, color: INK, align: 'center' }) + 60;
+  const size = Math.min(300, 300 * ((len - 160) / eraW(300)));
   if (size > 60) {
-    const w = Math.min(len - 200, fitWidth({ role: 'era', text: name, size, color: INK, align: 'center' }) + 40);
+    const w = eraW(size);
     layers.text.push(text({ role: 'era', text: name, size, color: INK, align: 'center', w, x: 240, y: Y(a) + (len - w) / 2, rot: -90, ref }));
   }
   if (era.turningPoint) {
@@ -1059,7 +1102,7 @@ function placeTitle(g: Grid, title: string, area: [number, number, number, numbe
         const c = cost(x, y, w, h);
         if (best && c >= best.c) continue;
         if (crowds(x, y, w, h) || straddles(x, y, w, h)) continue;
-        if (g.isFree(x - 40, y - 20, w + 80, h + 40)) best = { x, y, w, h, size, c };
+        if (g.isFree(x - 24, y - 16, w + 48, h + 32)) best = { x, y, w, h, size, c };
       }
     }
     if (best) { g.mark(best.x, best.y, best.w, best.h, 40); titleBoxes.push([best.x, best.y, best.w, best.h]); return best; }
@@ -1120,7 +1163,7 @@ function placeZones(): void { for (const z of field.zones) {
 } }
 
 // Movements: after the landmark labels and pictures, before the rest (called from the label loop).
-const MOVEMENT_SIZES: Record<1 | 2 | 3, number[]> = { 1: [380, 330, 280, 230, 190, 155, 130], 2: [270, 230, 190, 155, 130], 3: [200, 160, 130] };
+const MOVEMENT_SIZES: Record<1 | 2 | 3, number[]> = { 1: [380, 330, 280, 230, 190, 155, 130, 105], 2: [270, 230, 190, 155, 130, 105], 3: [200, 160, 130, 105] };
 const movementBoxes: { box: [number, number, number, number]; lens: string[] }[] = [];
 function placeMovements(which: (p: number) => boolean): void {
   for (const m of field.movements.filter((q) => which(q.prominence)).sort((a, b) => a.prominence - b.prominence)) {
@@ -1155,6 +1198,8 @@ const structureGrid = grid.clone();
 // ---------------------------------------------------------------- labels & images, by priority
 interface Placement {
   kind: 'label' | 'image';
+  /** Pictures: take a larger size in place, if the paper around is free. */
+  grow?: () => boolean;
   id: string;
   /** Labels: the lenses they belong to. */
   lens?: string[];
@@ -1195,6 +1240,8 @@ for (const p of placed.values()) {
     stats.images++;
     if (!manifest[img.id]) { console.warn(`  ! image ${img.id} not processed yet (run scripts/images/pipeline.ts)`); continue; }
     if (img.prominence >= 4) { stats.archived++; continue; }
+    const shown = parseDate(img.date).year;
+    if (shown < year0 || shown > year1) continue;
     jobs.push({ kind: 'image', prom: img.prominence, yy: Y(parseDate(img.date).year), lane: p, img });
   }
 }
@@ -1230,6 +1277,9 @@ for (const job of jobs) {
   else placeImage(job.lane, job.img, job.yy, job.prom);
 }
 
+// Last, pictures take up paper nobody else wanted, landmarks first.
+for (const q of placements.filter((r) => r.grow).sort((a, b) => a.prom - b.prom)) if (q.grow!()) stats.grown++;
+
 function labelStyle(prom: Prominence) {
   return {
     size: LABEL_SIZE[prom],
@@ -1237,6 +1287,20 @@ function labelStyle(prom: Prominence) {
     color: prom === 4 ? INK_SOFT : INK,
     fade: LABEL_FADE[prom],
   };
+}
+
+/** Spots to try for a label, best first: how far out from the lane, and how far from its date. */
+function labelTries(maxSlide: number): { reach: number; dy: number }[] {
+  let tries = triesCache.get(maxSlide);
+  if (!tries) {
+    tries = [];
+    for (const reach of LABEL_REACHES) for (let k = -Math.floor((maxSlide * 0.6) / 12); k * 12 <= maxSlide; k++) tries.push({ reach, dy: k * 12 });
+    // Earlier than its date reads worse than later (the label hangs below its tick).
+    const cost = (t: { reach: number; dy: number }) => (t.dy < 0 ? -t.dy * 1.4 : t.dy) + t.reach * 0.5;
+    tries.sort((a, b) => cost(a) - cost(b));
+    triesCache.set(maxSlide, tries);
+  }
+  return tries;
 }
 
 function placeLabel(p: PlacedLane, ev: LabelSpec, yy: number, prom: Prominence, orig: Prominence = prom): void {
@@ -1247,7 +1311,7 @@ function placeLabel(p: PlacedLane, ev: LabelSpec, yy: number, prom: Prominence, 
   const pre = ev.pre;
   const tick = prom <= 2 ? 44 : 30;
   // Major labels may travel further from their date before giving up their place.
-  const maxSlide = MAX_SLIDE_YEARS * (prom <= 2 ? 1.6 : 1) * UNITS_PER_YEAR;
+  const maxSlide = LABEL_SLIDE * (prom <= 2 ? 1.25 : 1);
   // Measurements are cached per wrap width (rounded), since sliding re-asks often.
   const measured = new Map<number, ReturnType<typeof measure>>();
   const measureAt = (w: number, align: 'left' | 'right') => {
@@ -1269,26 +1333,24 @@ function placeLabel(p: PlacedLane, ev: LabelSpec, yy: number, prom: Prominence, 
     const bandTop = yy - st.size * 0.6 + shift;
     // A label may borrow empty room from the next track; the grid keeps it off lanes and other labels.
     const run = (side === 1 ? grid.freeRunRight(x0, bandTop, st.size * 1.2, LABEL_MAX_W[prom]) : grid.freeRunLeft(x0, bandTop, st.size * 1.2, LABEL_MAX_W[prom])) - 30;
-    const avail = Math.min(LABEL_MAX_W[prom], run);
-    if (avail < minWrap) return null;
-    const { m } = measureAt(avail, side === 1 ? 'left' : 'right');
-    const w = Math.ceil(m.longest) + 4;
-    const x = side === 1 ? x0 : x0 - w;
-    const top = yy - m.lineH / 2 + shift;
-    return grid.isFree(x, top, w, m.h) ? { x, top, w, h: m.h, lineH: m.lineH, side, reach } : null;
+    // As wide as the free run allows, else wrapped narrower: a slim block fits where a wide one does not.
+    for (const cap of [LABEL_MAX_W[prom], 560, 430]) {
+      const avail = Math.min(cap, run);
+      if (avail < minWrap || (cap < LABEL_MAX_W[prom] && avail < cap)) continue;
+      const { m } = measureAt(avail, side === 1 ? 'left' : 'right');
+      const w = Math.ceil(m.longest) + 4;
+      const x = side === 1 ? x0 : x0 - w;
+      const top = yy - m.lineH / 2 + shift;
+      if (grid.isFree(x, top, w, m.h)) return { x, top, w, h: m.h, lineH: m.lineH, side, reach };
+    }
+    return null;
   };
-  // Nearest first: at the date on either side, then sliding (mostly later, a little earlier), then
-  // set out from the lane with a leader line.
+  // Nearest first, where a step sideways (with a leader line) costs less than a slide in time: the
+  // label's height is its date, so it should stay close to it.
   const findSpot = () => {
-    // Landmark labels look further before giving way.
-    for (const reach of orig === 1 ? [0, 260, 600, 1100] : [0, 260, 600]) {
-      for (let dy = 0; dy <= maxSlide; dy += 10) {
-        for (const sgn of dy === 0 ? [0] : [1, -1]) {
-          if (sgn === -1 && dy > 3 * UNITS_PER_YEAR) continue;
-          const found = tryAt(1, reach, sgn * dy) ?? tryAt(-1, reach, sgn * dy);
-          if (found) return found;
-        }
-      }
+    for (const c of labelTries(maxSlide)) {
+      const found = tryAt(1, c.reach, c.dy) ?? tryAt(-1, c.reach, c.dy);
+      if (found) return found;
     }
     return null;
   };
@@ -1304,6 +1366,7 @@ function placeLabel(p: PlacedLane, ev: LabelSpec, yy: number, prom: Prominence, 
   grid.mark(spot.x, spot.top, spot.w, spot.h, 10);
   if (spot.reach) grid.mark(Math.min(spot.x, p.cxAt(yy)), yy - 8, Math.abs(spot.x - p.cxAt(yy)), 16);
   if (Math.abs(spot.top + spot.lineH / 2 - yy) > 4) stats.slid++;
+  slides.push(Math.abs(spot.top + spot.lineH / 2 - yy) / upy(yearAt(yy)));
   if (ev.life) stats.drawnPeople++; else if (ev.role === 'caption') stats.drawnVoices++; else stats.drawnEvents++;
   for (const id of ev.lens) lensCount.set(id, (lensCount.get(id) ?? 0) + 1);
   // A lifetime bar runs beside the lane from birth to death, where the paper is free.
@@ -1378,7 +1441,7 @@ function placeImage(p: PlacedLane, img: LaneImage, yy: number, prom: Prominence,
     const right = p.cxAt(yy) + p.halfAt(yy) + 60 + m;
     const left = p.cxAt(yy) - p.halfAt(yy) - 60 - m - boxW;
     // Beside a crowded lane (the United States) a picture may stand further out.
-    for (let dx = 0; dx <= (attempt >= 8 ? 4800 : 3200); dx += 50) {
+    for (let dx = 0; dx <= (maxCrossed > 1 ? 4800 : 3200); dx += 50) {
       candidates.push({ x: right + dx, y: top, cost: Math.abs(dy) + dx * 0.6 });
       candidates.push({ x: left - dx, y: top, cost: Math.abs(dy) + dx * 0.6 + 120 });
     }
@@ -1400,22 +1463,53 @@ function placeImage(p: PlacedLane, img: LaneImage, yy: number, prom: Prominence,
   grid.mark(spot.x - m, spot.y - m, boxW + 2 * m, boxH + 2 * m, 24);
   stats.drawnImages++;
   if (maxCrossed === 0) stats.picturesAtHome++;
-  const ix = spot.x + (boxW - w) / 2;
-  placements.push({
+  else if (process.env.VERBOSE) console.log(`  picture ${img.id} stands ${crossed(spot)} lanes from ${p.lane.id}`);
+  // Where the picture and its caption sit; `grow` may enlarge it once everything else has its place.
+  let at = { x: spot.x, y: spot.y, w, h, capW, capH: cap.h, boxW, boxH, m };
+  const side = spot.x + boxW / 2 > p.cxAt(spot.y + boxH / 2) ? 1 : -1;
+  const placement: Placement = {
     kind: 'image', id: img.id, prom,
     box: [spot.x, spot.y, boxW, boxH],
+    grow() {
+      // Up to its full size and a little over; coins stay coins.
+      const most = (asset.treatment === 'coin' ? 1 : prom === 1 ? 1.3 : 1.45) / shrink;
+      for (let scale = most; scale > 1.08; scale -= 0.12) {
+        const nw = w * scale, nh = h * scale, ncw = Math.max(nw, 520);
+        const c = measure(ck, fonts, { role: 'caption', text: img.caption, size: capSize, color: INK_SOFT, align: 'center', w: ncw });
+        const bw = Math.max(nw, ncw), bh = nh + capSize * 0.6 + c.h + capSize, nm = asset.treatment === 'plate' ? Math.max(nw, nh) * 0.05 : 0;
+        // Outward from the lane, and up and down from where it is.
+        const inner = side === 1 ? at.x - at.m : at.x + at.boxW + at.m;
+        const x = side === 1 ? inner + nm : inner - nm - bw;
+        for (const k of [0.5, 0.25, 0.75, 0, 1]) {
+          const y = at.y - (bh - at.boxH) * k;
+          // The paper already held by this picture counts as free: test only the ring around it.
+          const o = { x0: at.x - at.m - 41, y0: at.y - at.m - 41, x1: at.x + at.boxW + at.m + 41, y1: at.y + at.boxH + at.m + 41 };
+          const n = { x0: x - nm - 24, y0: y - nm - 24, x1: x + bw + nm + 24, y1: y + bh + nm + 24 };
+          const free = (x0: number, y0: number, x1: number, y1: number) => x1 <= x0 || y1 <= y0 || grid.isFree(x0, y0, x1 - x0, y1 - y0);
+          const left = Math.max(n.x0, o.x0), right = Math.min(n.x1, o.x1);
+          if (!free(n.x0, n.y0, o.x0, n.y1) || !free(o.x1, n.y0, n.x1, n.y1) || !free(left, n.y0, right, o.y0) || !free(left, o.y1, right, n.y1)) continue;
+          at = { x, y, w: nw, h: nh, capW: ncw, capH: c.h, boxW: bw, boxH: bh, m: nm };
+          grid.mark(x - nm, y - nm, bw + 2 * nm, bh + 2 * nm, 24);
+          placement.box = [x, y, bw, bh];
+          return true;
+        }
+      }
+      return false;
+    },
     emit(current) {
       const fade = IMAGE_FADE[current];
       const capFade: Fade = fade ? [fade[0] * 2.2, fade[1] * 2.2] : [0.06, 0.09];
-      const item: ImageItem = { k: 'image', id: img.id, x: ix, y: spot.y, w, h, sizes: asset.sizes, treatment: asset.treatment, fade, ref: img.id, b: [ix - m * 1.6, spot.y - m * 1.6, ix + w + m * 1.6, spot.y + h + m * 1.6] };
-      const capY = spot.y + h + capSize * 0.6 + m;
+      const ix = at.x + (at.boxW - at.w) / 2, cx = at.x + (at.boxW - at.capW) / 2;
+      const item: ImageItem = { k: 'image', id: img.id, x: ix, y: at.y, w: at.w, h: at.h, sizes: asset.sizes, treatment: asset.treatment, fade, ref: img.id, b: [ix - at.m * 1.6, at.y - at.m * 1.6, ix + at.w + at.m * 1.6, at.y + at.h + at.m * 1.6] };
+      const capY = at.y + at.h + capSize * 0.6 + at.m;
       return [
         item,
-        text({ role: 'caption', text: img.caption, size: capSize, color: INK_SOFT, align: 'center', w: capW, x: spot.x + (boxW - capW) / 2, y: capY, fade: capFade, ref: img.id }),
-        text({ role: 'whisper', text: `${asset.credit} · ${asset.license}`, size: Math.max(7, capSize * 0.42), color: INK_SOFT, align: 'center', w: capW, x: spot.x + (boxW - capW) / 2, y: capY + cap.h + 4, fade: [0.5, 0.8], alpha: 0.8, ref: img.id }),
+        text({ role: 'caption', text: img.caption, size: capSize, color: INK_SOFT, align: 'center', w: at.capW, x: cx, y: capY, fade: capFade, ref: img.id }),
+        text({ role: 'whisper', text: `${asset.credit} · ${asset.license}`, size: Math.max(7, capSize * 0.42), color: INK_SOFT, align: 'center', w: at.capW, x: cx, y: capY + at.capH + 4, fade: [0.5, 0.8], alpha: 0.8, ref: img.id }),
       ];
     },
-  });
+  };
+  placements.push(placement);
 }
 
 // ---------------------------------------------------------------- density budgets
@@ -1553,7 +1647,7 @@ for (const c of lensContents) {
   const placeLensPicture = (p: PlacedLane, img: LaneImage, yy: number, card?: { id: string; title: string; text: string }) => {
     const asset = manifest[img.id];
     if (!asset) { console.warn(`  ! lens image ${img.id} not processed yet (run pnpm images)`); return false; }
-    for (const shrink of [1, 0.82, 0.66, 0.52, 0.42]) {
+    for (const shrink of [1, 0.82, 0.66, 0.52, 0.42, 0.33]) {
       const long = IMAGE_LONG[card ? 2 : img.prominence] * shrink;
       const aspect = asset.width / asset.height;
       const w = aspect >= 1 ? long : long * aspect, h = aspect >= 1 ? long / aspect : long;
@@ -1846,8 +1940,10 @@ copyFileSync(join(ckDir, 'canvaskit.wasm'), join(OUT, 'canvaskit/canvaskit.wasm'
 console.log(`✓ ${dl.title}`);
 console.log(`  ${Math.round(width)} × ${Math.round(height)} units · ${items.length} marks · ${stats.lanes} lanes`);
 console.log(`  fonts subset to ${used.size} characters: ${(fontBytes / 1024).toFixed(0)} KB`);
-console.log(`  events ${stats.drawnEvents}/${stats.events} drawn (${stats.slid} slid off their date) · images ${stats.drawnImages}/${stats.images} (${stats.picturesAtHome} beside their own lane) · ${stats.demoted} demoted for room · ${stats.budgetDemotions} budget demotions · ${stats.archived} archived · ${stats.engravings} engravings (${stats.engravingsSkipped} without room)`);
+console.log(`  events ${stats.drawnEvents}/${stats.events} drawn (${stats.slid} slid off their date) · images ${stats.drawnImages}/${stats.images} (${stats.picturesAtHome} beside their own lane, ${stats.grown} enlarged into open paper) · ${stats.demoted} demoted for room · ${stats.budgetDemotions} budget demotions · ${stats.archived} archived · ${stats.engravings} engravings (${stats.engravingsSkipped} without room)`);
 console.log(`  people ${stats.drawnPeople}/${stats.people} drawn · voices ${stats.drawnVoices}/${stats.voices} · daily-life cards ${dailyCards.length} (Folio only)`);
+slides.sort((a, b) => a - b);
+console.log(`  labels sit ${slides[Math.floor(slides.length / 2)]!.toFixed(0)} years from their date (median), 9 in 10 within ${slides[Math.floor(slides.length * 0.9)]!.toFixed(0)}`);
 console.log(`  labels without room (Folio only), by prominence: ${[1, 2, 3, 4].map((p) => `P${p} ${lostByProm[p]}`).join(' · ')}`);
 
 // ---------------------------------------------------------------- helpers & lints

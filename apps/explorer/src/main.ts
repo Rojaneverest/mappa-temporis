@@ -34,7 +34,7 @@ function select(id: string | null, fly = false) {
     // Land with some surroundings in view: about a century around an event, more around a lane.
     const [x, y, w, h] = e.box;
     const pad = e.kind === 'lane' || e.kind === 'thread' ? [400, 200] : [900, 700];
-    viewer.flyTo([x - pad[0]!, y - pad[1]!, w + 2 * pad[0]!, h + 2 * pad[1]!], { panel: true, maxZ: e.kind === 'event' || e.kind === 'image' ? 14 : 6 });
+    viewer.flyTo([x - pad[0]!, y - pad[1]!, w + 2 * pad[0]!, h + 2 * pad[1]!], { panel: true, maxZ: e.kind === 'event' || e.kind === 'image' ? 11 : 5 });
   }
   writeHash();
 }
