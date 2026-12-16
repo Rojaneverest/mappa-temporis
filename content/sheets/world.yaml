@@ -5,12 +5,12 @@ window: 10000 BCE – 2026 CE
 # Progressive time: deep time is squeezed, the crowded recent centuries get room. Every change of scale is marked.
 margins: true
 scale:
-  - { span: 10000 – 3301 BCE, factor: 0.125, label: "Time compressed: a century takes an eighth of the main scale" }
-  - { span: 3300 – 1001 BCE, factor: 0.5, label: "A century takes half the main scale" }
+  - { span: 10000 – 3301 BCE, factor: 0.07, label: "Time compressed: a century takes a fourteenth of the main scale" }
+  - { span: 3300 – 1001 BCE, factor: 0.33, label: "A century takes a third of the main scale" }
   - { span: 1000 BCE – 1499 CE, factor: 1, label: "The main scale" }
-  - { span: 1500 – 1799 CE, factor: 2, label: "A century takes twice the main scale" }
-  - { span: 1800 – 1899 CE, factor: 3, label: "A century takes three times the main scale" }
-  - { span: 1900 – 2026 CE, factor: 4, label: "A century takes four times the main scale" }
+  - { span: 1500 – 1799 CE, factor: 1.75, label: "A century takes one and three-quarter times the main scale" }
+  - { span: 1800 – 1899 CE, factor: 2.5, label: "A century takes two and a half times the main scale" }
+  - { span: 1900 – 2026 CE, factor: 3.5, label: "A century takes three and a half times the main scale" }
 regions:
   - { id: americas, name: The Americas, short: Americas, groups: [north-america, mesoamerica, caribbean, andes, south-america] }
   - { id: africa, name: Africa, groups: [west-africa, central-south, nile-horn, maghreb] }

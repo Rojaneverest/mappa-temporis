@@ -29,6 +29,8 @@ export interface ColumnItem {
   spans: ColumnSpan[];
   /** How strongly this column wants its desired position (long-lived columns hold their place). */
   weight: number;
+  /** Pieces of one succession chain share this: they follow each other in time, so they never push each other aside. */
+  chain?: string;
 }
 
 export interface ColumnInput {
@@ -57,6 +59,20 @@ const bottom = (it: ColumnItem) => Math.max(...it.spans.map((s) => s.y1));
 const needAt = (it: ColumnItem, y: number) => Math.max(0, ...it.spans.filter((s) => y >= s.y0 && y < s.y1).map((s) => s.need));
 const gapBetween = (a: ColumnItem, b: ColumnItem, inp: ColumnInput) => (a.region !== b.region ? inp.regionGap : a.group !== b.group ? inp.groupGap : 0);
 
+/** The widest piece of `a` alive while `b` is (0: they never meet). Asked thousands of times while ordering, so kept. */
+const besideCache = new WeakMap<ColumnSpan[], WeakMap<ColumnSpan[], number>>();
+function needBeside(a: ColumnSpan[], b: ColumnSpan[]): number {
+  let row = besideCache.get(a);
+  if (!row) besideCache.set(a, (row = new WeakMap()));
+  let need = row.get(b);
+  if (need === undefined) {
+    need = 0;
+    for (const sa of a) for (const sb of b) if (sa.need > need && sa.y0 < sb.y1 && sb.y0 < sa.y1) need = sa.need;
+    row.set(b, need);
+  }
+  return need;
+}
+
 interface Constraint { left: number; right: number; gap: number }
 
 /** For items sorted west → east: each one's constraints from earlier items it overlaps in time. */
@@ -66,9 +82,8 @@ function constraints(items: ColumnItem[], input: Pick<ColumnInput, 'regionGap' |
     const b = items[j]!;
     for (let i = 0; i < j; i++) {
       const a = items[i]!;
-      // The widest piece of `a` alive while `b` is.
-      let need = 0;
-      for (const sa of a.spans) for (const sb of b.spans) if (sa.y0 < sb.y1 && sb.y0 < sa.y1) need = Math.max(need, sa.need);
+      if (a.chain !== undefined && a.chain === b.chain) continue;
+      const need = needBeside(a.spans, b.spans);
       if (need) incoming[j]!.push({ left: i, right: j, gap: need + gapBetween(a, b, input as ColumnInput) });
     }
   }
@@ -83,6 +98,22 @@ function longestPath(items: ColumnItem[], incoming: Constraint[][]): number {
     packed = Math.max(packed, left[j]! + Math.max(...items[j]!.spans.map((s) => s.need)));
   }
   return packed;
+}
+
+/** The chain of columns that makes the sheet as wide as it is, west → east (ids), and that width. */
+export function criticalPath(items: ColumnItem[], input: Pick<ColumnInput, 'regionGap' | 'groupGap'>): { width: number; path: string[] } {
+  const sorted = [...items].sort((a, b) => a.order - b.order);
+  const incoming = constraints(sorted, input);
+  const left = new Float64Array(sorted.length), via = new Int32Array(sorted.length).fill(-1);
+  let width = 0, end = -1;
+  for (let j = 0; j < sorted.length; j++) {
+    for (const c of incoming[j]!) if (left[c.left]! + c.gap > left[j]!) { left[j] = left[c.left]! + c.gap; via[j] = c.left; }
+    const w = left[j]! + Math.max(...sorted[j]!.spans.map((s) => s.need));
+    if (w > width) { width = w; end = j; }
+  }
+  const path: string[] = [];
+  for (let j = end; j >= 0; j = via[j]!) path.unshift(sorted[j]!.id);
+  return { width, path };
 }
 
 /** The narrowest width these columns can take in their current west → east order. */

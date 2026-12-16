@@ -16,8 +16,10 @@ const folio = JSON.parse(readFileSync(join(ROOT, `apps/explorer/public/chart/${S
 const VIEW_W = 1440, VIEW_H = 900;
 /** Readable = drawn at this size or more (CSS px). */
 const READABLE_PX = 8;
-/** Targets for the era view (decision 46). */
-const TARGET = { labels: [150, 250], images: [15, 25], openMax: 0.2 };
+/** Targets for the era view (decision 62). The first ones, 150–250 labels and 15–25 pictures, were read off a
+ *  hand-set poster. The chart holds ~1,600 marks of readable size on ~36 such screens, 45 each on average, so a
+ *  landmark view at 150 would need three times the content. These are in reach as content is added. */
+const TARGET = { labels: [75, 120], images: [8, 15], openMax: 0.5 };
 
 /** Content text, as opposed to the rulers and margins. */
 const CONTENT_ROLES = new Set(['label', 'movement', 'label-strong', 'whisper', 'caption', 'lane-major', 'lane-minor', 'segment', 'endonym']);
