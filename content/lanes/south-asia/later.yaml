@@ -184,6 +184,8 @@ lanes:
       - { id: bhopal, date: 1984 CE, label: "The Bhopal gas disaster", prominence: 4, sources: [wikipedia:Bhopal_disaster] }
       - { id: indira, date: 1966 CE, label: "Indira Gandhi becomes prime minister", prominence: 3, themes: [women, government], sources: [wikipedia:Indira_Gandhi] }
       - { id: pokhran-ii, date: 1998 CE, label: "India's Pokhran-II nuclear tests", prominence: 4, themes: [war, technology], sources: [wikipedia:Pokhran-II] }
+    images:
+      - { id: nehru-midnight, source: 'commons:File:Jawaharlal Nehru delivering his "tryst with destiny" speech.jpg', date: 1947 CE, prominence: 2, treatment: plate, caption: "Nehru speaks at midnight as India becomes free" }
     sources: [wikipedia:History_of_India_(1947–present)]
 
   - id: pakistan
@@ -217,7 +219,7 @@ lanes:
     events:
       - { id: bangladesh-war, date: 1971 CE, label: "The Liberation War: Bangladesh is born", prominence: 3, themes: [war], sources: [wikipedia:Bangladesh_Liberation_War] }
       - { id: grameen, date: 1983 CE, label: "Grameen Bank and microcredit", prominence: 4, thread: money, sources: [wikipedia:Grameen_Bank] }
-      - { id: rana-plaza, date: 2013 CE, label: "The Rana Plaza garment factory collapse kills over 1,100", prominence: 4, themes: [trade], sources: [wikipedia:2013_Rana_Plaza_collapse] }
+      - { id: rana-plaza, date: 2013 CE, label: "The Rana Plaza garment factory collapse kills over 1,100", prominence: 4, themes: [trade], sources: [wikipedia:Rana_Plaza_collapse] }
     sources: [wikipedia:Bangladesh]
 
   # ------------------------------------------------------------------ deccan & the south
@@ -234,7 +236,7 @@ lanes:
       - { name: Rashtrakutas, span: 753 – 982 CE, weight: 4 }
       - { name: Western Chalukyas, span: 973 – 1189 CE, weight: 3 }
     events:
-      - { id: kailasa, date: c. 760 CE, label: "The Kailasa temple at Ellora, carved down from a single rock", prominence: 2, themes: [art, religion], sources: [wikipedia:Kailasa_temple,_Ellora] }
+      - { id: kailasa, date: c. 760 CE, label: "The Kailasa temple at Ellora, carved down from a single rock", prominence: 2, themes: [art, religion], sources: ["wikipedia:Kailasa_Temple,_Ellora"] }
       - { id: aihole, date: 634 CE, label: "The Aihole inscription of Pulakeshin II", prominence: 4, sources: [wikipedia:Aihole_inscription] }
       - { id: brahmagupta-zero, date: 628 CE, label: "Brahmagupta's rules for zero and negative numbers", prominence: 2, themes: [science], thread: numerals, sources: [wikipedia:Brahmagupta] }
       - { id: basava, date: c. 1160 CE, label: "Basava's movement rejects caste: the Lingayats", prominence: 4, themes: [religion], sources: [wikipedia:Basava] }
@@ -253,7 +255,7 @@ lanes:
       - { type: succeeds, lane: pallava, at: 897 CE }
       - { type: conquers, lane: anuradhapura, at: 1017 CE, label: "Chola armies take northern Lanka" }
     events:
-      - { id: brihadeeswara, date: 1010 CE, label: "Rajaraja's Brihadeeswara temple at Thanjavur", prominence: 2, themes: [art, religion], sources: [wikipedia:Brihadisvara_Temple,_Thanjavur] }
+      - { id: brihadeeswara, date: 1010 CE, label: "Rajaraja's Brihadeeswara temple at Thanjavur", prominence: 2, themes: [art, religion], sources: [wikipedia:Brihadisvara_Temple] }
       - { id: chola-bronzes, date: c. 1000 CE, label: "Chola bronzes: Shiva as Nataraja, lord of the dance", prominence: 2, themes: [art], sources: [wikipedia:Chola_art] }
       - { id: srivijaya-raid, date: 1025 CE, label: "A Chola fleet raids Srivijaya across the Bay of Bengal", prominence: 3, themes: [war, trade], sources: [wikipedia:Chola_invasion_of_Srivijaya] }
       - { id: rajendra-ganges, date: 1023 CE, label: "Rajendra Chola marches to the Ganges", prominence: 4, themes: [war], sources: [wikipedia:Rajendra_I] }
@@ -468,7 +470,7 @@ lanes:
       - { id: nepal-republic, date: 2008 CE, label: "Nepal abolishes its monarchy and becomes a republic", prominence: 2, themes: [government], sources: [wikipedia:Federal_Democratic_Republic_of_Nepal] }
       - { id: gorkha-quake, date: 2015 CE, label: "The Gorkha earthquake", prominence: 4, sources: [wikipedia:April_2015_Nepal_earthquake] }
       - { id: nepal-tibet-war, date: 1788 CE, label: "Nepal's wars with Tibet and Qing China", prominence: 4, themes: [war], sources: [wikipedia:Sino-Nepalese_War] }
-      - { id: nepal-1951, date: 1951 CE, label: "The Ranas fall; Nepal opens to the world", prominence: 3, themes: [government], sources: [wikipedia:Revolution_of_1951_(Nepal)] }
+      - { id: nepal-1951, date: 1951 CE, label: "The Ranas fall; Nepal opens to the world", prominence: 3, themes: [government], sources: [wikipedia:1950–1951_Nepalese_revolution] }
       - { id: royal-massacre, date: 2001 CE, label: "The royal palace massacre", prominence: 4, sources: [wikipedia:Nepalese_royal_massacre] }
       - { id: nepal-civil-war, date: 1996 CE, label: "The Maoist insurgency (to 2006)", prominence: 4, themes: [war], sources: [wikipedia:Nepalese_Civil_War] }
     sources: [wikipedia:History_of_Nepal]

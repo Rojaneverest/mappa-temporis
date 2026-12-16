@@ -195,7 +195,7 @@ lanes:
       - { id: khiva-1839, date: 1839 CE, label: "A Russian winter march on Khiva fails", prominence: 4, themes: [war], sources: [wikipedia:Khivan_campaign_of_1839] }
       - { id: stoddart-conolly, date: 1842 CE, label: "Bukhara's emir executes two British envoys", prominence: 4, themes: [diplomacy], sources: [wikipedia:Charles_Stoddart] }
       - { id: turkestan, date: 1867 CE, label: "Russian Turkestan is governed from Tashkent", prominence: 4, themes: [government], sources: [wikipedia:Russian_Turkestan] }
-      - { id: geok-tepe, date: 1881 CE, label: "Geok Tepe: Russia conquers the Turkmen", prominence: 4, themes: [war], sources: [wikipedia:Battle_of_Geok_Tepe_(1881)] }
+      - { id: geok-tepe, date: 1881 CE, label: "Geok Tepe: Russia conquers the Turkmen", prominence: 4, themes: [war], sources: [wikipedia:Battle_of_Geok_Tepe] }
     sources: [wikipedia:Khanate_of_Bukhara]
 
   - id: kazakh-khanate
@@ -297,6 +297,8 @@ lanes:
       - { id: secret-history, date: c. 1240 CE, label: "The Secret History of the Mongols", prominence: 4, themes: [ideas], sources: [wikipedia:The_Secret_History_of_the_Mongols] }
       - { id: yam, date: c. 1235 CE, label: "The Yam: relay stations every 40 km", prominence: 3, themes: [technology, government], sources: [wikipedia:Yam_(route)] }
       - { id: baghdad-mongols, date: 1258 CE, label: "Hülegü sacks Baghdad", prominence: 2, themes: [war], sources: [wikipedia:Siege_of_Baghdad_(1258)] }
+    images:
+      - { id: genghis-portrait, source: "commons:File:YuanEmperorAlbumGenghisPortrait.jpg", date: 1227 CE, prominence: 2, treatment: plate, caption: "Genghis Khan, painted for his grandson’s court", ofItsTime: false }
     sources: [wikipedia:Mongol_Empire]
 
   - id: mongolia

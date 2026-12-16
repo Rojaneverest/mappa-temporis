@@ -14,6 +14,10 @@ export const Basis = z.enum(['texts', 'archaeology', 'legend', 'people']);
 const DateText = z.string().refine((s) => { try { parseDate(s); return true; } catch { return false; } }, 'unparseable date');
 const SpanText = z.string().refine((s) => { try { parseSpan(s); return true; } catch { return false; } }, 'unparseable span');
 
+/** Where a fact comes from: `wikipedia:<Title>`, `britannica:<Topic>` or a web address. A title with a comma
+ *  must be quoted in a `[…]` list, or YAML splits it in two; the half without a prefix fails here. */
+const Source = z.string().regex(/^(wikipedia|britannica|https?):\S+$/, 'a source needs a prefix (wikipedia:Title) and no spaces; quote titles that contain a comma');
+
 export const Endonym = z.object({
   text: z.string(),
   script: z.string(),
@@ -48,8 +52,7 @@ export const Event = z.object({
   thread: z.string().optional(),
   /** Further threads this event is a stop on (an event can sit on several). */
   threads: z.array(z.string()).default([]),
-  sources: z.array(z.string()).min(1, 'every event needs a source'),
-  note: z.string().optional(),
+  sources: z.array(Source).min(1, 'every event needs a source'),
   /** People who took part: the build checks they were alive at the date. */
   people: z.array(z.string()).default([]),
 });
@@ -95,7 +98,12 @@ export const Lane = z.object({
   images: z.array(LaneImage).default([]),
   /** Cliopatria polity names to show for this lane in the Atlas, when Wikidata/name matching misses. */
   cliopatria: z.array(z.string()).default([]),
-  sources: z.array(z.string()).default([]),
+  sources: z.array(Source).default([]),
+});
+/** Our own words on the landmarks (content/notes.yaml), keyed by lane or event id: the first thing the Folio says. */
+export const NotesFile = z.object({
+  lanes: z.record(z.string(), z.string().max(420)).default({}),
+  events: z.record(z.string(), z.string().max(340)).default({}),
 });
 export type Lane = z.infer<typeof Lane>;
 export type Event = z.infer<typeof Event>;
@@ -115,7 +123,7 @@ export const Era = z.object({
   tint: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
   /** A few sentences for the Folio. */
   note: z.string().optional(),
-  sources: z.array(z.string()).default([]),
+  sources: z.array(Source).default([]),
 });
 export type Era = z.infer<typeof Era>;
 
@@ -157,14 +165,14 @@ export const ClimateEpisode = z.object({
   span: SpanText,
   kind: z.enum(['warm', 'cold', 'dry', 'wet']),
   note: z.string(),
-  sources: z.array(z.string()).min(1),
+  sources: z.array(Source).min(1),
 });
 export type ClimateEpisode = z.infer<typeof ClimateEpisode>;
 
 export const MarginsFile = z.object({
   population: z.object({
     note: z.string(),
-    sources: z.array(z.string()).min(1),
+    sources: z.array(Source).min(1),
     /** [date, millions of people] */
     points: z.array(z.tuple([DateText, z.number().positive()])).min(2),
     callouts: z.array(z.object({ year: DateText, label: z.string() })).default([]),
@@ -184,7 +192,7 @@ const FieldItem = {
   lanes: z.array(z.string()).min(1),
   themes: z.array(z.string()).default([]),
   note: z.string().max(420),
-  sources: z.array(z.string()).min(1),
+  sources: z.array(Source).min(1),
 };
 /** A current that crosses many lanes ("The Axial Age"): spaced capitals in the open paper. */
 export const Movement = z.object({ ...FieldItem, prominence: z.union([z.literal(1), z.literal(2), z.literal(3)]) });
@@ -230,7 +238,7 @@ export const Person = z.object({
   themes: z.array(z.string()).default([]),
   prominence: z.union([z.literal(2), z.literal(3), z.literal(4), z.literal(5)]),
   endonym: Endonym.optional(),
-  sources: z.array(z.string()).min(1),
+  sources: z.array(Source).min(1),
 });
 export type Person = z.infer<typeof Person>;
 export const PeopleFile = z.object({ people: z.array(Person) });
@@ -249,7 +257,7 @@ export const Voice = z.object({
   translation: z.string().optional(),
   themes: z.array(z.string()).default([]),
   prominence: z.union([z.literal(3), z.literal(4), z.literal(5)]),
-  sources: z.array(z.string()).min(1),
+  sources: z.array(Source).min(1),
 });
 export type Voice = z.infer<typeof Voice>;
 export const VoicesFile = z.object({ voices: z.array(Voice) });
@@ -261,7 +269,7 @@ export const DailyCard = z.object({
   span: SpanText,
   title: z.string().max(60),
   text: z.string().max(700),
-  sources: z.array(z.string()).min(1),
+  sources: z.array(Source).min(1),
 });
 export type DailyCard = z.infer<typeof DailyCard>;
 export const DailyFile = z.object({ cards: z.array(DailyCard) });
@@ -292,7 +300,7 @@ export const LensConflict = z.object({
   /** Who fought whom, in a line. */
   sides: z.string().optional(),
   ...WhyAndAfter,
-  sources: z.array(z.string()).min(1),
+  sources: z.array(Source).min(1),
 });
 export const LensArrow = z.object({ from: z.string(), to: z.string(), at: DateText, label: z.string().max(60) });
 export const LensCard = z.object({
@@ -305,7 +313,7 @@ export const LensCard = z.object({
   /** One line on the map. */
   text: z.string().max(110),
   ...WhyAndAfter,
-  sources: z.array(z.string()).min(1),
+  sources: z.array(Source).min(1),
 });
 export const LensImage = LaneImage.extend({ lane: z.string() });
 export const LensContent = z.object({

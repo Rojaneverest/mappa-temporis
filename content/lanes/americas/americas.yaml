@@ -27,7 +27,6 @@ lanes:
     events:
       - { id: hopewell-trade, date: c. 100 CE, label: "Trade spans a continent: Rockies obsidian, Gulf shells, Lake Superior copper", prominence: 2, themes: [trade], sources: [wikipedia:Hopewell_tradition] }
       - { id: newark-earthworks, date: c. 250 CE, label: "The Newark Earthworks, aligned to the 18.6-year cycle of the Moon", prominence: 3, confidence: probable, themes: [sky, art], sources: [wikipedia:Newark_Earthworks] }
-      - { id: hopewell-obsidian, date: c. 100 CE, label: "Obsidian from Yellowstone and shells from Florida meet in Ohio", prominence: 4, themes: [trade], sources: [wikipedia:Hopewell_Interaction_Sphere] }
       - { id: hopewell-fades, date: c. 500 CE, label: "The Hopewell exchange network fades", prominence: 4, themes: [trade], sources: [wikipedia:Hopewell_tradition] }
     images:
       - { id: hopewell-falcon, source: "commons:File:Hopewell culture falcon.jpg", date: c. 200 CE, prominence: 2, treatment: cutout, caption: "Hopewell falcon cut from sheet copper" }
@@ -57,7 +56,7 @@ lanes:
     span: c. 1200 – 400 BCE
     cliopatria: ["Olmec Civilization"]
     events:
-      - { id: la-venta, date: c. 900 BCE, label: "La Venta becomes the great Olmec centre; colossal stone heads", prominence: 2, themes: [art], sources: [wikipedia:La_Venta] }
+      - { id: la-venta, date: c. 900 BCE, label: "La Venta, with its 30 m earth pyramid, becomes the great Olmec centre", prominence: 2, themes: [art], sources: [wikipedia:La_Venta] }
       - { id: cascajal, date: c. 900 BCE, label: "The Cascajal Block — perhaps the first writing in the Americas", prominence: 4, confidence: disputed, thread: scripts, sources: [wikipedia:Cascajal_Block] }
       - { id: colossal-heads, date: c. 1200 BCE, label: "San Lorenzo's colossal stone heads", prominence: 2, themes: [art], sources: [wikipedia:Olmec_colossal_heads] }
       - { id: olmec-ballgame, date: c. 1000 BCE, label: "Rubber balls and the Mesoamerican ballgame", prominence: 3, themes: [religion], sources: [wikipedia:Mesoamerican_ballgame] }
@@ -93,7 +92,7 @@ lanes:
       - { id: entrada, date: 378 CE, label: "Teotihuacan's envoy Siyaj K'ak' installs a new king at Tikal", prominence: 3, themes: [war], sources: [wikipedia:Siyaj_K'ak'] }
       - { id: teotihuacan-peak, date: c. 450 CE, label: "Around 100,000 people live in the city — among the largest on Earth", prominence: 2, sources: [wikipedia:Teotihuacan] }
       - { id: teotihuacan-burns, date: c. 550 CE, label: "The city centre is burned and abandoned", prominence: 3, confidence: probable, sources: [wikipedia:Teotihuacan] }
-      - { id: feathered-serpent-temple, date: c. 200 CE, label: "The Temple of the Feathered Serpent", prominence: 3, themes: [art, religion], sources: [wikipedia:Temple_of_the_Feathered_Serpent,_Teotihuacan] }
+      - { id: feathered-serpent-temple, date: c. 200 CE, label: "The Temple of the Feathered Serpent", prominence: 3, themes: [art, religion], sources: ["wikipedia:Temple_of_the_Feathered_Serpent,_Teotihuacan"] }
     images:
       - { id: teotihuacan-mask, source: "met:310647", date: c. 450 CE, prominence: 2, treatment: cutout, caption: "Stone mask from Teotihuacan" }
     sources: [wikipedia:Teotihuacan]
@@ -125,7 +124,7 @@ lanes:
       - { id: mani-auto-da-fe, date: 1562 CE, label: "Bishop Landa burns the Maya books at Maní", prominence: 3, themes: [ideas, religion], sources: [wikipedia:Diego_de_Landa] }
       - { id: nojpeten, date: 1697 CE, label: "Nojpetén, the last independent Maya city, falls", prominence: 3, themes: [war], sources: [wikipedia:Spanish_conquest_of_Petén] }
       - { id: maya-villages, date: c. 2000 BCE, label: "Farming villages appear in the Maya lands", prominence: 4, confidence: probable, sources: [wikipedia:Maya_civilization] }
-      - { id: ceibal, date: c. 1000 BCE, label: "Ceibal: the first Maya ceremonial plaza", prominence: 3, themes: [religion], sources: [wikipedia:Ceibal_(Maya_site)] }
+      - { id: ceibal, date: c. 1000 BCE, label: "Ceibal: the first Maya ceremonial plaza", prominence: 3, themes: [religion], sources: [wikipedia:Seibal] }
       - { id: nakbe, date: c. 750 BCE, label: "Nakbe raises the first great Maya platforms", prominence: 3, themes: [art], sources: [wikipedia:Nakbe] }
       - { id: san-bartolo, date: c. 100 BCE, label: "The San Bartolo murals: the Maya creation story in paint", prominence: 3, themes: [art, religion], sources: [wikipedia:San_Bartolo_(Maya_site)] }
       - { id: el-mirador-falls, date: c. 150 CE, label: "El Mirador is abandoned", prominence: 4, sources: [wikipedia:El_Mirador] }
@@ -191,7 +190,7 @@ lanes:
     span: c. 100 – c. 800 CE
     events:
       - { id: sipan, date: c. 250 CE, label: "The Lord of Sipán is buried in gold and turquoise", prominence: 3, themes: [art], sources: [wikipedia:Lord_of_Sipán] }
-      - { id: huaca-sol, date: c. 450 CE, label: "The Huaca del Sol, built of millions of adobe bricks", prominence: 4, themes: [art], sources: [wikipedia:Huacas_de_Moche] }
+      - { id: huaca-sol, date: c. 450 CE, label: "The Huaca del Sol, built of millions of adobe bricks", prominence: 4, themes: [art], sources: [wikipedia:Huaca_del_Sol] }
       - { id: moche-portrait-vessels, date: c. 400 CE, label: "Portrait vessels: individual faces in clay", prominence: 3, themes: [art], sources: [wikipedia:Moche_culture] }
     images:
       - { id: moche-portrait, source: "met:308528", date: c. 600 CE, prominence: 2, treatment: cutout, caption: "Moche portrait bottle" }

@@ -61,13 +61,6 @@ lanes:
         prominence: 2
         themes: [ideas]
         sources: [wikipedia:Confucius]
-      - id: art-of-war
-        date: 5th c. BCE
-        label: The Art of War, attributed to Sunzi
-        prominence: 3
-        confidence: disputed
-        themes: [ideas, war]
-        sources: [wikipedia:The_Art_of_War]
       - id: daodejing
         date: 4th c. BCE
         label: Daodejing compiled, attributed to Laozi
@@ -81,7 +74,7 @@ lanes:
         prominence: 4
         sources: [wikipedia:Zhou_dynasty]
       - { id: spring-autumn, date: 722 BCE, label: "The Spring and Autumn Annals begin", prominence: 3, themes: [ideas], sources: [wikipedia:Spring_and_Autumn_Annals] }
-      - { id: sunzi, date: c. 500 BCE, label: "Sunzi's Art of War", prominence: 2, themes: [war, ideas], confidence: probable, sources: [wikipedia:The_Art_of_War] }
+      - { id: sunzi, date: c. 500 BCE, label: "The Art of War, attributed to Sunzi", prominence: 2, themes: [war, ideas], confidence: probable, sources: [wikipedia:The_Art_of_War] }
       - { id: mencius, date: c. 320 BCE, label: "Mencius: human nature is good", prominence: 3, themes: [ideas], sources: [wikipedia:Mencius] }
       - { id: crossbow, date: c. 400 BCE, label: "The crossbow transforms warfare", prominence: 4, themes: [technology, war], sources: [wikipedia:Crossbow] }
     images:
@@ -329,7 +322,7 @@ lanes:
       - { id: li-bai, date: c. 750 CE, label: "Li Bai and Du Fu: the golden age of Chinese poetry", prominence: 2, themes: [art], sources: [wikipedia:Li_Bai] }
       - { id: an-lushan, date: 755 CE, label: "The An Lushan rebellion: the Tang never fully recover", prominence: 2, themes: [war], sources: [wikipedia:An_Lushan_rebellion] }
       - { id: diamond-sutra, date: 868 CE, label: "The Diamond Sutra, the oldest dated printed book", prominence: 2, thread: paper, themes: [technology, religion], sources: [wikipedia:Diamond_Sutra], threads: [printing] }
-      - { id: huang-chao, date: 878 CE, label: "Huang Chao's rebels massacre the foreign merchants of Guangzhou", prominence: 4, themes: [war, trade], sources: [wikipedia:Huang_Chao_rebellion] }
+      - { id: huang-chao, date: 878 CE, label: "Huang Chao's rebels massacre the foreign merchants of Guangzhou", prominence: 4, themes: [war, trade], sources: [wikipedia:Huang_Chao] }
       - { id: changan-largest, date: c. 700 CE, label: "Chang'an, perhaps the world's largest city", prominence: 2, themes: [trade], sources: [wikipedia:Chang'an] }
       - { id: tang-buddhism-ban, date: 845 CE, label: "The great anti-Buddhist persecution", prominence: 4, themes: [religion], sources: [wikipedia:Great_Anti-Buddhist_Persecution], threads: [buddhism] }
     images:

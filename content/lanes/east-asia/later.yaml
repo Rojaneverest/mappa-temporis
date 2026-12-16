@@ -43,6 +43,8 @@ lanes:
       - { id: zhu-xi, date: c. 1190 CE, label: "Zhu Xi's Neo-Confucianism shapes East Asia for 700 years", prominence: 3, themes: [ideas], sources: [wikipedia:Zhu_Xi] }
       - { id: yamen, date: 1279 CE, label: "The Song fleet is destroyed at Yamen", prominence: 4, themes: [war], sources: [wikipedia:Battle_of_Yamen] }
       - { id: song-population, date: 1100 CE, label: "100 million people; Kaifeng is the world's greatest city", prominence: 3, sources: [wikipedia:Kaifeng] }
+    images:
+      - { id: qingming-bridge, source: "commons:File:Along the River During the Qingming Festival (detail of original).jpg", date: c. 1100 CE, prominence: 2, treatment: plate, caption: "Along the River During the Qingming Festival (detail)" }
     sources: [wikipedia:Song_dynasty]
 
   - id: liao
@@ -107,6 +109,8 @@ lanes:
       - { id: red-turbans, date: 1351 CE, label: "The Red Turban rebellion", prominence: 4, themes: [war], sources: [wikipedia:Red_Turban_Rebellions] }
       - { id: yuan-drama, date: c. 1300 CE, label: "Yuan drama flourishes", prominence: 4, themes: [art], sources: [wikipedia:Zaju] }
       - { id: black-death-china, date: 1331 CE, label: "Plague and famine in Hebei", prominence: 4, themes: [disease], confidence: disputed, sources: [wikipedia:Black_Death], threads: [pandemics] }
+    images:
+      - { id: kublai-portrait, source: "commons:File:YuanEmperorAlbumKhubilaiPortrait.jpg", date: 1294 CE, prominence: 2, treatment: plate, caption: "Kublai Khan, from the Yuan imperial album" }
     sources: [wikipedia:Yuan_dynasty]
 
   - id: ming
@@ -181,6 +185,8 @@ lanes:
       - { id: northern-famine, date: 1876 CE, label: "Famine in northern China kills perhaps 10 million", prominence: 3, themes: [climate, disease], sources: [wikipedia:Northern_Chinese_Famine_of_1876–1879] }
       - { id: hundred-days, date: 1898 CE, label: "The Hundred Days' Reform is crushed by Cixi", prominence: 4, themes: [government], sources: [wikipedia:Hundred_Days'_Reform] }
       - { id: exams-abolished, date: 1905 CE, label: "The imperial examinations are abolished after 1,300 years", prominence: 3, themes: [government, ideas], sources: [wikipedia:Imperial_examination] }
+    images:
+      - { id: qianlong-horseback, source: "commons:File:The Qianlong Emperor in Ceremonial Armour on Horseback.jpg", date: 1758 CE, prominence: 3, treatment: plate, caption: "The Qianlong Emperor in armour, by Giuseppe Castiglione" }
     sources: [wikipedia:Qing_dynasty]
 
   - id: roc
@@ -237,6 +243,8 @@ lanes:
       - { id: nixon-china, date: 1972 CE, label: "Nixon visits Mao", prominence: 3, themes: [diplomacy], sources: [wikipedia:1972_visit_by_Richard_Nixon_to_China] }
       - { id: belt-and-road, date: 2013 CE, label: "The Belt and Road Initiative", prominence: 3, themes: [trade], sources: [wikipedia:Belt_and_Road_Initiative] }
       - { id: hong-kong-2019, date: 2019 CE, label: "Mass protests in Hong Kong", prominence: 4, themes: [government], sources: [wikipedia:2019–2020_Hong_Kong_protests] }
+    images:
+      - { id: mao-1949, source: "commons:File:Mao Proclaiming New China.JPG", date: 1949 CE, prominence: 2, treatment: plate, caption: "Mao proclaims the People’s Republic, 1 October 1949" }
     sources: [wikipedia:People's_Republic_of_China]
 
   # ------------------------------------------------------------------ korea
@@ -394,7 +402,7 @@ lanes:
     relations:
       - { type: becomes, lane: edo, at: 1600 CE }
     events:
-      - { id: zen, date: c. 1200 CE, label: "Zen Buddhism comes from China", prominence: 3, themes: [religion], sources: [wikipedia:Zen_in_Japan], threads: [buddhism] }
+      - { id: zen, date: c. 1200 CE, label: "Zen Buddhism comes from China", prominence: 3, themes: [religion], sources: [wikipedia:Japanese_Zen], threads: [buddhism] }
       - { id: golden-pavilion, date: 1397 CE, label: "The Golden Pavilion, Kyoto", prominence: 3, themes: [art], sources: [wikipedia:Kinkaku-ji] }
       - { id: noh, date: c. 1400 CE, label: "Zeami perfects Noh theatre", prominence: 4, themes: [art], sources: [wikipedia:Zeami_Motokiyo] }
       - { id: tanegashima, date: 1543 CE, label: "Portuguese guns arrive at Tanegashima", prominence: 3, themes: [technology, war], sources: [wikipedia:Tanegashima_(Japanese_matchlock)], threads: [gunpowder] }
@@ -458,6 +466,8 @@ lanes:
       - { id: japan-railway, date: 1872 CE, label: "Japan's first railway, Tokyo to Yokohama", prominence: 4, themes: [technology], sources: [wikipedia:Rail_transport_in_Japan] }
       - { id: satsuma-rebellion, date: 1877 CE, label: "The Satsuma Rebellion: the last samurai rising", prominence: 4, themes: [war], sources: [wikipedia:Satsuma_Rebellion] }
       - { id: meiji-constitution, date: 1889 CE, label: "The Meiji Constitution", prominence: 4, themes: [government], sources: [wikipedia:Meiji_Constitution] }
+    images:
+      - { id: meiji-emperor, source: "commons:File:Meiji Emperor.jpg", date: 1873 CE, prominence: 2, treatment: plate, caption: "The Meiji Emperor in 1873, photographed by Uchida Kuichi" }
     sources: [wikipedia:Empire_of_Japan]
 
   - id: japan-postwar

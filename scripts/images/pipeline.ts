@@ -73,7 +73,14 @@ const manifest: Record<string, ManifestEntry> = existsSync(manifestPath) && !FOR
 const stripHtml = (s = '') => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 /** Commons ObjectName often carries Wikidata label soup ("X title QS:P1476,…"); keep the plain name. */
 /** Commons ObjectName often trails Wikidata label dumps ('… label QS:Len,"Earthrise" …'): prefer the English label. */
-const cleanTitle = (s: string) => s.match(/label QS:Len,"([^"]+)"/)?.[1]?.trim() ?? s.split(/\s*(?:title|label) QS:/)[0]!.trim();
+const cleanTitle = (s: string) => {
+  const t = s.match(/label QS:Len,"([^"]+)"/)?.[1]?.trim() ?? s.split(/\s*(?:title|label) QS:/)[0]!.trim();
+  // Some are the same title in five languages, or a whole paragraph: keep the English one, or the first sentence.
+  const english = t.match(/(?:^|\s)English: (.+?)(?= \p{Lu}[\p{L} ]*: |$)/u)?.[1];
+  if (english) return english;
+  if (/^(Arabic|Chinese|Simplified Chinese|Traditional Chinese|Japanese): /.test(t)) return '';
+  return t.length > 120 ? t.split(/(?<=\p{L}{3})[;.](?:\s|$)/u)[0]! : t;
+};
 /** Commons sometimes repeats the artist text ("Unknown authorUnknown author"). */
 const dedupe = (s: string) => {
   const h = s.length / 2;
@@ -216,7 +223,7 @@ async function engrave(rawPath: string, invert: boolean, crop?: [number, number,
 }
 
 let done = 0;
-for (const m of Object.values(manifest)) { m.credit = m.credit.replace(/^(.+?)\1 \//, '$1 /'); m.title = cleanTitle(m.title); }
+for (const m of Object.values(manifest)) { m.credit = m.credit.replace(/^(.+?)\1 \//, '$1 /'); m.title = cleanTitle(m.title) || decodeURIComponent(m.source.replace(/^commons:File:|\.\w+$/g, '')); }
 for (const img of images) {
   if (manifest[img.id] && !FORCE) continue;
   try {

@@ -214,9 +214,11 @@ lanes:
       - { id: balfour, date: 1917 CE, label: "The Balfour Declaration promises a Jewish 'national home' in Palestine", prominence: 3, themes: [diplomacy], sources: [wikipedia:Balfour_Declaration] }
       - { id: celali-revolts, date: c. 1600 CE, label: "The Celali revolts ravage Anatolia", prominence: 4, themes: [war], sources: [wikipedia:Celali_rebellions] }
       - { id: patrona-halil, date: 1730 CE, label: "The Patrona Halil revolt ends the Tulip Era", prominence: 4, themes: [government], sources: [wikipedia:Patrona_Halil_revolt] }
-      - { id: algiers-1830, date: 1830 CE, label: "France invades Ottoman Algiers", prominence: 3, themes: [war], sources: [wikipedia:French_invasion_of_Algiers_(1830)] }
+      - { id: algiers-1830, date: 1830 CE, label: "France invades Ottoman Algiers", prominence: 3, themes: [war], sources: [wikipedia:Invasion_of_Algiers_(1830)] }
       - { id: tunisia-1881, date: 1881 CE, label: "France takes Tunisia", prominence: 4, themes: [war], sources: [wikipedia:French_conquest_of_Tunisia] }
       - { id: italo-turkish, date: 1911 CE, label: "Italy seizes Libya", prominence: 4, themes: [war], sources: [wikipedia:Italo-Turkish_War] }
+    images:
+      - { id: tughra-suleiman, source: "met:449533", date: c. 1555 CE, prominence: 2, treatment: plate, caption: "Tughra of Suleiman the Magnificent" }
     sources: [wikipedia:Ottoman_Empire]
 
   - id: turkey
@@ -264,6 +266,8 @@ lanes:
       - { id: al-kindi, date: c. 850 CE, label: "Al-Kindi, 'the philosopher of the Arabs'", prominence: 4, themes: [ideas], sources: [wikipedia:Al-Kindi] }
       - { id: al-razi, date: c. 900 CE, label: "Al-Razi tells smallpox from measles", prominence: 3, themes: [science, disease], sources: [wikipedia:Abu_Bakr_al-Razi] }
       - { id: buyids-baghdad, date: 945 CE, label: "The Buyids take Baghdad; the caliphs become figureheads", prominence: 4, themes: [government], sources: [wikipedia:Buyid_dynasty] }
+    images:
+      - { id: maqamat-wasiti, source: "commons:File:Yahyâ ibn Mahmûd al-Wâsitî 005.jpg", date: 1237 CE, prominence: 2, treatment: plate, caption: "A caravan of pilgrims, painted by al-Wasiti in Iraq" }
     sources: [wikipedia:Abbasid_Caliphate]
 
   - id: seljuks
@@ -343,6 +347,8 @@ lanes:
       - { id: jcpoa, date: 2015 CE, label: "The Iran nuclear deal", prominence: 4, themes: [diplomacy], sources: [wikipedia:Joint_Comprehensive_Plan_of_Action] }
       - { id: new-julfa, date: 1606 CE, label: "Shah Abbas resettles Armenian merchants at New Julfa", prominence: 4, themes: [trade, migration], sources: [wikipedia:New_Julfa] }
       - { id: persian-famine, date: 1870 CE, label: "Famine kills a large share of Iran's people", prominence: 4, themes: [climate, disease], sources: [wikipedia:Persian_famine_of_1870–1872] }
+    images:
+      - { id: shah-mosque, source: "commons:File:Shah Mosque (Isfahan).jpg", date: 1629 CE, prominence: 2, treatment: plate, caption: "The Shah Mosque, Isfahan" }
     sources: [wikipedia:History_of_Iran]
 
   - id: iraq

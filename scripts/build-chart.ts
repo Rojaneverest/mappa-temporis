@@ -14,7 +14,7 @@ import { createRequire } from 'node:module';
 import YAML from 'yaml';
 import subsetFont from 'subset-font';
 import type { CanvasKit, FontCollection } from 'canvaskit-wasm';
-import { AtmosphereFile, DailyFile, FieldFile, LaneFile, LensContent as LensContentSchema, LensFile, MarginsFile, PeopleFile, Sheet, ThreadFile, VoicesFile, type Lane, type LaneImage, type LensContent, type Person, type Prominence, type Voice } from '../packages/core/src/schema.ts';
+import { AtmosphereFile, DailyFile, FieldFile, LaneFile, LensContent as LensContentSchema, LensFile, MarginsFile, NotesFile, PeopleFile, Sheet, ThreadFile, VoicesFile, type Lane, type LaneImage, type LensContent, type Person, type Prominence, type Voice } from '../packages/core/src/schema.ts';
 import { loadSheet } from '../packages/core/src/sheet.ts';
 import { parseDate, parseSpan, formatDate, formatSpan, formatYear, roundYears } from '../packages/core/src/dates.ts';
 import { makeTimescale, yearToYOf, yToYearOf, upyAt } from '../packages/core/src/timescale.ts';
@@ -62,6 +62,9 @@ const LABEL_SPACE: Record<Prominence, number> = { 1: 320, 2: 280, 3: 240, 4: 120
 const LABEL_SIZE: Record<Prominence, number> = { 1: 120, 2: 105, 3: 90, 4: 70, 5: 0 };
 const LABEL_MAX_W: Record<Prominence, number> = { 1: 880, 2: 800, 3: 720, 4: 600, 5: 0 };
 const IMAGE_LONG: Record<Prominence, number> = { 1: 2000, 2: 1400, 3: 900, 4: 0, 5: 0 };
+/** A picture belongs beside its own lane: with another lane in between, it seems to be the neighbour's.
+ *  So a smaller picture on the right side of the fence beats a large one across it: [size, lanes crossed]. */
+const PICTURE_TRIES: [number, number][] = [[1, 0], [0.8, 0], [0.64, 0], [0.5, 0], [1, 1], [0.8, 1], [0.64, 1], [1, 99], [0.8, 99], [0.64, 99], [0.5, 99], [0.4, 99], [0.3, 99]];
 /** Voices are set smaller than events of the same prominence. */
 const VOICE_SCALE = 0.72;
 const CAPTION_SIZE: Record<Prominence, number> = { 1: 64, 2: 54, 3: 46, 4: 0, 5: 0 };
@@ -136,6 +139,18 @@ for (const c of lensContents) {
 }
 /** Why and what it changed, for events the lenses explain (shown in the Folio whatever the lens). */
 const eventNotes = new Map<string, { cause: string; consequence: string }>(lensContents.flatMap((c) => Object.entries(c.notes)));
+/** Our own words on the landmarks: every P1 lane has some, and every P1 event that no lens explains. */
+const notes = NotesFile.parse(loadYaml(join(ROOT, 'content/notes.yaml')));
+{
+  const events = new Map(lanes.flatMap((l) => l.events.map((e) => [e.id, e] as const)));
+  const bad = [
+    ...Object.keys(notes.lanes).filter((id) => !laneById.has(id)).map((id) => `unknown lane ${id}`),
+    ...Object.keys(notes.events).filter((id) => !events.has(id)).map((id) => `unknown event ${id}`),
+    ...lanes.filter((l) => l.prominence === 1 && !notes.lanes[l.id]).map((l) => `landmark lane ${l.id} has no note`),
+    ...[...events.values()].filter((e) => e.prominence === 1 && !notes.events[e.id] && !eventNotes.has(e.id)).map((e) => `landmark event ${e.id} has no note`),
+  ];
+  if (bad.length) { console.error(`✗ content/notes.yaml:\n  ${bad.join('\n  ')}`); process.exit(1); }
+}
 /** The receding tint of a lane colour under a lens it isn't part of: greyed and lightened, still solid. */
 const recede = (color: string) => mix(mix(color, INK_SOFT, 0.35), PAPER, 0.62);
 /** Movements and zones, the field between the lanes (decisions 52, 60). */
@@ -418,7 +433,7 @@ const regionById = new Map(regionLayouts.map((r) => [r.id, r]));
 
 const grid = new Grid(width, height, 16);
 const layers = { substrate: [] as Item[], atmosphere: [] as Item[], grid: [] as Item[], bands: [] as Item[], links: [] as Item[], lanes: [] as Item[], images: [] as Item[], marks: [] as Item[], text: [] as Item[], lens: [] as Item[], threads: [] as Item[] };
-const stats = { lanes: visibleLanes.length, events: 0, drawnEvents: 0, images: 0, drawnImages: 0, slid: 0, demoted: 0, archived: 0, budgetDemotions: 0, engravings: 0, engravingsSkipped: 0, people: 0, voices: 0, drawnPeople: 0, drawnVoices: 0 };
+const stats = { lanes: visibleLanes.length, events: 0, drawnEvents: 0, images: 0, drawnImages: 0, picturesAtHome: 0, slid: 0, demoted: 0, archived: 0, budgetDemotions: 0, engravings: 0, engravingsSkipped: 0, people: 0, voices: 0, drawnPeople: 0, drawnVoices: 0 };
 
 function text(spec: TextSpec & { x: number; y: number; rot?: 0 | -90; fade?: Fade; alpha?: number; ref?: string; layer?: string }): TextItem {
   const m = measure(ck, fonts, spec);
@@ -1341,7 +1356,8 @@ function placeLabel(p: PlacedLane, ev: LabelSpec, yy: number, prom: Prominence, 
   });
 }
 
-function placeImage(p: PlacedLane, img: LaneImage, yy: number, prom: Prominence, shrink = 1): void {
+function placeImage(p: PlacedLane, img: LaneImage, yy: number, prom: Prominence, attempt = 0): void {
+  const [shrink, maxCrossed] = PICTURE_TRIES[attempt]!;
   const asset = manifest[img.id]!;
   const long = IMAGE_LONG[prom] * shrink;
   const aspect = asset.width / asset.height;
@@ -1354,27 +1370,36 @@ function placeImage(p: PlacedLane, img: LaneImage, yy: number, prom: Prominence,
   const m = asset.treatment === 'plate' ? Math.max(w, h) * 0.05 : 0;
   // Candidates beside the lane on either side, near the date; the nearest free spot wins.
   const candidates: { x: number; y: number; cost: number }[] = [];
+  // It may slide along the lane as long as its date still falls beside the picture, or just past its edge
+  // (so a picture dated to an era's first year can stand clear of the era's rule).
   const maxSlide = MAX_SLIDE_YEARS * 1.5 * UNITS_PER_YEAR;
-  for (let dy = -maxSlide * 0.4; dy <= maxSlide; dy += 30) {
+  for (let dy = -Math.max(maxSlide * 0.4, boxH * 0.65); dy <= Math.max(maxSlide, boxH * 0.65); dy += 30) {
     const top = yy - boxH / 2 + dy;
     const right = p.cxAt(yy) + p.halfAt(yy) + 60 + m;
     const left = p.cxAt(yy) - p.halfAt(yy) - 60 - m - boxW;
     // Beside a crowded lane (the United States) a picture may stand further out.
-    for (let dx = 0; dx <= 3200; dx += 50) {
+    for (let dx = 0; dx <= (attempt >= 8 ? 4800 : 3200); dx += 50) {
       candidates.push({ x: right + dx, y: top, cost: Math.abs(dy) + dx * 0.6 });
       candidates.push({ x: left - dx, y: top, cost: Math.abs(dy) + dx * 0.6 + 120 });
     }
   }
   candidates.sort((a, b) => a.cost - b.cost);
-  const spot = candidates.find((c) => grid.isFree(c.x - m, c.y - m, boxW + 2 * m, boxH + 2 * m));
+  const crossed = (c: { x: number; y: number }) => {
+    const my = c.y + boxH / 2, mx = c.x + boxW / 2, own = p.cxAt(my);
+    let n = 0;
+    for (const q of placed.values()) if (q !== p && my > q.top && my < q.bottom && (q.cxAt(my) - own) * (q.cxAt(my) - mx) < 0) n++;
+    return n;
+  };
+  const spot = candidates.find((c) => grid.isFree(c.x - m, c.y - m, boxW + 2 * m, boxH + 2 * m) && crossed(c) <= maxCrossed);
   if (!spot) {
-    if (shrink > 0.4) return placeImage(p, img, yy, prom, shrink * 0.8);
+    if (attempt + 1 < PICTURE_TRIES.length) return placeImage(p, img, yy, prom, attempt + 1);
     stats.demoted++;
     console.warn(`  ↓ image without room: ${img.id}`);
     return;
   }
   grid.mark(spot.x - m, spot.y - m, boxW + 2 * m, boxH + 2 * m, 24);
   stats.drawnImages++;
+  if (maxCrossed === 0) stats.picturesAtHome++;
   const ix = spot.x + (boxW - w) / 2;
   placements.push({
     kind: 'image', id: img.id, prom,
@@ -1704,7 +1729,7 @@ for (const lane of lanes) {
   if (p) folio.lanes.push({ id: lane.id, name: lane.name, cx: p.cxAt(p.top), top: p.top, bottom: p.bottom, prominence: lane.prominence });
   const entry: FolioEntry = {
     id: lane.id, kind: 'lane', title: lane.name, dates: formatSpan(parseSpan(lane.span)), years: spanYears(lane.span), region, laneId: lane.id, laneName: lane.name,
-    prominence: lane.prominence, drawn: !!p, basis: lane.basis, endonym: lane.endonym, wikidata: lane.wikidata, wikipedia: wiki,
+    prominence: lane.prominence, drawn: !!p, basis: lane.basis, endonym: lane.endonym, wikidata: lane.wikidata, wikipedia: wiki, note: notes.lanes[lane.id],
     sources: [...lane.sources.map(sourceLink), ...(lane.wikidata ? [sourceLink(`wikidata:${lane.wikidata}`)] : [])],
     segments: lane.segments.map((s) => ({ name: s.name, dates: formatSpan(parseSpan(s.span)) })),
     relations: lane.relations.flatMap((r) => (r.lanes ?? (r.lane ? [r.lane] : [])).map((id) => ({ type: r.type, laneId: id, laneName: laneById.get(id)?.name ?? id, dates: formatDate(parseDate(r.at)) }))),
@@ -1748,7 +1773,7 @@ for (const lane of lanes) {
     const ewiki = e.sources.find((s) => s.startsWith('wikipedia:'))?.slice(10);
     folio.entries[e.id] = {
       id: e.id, kind: 'event', title: e.label, dates: formatDate(parseDate(e.date)), years: dateYears(e.date), region, laneId: lane.id, laneName: lane.name,
-      prominence: e.prominence, drawn: placedBox.has(e.id), confidence: e.confidence, themes: e.themes, wikipedia: ewiki,
+      prominence: e.prominence, drawn: placedBox.has(e.id), confidence: e.confidence, themes: e.themes, wikipedia: ewiki, note: notes.events[e.id],
       sources: e.sources.map(sourceLink), box, ...eventNotes.get(e.id),
     };
   }
@@ -1821,7 +1846,7 @@ copyFileSync(join(ckDir, 'canvaskit.wasm'), join(OUT, 'canvaskit/canvaskit.wasm'
 console.log(`✓ ${dl.title}`);
 console.log(`  ${Math.round(width)} × ${Math.round(height)} units · ${items.length} marks · ${stats.lanes} lanes`);
 console.log(`  fonts subset to ${used.size} characters: ${(fontBytes / 1024).toFixed(0)} KB`);
-console.log(`  events ${stats.drawnEvents}/${stats.events} drawn (${stats.slid} slid off their date) · images ${stats.drawnImages}/${stats.images} · ${stats.demoted} demoted for room · ${stats.budgetDemotions} budget demotions · ${stats.archived} archived · ${stats.engravings} engravings (${stats.engravingsSkipped} without room)`);
+console.log(`  events ${stats.drawnEvents}/${stats.events} drawn (${stats.slid} slid off their date) · images ${stats.drawnImages}/${stats.images} (${stats.picturesAtHome} beside their own lane) · ${stats.demoted} demoted for room · ${stats.budgetDemotions} budget demotions · ${stats.archived} archived · ${stats.engravings} engravings (${stats.engravingsSkipped} without room)`);
 console.log(`  people ${stats.drawnPeople}/${stats.people} drawn · voices ${stats.drawnVoices}/${stats.voices} · daily-life cards ${dailyCards.length} (Folio only)`);
 console.log(`  labels without room (Folio only), by prominence: ${[1, 2, 3, 4].map((p) => `P${p} ${lostByProm[p]}`).join(' · ')}`);
 

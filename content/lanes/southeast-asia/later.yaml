@@ -251,7 +251,7 @@ lanes:
       - { id: indonesia-1965, date: 1965 CE, label: "The mass killings of 1965", prominence: 3, themes: [war], sources: [wikipedia:Indonesian_mass_killings_of_1965–66] }
       - { id: suharto-falls, date: 1998 CE, label: "Suharto falls after 31 years in power", prominence: 3, themes: [government], sources: [wikipedia:Fall_of_Suharto] }
       - { id: east-timor, date: 2002 CE, label: "East Timor becomes independent", prominence: 4, themes: [government], sources: [wikipedia:East_Timor] }
-      - { id: batavia, date: 1619 CE, label: "Jan Pieterszoon Coen founds Batavia", prominence: 3, themes: [trade], sources: [wikipedia:Batavia, _Dutch_East_Indies] }
+      - { id: batavia, date: 1619 CE, label: "Jan Pieterszoon Coen founds Batavia", prominence: 3, themes: [trade], sources: ["wikipedia:Batavia,_Dutch_East_Indies"] }
       - { id: nusantara-capital, date: 2019 CE, label: "Indonesia plans a new capital, Nusantara, on Borneo", prominence: 4, themes: [government], sources: [wikipedia:Nusantara_(city)] }
       - { id: east-timor-1975, date: 1975 CE, label: "Indonesia invades East Timor", prominence: 4, themes: [war], sources: [wikipedia:Indonesian_invasion_of_East_Timor] }
     sources: [wikipedia:Dutch_East_Indies]
@@ -276,6 +276,6 @@ lanes:
       - { id: philippine-american-war, date: 1899 CE, label: "The Philippine–American War", prominence: 3, themes: [war], sources: [wikipedia:Philippine–American_War] }
       - { id: pinatubo, date: 1991 CE, label: "Pinatubo erupts and cools the planet", prominence: 4, themes: [climate], sources: [wikipedia:1991_eruption_of_Mount_Pinatubo] }
       - { id: drug-war, date: 2016 CE, label: "Duterte's drug war kills thousands", prominence: 4, themes: [government], sources: [wikipedia:Philippine_drug_war] }
-      - { id: sangley-1603, date: 1603 CE, label: "Thousands of Chinese are massacred in Manila", prominence: 4, sources: [wikipedia:Sangley_Rebellion] }
+      - { id: sangley-1603, date: 1603 CE, label: "Thousands of Chinese are massacred in Manila", prominence: 4, sources: [wikipedia:Sangley_Rebellion_(1603)] }
       - { id: bataan, date: 1942 CE, label: "The Bataan Death March", prominence: 4, themes: [war], sources: [wikipedia:Bataan_Death_March] }
     sources: [wikipedia:History_of_the_Philippines]

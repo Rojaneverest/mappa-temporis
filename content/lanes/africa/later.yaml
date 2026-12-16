@@ -35,10 +35,10 @@ lanes:
     cliopatria: ["Songhai Empire"]
     events:
       - { id: timbuktu-scholars, date: c. 1500 CE, label: "Timbuktu's scholars and manuscripts at their height", prominence: 3, themes: [ideas], sources: [wikipedia:Timbuktu_Manuscripts] }
+      - { id: leo-africanus, date: 1550 CE, label: "Leo Africanus's printed book tells Europe of Timbuktu and its trade in manuscripts", prominence: 4, themes: [ideas, trade], sources: [wikipedia:Leo_Africanus] }
       - { id: tondibi, date: 1591 CE, label: "Moroccan guns defeat Songhai at Tondibi", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Tondibi], threads: [gunpowder] }
       - { id: sonni-ali, date: 1468 CE, label: "Sonni Ali takes Timbuktu", prominence: 3, themes: [war], sources: [wikipedia:Sonni_Ali] }
       - { id: askia-muhammad, date: 1495 CE, label: "Askia Muhammad's pilgrimage to Mecca; Songhai at its height", prominence: 3, themes: [religion, government], sources: [wikipedia:Askia_Muhammad_I] }
-      - { id: timbuktu-manuscripts, date: c. 1550 CE, label: "Timbuktu's scholars and manuscripts at their height", prominence: 3, themes: [ideas], sources: [wikipedia:Timbuktu_Manuscripts] }
     sources: [wikipedia:Songhai_Empire]
 
   - id: kanem-bornu
@@ -68,7 +68,7 @@ lanes:
       - { id: ife-heads, date: c. 1300 CE, label: "Ife's naturalistic bronze and terracotta heads", prominence: 2, themes: [art], sources: [wikipedia:Ife_Head] }
       - { id: benin-bronzes, date: c. 1550 CE, label: "The Benin Bronzes record the court of the Oba", prominence: 2, themes: [art], sources: [wikipedia:Benin_Bronzes] }
       - { id: benin-1897, date: 1897 CE, label: "A British expedition sacks Benin City and loots its bronzes", prominence: 3, themes: [war], sources: [wikipedia:Benin_Expedition_of_1897] }
-      - { id: benin-plaques, date: c. 1550 CE, label: "Brass plaques sheathe the pillars of the Oba's palace", prominence: 3, themes: [art], sources: [wikipedia:Benin_Bronzes] }
+      - { id: benin-plaques, date: c. 1550 CE, label: "Portuguese traders pay Benin in brass rings, melted down by its casters", prominence: 3, themes: [trade, art], sources: [wikipedia:Manillas] }
     sources: [wikipedia:Kingdom_of_Benin]
 
   - id: ashanti
@@ -271,7 +271,7 @@ lanes:
     relations:
       - { type: becomes, lane: ethiopia, at: 1270 CE }
     events:
-      - { id: lalibela, date: c. 1200 CE, label: "King Lalibela's churches carved down into the rock", prominence: 2, themes: [art, religion], sources: [wikipedia:Rock-hewn_Churches,_Lalibela] }
+      - { id: lalibela, date: c. 1200 CE, label: "King Lalibela's churches carved down into the rock", prominence: 2, themes: [art, religion], sources: ["wikipedia:Rock-Hewn_Churches,_Lalibela"] }
       - { id: zagwe-rise, date: c. 1137 CE, label: "The Zagwe dynasty takes power in the highlands", prominence: 4, confidence: probable, sources: [wikipedia:Zagwe_dynasty] }
     images:
       - { id: lalibela-church, source: "commons:File:Lalibela, san giorgio, esterno 24.jpg", date: c. 1200 CE, prominence: 2, treatment: plate, caption: "Bete Giyorgis, cut down into the rock at Lalibela" }
@@ -439,7 +439,7 @@ lanes:
     span: 1504 – 2026 CE
     events:
       - { id: funj-sennar, date: 1504 CE, label: "The Funj Sultanate of Sennar is founded on the Blue Nile", prominence: 4, themes: [government], sources: [wikipedia:Funj_Sultanate] }
-      - { id: turkiyya, date: 1821 CE, label: "Egypt conquers Sudan", prominence: 4, themes: [war], sources: [wikipedia:Turkiyya] }
+      - { id: turkiyya, date: 1821 CE, label: "Egypt conquers Sudan", prominence: 4, themes: [war], sources: [wikipedia:Turco-Egyptian_Sudan] }
       - { id: khartoum-1885, date: 1885 CE, label: "The Mahdi's army takes Khartoum; Gordon is killed", prominence: 3, themes: [war, religion], sources: [wikipedia:Siege_of_Khartoum] }
       - { id: omdurman, date: 1898 CE, label: "Omdurman: machine guns destroy the Mahdist army", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Omdurman], threads: [gunpowder] }
       - { id: sudan-independence, date: 1956 CE, label: "Sudan becomes independent", prominence: 4, themes: [government], sources: [wikipedia:Sudan] }
