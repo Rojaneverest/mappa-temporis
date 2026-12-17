@@ -124,7 +124,7 @@ svg { display: block; } [hidden] { display: none !important; }
 #moment .map-tools { display: flex; justify-content: flex-end; gap: 14px; } #moment .map-tools .word { font-size: 15px; line-height: 17px; } #moment .unfold, #moment[data-size="folded"] .map-tools .word:not(.unfold), #moment.aside .map-tools .word { display: none; } #moment[data-size="folded"]:not(.aside) .unfold { display: inline-flex; }
 @media (hover: hover) { #moment:not([data-size="folded"]):not(:hover):not(:focus-within) .map-tools { position: absolute; opacity: 0; pointer-events: none; } #moment:not([data-size="folded"]):not(:hover):not(:focus-within) .where, #moment.aside .where { grid-column: 1 / -1; } }
 /* Folded, with nothing above it, it is only as wide as what it says. */
-#moment[data-size="folded"] { transition: none; } :not(.open) + :not(.on) + #moment[data-size="folded"] { width: max-content; min-width: 190px; }
+#moment[data-size="folded"] { transition: none; } @media (min-width: 720px) { :not(.open) + :not(.on) + #moment[data-size="folded"] { width: max-content; min-width: 190px; } }
 #moment .credit { display: none; position: absolute; right: 22px; top: 11px; font-style: italic; font-size: 13px; color: var(--soft); } #moment[data-size="large"] .credit { display: block; }
 #moment[data-size="large"]:not(.aside) { width: max(var(--col), min(900px, 100vw - var(--ruler) - var(--taken) - 40px, (100vh - var(--hud-h) - var(--key-h) - 128px) / .47)); } .picked { --taken: var(--folio); }
 
