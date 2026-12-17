@@ -43,16 +43,15 @@ export function lifetimeFacts(folio: Folio, birth: number, now: number): Lifetim
 
 export function renderLifetime(folio: Folio, birth: number, now: number): string {
   const f = lifetimeFacts(folio, birth, now);
-  const link = (e: FolioEntry, lead: string) => `<li><a href="#" data-go="${esc(e.id)}"><span>${lead}</span>${esc(e.title)}</a></li>`;
-  const years = (n: number) => `${n} year${n === 1 ? '' : 's'}`;
+  const item = (e: FolioEntry, lead: string) => `<li><a href="#" data-go="${esc(e.id)}"><time>${lead}</time><span>${esc(e.title)}</span></a></li>`;
   return [
-    '<div class="kicker">Your lifetime</div>',
-    `<h2>${birth} – today</h2>`,
-    `<div class="dates">${years(f.age)} · ${f.events.length} events on this chart</div>`,
-    `<p class="note">People have written things down for about 5,200 years. That is only ${f.lives} lives as long as yours so far, one after another.</p>`,
-    f.mirror ? `<p class="note">When you were born, this was as far in the past as your birth is now: <a href="#" data-go="${esc(f.mirror.id)}">${esc(f.mirror.title)}</a> (${esc(f.mirror.dates)}).</p>` : '',
-    f.events.length ? `<h3>While you have been alive</h3><ul class="list events">${f.events.map((e) => link(e, e.years![0] === birth ? 'year of birth' : `age ${e.years![0] - birth}`)).join('')}</ul>` : '',
-    f.shared.length ? `<h3>Alive when you were born</h3><ul class="list">${f.shared.map(({ person, until }) => link(person, `until age ${until}`)).join('')}</ul>` : '',
-    '<p class="note small">Your year of birth stays in this browser. It is not sent anywhere or put in links.</p>',
+    `<header class="head block"><p class="over">Your lifetime</p><h2 class="xl">${birth} – today</h2><p class="dates">${f.age} year${f.age === 1 ? '' : 's'}, and ${f.events.length} events on this chart</p></header>`,
+    '<section>',
+    `<p class="lead">People have written things down for about 5,200 years. That is only ${f.lives} lives as long as yours so far, one after another.</p>`,
+    f.mirror ? `<p class="lead">When you were born, this was as far in the past as your birth is now: <a href="#" data-go="${esc(f.mirror.id)}">${esc(f.mirror.title)}</a>, ${esc(f.mirror.dates)}.</p>` : '',
+    '</section>',
+    f.events.length ? `<section class="stops"><h3>While you have been alive</h3><ol>${f.events.map((e) => item(e, e.years![0] === birth ? 'born' : `age ${e.years![0] - birth}`)).join('')}</ol></section>` : '',
+    f.shared.length ? `<section><h3>Alive when you were born</h3><ul class="list">${f.shared.map(({ person, until }) => item(person, `until you were ${until}`)).join('')}</ul></section>` : '',
+    '<section><p class="remark">Your year of birth stays in this browser. It is not sent anywhere or put in links.</p></section><div class="rest"></div>',
   ].join('');
 }

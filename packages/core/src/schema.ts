@@ -121,6 +121,8 @@ export const Era = z.object({
   map: LaneImage.optional(),
   /** Paper tint for the era's substrate band (very faint). */
   tint: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
+  /** The age's own colour in the index, where its paper tint is too pale or its neighbour's. */
+  ink: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
   /** A few sentences for the Folio. */
   note: z.string().optional(),
   sources: z.array(Source).default([]),

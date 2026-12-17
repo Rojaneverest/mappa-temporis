@@ -1,11 +1,23 @@
+import { formatYear } from '../../../packages/core/src/dates.ts';
 import { yearToY, type DisplayList } from '../../../packages/render/src/displaylist.ts';
-import type { Folio } from '../../../packages/render/src/folio.ts';
-import { Viewer, type ViewState } from './viewer.ts';
-import { Panel } from './panel.ts';
-import { Atlas } from './atlas.ts';
-import { Search } from './search.ts';
+import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
+import { DEPTHS, Viewer, type ViewState } from './viewer.ts';
+import { Panel, plainDates } from './panel.ts';
+import { Moment, type MapSize } from './moment.ts';
+import { Locator } from './locator.ts';
+import { Contents, CROSS, keyOf, type Tab } from './contents.ts';
+import { inkAt, letteringOn, readInks } from './inks.ts';
 import { Meanwhile, roundYear } from './meanwhile.ts';
 import { birthYear, renderLifetime } from './lifetime.ts';
+import type { LensInks } from './atlas-worker.ts';
+import { ask } from './ask.ts';
+
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const remember = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* private mode */ } };
+const recall = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
+const root = document.documentElement;
+const RED = '#B8392D';
+const phone = () => window.innerWidth < 720;
 
 // ?sheet=<id> picks a sheet (default: the whole world poster); see content/sheets/.
 const SHEET = new URLSearchParams(location.search).get('sheet') ?? 'world';
@@ -13,19 +25,48 @@ const SHEET = new URLSearchParams(location.search).get('sheet') ?? 'world';
 const BASE = import.meta.env.BASE_URL;
 const CHART = `${BASE}chart/${SHEET}`;
 
+// ---- opening: one lane grows across the sheet as the chart arrives, then the sheet is lifted away.
+const opening = $('opening');
+/** Say what went wrong where the subtitle was, with a way to try again. */
+const failed = (why: string) => {
+  if (opening.classList.contains('done')) return;
+  const p = opening.querySelector('p')!, retry = Object.assign(document.createElement('button'), { type: 'button', className: 'lane-button', textContent: 'Try again' });
+  retry.addEventListener('click', () => location.reload());
+  p.replaceChildren(`${why} `, retry);
+};
+const progress = (part: number) => {
+  opening.style.setProperty('--part', String(Math.max(part, Number(opening.style.getPropertyValue('--part')) || 0)));
+  if (part < 1 || opening.classList.contains('done')) return;
+  opening.classList.add('done');
+  setTimeout(() => opening.remove(), 700);
+};
+
 // Every build rewrites these files, so always revalidate rather than trust a cached copy.
 const fresh = { cache: 'no-cache' } as const;
 // The chart is fetched once as bytes: parsed here and handed to every tile worker, instead of each
 // worker downloading its own copy.
 const [chartBytes, folio]: [ArrayBuffer, Folio] = await Promise.all([
-  fetch(`${CHART}.json`, fresh).then((r) => r.arrayBuffer()),
-  fetch(`${CHART}.folio.json`, fresh).then((r) => r.json()),
-]);
+  ask(`${CHART}.json`, fresh).then((r) => r.arrayBuffer()),
+  ask(`${CHART}.folio.json`, fresh).then((r) => r.json()),
+]).catch((err) => { failed("The chart didn't load."); throw err; });
+progress(0.3);
 const dl = JSON.parse(new TextDecoder().decode(chartBytes)) as DisplayList;
-document.title = `Mappa Temporis — ${dl.title}`;
+const inks = readInks(dl, new Set(folio.lanes.map((l) => l.id)));
 
-const viewer = new Viewer(document.getElementById('view') as HTMLCanvasElement, dl, folio, chartBytes, document.getElementById('status')!);
-const panel = new Panel(document.getElementById('folio')!, folio, (id, fly) => select(id || null, fly));
+// ---- what is drawn beyond the content. `on` holds every switched-on layer: the engravings (on by default,
+// decision 30), at most one lens ("lens:<id>"), any threads ("thread:<id>") and, under a lens that recolours
+// the states, at most one colour shown alone ("only:<colour>").
+const on = new Set<string>();
+const held = (kind: string) => { for (const l of on) if (l.startsWith(`${kind}:`)) return l.slice(kind.length + 1); return null; };
+const activeLens = () => dl.lenses?.find((l) => l.id === held('lens')) ?? null;
+const lensColor = (id: string) => dl.lenses?.find((l) => l.id === id)?.color;
+/** The ink a lane is wearing on the chart right now, at a year. */
+const inkOf = (laneId: string, year?: number) => inkAt(inks.get(laneId), held('lens'), year === undefined ? Infinity : yearToY(dl, year));
+
+const viewer = new Viewer($<HTMLCanvasElement>('view'), dl, folio, inks, chartBytes, $('status'));
+viewer.onProgress = progress;
+viewer.onFail = () => failed("This browser couldn't draw the chart.");
+const panel = new Panel($('folio'), folio, (id, fly) => select(id || null, fly), inkOf, lensColor);
 
 function select(id: string | null, fly: boolean | 'instant' = false) {
   viewer.select(id);
@@ -33,10 +74,11 @@ function select(id: string | null, fly: boolean | 'instant' = false) {
   if (id && fly) {
     const e = folio.entries[id]!;
     if (e.kind === 'thread' && !on.has(id)) { on.add(id); applyLayers(); } // nothing to see there otherwise
-    // Land with some surroundings in view: about a century around an event, more around a lane.
-    const [x, y, w, h] = e.box;
-    const pad = e.kind === 'lane' || e.kind === 'thread' ? [400, 200] : [900, 700];
-    viewer.flyTo([x - pad[0]!, y - pad[1]!, w + 2 * pad[0]!, h + 2 * pad[1]!], { panel: true, maxZ: e.kind === 'event' || e.kind === 'image' ? 11 : 5, instant: fly === 'instant' });
+    // Land with some surroundings in view: about a century around an event, more around a lane. An age runs across
+    // the whole sheet, so there only its years count: they fill the screen wherever you are.
+    const [x, y, w, h] = e.kind === 'era' ? [viewer.view.cx - 500, e.box[1], 1000, e.box[3]] as const : e.box;
+    const pad = e.kind === 'lane' || e.kind === 'thread' || e.kind === 'era' ? [400, 200] : [900, 700];
+    viewer.flyTo([x - pad[0]!, y - pad[1]!, w + 2 * pad[0]!, h + 2 * pad[1]!], { maxZ: e.kind === 'event' || e.kind === 'image' ? 11 : 5, instant: fly === 'instant' });
   }
   writeHash();
 }
@@ -55,27 +97,24 @@ function writeHash() {
     if (panel.current) parts.push(`s=${encodeURIComponent(panel.current)}`);
     if (panel.current && folio.entries[panel.current]) parts.push(`at=${placeOf(panel.current)}`);
     history.replaceState(null, '', `#${parts.join('&')}`);
+    const c = panel.current, name = !c ? '' : folio.entries[c]?.title ?? (c.startsWith('meanwhile:') ? `Around ${formatYear(Number(c.slice(10)))}` : 'Your lifetime');
+    document.title = name ? `${name} – Mappa Temporis` : 'Mappa Temporis';
   }, 250);
 }
 viewer.onViewChange = writeHash;
 
-function readHash(opening = false) {
+function readHash(opened = false) {
   const params = new URLSearchParams(location.hash.slice(1));
   const v = params.get('v')?.split(',').map(Number);
   if (v && v.length === 3 && v.every(Number.isFinite)) viewer.setView({ cx: v[0]!, cy: v[1]!, z: v[2]! } satisfies ViewState);
   const s = params.get('s');
-  if (s && folio.entries[s] && (!v || params.get('at') !== placeOf(s))) { select(s, opening ? 'instant' : true); return; }
+  if (s && folio.entries[s] && (!v || params.get('at') !== placeOf(s))) { select(s, opened ? 'instant' : true); return; }
   if (s === 'lifetime') { if (born) showLifetime(false); return; }
   if (s?.startsWith('meanwhile:') && Number.isFinite(Number(s.slice(10)))) { showMeanwhile(Number(s.slice(10))); return; }
   viewer.select(s && folio.entries[s] ? s : null);
   panel.show(s && folio.entries[s] ? s : null);
 }
 
-// ---- layers: what is drawn beyond the content. `on` holds every switched-on layer: the atmosphere
-// engravings (on by default, decision 30), at most one lens ("lens:<id>") and any threads ("thread:<id>").
-const remember = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* private mode */ } };
-const recall = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
-const on = new Set<string>();
 const THIS_YEAR = new Date().getFullYear();
 /** Your lifetime (decision 69): kept in this browser only, never in a link. */
 let born = birthYear(recall('mt-born') ?? '', THIS_YEAR);
@@ -83,228 +122,238 @@ for (const l of JSON.parse(recall('mt-layers') ?? '[]') as string[]) if (folio.t
 if (recall('mt-atmosphere') !== 'off') on.add('atmosphere');
 const storedLens = recall('mt-lens');
 if (storedLens && dl.lenses?.some((l) => l.id === storedLens)) on.add(`lens:${storedLens}`);
-const applyLayers = () => {
-  viewer.setLayers(on);
-  updateSeal();
-  const lens = [...on].find((l) => l.startsWith('lens:'))?.slice(5) ?? null;
-  if (lens !== panel.lens) { panel.lens = lens; if (panel.current && folio.entries[panel.current]?.courses) panel.show(panel.current); }
-  remember('mt-layers', JSON.stringify([...on].filter((l) => l.startsWith('thread:'))));
-  remember('mt-atmosphere', on.has('atmosphere') ? 'on' : 'off');
-  remember('mt-lens', [...on].find((l) => l.startsWith('lens:'))?.slice(5) ?? '');
-  renderLenses();
-  renderThreads();
-};
 
-/** Toolbar menus open under their own button; opening one closes the others. */
-const menus: [HTMLElement, HTMLElement][] = [];
-// ---- tools: folded behind the compass rose in the frame's corner until asked for (remembered).
-const seal = document.getElementById('seal')!;
-const toolbar = document.getElementById('toolbar')!;
-function setTools(open: boolean) {
-  toolbar.classList.toggle('collapsed', !open);
-  seal.setAttribute('aria-expanded', String(open));
-  if (!open) for (const [b, m] of menus) { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }
-  remember('mt-tools', open ? 'open' : 'closed');
-}
-/** While the tools are folded, a dot on the rose says a lens or thread is still on. */
-function updateSeal() {
-  const badge = seal.querySelector('.badge') as HTMLElement;
-  const lens = dl.lenses?.find((l) => on.has(`lens:${l.id}`));
-  const thread = folio.threads.find((t) => on.has(`thread:${t.id}`));
-  badge.classList.toggle('on', !!(lens || thread));
-  badge.style.background = lens?.color ?? '#B8392D';
-}
-seal.addEventListener('click', () => setTools(toolbar.classList.contains('collapsed')));
+// ---- top left: the index, behind the rose; and, while it is shut, the lens that is on with its key.
+const rose = $<HTMLButtonElement>('rose');
+const keyEl = $('key');
+let keyOpen = recall('mt-key') ? recall('mt-key') === 'open' : !phone() && window.innerHeight > 560;
+const contents = new Contents($('index'), dl, folio, (e: FolioEntry) => (e.kind === 'thread' ? folio.threads.find((t) => `thread:${t.id}` === e.id)?.color : e.color) ?? lensColor({ conflict: 'war', treaty: 'power', spread: 'religion' }[e.kind as string] ?? '') ?? (e.laneId ? inkOf(e.laneId, e.kind === 'lane' ? undefined : e.years?.[0]) : '#6B5F55'),
+  { first: dl.time.year0, last: dl.time.year1 });
 
-function menu(btnId: string, menuId: string) {
-  const btn = document.getElementById(btnId)!, el = document.getElementById(menuId)!;
-  menus.push([btn, el]);
-  const toggle = (open = !el.classList.contains('open')) => {
-    for (const [b, m] of menus) if (m !== el) { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }
-    // Opened by a shortcut while the tools are folded away, a menu sits where the toolbar would be.
-    const r = btn.getBoundingClientRect();
-    el.style.left = `${r.width ? r.left : 76}px`;
-    el.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', String(open));
-  };
-  btn.addEventListener('click', () => toggle());
-  return { el, toggle };
-}
-// Escape closes an open menu first; only with none open does it reach the chart (and clear the selection).
-window.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  const open = menus.filter(([, m]) => m.classList.contains('open'));
-  if (!open.length) return;
-  for (const [b, m] of open) { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }
-  e.stopImmediatePropagation();
-}, true);
-const hotkey = (keys: string, fn: () => void) => window.addEventListener('keydown', (e) => {
-  if (keys.includes(e.key) && !e.metaKey && !e.ctrlKey && !(e.target as HTMLElement).closest?.('input, textarea')) fn();
-});
-
-// Layers: the paper's engravings.
-const layersMenu = menu('layers-btn', 'layers');
-layersMenu.el.innerHTML = `<h4>Paper</h4><label><input type="checkbox" data-layer="atmosphere" ${on.has('atmosphere') ? 'checked' : ''}>Engravings of each age</label>
-  <p>Faint period engravings in the open paper.</p>
-  <h4 class="second">Your lifetime</h4><form id="life"><input id="born" inputmode="numeric" maxlength="4" placeholder="Year of birth" aria-label="Year of birth" value="${born ?? ''}"><button>Show</button><button type="button" class="clear" ${born ? '' : 'hidden'}>Clear</button></form>
-  <p id="life-note">Marks your years across the whole chart. It stays in this browser.</p>`;
-const lifeForm = document.getElementById('life') as HTMLFormElement;
-lifeForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const y = birthYear((document.getElementById('born') as HTMLInputElement).value, THIS_YEAR);
-  document.getElementById('life-note')!.textContent = y ? 'Marks your years across the whole chart. It stays in this browser.' : `Type a year between ${THIS_YEAR - 120} and ${THIS_YEAR - 1}.`;
-  if (!y) return;
-  setBorn(y);
-  layersMenu.toggle(false);
-  showLifetime(true);
-});
-lifeForm.querySelector('.clear')!.addEventListener('click', () => {
-  setBorn(null);
-  (document.getElementById('born') as HTMLInputElement).value = '';
-  if (panel.current === 'lifetime') select(null);
-});
-function setBorn(year: number | null) {
-  born = year;
-  remember('mt-born', year ? String(year) : '');
-  (lifeForm.querySelector('.clear') as HTMLElement).hidden = !year;
-  viewer.setBand(year ? { from: year, to: THIS_YEAR + 1, label: `Your lifetime, from ${year}` } : null);
-}
-function showLifetime(fly: boolean) {
-  viewer.select(null);
-  panel.showHtml('lifetime', renderLifetime(folio, born!, THIS_YEAR));
-  if (fly) {
-    const a = yearToY(dl, born!), b = yearToY(dl, Math.min(THIS_YEAR + 1, dl.time.year1));
-    viewer.flyTo([viewer.view.cx - 1500, a - (b - a) * 0.25, 3000, (b - a) * 1.35], { panel: true });
-  }
-  writeHash();
-}
-setBorn(born);
-layersMenu.el.addEventListener('change', (e) => {
-  const box = e.target as HTMLInputElement;
-  if (!box.dataset.layer) return;
-  if (box.checked) on.add(box.dataset.layer!); else on.delete(box.dataset.layer!);
-  applyLayers();
-});
-hotkey('lL', () => layersMenu.toggle());
-hotkey('.', () => setTools(toolbar.classList.contains('collapsed')));
-setTools(recall('mt-tools') === 'open');
-
-// ---- lenses: one theme lit up, everything else steps back (Phase 4)
-const lensMenu = menu('lenses-btn', 'lenses-menu');
-const lensChip = document.getElementById('lens-chip')!;
-const lensKey = document.getElementById('lens-key')!;
-let keyOpen = recall('mt-key') ? recall('mt-key') === 'open' : window.innerWidth > 720;
-const lensDot = document.querySelector('#lenses-btn .dot') as HTMLElement;
-const activeLens = () => dl.lenses?.find((l) => on.has(`lens:${l.id}`)) ?? null;
 function setLens(id: string | null) {
-  for (const l of [...on]) if (l.startsWith('lens:')) on.delete(l);
+  for (const l of [...on]) if (l.startsWith('lens:') || l.startsWith('only:')) on.delete(l);
   if (id) on.add(`lens:${id}`);
   applyLayers();
 }
-function renderLenses() {
-  const cur = activeLens();
-  lensMenu.el.innerHTML = '<h4>Lenses</h4>' + (dl.lenses ?? []).map((l) => `
-    <div class="row ${cur?.id === l.id ? 'on' : ''}" data-lens="${l.id}" title="${l.note.replace(/"/g, '&quot;')}">
-      <span class="swatch" style="background:${l.color}"></span><span>${l.name}<span class="desc">${l.note}</span></span><span class="n">${l.count}</span></div>`).join('')
-    + `<div class="row" data-lens="">No lens</div><p>Lights up one theme across the whole chart; coloured dots mark it even when zoomed out. K toggles this menu.</p>`;
-  lensChip.classList.toggle('on', !!cur);
-  lensChip.innerHTML = cur ? `<span class="swatch" style="background:${cur.color}"></span>${cur.forms ? `<button class="name" aria-expanded="${keyOpen}" aria-controls="lens-key" title="What the colours mean">${cur.name}</button>` : cur.name}<span class="n">${cur.count} marked</span><button class="off" aria-label="Turn the lens off">×</button>` : '';
-  // What the lane colours mean, for a lens that recolours them (decision 66).
-  lensKey.innerHTML = (cur?.forms ?? []).map((f) => `<li title="${f.note.replace(/"/g, '&quot;')}"><i style="background:${f.color}"></i>${f.name}</li>`).join('');
-  lensKey.classList.toggle('on', !!cur?.forms && keyOpen);
-  lensDot.classList.toggle('on', !!cur);
-  if (cur) lensDot.style.background = cur.color;
+function setOnly(color: string | null) {
+  for (const l of [...on]) if (l.startsWith('only:')) on.delete(l);
+  if (color) on.add(`only:${color}`);
+  applyLayers();
 }
-lensMenu.el.addEventListener('click', (e) => {
-  const row = (e.target as HTMLElement).closest('[data-lens]') as HTMLElement | null;
-  if (!row) return;
-  const id = row.dataset.lens || null;
-  setLens(activeLens()?.id === id ? null : id);
+function renderKey() {
+  const l = activeLens();
+  keyEl.classList.toggle('on', !!l && !contents.open);
+  keyEl.inert = !l || contents.open;
+  if (!l) return;
+  const folds = !!l.forms?.length;
+  keyEl.innerHTML = `<div class="row held" style="--c:${l.color};--on:${letteringOn(l.color)}">${folds ? `<button type="button" class="name" aria-expanded="${keyOpen}" title="What the colours mean">${l.name}<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5l4 4 4-4"/></svg></button>` : `<span class="name">${l.name}</span>`}<button type="button" class="off" aria-label="Take the lens off">${CROSS}</button></div>${folds && keyOpen ? keyOf(l, held('only')) : ''}`;
+}
+keyEl.addEventListener('click', (e) => {
+  const t = (e.target as HTMLElement).closest<HTMLElement>('button');
+  if (!t) return;
+  if (t.classList.contains('off')) setLens(null);
+  else if (t.dataset.only) setOnly(held('only') === t.dataset.only ? null : t.dataset.only);
+  else { keyOpen = !keyOpen; remember('mt-key', keyOpen ? 'open' : 'closed'); renderKey(); layout(); }
 });
-lensChip.addEventListener('click', (e) => {
-  const button = (e.target as HTMLElement).closest('button');
-  if (button?.classList.contains('off')) setLens(null);
-  else if (button) { keyOpen = !keyOpen; remember('mt-key', keyOpen ? 'open' : 'closed'); renderLenses(); }
-});
-hotkey('kK', () => lensMenu.toggle());
+
+/** What every lane wears under the lens that is on, for the map: its form, its own colour, or the faded tint. */
+function lensInks(): LensInks | null {
+  const lens = held('lens'), only = held('only');
+  if (!lens) return null;
+  const FADED = '#C6B798';
+  return Object.fromEntries([...inks].map(([id, i]) => [id, (i.tints[lens]?.length ? i.tints[lens]! : [[-1e6, i.lenses.has(lens) ? i.color : FADED] as [number, string]]).map(([y, c]) => [y, only && c !== only ? FADED : c] as [number, string])]));
+}
+
+function applyLayers() {
+  viewer.setLayers(on);
+  const lens = held('lens');
+  root.style.setProperty('--needle', activeLens()?.color ?? RED);
+  contents.set({ lens, only: held('only'), threads: new Set([...on].filter((l) => l.startsWith('thread:')).map((l) => l.slice(7))), engravings: on.has('atmosphere'), born });
+  renderKey();
+  moment.setInks(lensInks());
+  layout();
+  if (lens !== panel.lens) { panel.lens = lens; if (panel.current && folio.entries[panel.current]) panel.show(panel.current, true); }
+  remember('mt-layers', JSON.stringify([...on].filter((l) => l.startsWith('thread:'))));
+  remember('mt-atmosphere', on.has('atmosphere') ? 'on' : 'off');
+  remember('mt-lens', lens ?? '');
+}
+
+contents.onLens = setLens;
+contents.onOnly = setOnly;
+contents.onEngravings = (yes) => { if (yes) on.add('atmosphere'); else on.delete('atmosphere'); applyLayers(); };
+contents.onPick = (id) => { if (phone()) contents.toggle(false); select(id, true); };
+contents.onThread = (id) => {
+  const key = `thread:${id}`;
+  if (on.has(key)) { on.delete(key); if (panel.following === id) panel.following = null; applyLayers(); if (panel.current === key) select(null); return; }
+  if (phone()) contents.toggle(false);
+  on.add(key);
+  applyLayers();
+  select(key, true);
+};
+contents.onYear = (year) => {
+  if (phone()) contents.toggle(false);
+  showMeanwhile(year);
+  const y = yearToY(dl, year), v = viewer.view;
+  viewer.flyTo([v.cx - 5000, y - 1500, 10000, 3000], { maxZ: 8 });
+};
+contents.onToggle = (open) => {
+  rose.setAttribute('aria-expanded', String(open));
+  rose.title = open ? 'Close the index (.)' : 'Index: find, lenses, threads (.)';
+  remember('mt-tools', open ? 'open' : 'closed');
+  // On a small screen one sheet at a time.
+  if (open && phone() && panel.current) select(null);
+  renderKey();
+  layout();
+};
+rose.addEventListener('click', () => contents.toggle());
+
+// ---- bottom left: the moment. The year and age under the pointer, and the world as it was.
+const ages = Object.values(folio.entries).filter((e) => e.kind === 'era').map((e) => ({ name: e.title, top: e.box[1], bottom: e.box[1] + e.box[3] })).sort((a, b) => a.top - b.top);
+const moment = new Moment($('moment'), ages, `${BASE}atlas/${SHEET}.atlas.json`);
+const laneOf = (ref: string | null) => {
+  const e = ref ? folio.entries[ref] : undefined;
+  return e ? (e.kind === 'lane' ? e.id : e.laneId || null) : null;
+};
+let cursorYear: number | null = null;
+viewer.onFocus = (year, y, hover, selected) => { cursorYear = Math.round(year); moment.set(year, y, laneOf(hover) ?? laneOf(selected)); };
+moment.onPickLane = (laneId) => select(laneId, true);
+moment.onMeanwhile = (year) => showMeanwhile(roundYear(year));
+moment.onSize = (size) => { remember('mt-map', size); layout(); };
+
+// ---- bottom right: where on the sheet, and how deep.
+const locator = new Locator($('locator'), { w: dl.width, h: dl.height });
+viewer.onMini = (bitmap) => locator.setMini(bitmap);
+viewer.onFrame = (view, z) => locator.set(view, z);
+locator.onJump = (x, y) => viewer.jumpTo(x, y);
+locator.onDepth = (z) => viewer.zoomTo(z);
+
+// ---- the sheets share the screen: the chart keeps to what they leave open.
+const folioEl = $('folio'), indexEl = $('index'), momentEl = $('moment');
+panel.onToggle = (open) => {
+  // Where there isn't room for both, the sheet you asked for last stays.
+  if (open && contents.open && window.innerWidth < 1400) contents.toggle(false);
+  layout();
+};
+function layout() {
+  const picked = folioEl.classList.contains('open');
+  root.classList.toggle('picked', picked);
+  viewer.setInsets(phone()
+    ? { l: 0, r: 0, b: picked ? folioEl.offsetHeight : momentEl.offsetHeight }
+    : { l: contents.open ? indexEl.offsetWidth : 0, r: picked ? folioEl.offsetWidth : 0, b: 0 });
+  // The index, or the key, reaches down to the moment. When it needs the room, the map (never the year) steps aside.
+  const keyH = keyEl.classList.contains('on') ? keyEl.scrollHeight : 0;
+  root.style.setProperty('--key-h', `${keyH}px`);
+  momentEl.classList.remove('aside');
+  const left = momentEl.offsetTop - indexEl.offsetTop;
+  if (!phone() && (contents.open ? moment.size === 'large' || contents.height > left : keyH > left)) momentEl.classList.add('aside');
+  root.style.setProperty('--moment-h', `${momentEl.offsetHeight}px`);
+  viewer.corners = phone() ? { l: 0, r: 0 } : { l: Math.min(340, momentEl.offsetWidth), r: $('locator').offsetWidth };
+  // With the key above and the map below, the left column is as good as shut: fly beside it.
+  const corners = keyH + momentEl.offsetHeight, beside = window.innerWidth - momentEl.offsetLeft - momentEl.offsetWidth - (picked ? folioEl.offsetWidth : 0);
+  viewer.aimLeft = !phone() && corners > window.innerHeight * 0.42 && beside > 280 ? momentEl.offsetWidth : 0;
+}
+contents.onPage = () => layout();
+window.addEventListener('resize', () => layout());
+// A pinch over a sheet must not blow up the whole page.
+window.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+
+// ---- what is pointed at, named beside the pointer wherever the chart's own words are too small to read.
+const tip = $('tip');
+let tipTimer = 0;
+viewer.onPoint = (ref, x, y, textPx) => {
+  clearTimeout(tipTimer);
+  const e = ref ? folio.entries[ref] : undefined;
+  if (!e || (textPx !== null && textPx >= 10 && e.kind !== 'lane')) { tip.classList.remove('on'); return; }
+  const show = () => {
+    const c = (e.kind === 'thread' ? folio.threads.find((t) => `thread:${t.id}` === e.id)?.color : e.color) ?? lensColor({ conflict: 'war', treaty: 'power', spread: 'religion' }[e.kind as string] ?? '') ?? (e.laneId ? inkOf(e.laneId, e.kind === 'lane' ? viewer.yearAt(y) : e.years?.[0]) : '#2B2420');
+    tip.style.setProperty('--c', c);
+    tip.style.setProperty('--on', letteringOn(c));
+    if (tip.dataset.ref !== ref) { tip.replaceChildren(e.title, Object.assign(document.createElement('span'), { textContent: plainDates(e.dates) })); tip.dataset.ref = ref!; }
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.transform = `translate(${Math.round(x + 18 + w > window.innerWidth - 8 ? x - w - 14 : x + 18)}px, ${Math.round(y + 20 + h > window.innerHeight - 8 ? y - h - 14 : y + 20)}px)`;
+    tip.classList.add('on');
+  };
+  if (tip.classList.contains('on')) show(); else tipTimer = window.setTimeout(show, 90);
+};
 
 // ---- threads: follow a story across regions (Phase 4)
-const threadMenu = menu('threads-btn', 'threads-menu');
-function renderThreads() {
-  threadMenu.el.innerHTML = '<h4>Threads</h4>' + folio.threads.map((t) => `
-    <label title="${(t.note ?? '').replace(/"/g, '&quot;')}"><input type="checkbox" data-thread="${t.id}" ${on.has(`thread:${t.id}`) ? 'checked' : ''}>
-      <span class="bar" style="background:${t.color}"></span><span>${t.name}<span class="desc">${t.note ?? ''}</span></span>
-      <a href="#" class="n" data-follow-thread="${t.id}" title="Follow it stop by stop">${t.events.length} stops ▶</a></label>`).join('')
-    + '<p>Tick to draw a thread on the chart; ▶ follows it stop by stop. T toggles this menu.</p>';
-}
-threadMenu.el.addEventListener('change', (e) => {
-  const box = e.target as HTMLInputElement;
-  const id = `thread:${box.dataset.thread}`;
-  if (box.checked) on.add(id); else on.delete(id);
-  applyLayers();
-});
-threadMenu.el.addEventListener('click', (e) => {
-  const a = (e.target as HTMLElement).closest('[data-follow-thread]') as HTMLElement | null;
-  if (!a) return;
-  e.preventDefault();
-  threadMenu.toggle(false);
-  follow(a.dataset.followThread!);
-});
-hotkey('tT', () => threadMenu.toggle());
-/** Follow a thread: draw it, and step from its first stop; the panel shows ◀ ▶ for the rest. */
+/** Follow a thread: draw it, and step from its first stop; the sheet's bar leads to the rest. */
 function follow(threadId: string | null) {
   panel.following = threadId;
-  if (!threadId) { if (panel.current) panel.show(panel.current); return; }
+  if (!threadId) { if (panel.current) panel.show(panel.current, true); return; }
   if (!on.has(`thread:${threadId}`)) { on.add(`thread:${threadId}`); applyLayers(); }
   const first = folio.threads.find((t) => t.id === threadId)?.events[0];
   if (first) select(first, true);
 }
 panel.onFollow = follow;
 
-// ---- meanwhile: everything at one year (Phase 4). Opened from the toolbar (the year at the middle
-// of the screen), with Y (the year under the cursor), or by clicking the year ruler.
-const meanwhile = new Meanwhile(folio, dl.regions.map((r) => r.name));
-let cursorYear: number | null = null;
-function showMeanwhile(clicked: number) {
-  const year = roundYear(clicked);
+// ---- meanwhile: everything at one year (Phase 4). Opened from the moment, with Y (the year under the
+// cursor), by typing a year in the index, or by clicking the year ruler.
+const meanwhile = new Meanwhile(folio, dl.regions.map((r) => r.name), inkOf);
+function showMeanwhile(year: number) {
   viewer.select(null);
   panel.showHtml(`meanwhile:${year}`, meanwhile.render(year));
   writeHash();
 }
 panel.onMeanwhile = showMeanwhile;
-viewer.onRulerClick = showMeanwhile;
-document.getElementById('meanwhile-btn')!.addEventListener('click', () => showMeanwhile(viewer.centerYear));
-hotkey('yY', () => showMeanwhile(cursorYear ?? viewer.centerYear));
+viewer.onRulerClick = (year) => showMeanwhile(roundYear(year)); // pointed at by hand; a typed year is meant exactly
 
+// ---- your lifetime: a year of birth marks your years across the chart
+function setBorn(year: number | null) {
+  born = year;
+  remember('mt-born', year ? String(year) : '');
+  viewer.setBand(year ? { from: year, to: THIS_YEAR + 1, label: `Your lifetime, from ${year}` } : null);
+  contents.set({ born });
+}
+function showLifetime(fly: boolean) {
+  viewer.select(null);
+  panel.showHtml('lifetime', renderLifetime(folio, born!, THIS_YEAR), RED);
+  if (fly) {
+    const a = yearToY(dl, born!), b = yearToY(dl, Math.min(THIS_YEAR + 1, dl.time.year1));
+    viewer.flyTo([viewer.view.cx - 1500, a - (b - a) * 0.25, 3000, (b - a) * 1.35]);
+  }
+  writeHash();
+}
+contents.onBorn = (text) => {
+  if (!text) { setBorn(null); if (panel.current === 'lifetime') select(null); return true; }
+  const y = birthYear(text, THIS_YEAR);
+  if (!y) return false;
+  setBorn(y);
+  if (phone()) contents.toggle(false);
+  showLifetime(true);
+  return true;
+};
+
+// ---- keys. Escape empties the find field, then closes the index; only then does it reach the chart (and put the
+// sheet away).
+window.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !contents.open) return;
+  e.stopImmediatePropagation();
+  contents.back();
+  if (!contents.open) rose.focus({ preventScroll: true });
+}, true);
+const typing = (e: KeyboardEvent) => !!(e.target as HTMLElement).closest?.('input, textarea');
+const page = (tab: Tab) => { if (contents.open && contents.page === tab) contents.toggle(false); else contents.toggle(true, tab); };
+const foldMap = () => moment.resize(moment.size === 'folded' ? 'small' : 'folded');
+window.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); contents.focus(); return; }
+  if (typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+  const act: Record<string, () => void> = {
+    '/': () => { e.preventDefault(); contents.focus(); }, '.': () => contents.toggle(),
+    k: () => page('lenses'), t: () => page('threads'), l: () => page('time'),
+    a: foldMap, y: () => showMeanwhile(roundYear(cursorYear ?? viewer.centerYear)),
+  };
+  act[e.key.toLowerCase()]?.();
+});
+
+// ---- begin
+setBorn(born);
+moment.resize((recall('mt-map') as MapSize | null) ?? (recall('mt-atlas') === '0' || phone() ? 'folded' : 'small'));
 applyLayers();
+contents.toggle(recall('mt-tools') === 'open' && !phone());
 readHash(true);
 // Pasted links and back/forward (our own replaceState writes don't fire this).
 window.addEventListener('hashchange', () => readHash());
 
-// ---- atlas: the world in the year under the cursor
-const atlasEl = document.getElementById('atlas')!;
-const atlasBtn = document.getElementById('atlas-btn')!;
-const atlas = new Atlas(atlasEl);
-atlas.load(`${BASE}atlas/${SHEET}.atlas.json`).catch((err) => console.warn('atlas', err));
-atlas.onPickLane = (laneId) => select(laneId, true);
-const laneOf = (ref: string | null) => {
-  const e = ref ? folio.entries[ref] : undefined;
-  return e ? (e.kind === 'lane' ? e.id : e.laneId || null) : null;
-};
-viewer.onFocus = (year, hover, selected) => { cursorYear = Math.round(year); atlas.set(year, laneOf(hover) ?? laneOf(selected)); };
-const setAtlas = (open: boolean) => {
-  atlasEl.classList.toggle('hidden', !open);
-  atlasBtn.setAttribute('aria-pressed', String(open));
-  viewer.miniBottom = open ? 48 + atlasEl.offsetHeight + 24 : 48;
-  try { localStorage.setItem('mt-atlas', open ? '1' : '0'); } catch { /* not remembered */ }
-};
-setAtlas((() => { try { return localStorage.getItem('mt-atlas') !== '0'; } catch { return true; } })());
-atlasBtn.addEventListener('click', () => setAtlas(atlasEl.classList.contains('hidden')));
-window.addEventListener('keydown', (e) => { if ((e.key === 'a' || e.key === 'A') && !(e.target as HTMLElement).closest?.('input')) setAtlas(atlasEl.classList.contains('hidden')); });
-
-// ---- search
-const search = new Search(document.getElementById('search')!, folio, (id) => select(id, true));
-document.getElementById('search-btn')!.addEventListener('click', () => search.open());
-
 // Handy for debugging from the console.
-(window as unknown as { viewer: Viewer }).viewer = viewer;
+Object.assign(window, { viewer, depths: DEPTHS });

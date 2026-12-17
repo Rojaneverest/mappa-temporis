@@ -57,6 +57,10 @@ export interface FolioEntry {
   /** Voices: the words and who said them. */
   quote?: { text: string; speaker: string; work: string; translation?: string };
   images?: string[];
+  /** The picture's own id, where it isn't the entry's (a turning point shows one of its lens's pictures). */
+  picture?: string;
+  /** Ages: the ink they are listed in. */
+  color?: string;
   image?: { caption: string; title: string; credit: string; license: string; url: string; sizes: number[]; width: number; height: number; treatment: string };
   /** World box to fly to: [x, y, w, h]. */
   box: [number, number, number, number];

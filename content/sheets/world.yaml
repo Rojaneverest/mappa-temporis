@@ -46,6 +46,7 @@ eras:
     turningPoint: { title: The great drought, label: The 4.2-kiloyear event — a century of drought, span: 2200 – 2100 BCE }
     map: { id: map-turin-papyrus, source: "commons:File:Turin Papyrus map part.jpg", date: c. 1160 BCE, prominence: 2, treatment: backdrop, caption: "The Turin Papyrus: an Egyptian map of quarries and gold mines" }
     tint: "#A3743E"
+    ink: "#7E5430"
     note: "Great palace kingdoms bound together by trade in tin and copper: Egypt's New Kingdom, the Hittites, Mycenae, Babylon, and the Shang in China."
     sources: [wikipedia:Bronze_Age]
   - id: iron-age
@@ -70,7 +71,7 @@ eras:
     name: Middle Ages
     span: 501 – 1500
     forces: [climate, migration, disease]
-    turningPoint: { title: Volcanic winter and plague, label: Volcanic winters of 536 · Plague of Justinian, span: 536 – 549 CE }
+    turningPoint: { title: Volcanic winter and plague, label: The volcanic winters of 536 and the Plague of Justinian, span: 536 – 549 CE }
     map: { id: map-al-idrisi, source: "commons:File:TabulaRogeriana.jpg", date: 1154 CE, prominence: 2, treatment: backdrop, caption: "Al-Idrisi's Tabula Rogeriana, made for Roger II of Sicily — south is up" }
     tint: "#8C6A4A"
     note: "Plague, cold and new faiths at the start; the Islamic world, Tang and Song China and the Mongols in the middle; the Black Death at the end."
@@ -109,5 +110,6 @@ eras:
     turningPoint: { title: The Cold War ends, label: The end of the Cold War and the Internet, span: 1989 – 1995 CE }
     map: { id: map-earth-lights, source: "commons:File:Earth's City Lights by DMSP, 1994-1995 (large).jpg", date: 2000 CE, prominence: 2, treatment: backdrop, caption: "The Earth at night: where people live now, in light", invert: true }
     tint: "#FFFFFF"
+    ink: "#8E9CA3"
     note: "A connected world of eight billion people: the Internet, globalisation, and a warming climate."
     sources: [wikipedia:21st_century]

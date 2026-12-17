@@ -6,6 +6,7 @@ import Flatbush from 'flatbush';
 import type { DisplayList } from '../../../packages/render/src/displaylist.ts';
 import { FONT_FILES, registerFonts } from '../../../packages/render/src/fonts.ts';
 import { Painter, imageNeeds, type ImageStore } from '../../../packages/render/src/painter.ts';
+import { again, ask } from './ask.ts';
 
 export type ToWorker =
   | { type: 'init'; chart: ArrayBuffer; fonts: ArrayBuffer[] }
@@ -42,7 +43,7 @@ self.onmessage = async (e: MessageEvent<ToWorker>) => {
 
 /** The page hands over the chart and font bytes it already downloaded (one download, not one per worker). */
 async function init(chartBytes: ArrayBuffer, fontBufs: ArrayBuffer[]) {
-  const kit = await CanvasKitInit({ locateFile: (f: string) => `${import.meta.env.BASE_URL}canvaskit/${f}` });
+  const kit = await again(() => CanvasKitInit({ locateFile: (f: string) => `${import.meta.env.BASE_URL}canvaskit/${f}` }));
   const chart = JSON.parse(new TextDecoder().decode(chartBytes)) as DisplayList;
   ck = kit;
   dl = chart;
@@ -61,8 +62,8 @@ async function init(chartBytes: ArrayBuffer, fontBufs: ArrayBuffer[]) {
 function loadImage(key: string): Promise<void> {
   let p = loading.get(key);
   if (!p) {
-    p = fetch(`${import.meta.env.BASE_URL}img/${key}.webp`)
-      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`${r.status} img/${key}.webp`))))
+    p = ask(`${import.meta.env.BASE_URL}img/${key}.webp`)
+      .then((r) => r.arrayBuffer())
       .then((buf) => {
         const img = ck.MakeImageFromEncoded(new Uint8Array(buf));
         if (img) images.set(key, img);
