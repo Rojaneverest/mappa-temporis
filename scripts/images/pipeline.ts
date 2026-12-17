@@ -153,7 +153,7 @@ async function download(meta: ImageMeta): Promise<string> {
   if (!r.ok) throw new Error(`${r.status} downloading ${meta.downloadUrl}`);
   // Normalise everything to a PNG/JPEG the Vision tool can read.
   const buf = Buffer.from(await r.arrayBuffer());
-  await sharp(buf).rotate().jpeg({ quality: 95 }).toFile(path + '.jpg');
+  await sharp(buf).rotate().flatten({ background: '#ffffff' }).jpeg({ quality: 95 }).toFile(path + '.jpg');
   writeFileSync(path, ''); // marker
   return path + '.jpg';
 }

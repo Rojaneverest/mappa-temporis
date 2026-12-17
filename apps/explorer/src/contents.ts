@@ -162,7 +162,8 @@ export class Contents {
   get height(): number {
     const of = (s: string) => this.el.querySelector<HTMLElement>(s)!.offsetHeight;
     if (this.el.classList.contains('finding')) return of('.find') + 350; // seven finds
-    return of('.find') + of('.tabs') + this.pages.scrollHeight + of('.say') + 12 + of('.under') + of('footer');
+    // On the page of the ages the world as it was drawn then stands in for the world map.
+    return of('.find') + of('.tabs') + this.pages.scrollHeight + of('.say') + 12 + of('.under') + of('footer') + (this.tab === 'time' ? 150 : 0);
   }
 
   set(state: Partial<ContentsState>) {

@@ -32,6 +32,17 @@ function nativeSize(text: string): number {
   return Math.round(Math.max(19, Math.min(60, 330 / em)));
 }
 
+/** As many whole sentences as fit in about that many letters (always at least one). */
+function firstSentences(text: string, letters: number): string {
+  let end = 0;
+  for (const m of text.matchAll(/(?<![A-Z]|\b(?:c|ca|St|Dr|Mr|r|b|d|fl|lit|AD|BC))[.!?]["”’)]*\s+(?=[A-Z0-9“"])/g)) {
+    const at = m.index + m[0].trimEnd().length;
+    if (end && at > letters) break;
+    end = at;
+  }
+  return end && text.length - end > 60 ? text.slice(0, end) : text;
+}
+
 export class Panel {
   private el: HTMLElement;
   private body: HTMLElement;
@@ -66,7 +77,6 @@ export class Panel {
       if (mw) { e.preventDefault(); this.onMeanwhile(Number(mw.dataset.mw)); return; }
       const fl = t.closest<HTMLElement>('[data-follow]');
       if (fl) { e.preventDefault(); this.onFollow(fl.dataset.follow || null); return; }
-      if (t.closest('[data-more]')) { this.body.querySelector('.wiki')!.classList.remove('short'); return; }
       const a = t.closest<HTMLElement>('[data-go]');
       if (a) { e.preventDefault(); this.onSelect(a.dataset.go!, true); }
     });
@@ -89,8 +99,11 @@ export class Panel {
       void wikiSummary(entry.wikipedia).then((w) => {
         if (this.current !== id || !slot) return;
         if (!w) { slot.closest('section')?.remove(); return; }
-        slot.innerHTML = `<p>${esc(w.extract)}</p>${word('read on', 'data-more')}<p class="from">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0</p>`;
-        slot.classList.toggle('short', slot.classList.contains('second') && w.extract.length > 330);
+        // A first few sentences; the rest for whoever wants it. Where it is all we have, it opens the page.
+        const lead = slot.classList.contains('lead'), start = firstSentences(w.extract, lead ? 400 : 240), more = start.length < w.extract.length;
+        const set = (text: string) => `<p class="${lead ? `lead${text.length > 150 ? ' first' : ''}` : ''}">${esc(text)}</p>`, from = `<p class="from">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0</p>`;
+        slot.innerHTML = set(start) + (more ? word('read on', 'data-more') : from);
+        slot.querySelector('[data-more]')?.addEventListener('click', () => { slot.innerHTML = set(w.extract) + from; });
       });
     }
   }
@@ -138,8 +151,8 @@ export class Panel {
     // Names stand in carved capitals; a whole sentence would be hard to read in them.
     const said = e.kind === 'event' || e.kind === 'image' || e.kind === 'daily' || e.kind === 'climate';
     const size = said ? 'said' : e.title.length <= 19 ? 'xl' : e.title.length <= 34 ? 'l' : 'm';
-    const latin = !!e.endonym && /^[\p{Script=Latin}\s\p{P}]+$/u.test(e.endonym.text);
-    const native = e.endonym ? `<p class="native${latin ? ' latin' : ''}" style="font-size:${latin ? Math.min(23, Math.round(430 / e.endonym.text.length)) : nativeSize(e.endonym.text)}px">${esc(e.endonym.text)}${e.endonym.translit ? `<small>${esc(e.endonym.translit)}</small>` : ''}</p>` : '';
+    const latin = !!e.endonym && /^[\p{Script=Latin}\p{M}\s\p{P}]+$/u.test(e.endonym.text), marked = latin && /\p{M}/u.test(e.endonym!.text.normalize('NFC'));
+    const native = e.endonym ? `<p class="native${latin ? ' latin' : ''}${marked ? ' marked' : ''}" style="font-size:${latin ? Math.min(23, Math.round(430 / e.endonym.text.length)) : nativeSize(e.endonym.text)}px">${esc(e.endonym.text)}${e.endonym.translit ? `<small>${esc(e.endonym.translit)}</small>` : ''}</p>` : '';
     const chapter = e.kind === 'lane' || e.kind === 'era' || e.kind === 'thread';
     const picture = chapter ? this.opening(e) : e.image ? this.picture(e) : '';
     const place = e.laneId && !chapter ? `<a href="#" data-go="${esc(e.laneId)}"><i class="patch s" style="--c:${this.inkOf(e.laneId, at)}"></i>${esc(e.laneName)}</a>` : esc(e.region);
@@ -168,7 +181,7 @@ export class Panel {
     if (e.cause) parts.push(`<section><h3>${e.kind === 'turning-point' ? 'Why it came about' : e.kind === 'treaty' ? 'Why it was made' : e.kind === 'spread' ? 'Why it travelled' : e.ask === 'happened' ? 'Why it happened' : 'Why it was fought'}</h3><p class="lead">${inEras(e.cause)}</p></section>`);
     if (e.consequence) parts.push(`<section><h3>What it changed</h3><p class="lead">${inEras(e.consequence)}</p></section>`);
     const told = !!(e.note || e.cause || e.quote);
-    const wiki = e.wikipedia ? `<section>${told ? '<h3>In short</h3>' : ''}<div class="wiki${told ? ' second' : ''}"><p class="wait">Fetching a summary</p></div></section>` : '';
+    const wiki = e.wikipedia ? `<section>${told ? '<h3>In short</h3>' : ''}<div class="wiki${!told && chapter ? ' lead' : ''}"><p class="wait">Fetching a summary</p></div></section>` : '';
     if (!told) parts.push(wiki);
 
     if (e.involved?.length) parts.push(`<section><h3>${e.kind === 'conflict' ? 'Who fought' : e.kind === 'treaty' ? 'Who it bound' : e.kind === 'spread' ? 'From where, to where' : 'Where'}</h3><ul class="lanes">${e.involved.map((l) => this.laneLink(l.laneId, l.laneName, at)).join('')}</ul></section>`);

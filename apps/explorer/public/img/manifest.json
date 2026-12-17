@@ -2235,27 +2235,6 @@
       1600
     ]
   },
-  "atm-benin-city": {
-    "id": "atm-benin-city",
-    "source": "commons:File:AMH-6859-KB View of the city of Benin.jpg",
-    "title": "View of the city of Benin",
-    "date": "circa 1668date QS:P571,+1668-00-00T00:00:00Z/9,P1480,Q5727902",
-    "culture": "",
-    "credit": "Jacob van Meurs / Wikimedia Commons",
-    "license": "Public domain",
-    "url": "https://commons.wikimedia.org/wiki/File:AMH-6859-KB_View_of_the_city_of_Benin.jpg",
-    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/AMH-6859-KB_View_of_the_city_of_Benin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "treatment": "backdrop",
-    "width": 2048,
-    "height": 1598,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      2048
-    ]
-  },
   "atm-constantinople": {
     "id": "atm-constantinople",
     "source": "commons:File:Prospect of Constantinople, Sheet 9, Melchior Lorck, 1559.jpg",
@@ -7563,6 +7542,738 @@
       512,
       1024,
       2048
+    ]
+  },
+  "atm-serpent-mound": {
+    "id": "atm-serpent-mound",
+    "source": "commons:File:SD35 Serpent Mound Squier and Davis Plate XXXV gray crop.jpg",
+    "title": "SD35 Serpent Mound Squier and Davis Plate XXXV gray crop",
+    "date": "2014-06-30 00:06:48",
+    "culture": "",
+    "credit": "Ephraim George Squier and Edwin Hamilton Davis derivative work: MagentaGreen / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:SD35_Serpent_Mound_Squier_and_Davis_Plate_XXXV_gray_crop.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/SD35_Serpent_Mound_Squier_and_Davis_Plate_XXXV_gray_crop.jpg/3840px-SD35_Serpent_Mound_Squier_and_Davis_Plate_XXXV_gray_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 1580,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-carthage": {
+    "id": "atm-carthage",
+    "source": "commons:File:Carthage Aqueduct.jpg",
+    "title": "Carthage Aqueduct",
+    "date": "",
+    "culture": "",
+    "credit": "John Saddler (1813-1892) / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Carthage_Aqueduct.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Carthage_Aqueduct.jpg/3840px-Carthage_Aqueduct.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 1197,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-philae": {
+    "id": "atm-philae",
+    "source": "commons:File:Ile de Philae - vue des monuments de l'île et des montagnes de granit environnantes - dessin - Dutertre del. - btv1b53096722f.jpg",
+    "title": "Ile de Philae : vue des monuments de l'île et des montagnes de granit environnantes : dessin / Dutertre del.",
+    "date": "between 1798 and 1809date QS:P571,+1500-00-00T00:00:00Z/6,P1319,+1798-00-00T00:00:00Z/9,P1326,+1809-00-00T00:00:00Z/9",
+    "culture": "",
+    "credit": "Dutertre, André (1753-1842). Dessinateur / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Ile_de_Philae_-_vue_des_monuments_de_l%27%C3%AEle_et_des_montagnes_de_granit_environnantes_-_dessin_-_Dutertre_del._-_btv1b53096722f.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Ile_de_Philae_-_vue_des_monuments_de_l%27%C3%AEle_et_des_montagnes_de_granit_environnantes_-_dessin_-_Dutertre_del._-_btv1b53096722f.jpg/3840px-Ile_de_Philae_-_vue_des_monuments_de_l%27%C3%AEle_et_des_montagnes_de_granit_environnantes_-_dessin_-_Dutertre_del._-_btv1b53096722f.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 537,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-axum": {
+    "id": "atm-axum",
+    "source": "commons:File:Henry Salt - Obelisk at Axum.jpg",
+    "title": "Henry Salt - Obelisk at Axum",
+    "date": "1809-05",
+    "culture": "",
+    "credit": "James Sargant Storer / After Henry Salt / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Henry_Salt_-_Obelisk_at_Axum.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Henry_Salt_-_Obelisk_at_Axum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 754,
+    "height": 1054,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1054
+    ]
+  },
+  "atm-caroline-canoe": {
+    "id": "atm-caroline-canoe",
+    "source": "commons:File:Bateau des iles Carolines (A boat from the Caroline Islands) (BM Oc2006,Prt.228).jpg",
+    "title": "Bateau des iles Carolines (A boat from the Caroline Islands)",
+    "date": "1822date QS:P571,+1822-00-00T00:00:00Z/9",
+    "culture": "",
+    "credit": "Print made by: Ludwig Choris Printed by: Langlumé / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Bateau_des_iles_Carolines_(A_boat_from_the_Caroline_Islands)_(BM_Oc2006,Prt.228).jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Bateau_des_iles_Carolines_%28A_boat_from_the_Caroline_Islands%29_%28BM_Oc2006%2CPrt.228%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 938,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-elephanta": {
+    "id": "atm-elephanta",
+    "source": "commons:File:Interior of a cave on the island of Elephanta, near Bombay, Maharashtra. Coloured aquatint by Thomas and William Daniell, 1800.jpg",
+    "title": "Interior of a cave on the island of Elephanta, near Bombay, Maharashtra",
+    "date": "01/03/1800",
+    "culture": "",
+    "credit": "Thomas Daniell / William Daniell / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Interior_of_a_cave_on_the_island_of_Elephanta,_near_Bombay,_Maharashtra._Coloured_aquatint_by_Thomas_and_William_Daniell,_1800.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Interior_of_a_cave_on_the_island_of_Elephanta%2C_near_Bombay%2C_Maharashtra._Coloured_aquatint_by_Thomas_and_William_Daniell%2C_1800.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 1127,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-copan": {
+    "id": "atm-copan",
+    "source": "commons:File:Ridpath's Universal history - an account of the origin, primitive condition and ethnic development of the great races of mankind, and of the principal events in the evolution and progress of the (14767266481).jpg",
+    "title": "Ridpath's Universal history - an account of the origin, primitive condition and ethnic development of the great races of mankind, and of the principal events in the evolution and progress of the (14767266481)",
+    "date": "1897",
+    "culture": "",
+    "credit": "Internet Archive Book Images / Wikimedia Commons",
+    "license": "No restrictions",
+    "url": "https://commons.wikimedia.org/wiki/File:Ridpath%27s_Universal_history_-_an_account_of_the_origin,_primitive_condition_and_ethnic_development_of_the_great_races_of_mankind,_and_of_the_principal_events_in_the_evolution_and_progress_of_the_(14767266481).jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ridpath%27s_Universal_history_-_an_account_of_the_origin%2C_primitive_condition_and_ethnic_development_of_the_great_races_of_mankind%2C_and_of_the_principal_events_in_the_evolution_and_progress_of_the_%2814767266481%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1397,
+    "height": 1600,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-uxmal": {
+    "id": "atm-uxmal",
+    "source": "commons:File:Uxmal Casa del Gobernador Catherwood Frontpiece.jpg",
+    "title": "Uxmal Casa del Gobernador Catherwood Frontpiece",
+    "date": "1842",
+    "culture": "",
+    "credit": "Frederic Catherwood (d. 1854), John Lloyd Stephens (d. 1852) / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Uxmal_Casa_del_Gobernador_Catherwood_Frontpiece.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Uxmal_Casa_del_Gobernador_Catherwood_Frontpiece.jpg/3840px-Uxmal_Casa_del_Gobernador_Catherwood_Frontpiece.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 392,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-prambanan": {
+    "id": "atm-prambanan",
+    "source": "commons:File:Large Temple at Brambanan 1, The History of Java.jpg",
+    "title": "Large Temple at Brambanan 1, The History of Java",
+    "date": "1817",
+    "culture": "",
+    "credit": "Thomas Stamford Raffles / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Large_Temple_at_Brambanan_1,_The_History_of_Java.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Large_Temple_at_Brambanan_1%2C_The_History_of_Java.jpg/960px-Large_Temple_at_Brambanan_1%2C_The_History_of_Java.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1083,
+    "height": 806,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1083
+    ]
+  },
+  "atm-qutb-minar": {
+    "id": "atm-qutb-minar",
+    "source": "commons:File:Kuttull Minor, Delhi. The Qutb Minar, an aquatint by Thomas Daniell, 1805.jpg",
+    "title": "A View",
+    "date": "1805date QS:P571,+1805-00-00T00:00:00Z/9",
+    "culture": "",
+    "credit": "William Orme / After Thomas Daniell / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Kuttull_Minor,_Delhi._The_Qutb_Minar,_an_aquatint_by_Thomas_Daniell,_1805.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Kuttull_Minor%2C_Delhi._The_Qutb_Minar%2C_an_aquatint_by_Thomas_Daniell%2C_1805.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 669,
+    "height": 915,
+    "sizes": [
+      128,
+      256,
+      512,
+      915
+    ]
+  },
+  "atm-kilwa": {
+    "id": "atm-kilwa",
+    "source": "commons:File:Mombaza ; Aden, Arabiae foelicis emporium celeberrimi ; Quiloa ; Cefala - btv1b550050978.jpg",
+    "title": "Mombaza ; Aden, Arabiae foelicis emporium celeberrimi ; Quiloa ; Cefala",
+    "date": "1572date QS:P571,+1572-00-00T00:00:00Z/9",
+    "culture": "",
+    "credit": "Hogenberg, Frans (1539?-1590?). Graveur / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Mombaza_;_Aden,_Arabiae_foelicis_emporium_celeberrimi_;_Quiloa_;_Cefala_-_btv1b550050978.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mombaza_%3B_Aden%2C_Arabiae_foelicis_emporium_celeberrimi_%3B_Quiloa_%3B_Cefala_-_btv1b550050978.jpg/3840px-Mombaza_%3B_Aden%2C_Arabiae_foelicis_emporium_celeberrimi_%3B_Quiloa_%3B_Cefala_-_btv1b550050978.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 447,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-timbuktu": {
+    "id": "atm-timbuktu",
+    "source": "commons:File:Barthtimbuktu.jpg",
+    "title": "Barthtimbuktu",
+    "date": "21 May 2007 (original upload date) (Original text: 1858) Originally published in 1860.",
+    "culture": "",
+    "credit": "Heinrich Barth (Todesjahr 1865) Dieudonné Lancelot (1822-1894) after Barth / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Barthtimbuktu.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Barthtimbuktu.jpg/3840px-Barthtimbuktu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 936,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-cusco": {
+    "id": "atm-cusco",
+    "source": "commons:File:Cusco regni Peru in novo orbe caput.jpg",
+    "title": "Mexico regia et celebris Hispaniae Novae civitas ; Cusco regni Peru in novo orbe caput",
+    "date": "1645date QS:P571,+1645-00-00T00:00:00Z/9",
+    "culture": "",
+    "credit": "Braun, Georg (1541-1622). Éditeur scientifique Hogenberg, Frans (1539?-1590?). Graveur Van Belle, Jérôme. Traducteur / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Cusco_regni_Peru_in_novo_orbe_caput.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Cusco_regni_Peru_in_novo_orbe_caput.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 1515,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-calicut": {
+    "id": "atm-calicut",
+    "source": "commons:File:Gezichten op Calicut, Hormuz, Cannanore en Elmina, RP-P-1988-31.jpg",
+    "title": "Gezichten op Calicut, Hormuz, Cannanore en Elmina, RP-P-1988-31",
+    "date": "1572",
+    "culture": "",
+    "credit": "Rijksmuseum / Wikimedia Commons",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Gezichten_op_Calicut,_Hormuz,_Cannanore_en_Elmina,_RP-P-1988-31.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Gezichten_op_Calicut%2C_Hormuz%2C_Cannanore_en_Elmina%2C_RP-P-1988-31.jpg/3840px-Gezichten_op_Calicut%2C_Hormuz%2C_Cannanore_en_Elmina%2C_RP-P-1988-31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 478,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-madurai": {
+    "id": "atm-madurai",
+    "source": "commons:File:Tremal Naig's Choultry, Madura - British Library P953.jpg",
+    "title": "Tremal Naig's Choultry, Madura",
+    "date": "1798date QS:P571,+1798-00-00T00:00:00Z/9",
+    "culture": "",
+    "credit": "Thomas Daniell / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Tremal_Naig%27s_Choultry,_Madura_-_British_Library_P953.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Tremal_Naig%27s_Choultry%2C_Madura_-_British_Library_P953.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 834,
+    "height": 627,
+    "sizes": [
+      128,
+      256,
+      512,
+      834
+    ]
+  },
+  "atm-lhasa": {
+    "id": "atm-lhasa",
+    "source": "commons:File:Kircher Lhasa1661.jpg",
+    "title": "Kircher Lhasa1661",
+    "date": "scanned July 17 2008",
+    "culture": "",
+    "credit": "Johann Grueber 1661 / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Kircher_Lhasa1661.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Kircher_Lhasa1661.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 1163,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-marrakesh": {
+    "id": "atm-marrakesh",
+    "source": "commons:File:Het paleis van de sultan van Marokko (plaat 4), 1640-1641 Palatium Magni Regis Maroci, in Barbaria (titel op object), RP-P-OB-81.619D.jpg",
+    "title": "Het paleis van de sultan van Marokko (plaat 4), 1640-1641 Palatium Magni Regis Maroci, in Barbaria (titel op object), RP-P-OB-81.619D",
+    "date": "1646",
+    "culture": "",
+    "credit": "Rijksmuseum / Wikimedia Commons",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Het_paleis_van_de_sultan_van_Marokko_(plaat_4),_1640-1641_Palatium_Magni_Regis_Maroci,_in_Barbaria_(titel_op_object),_RP-P-OB-81.619D.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Het_paleis_van_de_sultan_van_Marokko_%28plaat_4%29%2C_1640-1641_Palatium_Magni_Regis_Maroci%2C_in_Barbaria_%28titel_op_object%29%2C_RP-P-OB-81.619D.jpg/3840px-Het_paleis_van_de_sultan_van_Marokko_%28plaat_4%29%2C_1640-1641_Palatium_Magni_Regis_Maroci%2C_in_Barbaria_%28titel_op_object%29%2C_RP-P-OB-81.619D.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 938,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-kano": {
+    "id": "atm-kano",
+    "source": "commons:File:Barth 1857 Kano from Mount Dala.jpg",
+    "title": "Barth 1857 Kano from Mount Dala",
+    "date": "1857",
+    "culture": "",
+    "credit": "Drawn by Martin Bernatz (1802–1878) after a sketch by Heinrich Barth (1821-1865). The lithograph was produced and printed by M. &amp; N. Hanhart / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Barth_1857_Kano_from_Mount_Dala.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Barth_1857_Kano_from_Mount_Dala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 966,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-loango": {
+    "id": "atm-loango",
+    "source": "commons:File:AMH-6861-KB View of Loango.jpg",
+    "title": "View of Loango",
+    "date": "circa 1668date QS:P571,+1668-00-00T00:00:00Z/9,P1480,Q5727902",
+    "culture": "",
+    "credit": "Jacob van Meurs / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:AMH-6861-KB_View_of_Loango.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/AMH-6861-KB_View_of_Loango.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 1073,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-secotan": {
+    "id": "atm-secotan",
+    "source": "commons:File:Village of Secotan) - T.B LCCN2001695723.jpg",
+    "title": "Village of Secotan) - T.B LCCN2001695723",
+    "date": "1619",
+    "culture": "",
+    "credit": "Bry, Theodor de, 1528-1598, engraver; White, John, active 1585-1593, artist / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Village_of_Secotan)_-_T.B_LCCN2001695723.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Village_of_Secotan%29_-_T.B_LCCN2001695723.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1015,
+    "height": 1413,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1413
+    ]
+  },
+  "atm-new-amsterdam": {
+    "id": "atm-new-amsterdam",
+    "source": "commons:File:Fort New Amsterdam on the Manhatans (New York) print c1626.jpg",
+    "title": "Fort New Amsterdam on the Manhatans (New York) print c1626",
+    "date": "circa 1626date QS:P,+1626-00-00T00:00:00Z/9,P1480,Q5727902",
+    "culture": "",
+    "credit": "Kryn Fredericks / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Fort_New_Amsterdam_on_the_Manhatans_(New_York)_print_c1626.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Fort_New_Amsterdam_on_the_Manhatans_%28New_York%29_print_c1626.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 957,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-guanabara": {
+    "id": "atm-guanabara",
+    "source": "commons:File:Brazil 18thc GuanabaraBay.jpg",
+    "title": "Entrance of Rio de Janeiro from the anchorage without the Sugar Loaf",
+    "date": "circa 1791date QS:P571,+1791-00-00T00:00:00Z/9,P1480,Q5727902",
+    "culture": "",
+    "credit": "George Raper / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Brazil_18thc_GuanabaraBay.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Brazil_18thc_GuanabaraBay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 925,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-zacatecas": {
+    "id": "atm-zacatecas",
+    "source": "commons:File:Nebel Voyage 17 Zacatecas.jpg",
+    "title": "Nebel Voyage 17 Zacatecas",
+    "date": "published 1836",
+    "culture": "",
+    "credit": "Arnout / Carl Nebel / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Nebel_Voyage_17_Zacatecas.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Nebel_Voyage_17_Zacatecas.jpg/3840px-Nebel_Voyage_17_Zacatecas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 1130,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-manila-bay": {
+    "id": "atm-manila-bay",
+    "source": "commons:File:Gevecht in de baai van Manila, 1600 La bataille d'dutre nous et contre cieux de Manille faicte le 14 Decembre ano. 1600 (titel op object), RP-P-OB-75.408.jpg",
+    "title": "Gevecht in de baai van Manila, 1600 La bataille d'dutre nous et contre cieux de Manille faicte le 14 Decembre ano",
+    "date": "1601",
+    "culture": "",
+    "credit": "Rijksmuseum / Wikimedia Commons",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Gevecht_in_de_baai_van_Manila,_1600_La_bataille_d%27dutre_nous_et_contre_cieux_de_Manille_faicte_le_14_Decembre_ano._1600_(titel_op_object),_RP-P-OB-75.408.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Gevecht_in_de_baai_van_Manila%2C_1600_La_bataille_d%27dutre_nous_et_contre_cieux_de_Manille_faicte_le_14_Decembre_ano._1600_%28titel_op_object%29%2C_RP-P-OB-75.408.jpg/3840px-Gevecht_in_de_baai_van_Manila%2C_1600_La_bataille_d%27dutre_nous_et_contre_cieux_de_Manille_faicte_le_14_Decembre_ano._1600_%28titel_op_object%29%2C_RP-P-OB-75.408.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 1026,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-batavia": {
+    "id": "atm-batavia",
+    "source": "commons:File:AMH-6669-KB View of Batavia.jpg",
+    "title": "View of Batavia",
+    "date": "circa 1705date QS:P571,+1705-00-00T00:00:00Z/9,P1480,Q5727902",
+    "culture": "",
+    "credit": "Adriaan de Winter / François Halma / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:AMH-6669-KB_View_of_Batavia.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/AMH-6669-KB_View_of_Batavia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 1076,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-hawaii-canoe": {
+    "id": "atm-hawaii-canoe",
+    "source": "commons:File:A Canoe of the Sandwich Islands, the Rowers Masked by John Webber.jpg",
+    "title": "A Canoe of the Sandwich Islands, the Rowers Masked by John Webber",
+    "date": "drawn 1779, published 1784",
+    "culture": "",
+    "credit": "John Webber / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:A_Canoe_of_the_Sandwich_Islands,_the_Rowers_Masked_by_John_Webber.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/A_Canoe_of_the_Sandwich_Islands%2C_the_Rowers_Masked_by_John_Webber.jpg/3840px-A_Canoe_of_the_Sandwich_Islands%2C_the_Rowers_Masked_by_John_Webber.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 837,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-pa": {
+    "id": "atm-pa",
+    "source": "commons:File:The Inside of a Hippah, in New Zeeland (i.e. New Zealand) - Webber, del. ; Angus sc. LCCN90716651.jpg",
+    "title": "The Inside of a Hippah, in New Zeeland (i.e. New Zealand) - Webber, del. ; Angus sc. LCCN90716651",
+    "date": "1770",
+    "culture": "",
+    "credit": "Miscellaneous Items in High Demand, PPOC, Library of Congress / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Inside_of_a_Hippah,_in_New_Zeeland_(i.e._New_Zealand)_-_Webber,_del._;_Angus_sc._LCCN90716651.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/The_Inside_of_a_Hippah%2C_in_New_Zeeland_%28i.e._New_Zealand%29_-_Webber%2C_del._%3B_Angus_sc._LCCN90716651.jpg/3840px-The_Inside_of_a_Hippah%2C_in_New_Zeeland_%28i.e._New_Zealand%29_-_Webber%2C_del._%3B_Angus_sc._LCCN90716651.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 891,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-benin-city": {
+    "id": "atm-benin-city",
+    "source": "commons:File:AMH-6859-KB View of the city of Benin.jpg",
+    "title": "View of the city of Benin",
+    "date": "circa 1668date QS:P571,+1668-00-00T00:00:00Z/9,P1480,Q5727902",
+    "culture": "",
+    "credit": "Jacob van Meurs / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:AMH-6859-KB_View_of_the_city_of_Benin.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/AMH-6859-KB_View_of_the_city_of_Benin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 1015,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-sydney": {
+    "id": "atm-sydney",
+    "source": "commons:File:Sydney Cove Port Jackson 1788.jpg",
+    "title": "Sydney Cove Port Jackson 1788",
+    "date": "2019-10-07 10:20:57",
+    "culture": "",
+    "credit": "William Bradley / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Sydney_Cove_Port_Jackson_1788.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Sydney_Cove_Port_Jackson_1788.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 1098,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-yam-custom": {
+    "id": "atm-yam-custom",
+    "source": "commons:File:The First Day of the Yam Custom RMG F5774.tiff",
+    "title": "The First Day of the Yam Custom RMG F5774",
+    "date": "2 December 1818date QS:P571,+1818-12-02T00:00:00Z/11",
+    "culture": "",
+    "credit": "John Murray; Robert Havell and Son; after Thomas Edward Bowdich / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:The_First_Day_of_the_Yam_Custom_RMG_F5774.tiff",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/The_First_Day_of_the_Yam_Custom_RMG_F5774.tiff/lossy-page1-1920px-The_First_Day_of_the_Yam_Custom_RMG_F5774.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 445,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-bison-dance": {
+    "id": "atm-bison-dance",
+    "source": "commons:File:Bison dance of the Mandan Indians in front of their medicine lodge. In Mihtutta-Hankush LCCN2003654203.jpg",
+    "title": "Bison dance of the Mandan Indians in front of their medicine lodge. In Mihtutta-Hankush LCCN2003654203",
+    "date": "",
+    "culture": "",
+    "credit": "Popular Graphic Arts / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Bison_dance_of_the_Mandan_Indians_in_front_of_their_medicine_lodge._In_Mihtutta-Hankush_LCCN2003654203.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Bison_dance_of_the_Mandan_Indians_in_front_of_their_medicine_lodge._In_Mihtutta-Hankush_LCCN2003654203.jpg/3840px-Bison_dance_of_the_Mandan_Indians_in_front_of_their_medicine_lodge._In_Mihtutta-Hankush_LCCN2003654203.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 995,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "atm-benares": {
+    "id": "atm-benares",
+    "source": "commons:File:Bruhma Ghat Benares by James Prinsep 1832.jpg",
+    "title": "Bruhma Ghat Benares by James Prinsep 1832",
+    "date": "2011-04-25",
+    "culture": "",
+    "credit": "James Prinsep / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Bruhma_Ghat_Benares_by_James_Prinsep_1832.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Bruhma_Ghat_Benares_by_James_Prinsep_1832.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 865,
+    "height": 591,
+    "sizes": [
+      128,
+      256,
+      512,
+      865
+    ]
+  },
+  "atm-pacific-railroad": {
+    "id": "atm-pacific-railroad",
+    "source": "commons:File:Work on the last mile of the Pacific Railroad-Mingling of European with Asiatic laborers - sketched by A. R. Waud. LCCN2001695508.jpg",
+    "title": "Work on the last mile of the Pacific Railroad-Mingling of European with Asiatic laborers - sketched by A. R. Waud",
+    "date": "1869",
+    "culture": "",
+    "credit": "Waud, Alfred R. (Alfred Rudolph), 1828-1891, artist / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Work_on_the_last_mile_of_the_Pacific_Railroad-Mingling_of_European_with_Asiatic_laborers_-_sketched_by_A._R._Waud._LCCN2001695508.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Work_on_the_last_mile_of_the_Pacific_Railroad-Mingling_of_European_with_Asiatic_laborers_-_sketched_by_A._R._Waud._LCCN2001695508.jpg/3840px-Work_on_the_last_mile_of_the_Pacific_Railroad-Mingling_of_European_with_Asiatic_laborers_-_sketched_by_A._R._Waud._LCCN2001695508.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "treatment": "backdrop",
+    "width": 1600,
+    "height": 1196,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
+    ]
+  },
+  "pl-brookes": {
+    "id": "pl-brookes",
+    "source": "commons:File:Slave ship diagram.png",
+    "title": "Slave ship diagram",
+    "date": "1790/1791",
+    "culture": "",
+    "credit": "Unknown author / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Slave_ship_diagram.png",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Slave_ship_diagram.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1001,
+    "height": 1441,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1441
+    ]
+  },
+  "atm-caravan": {
+    "id": "atm-caravan",
+    "source": "commons:File:TTTC Vol I 132 Caravan Crossing the Desert.png",
+    "title": "TTTC Vol I 132 Caravan Crossing the Desert",
+    "date": "1851",
+    "culture": "",
+    "credit": "AnonymousUnknown author / Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:TTTC_Vol_I_132_Caravan_Crossing_the_Desert.png",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/TTTC_Vol_I_132_Caravan_Crossing_the_Desert.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "treatment": "backdrop",
+    "width": 1013,
+    "height": 1600,
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      1600
     ]
   }
 }

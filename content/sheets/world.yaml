@@ -23,6 +23,7 @@ regions:
   - { id: oceania, name: Oceania, groups: [australia, pacific] }
 eras:
   - id: neolithic
+    plate: atm-tassili-elephant
     name: The Neolithic
     span: 10000 – 3301 BCE
     forces: [climate, migration]

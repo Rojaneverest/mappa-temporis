@@ -564,6 +564,8 @@ const layers = { substrate: [] as Item[], atmosphere: [] as Item[], grid: [] as 
 const stats = { lanes: visibleLanes.length, events: 0, drawnEvents: 0, images: 0, drawnImages: 0, picturesAtHome: 0, grown: 0, slid: 0, demoted: 0, archived: 0, budgetDemotions: 0, engravings: 0, engravingsSkipped: 0, people: 0, voices: 0, drawnPeople: 0, drawnVoices: 0 };
 
 function text(spec: TextSpec & { x: number; y: number; rot?: 0 | -90; fade?: Fade; alpha?: number; ref?: string; layer?: string; tints?: Item['tints'] }): TextItem {
+  // The label face has no ʻokina and borrows one that stands too wide: the opening quote is the same shape.
+  if (spec.role !== 'endonym') spec = { ...spec, text: spec.text.replace(/ʻ/g, '‘') };
   const m = measure(ck, fonts, spec);
   const t: TextItem = { k: 'text', ...spec, lines: m.lines, lineH: m.lineH, h: m.h };
   t.b = spec.rot === -90 ? [spec.x, spec.y, spec.x + m.h, spec.y + spec.w] : [spec.x, spec.y, spec.x + spec.w, spec.y + m.h];
