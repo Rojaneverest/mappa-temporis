@@ -316,8 +316,8 @@ export const LensCard = z.object({
   sources: z.array(Source).min(1),
 });
 export const LensImage = LaneImage.extend({ lane: z.string() });
-/** A form of government: the power lens colours each state by it (decision 66). */
-export const GovernmentForm = z.object({
+/** What a lens colours states by: a form of government, a faith (decisions 66, 67). */
+export const StateForm = z.object({
   id: z.string().regex(/^[a-z-]+$/),
   name: z.string().max(34),
   color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
@@ -333,20 +333,27 @@ export const LensTreaty = z.object({
   ...WhyAndAfter,
   sources: z.array(Source).min(1),
 });
+/** How an idea travelled: a ring and a name where it arrived, and an arrow when it came from nearby. */
+export const LensSpread = LensTreaty.omit({ lanes: true }).extend({ from: z.string().optional(), to: z.array(z.string()).min(1) });
 export const LensContent = z.object({
   lens: z.string(),
   conflicts: z.array(LensConflict).default([]),
   arrows: z.array(LensArrow).default([]),
   images: z.array(LensImage).default([]),
   cards: z.array(LensCard).default([]),
-  forms: z.array(GovernmentForm).default([]),
-  /** How each state was governed: one form, or `start` and then the date of every change. */
-  governments: z.record(z.string(), z.union([z.string(), z.record(z.string(), z.string())])).default({}),
+  forms: z.array(StateForm).default([]),
+  /** The side panel's heading for a state's forms over time ("How it was governed"). */
+  statesHeading: z.string().default(''),
+  /** The form of each state: one, or `start` and then the date of every change. */
+  states: z.record(z.string(), z.union([z.string(), z.record(z.string(), z.string())])).default({}),
   /** Events that fall in the year of a change of government but did not bring it. */
   coincidences: z.array(z.string()).default([]),
-  /** What the form's name leaves out: who could not vote in a state shown as a democracy. */
+  /** What the form's name leaves out: who could not vote in a democracy, whose faith the colour doesn't show. */
   remarks: z.record(z.string(), z.string().max(260)).default({}),
+  /** A dataset the forms follow from a given year on, credited on every state it covers. */
+  statesCredit: z.object({ label: z.string(), url: z.string().url(), from: z.number(), forms: z.array(z.string()).optional() }).optional(),
   treaties: z.array(LensTreaty).default([]),
+  spreads: z.array(LensSpread).default([]),
   /** Why and what it changed, for events already on the chart (keyed by event id). */
   /** `ask: happened` heads the cause "Why it happened" where nothing was fought (a treaty, a genocide). */
   notes: z.record(z.string(), z.object({ ...WhyAndAfter, ask: z.enum(['fought', 'happened']).optional() })).default({}),
