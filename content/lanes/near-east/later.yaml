@@ -287,7 +287,7 @@ lanes:
     events:
       - { id: manzikert, date: 1071 CE, label: "Victory at Manzikert opens Anatolia to the Turks", prominence: 2, themes: [war, migration], sources: [wikipedia:Battle_of_Manzikert] }
       - { id: khayyam, date: 1079 CE, label: "Omar Khayyam's solar calendar — and his quatrains", prominence: 3, thread: calendars, themes: [ideas, art], sources: [wikipedia:Omar_Khayyam] }
-      - { id: nizamiyya, date: 1067 CE, label: "Nizam al-Mulk's madrasas", prominence: 4, themes: [ideas], sources: [wikipedia:Nizamiyya] }
+      - { id: nizamiyya, date: 1065 CE, label: "Nizam al-Mulk founds his great madrasa in Baghdad", prominence: 4, themes: [ideas], sources: [wikipedia:Nizamiyya] }
       - { id: al-ghazali, date: c. 1100 CE, label: "Al-Ghazali's Incoherence of the Philosophers", prominence: 4, themes: [ideas], sources: [wikipedia:Al-Ghazali] }
       - { id: nizam-assassinated, date: 1092 CE, label: "The Assassins kill the vizier Nizam al-Mulk", prominence: 4, themes: [government], sources: [wikipedia:Order_of_Assassins] }
     sources: [wikipedia:Seljuk_Empire]

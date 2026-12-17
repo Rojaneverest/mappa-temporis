@@ -593,7 +593,7 @@ lanes:
       - { id: chernobyl, date: 1986 CE, label: "The Chernobyl disaster", prominence: 3, themes: [technology], sources: [wikipedia:Chernobyl_disaster] }
       - { id: ussr-ends, date: 1991 CE, label: "The Soviet Union dissolves into fifteen countries", prominence: 1, themes: [government], sources: [wikipedia:Dissolution_of_the_Soviet_Union] }
       - { id: ukraine-invasion, date: 2022 CE, label: "Russia launches a full-scale invasion of Ukraine", prominence: 2, themes: [war], sources: [wikipedia:Russian_invasion_of_Ukraine] }
-      - { id: third-rome, date: 1510 CE, label: "Moscow, 'the Third Rome'", prominence: 4, themes: [religion], sources: ["wikipedia:Moscow,_Third_Rome"] }
+      - { id: third-rome, date: c. 1510 CE, label: "Moscow, 'the Third Rome'", prominence: 4, themes: [religion], sources: ["wikipedia:Moscow,_Third_Rome"] }
       - { id: peter-great, date: 1682 CE, label: "Peter the Great", prominence: 3, sources: [wikipedia:Peter_the_Great] }
       - { id: tolstoy, date: 1869 CE, label: "Tolstoy's War and Peace", prominence: 3, themes: [art], sources: [wikipedia:War_and_Peace] }
       - { id: mendeleev, date: 1869 CE, label: "Mendeleev's periodic table", prominence: 3, themes: [science], sources: [wikipedia:Periodic_table] }

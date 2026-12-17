@@ -38,7 +38,7 @@ lanes:
       - { id: leo-africanus, date: 1550 CE, label: "Leo Africanus's printed book tells Europe of Timbuktu and its trade in manuscripts", prominence: 4, themes: [ideas, trade], sources: [wikipedia:Leo_Africanus] }
       - { id: tondibi, date: 1591 CE, label: "Moroccan guns defeat Songhai at Tondibi", prominence: 3, themes: [war], sources: [wikipedia:Battle_of_Tondibi], threads: [gunpowder] }
       - { id: sonni-ali, date: 1468 CE, label: "Sonni Ali takes Timbuktu", prominence: 3, themes: [war], sources: [wikipedia:Sonni_Ali] }
-      - { id: askia-muhammad, date: 1495 CE, label: "Askia Muhammad's pilgrimage to Mecca; Songhai at its height", prominence: 3, themes: [religion, government], sources: [wikipedia:Askia_Muhammad_I] }
+      - { id: askia-muhammad, date: 1496 CE, label: "Askia Muhammad's pilgrimage to Mecca; Songhai at its height", prominence: 3, themes: [religion, government], sources: [wikipedia:Askia_Muhammad_I] }
     sources: [wikipedia:Songhai_Empire]
 
   - id: kanem-bornu
@@ -172,7 +172,7 @@ lanes:
       - { id: afonso-kongo, date: 1526 CE, label: "Afonso I of Kongo protests the slave trade to the king of Portugal", prominence: 3, themes: [government], sources: [wikipedia:Afonso_I_of_Kongo] }
       - { id: mbwila, date: 1665 CE, label: "Defeat at Mbwila; Kongo splinters", prominence: 4, themes: [war], sources: [wikipedia:Battle_of_Mbwila] }
       - { id: kimpa-vita, date: 1704 CE, label: "Kimpa Vita's movement to restore Kongo", prominence: 4, themes: [women, religion], sources: [wikipedia:Beatriz_Kimpa_Vita] }
-      - { id: luanda-founded, date: 1575 CE, label: "Portugal founds Luanda, base of the Angolan slave trade", prominence: 4, themes: [trade], sources: [wikipedia:Luanda] }
+      - { id: luanda-founded, date: 1576 CE, label: "Portugal founds Luanda, base of the Angolan slave trade", prominence: 4, themes: [trade], sources: [wikipedia:Luanda] }
       - { id: queen-nzinga, date: 1624 CE, label: "Queen Nzinga of Ndongo resists the Portuguese for forty years", prominence: 3, themes: [war, women], sources: [wikipedia:Nzinga_of_Ndongo_and_Matamba] }
     sources: [wikipedia:Kingdom_of_Kongo]
 

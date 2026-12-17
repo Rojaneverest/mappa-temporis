@@ -8,7 +8,7 @@ export interface FolioSource {
 
 export interface FolioEntry {
   id: string;
-  kind: 'lane' | 'event' | 'image' | 'thread' | 'era' | 'climate' | 'population' | 'person' | 'voice' | 'daily' | 'conflict' | 'turning-point' | 'movement' | 'zone';
+  kind: 'lane' | 'event' | 'image' | 'thread' | 'era' | 'climate' | 'population' | 'person' | 'voice' | 'daily' | 'conflict' | 'turning-point' | 'treaty' | 'movement' | 'zone';
   title: string;
   /** Human-readable date or span. */
   dates: string;
@@ -30,6 +30,8 @@ export interface FolioEntry {
   note?: string;
   /** Lens detail (decision 59): why it happened, and what it changed. */
   cause?: string;
+  /** Heads the cause "Why it happened" instead of "Why it was fought". */
+  ask?: 'fought' | 'happened';
   consequence?: string;
   /** Conflicts: who fought whom. */
   sides?: string;
@@ -40,6 +42,12 @@ export interface FolioEntry {
   sources: FolioSource[];
   themes?: string[];
   segments?: { name: string; dates: string }[];
+  /** Lanes: how the state was governed, form by form, with the event that brought each change. */
+  governed?: { name: string; color: string; note: string; dates: string; event?: { id: string; label: string } }[];
+  /** Who the forms above left out. */
+  governedRemark?: string;
+  /** Turning points: the lens they belong to. */
+  lensName?: string;
   relations?: { type: string; laneId: string; laneName: string; dates: string }[];
   events?: { id: string; dates: string; label: string; drawn: boolean }[];
   /** Lanes: the people, voices and daily-life cards that belong to it. */

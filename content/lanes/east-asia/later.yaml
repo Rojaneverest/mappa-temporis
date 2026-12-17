@@ -72,7 +72,7 @@ lanes:
     span: 1038 – 1227 CE
     cliopatria: ["Western Xia", "Xi Xia"]
     events:
-      - { id: tangut-script, date: 1038 CE, label: "A Tangut script of 6,000 invented characters", prominence: 4, thread: scripts, sources: [wikipedia:Tangut_script] }
+      - { id: tangut-script, date: 1038 CE, label: "The new state writes in its own script: 6,000 characters, devised two years before", prominence: 4, thread: scripts, sources: [wikipedia:Tangut_script] }
     sources: [wikipedia:Western_Xia]
 
   - id: jin-jurchen
@@ -108,7 +108,7 @@ lanes:
       - { id: kamikaze, date: 1281 CE, label: "Typhoons wreck the Mongol invasion of Japan", prominence: 3, themes: [war, climate], sources: [wikipedia:Mongol_invasions_of_Japan] }
       - { id: red-turbans, date: 1351 CE, label: "The Red Turban rebellion", prominence: 4, themes: [war], sources: [wikipedia:Red_Turban_Rebellions] }
       - { id: yuan-drama, date: c. 1300 CE, label: "Yuan drama flourishes", prominence: 4, themes: [art], sources: [wikipedia:Zaju] }
-      - { id: black-death-china, date: 1331 CE, label: "Plague and famine in Hebei", prominence: 4, themes: [disease], confidence: disputed, sources: [wikipedia:Black_Death], threads: [pandemics] }
+      - { id: black-death-china, date: 1331 CE, label: "Epidemic and famine empty much of Hebei; whether it was the Black Death is disputed", prominence: 4, themes: [disease], confidence: disputed, sources: [wikipedia:Black_Death], threads: [pandemics] }
     images:
       - { id: kublai-portrait, source: "commons:File:YuanEmperorAlbumKhubilaiPortrait.jpg", date: 1294 CE, prominence: 2, treatment: plate, caption: "Kublai Khan, from the Yuan imperial album" }
     sources: [wikipedia:Yuan_dynasty]

@@ -9,6 +9,7 @@ A deep-zoom atlas of world history (UsefulCharts-style, much larger, calm by def
 - Images are declared on lanes in YAML (`source: met:<id>` or `commons:File:<name>`); `pnpm images` fetches and processes them and regenerates `docs/CREDITS.md`.
 - Our own short texts on landmark lanes and events live in `content/notes.yaml`; the build requires one for every P1 item (events explained by a lens are exempt).
 - Quote a source whose title has a comma: `["wikipedia:Batavia,_Dutch_East_Indies"]`. `pnpm links` checks that every cited Wikipedia page exists; `pnpm dates --since main` checks that each new event's year appears in its article.
+- Lens content lives in `content/lenses/<id>.yaml`. `power.yaml` gives every state lane a form of government (`governments:`); a new state lane needs an entry there, or it recedes under the Power lens.
 - Movements, zones (region-period boxes) live in `content/field.yaml`; `basis: people` on a lane draws a people or language family as dots. The layout finds their place.
 - Layout lives in `packages/layout` (tracks, collision grid, density budgets); never hand-place lanes — use the optional `column:` pin only as a last resort.
 - Run `pnpm build:chart` to compile `content/` into the display list, `pnpm dev` to open the explorer, `pnpm test` for unit tests.

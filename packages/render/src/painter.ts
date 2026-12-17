@@ -163,10 +163,11 @@ export class Painter {
       if (lens && item.layer === 'atmosphere') continue;
       // Lanes the lens doesn't touch recede into a solid paper tint rather than going see-through.
       const tint = lens && item.lk === 'lane' && item.alt && !item.lens?.includes(lens) ? item.alt : undefined;
+      const bands = lens ? item.tints?.[lens] : undefined;
       const alpha = (item.alpha ?? 1) * fadeAt(item.fade, zoom) * (item.fadeOut ? 1 - fadeAt(item.fadeOut, zoom) : 1) * lensDim(item, lens);
       if (alpha <= 0.01) continue;
       switch (item.k) {
-        case 'text': this.drawText(canvas, i, item, alpha, view.s); break;
+        case 'text': this.drawText(canvas, i, item, alpha, view.s, bands?.[0]?.[1]); break;
         case 'image': this.drawImage(canvas, item, alpha, view.s); break;
         case 'rect': {
           if (item.dot) {
@@ -207,6 +208,21 @@ export class Painter {
             const colors = stops.map(([, a]) => ck.Color4f(base[0]!, base[1]!, base[2]!, a * alpha));
             p.setShader(ck.Shader.MakeLinearGradient([0, y0], [0, y1], colors, stops.map(([t]) => t), ck.TileMode.Clamp));
           };
+          if (bands?.length) {
+            // One shape in several colours down its length: each colour is drawn over the last from its
+            // own date on, so the joins are clean edges. Only the stretches in view are drawn.
+            const y1 = view.y0 + view.heightPx / view.s;
+            for (let j = 0; j < bands.length; j++) {
+              const [y, color] = bands[j]!;
+              if (j > 0 && y > y1) break;
+              if ((bands[j + 1]?.[0] ?? Infinity) < view.y0) continue;
+              canvas.save();
+              if (j > 0) canvas.clipRect(ck.LTRBRect(view.x0 - 1e4, y, view.x0 + view.widthPx / view.s + 1e4, y1 + 1e4), ck.ClipOp.Intersect, false);
+              canvas.drawPath(path, item.fill ? this.styled(color, alpha, 'fill') : this.styled(color, alpha, 'stroke', item.sw, item.hair, view.s, item.dash));
+              canvas.restore();
+            }
+            break;
+          }
           if (item.fill) {
             const p = this.styled(tint ?? item.fill, alpha, 'fill', 0, false, view.s, undefined, item.multiply);
             ramp(p, tint ?? item.fill);
@@ -296,7 +312,7 @@ export class Painter {
     canvas.drawImageRectOptions(img, ck.XYWHRect(0, 0, img.width(), img.height()), dst, ck.FilterMode.Linear, ck.MipmapMode.None, p);
   }
 
-  private drawText(canvas: Canvas, i: number, t: TextItem, alpha: number, s: number) {
+  private drawText(canvas: Canvas, i: number, t: TextItem, alpha: number, s: number, recolor?: string) {
     const px = t.size * s;
     if (px < SKIP_BELOW_PX) return;
     canvas.save();
@@ -308,7 +324,7 @@ export class Painter {
     }
     if (px < GREEK_BELOW_PX) {
       // Soft grey bars where the lines of text would be, like a poster seen from across a room.
-      const p = this.styled(t.color, alpha * 0.28, 'fill');
+      const p = this.styled(recolor ?? t.color, alpha * 0.28, 'fill');
       t.lines.forEach((lw, li) => {
         const x = t.align === 'center' ? (t.w - lw) / 2 : t.align === 'right' ? t.w - lw : 0;
         canvas.drawRect(this.ck.XYWHRect(x, li * t.lineH + t.lineH * 0.3, lw, t.lineH * 0.42), p);
@@ -317,10 +333,10 @@ export class Painter {
       // Transparency (lens dimming, fades) is baked into the glyph colours in 1/32 steps and cached:
       // the same look as compositing each label through its own layer, without the layer.
       const step = Math.max(1, Math.round(alpha * 32));
-      const key = i * 64 + step;
+      const key = i * 128 + (recolor ? 64 : 0) + step;
       let para = this.paragraphs.get(key);
       if (!para) {
-        para = buildParagraph(this.ck, this.fonts, { ...t, color: t.color }, step / 32);
+        para = buildParagraph(this.ck, this.fonts, { ...t, color: recolor ?? t.color }, step / 32);
         this.paragraphs.set(key, para);
         if (this.paragraphs.size > 4000) this.evict();
       }

@@ -126,6 +126,8 @@ const lensesOf = (themes: string[]) => lensDefs.filter((l) => l.themes.some((t) 
 /** Lens content (decision 59): content/lenses/<id>.yaml, drawn only while that lens is on. */
 const lensContents: LensContent[] = existsSync(join(ROOT, 'content/lenses'))
   ? readdirSync(join(ROOT, 'content/lenses')).filter((f) => f.endsWith('.yaml')).map((f) => LensContentSchema.parse(loadYaml(join(ROOT, 'content/lenses', f)))) : [];
+/** Not in the legend: a state without a working government keeps the receding tint. */
+const NO_GOVERNMENT = { id: 'none', name: 'No central government', color: '#CFC6B4', note: 'No one government ruled the whole country.' };
 {
   // Every id a lens file points at must exist.
   const eventIds = new Set(lanes.flatMap((l) => l.events.map((e) => e.id)));
@@ -137,7 +139,29 @@ const lensContents: LensContent[] = existsSync(join(ROOT, 'content/lenses'))
     for (const a of c.arrows) { lane(a.from, `arrow ${a.label}`); lane(a.to, `arrow ${a.label}`); }
     for (const i of c.images) lane(i.lane, i.id);
     for (const k of c.cards) { lane(k.lane, k.id); if (k.image && !imgs.has(k.image)) bad.push(`${c.lens}: ${k.id} → unknown picture ${k.image}`); }
-    for (const id of Object.keys(c.notes)) if (!eventIds.has(id)) bad.push(`${c.lens}: note for unknown event ${id}`);
+    for (const id of Object.keys(c.notes)) {
+      if (!eventIds.has(id)) bad.push(`${c.lens}: note for unknown event ${id}`);
+      if (lensContents.some((o) => o !== c && o.notes[id])) bad.push(`${c.lens}: event ${id} is explained by two lenses`);
+    }
+    for (const id of c.coincidences) if (!eventIds.has(id)) bad.push(`${c.lens}: coincidence with unknown event ${id}`);
+    for (const id of Object.keys(c.remarks)) if (!c.governments[id]) bad.push(`${c.lens}: remark on ${id}, which has no form of government`);
+    for (const t of c.treaties) t.lanes.forEach((id) => lane(id, t.id));
+    const forms = new Set([...c.forms.map((f) => f.id), NO_GOVERNMENT.id]);
+    for (const [id, g] of Object.entries(c.governments)) {
+      lane(id, 'governments');
+      const l = laneById.get(id);
+      const steps = typeof g === 'string' ? { start: g } : g;
+      if (!('start' in steps)) bad.push(`${c.lens}: ${id} has no form of government at its start`);
+      let last = -Infinity;
+      for (const [at, form] of Object.entries(steps)) {
+        if (!forms.has(form)) bad.push(`${c.lens}: ${id} → unknown form "${form}"`);
+        if (at === 'start' || !l) continue;
+        const y = parseDate(at).year, sp = parseSpan(l.span);
+        if (y <= sp.start.year || y > sp.end.year) bad.push(`${c.lens}: ${id} changes government in ${at}, outside ${l.span}`);
+        if (y <= last) bad.push(`${c.lens}: ${id}: ${at} is out of order`);
+        last = y;
+      }
+    }
   }
   if (bad.length) { console.error(`✗ lens content:\n  ${bad.join('\n  ')}`); process.exit(1); }
 }
@@ -148,9 +172,49 @@ for (const l of lanes) for (const e of l.events) if (e.prominence <= 3) for (con
 for (const c of lensContents) {
   for (const k of c.conflicts) for (const id of k.lanes) addLensLane(id, c.lens);
   for (const a of c.arrows) { addLensLane(a.from, c.lens); addLensLane(a.to, c.lens); }
+  // Where a lens says how each state was governed, those states are the lens's lanes, and only those.
+  if (Object.keys(c.governments).length) for (const l of lanes) {
+    lensLanes.set(l.id, (lensLanes.get(l.id) ?? []).filter((id) => id !== c.lens));
+    if (c.governments[l.id]) addLensLane(l.id, c.lens);
+  }
 }
+/** How a state was governed, per lens: each form with the year it began (decision 66). */
+type GovernedStep = { from: number; form: { id: string; name: string; color: string; note: string } };
+const governedOf = (laneId: string): [string, GovernedStep[]][] => lensContents.flatMap((c) => {
+  const g = c.governments[laneId];
+  if (!g) return [];
+  const form = (id: string) => c.forms.find((f) => f.id === id) ?? NO_GOVERNMENT;
+  return [[c.lens, Object.entries(typeof g === 'string' ? { start: g } : g).map(([at, id]) => ({ from: at === 'start' ? -Infinity : parseDate(at).year, form: form(id) }))]];
+});
+/** A lane mark's colours under such a lens, from the top down (`shade` adjusts the form's colour). */
+const tintsOf = (laneId: string, shade: (color: string) => string = (x) => x): Item['tints'] => {
+  const all = governedOf(laneId);
+  return all.length ? Object.fromEntries(all.map(([lens, steps]) => [lens, steps.map((s) => [s.from === -Infinity ? -1e6 : Math.round(Y(s.from)), shade(s.form.color)] as [number, string])])) : undefined;
+};
+/** The one colour a mark at world y takes under such a lens. */
+const tintAt = (laneId: string, y: number, shade: (color: string) => string = (x) => x): Item['tints'] => {
+  const t = tintsOf(laneId, shade);
+  return t && Object.fromEntries(Object.entries(t).map(([lens, steps]) => [lens, [[-1e6, steps.filter(([from]) => from <= y).at(-1)![1]]]]));
+};
+/** Lettering on a lane: pale on the deep colours, dark on the light ones. */
+const lettering = (color: string) => (luminance(color) < 0.335 ? '#FFFDF6' : mix(color, INK, 0.75));
 /** Why and what it changed, for events the lenses explain (shown in the Folio whatever the lens). */
-const eventNotes = new Map<string, { cause: string; consequence: string }>(lensContents.flatMap((c) => Object.entries(c.notes)));
+const eventNotes = new Map<string, LensContent['notes'][string]>(lensContents.flatMap((c) => Object.entries(c.notes)));
+// An event that stands for a whole war (same article, inside its years) is explained by that war's text.
+for (const c of lensContents) for (const k of c.conflicts) {
+  const sp = parseSpan(k.span);
+  for (const l of lanes) for (const e of l.events) {
+    const y = parseDate(e.date).year;
+    if (!eventNotes.has(e.id) && y >= sp.start.year && y <= sp.end.year && e.sources.some((s) => k.sources.includes(s))) eventNotes.set(e.id, { cause: k.cause, consequence: k.consequence });
+  }
+}
+// The same for an event that is itself a treaty.
+for (const c of lensContents) for (const t of c.treaties) for (const id of t.lanes) for (const e of laneById.get(id)?.events ?? []) {
+  if (!eventNotes.has(e.id) && isTreatyEvent(e, t)) eventNotes.set(e.id, { cause: t.cause, consequence: t.consequence, ask: 'happened' });
+}
+function isTreatyEvent(e: Lane['events'][number], t: LensContent['treaties'][number]): boolean {
+  return Math.abs(parseDate(e.date).year - parseDate(t.date).year) <= 1 && e.sources.some((s) => t.sources.includes(s));
+}
 /** Our own words on the landmarks: every P1 lane has some, and every P1 event that no lens explains. */
 const notes = NotesFile.parse(loadYaml(join(ROOT, 'content/notes.yaml')));
 {
@@ -484,7 +548,7 @@ const grid = new Grid(width, height, 16);
 const layers = { substrate: [] as Item[], atmosphere: [] as Item[], grid: [] as Item[], bands: [] as Item[], links: [] as Item[], lanes: [] as Item[], images: [] as Item[], marks: [] as Item[], text: [] as Item[], lens: [] as Item[], threads: [] as Item[] };
 const stats = { lanes: visibleLanes.length, events: 0, drawnEvents: 0, images: 0, drawnImages: 0, picturesAtHome: 0, grown: 0, slid: 0, demoted: 0, archived: 0, budgetDemotions: 0, engravings: 0, engravingsSkipped: 0, people: 0, voices: 0, drawnPeople: 0, drawnVoices: 0 };
 
-function text(spec: TextSpec & { x: number; y: number; rot?: 0 | -90; fade?: Fade; alpha?: number; ref?: string; layer?: string }): TextItem {
+function text(spec: TextSpec & { x: number; y: number; rot?: 0 | -90; fade?: Fade; alpha?: number; ref?: string; layer?: string; tints?: Item['tints'] }): TextItem {
   const m = measure(ck, fonts, spec);
   const t: TextItem = { k: 'text', ...spec, lines: m.lines, lineH: m.lineH, h: m.h };
   t.b = spec.rot === -90 ? [spec.x, spec.y, spec.x + m.h, spec.y + spec.w] : [spec.x, spec.y, spec.x + spec.w, spec.y + m.h];
@@ -738,14 +802,14 @@ function drawPeople(lane: Lane, color: string, inLens: string[], cx: number, top
   const stretches: [number, number][] = named ? [[top + w / 2, ny - w], [ny + nameW + w, bottom - w / 2]] : [[top + w / 2, bottom - w / 2]];
   for (const [a, b] of stretches) {
     const box: [number, number, number, number] = [cx - w / 2, a - w / 2, cx + w / 2, b + w / 2];
-    layers.lanes.push({ k: 'path', d: line(a, b), stroke: color, sw: w, dash: [0.01, w * 1.75], ref: lane.id, lens: inLens, alt: recede(color), b: box });
+    layers.lanes.push({ k: 'path', d: line(a, b), stroke: color, sw: w, dash: [0.01, w * 1.75], ref: lane.id, lens: inLens, alt: recede(color), tints: tintsOf(lane.id), b: box });
     grid.mark(box[0], box[1], w, box[3] - box[1], 14);
   }
   // Zoomed out, a finer dotted line keeps the people visible until the dots themselves are large enough.
   const px = LANE_MIN_PX[lane.prominence] ?? 2;
-  layers.lanes.push({ k: 'path', d: line(top, bottom), stroke: color, sw: px * 0.8, hair: true, dash: [0.01, px * 1.6], lens: inLens, alt: recede(color), fadeOut: [px * 0.5 / w, px / w], b: [cx - 200, top, cx + 200, bottom] });
+  layers.lanes.push({ k: 'path', d: line(top, bottom), stroke: color, sw: px * 0.8, hair: true, dash: [0.01, px * 1.6], lens: inLens, alt: recede(color), tints: tintsOf(lane.id), fadeOut: [px * 0.5 / w, px / w], b: [cx - 200, top, cx + 200, bottom] });
   if (named) {
-    layers.text.push(text({ role: 'lane-major', text: lane.name, size, color: ink, align: 'center', w: nameW, x: cx - size / 2, y: ny, rot: -90, ref: lane.id }));
+    layers.text.push(text({ role: 'lane-major', text: lane.name, size, color: ink, align: 'center', w: nameW, x: cx - size / 2, y: ny, rot: -90, ref: lane.id, tints: tintAt(lane.id, ny + nameW / 2, (c) => mix(c, INK, 0.5)) }));
     grid.mark(cx - size * 0.6, ny, size * 1.2, nameW, 14);
   }
 }
@@ -834,7 +898,7 @@ for (const lane of visibleLanes) {
   const color = basisTint(baseColor, lane.basis);
   const inLens = lensLanes.get(lane.id) ?? [];
   if (lane.basis === 'people') { drawPeople(lane, color, inLens, cxAt(top), top, bottom, defaultW); continue; }
-  const lanePath: PathItem = { k: 'path', d, fill: color, ref: lane.id, lens: inLens, alt: recede(color), b: bbox };
+  const lanePath: PathItem = { k: 'path', d, fill: color, ref: lane.id, lens: inLens, alt: recede(color), tints: tintsOf(lane.id), b: bbox };
   layers.lanes.push(lanePath);
   // Uncertain dates: the bar ends at the probable date and trails off in a few dots towards the
   // earliest (or latest) possible one.
@@ -848,7 +912,7 @@ for (const lane of visibleLanes) {
       return `M ${r1(cx - r)} ${r1(y)} a ${r1(r)} ${r1(r)} 0 1 0 ${r1(2 * r)} 0 a ${r1(r)} ${r1(r)} 0 1 0 ${r1(-2 * r)} 0`;
     }).join(' ');
     grid.mark(cx - r, Math.min(from, to), 2 * r, Math.abs(to - from), 14);
-    layers.lanes.push({ k: 'path', d: circles, fill: color, alpha: 0.85, ref: lane.id, lens: inLens, alt: recede(color), b: [cx - r, Math.min(from, to) - r, cx + r, Math.max(from, to) + r] });
+    layers.lanes.push({ k: 'path', d: circles, fill: color, alpha: 0.85, ref: lane.id, lens: inLens, alt: recede(color), tints: tintsOf(lane.id), b: [cx - r, Math.min(from, to) - r, cx + r, Math.max(from, to) + r] });
   };
   if (span.start.circa && !clippedTop && span.start.earliest < span.start.year) dots(top, Math.max(Y(Math.max(year0, span.start.earliest)), top - 420), wTop);
   if (span.end.circa && !clippedBottom && span.end.latest > span.end.year) dots(bottom, Math.min(Y(Math.min(year1, span.end.latest + 1)), bottom + 420), wBot);
@@ -859,13 +923,13 @@ for (const lane of visibleLanes) {
     const centres = inner.map((yr) => [cxAtYear(yr), Y(yr)] as [number, number]);
     const pad = 300;
     layers.lanes.push({
-      k: 'path', d: `M ${r1(centres[0]![0])} ${r1(centres[0]![1])} ${spline(centres)}`, stroke: color, sw: minPx, hair: true, lens: inLens, alt: recede(color),
+      k: 'path', d: `M ${r1(centres[0]![0])} ${r1(centres[0]![1])} ${spline(centres)}`, stroke: color, sw: minPx, hair: true, lens: inLens, alt: recede(color), tints: tintsOf(lane.id),
       fadeOut: [minPx / narrowest, (minPx / narrowest) * 1.6],
       b: [bbox[0] - pad, top, bbox[2] + pad, bottom],
     });
   }
   if (lane.basis === 'legend') {
-    layers.lanes.push({ k: 'path', d, stroke: mix(PIGMENTS[lane.sphere]!.hex, INK, 0.3), sw: 1.2, hair: true, dash: [1.5, 4], alpha: 0.6, b: bbox });
+    layers.lanes.push({ k: 'path', d, stroke: mix(PIGMENTS[lane.sphere]!.hex, INK, 0.3), sw: 1.2, hair: true, dash: [1.5, 4], alpha: 0.6, tints: tintsOf(lane.id, (c) => mix(c, INK, 0.3)), b: bbox });
   }
   for (const s of segs.filter((s) => s.style === 'interregnum')) {
     const a = Y(s.a), b = Y(s.b), c = cxAt((a + b) / 2);
@@ -880,6 +944,7 @@ for (const lane of visibleLanes) {
   const pigment = PIGMENTS[lane.sphere]!.hex;
   // White on the pigments, ink on the yellows and on pale (archaeology) tints.
   const onLane = luminance(color) < 0.335 ? '#FFFDF6' : mix(pigment, INK, 0.75);
+  const onLaneAt = (y: number) => tintAt(lane.id, y, lettering);
   let reservedTop = top + (rTop || 40);
   const chars = lane.endonym ? [...lane.endonym.text] : [];
   const sealSize = Math.min(wTop * 0.52, 160);
@@ -899,7 +964,7 @@ for (const lane of visibleLanes) {
     const w = fitWidth({ role: 'endonym', text: lane.endonym.text, size, color: onLane, align: 'center' }) + 10;
     const at = top + Math.max(rTop, 30) + 20;
     if (len > w * 3 + 400) {
-      layers.text.push(text({ role: 'endonym', text: lane.endonym.text, size, color: onLane, align: 'center', w, x: cxAt(at + w / 2) - size * 0.6, y: at, rot: -90, alpha: 0.85, fade: [0.06, 0.1], ref: lane.id }));
+      layers.text.push(text({ role: 'endonym', text: lane.endonym.text, size, color: onLane, align: 'center', w, x: cxAt(at + w / 2) - size * 0.6, y: at, rot: -90, alpha: 0.85, fade: [0.06, 0.1], ref: lane.id, tints: onLaneAt(at + w / 2) }));
       reservedTop = at + w + 50;
     }
   }
@@ -945,10 +1010,10 @@ for (const lane of visibleLanes) {
       const blockW = size * 1.2 + gap + subSize * 1.2;
       const at = steadiest(a, b, w);
       const x = at.cx - blockW / 2;
-      layers.text.push(text({ role, text: lane.name, size, color: onLane, align: 'center', w, x, y: at.y, rot: -90, fade: LANE_NAME_FADE[lane.prominence], ref: lane.id }));
+      layers.text.push(text({ role, text: lane.name, size, color: onLane, align: 'center', w, x, y: at.y, rot: -90, fade: LANE_NAME_FADE[lane.prominence], ref: lane.id, tints: onLaneAt(at.y + w / 2) }));
       if (subName) {
         const sw = Math.min(room, fitWidth({ role: 'segment', text: subName, size: subSize, color: onLane, align: 'center' }) + 10);
-        layers.text.push(text({ role: 'segment', text: subName, size: subSize, color: onLane, align: 'center', w: sw, x: x + size * 1.2 + gap, y: at.y + (w - sw) / 2, rot: -90, fade: [0.07, 0.11], alpha: 0.9, ref: lane.id }));
+        layers.text.push(text({ role: 'segment', text: subName, size: subSize, color: onLane, align: 'center', w: sw, x: x + size * 1.2 + gap, y: at.y + (w - sw) / 2, rot: -90, fade: [0.07, 0.11], alpha: 0.9, ref: lane.id, tints: onLaneAt(at.y + w / 2) }));
       }
     } else if (subName) {
       // Shrink a long name to its stretch rather than breaking it over two lines.
@@ -960,7 +1025,7 @@ for (const lane of visibleLanes) {
       if (size < 24) return;
       const w = Math.min(room, fitWidth({ role: 'segment', text: subName, size, color: onLane, align: 'center' }) + 10);
       const at = steadiest(a, b, w);
-      layers.text.push(text({ role: 'segment', text: subName, size, color: onLane, align: 'center', w, x: at.cx - size * 0.6, y: at.y, rot: -90, fade: [0.07, 0.11], alpha: 0.9, ref: lane.id }));
+      layers.text.push(text({ role: 'segment', text: subName, size, color: onLane, align: 'center', w, x: at.cx - size * 0.6, y: at.y, rot: -90, fade: [0.07, 0.11], alpha: 0.9, ref: lane.id, tints: onLaneAt(at.y + w / 2) }));
     }
   });
 }
@@ -1000,12 +1065,12 @@ function drawBranch(from: PlacedLane, to: PlacedLane, at: number): void {
   // Out of a people (or into one) the branch is dotted, like the people's own line.
   if (from.lane.basis === 'people' || to.lane.basis === 'people') {
     const dot = Math.min(w, 70);
-    layers.links.push({ k: 'path', d: `M ${r1(xa)} ${r1(yBar)} L ${r1(xb - sgn * c)} ${r1(yBar)} L ${r1(xb)} ${r1(yBar + c)} L ${r1(xb)} ${r1(yEnd)}`, stroke: ink, sw: dot, dash: [0.01, dot * 1.75], ref: to.lane.id, lens: lensLanes.get(to.lane.id) ?? [], alt: recede(ink), b: [x0, yBar - w / 2, x1, yEnd] });
+    layers.links.push({ k: 'path', d: `M ${r1(xa)} ${r1(yBar)} L ${r1(xb - sgn * c)} ${r1(yBar)} L ${r1(xb)} ${r1(yBar + c)} L ${r1(xb)} ${r1(yEnd)}`, stroke: ink, sw: dot, dash: [0.01, dot * 1.75], ref: to.lane.id, lens: lensLanes.get(to.lane.id) ?? [], alt: recede(ink), tints: tintAt(to.lane.id, yEnd), b: [x0, yBar - w / 2, x1, yEnd] });
     grid.mark(Math.min(xa, xb), yBar - dot / 2, Math.abs(dx), dot, 8);
     grid.mark(xb - dot / 2, yBar, dot, yEnd - yBar, 8);
     return;
   }
-  layers.links.push({ k: 'path', d, fill: ink, ref: to.lane.id, lens: lensLanes.get(to.lane.id) ?? [], alt: recede(ink), b: [x0, yBar - w / 2, x1, yEnd] });
+  layers.links.push({ k: 'path', d, fill: ink, ref: to.lane.id, lens: lensLanes.get(to.lane.id) ?? [], alt: recede(ink), tints: tintAt(to.lane.id, yEnd), b: [x0, yBar - w / 2, x1, yEnd] });
   grid.mark(Math.min(xa, xb), yBar - w / 2, Math.abs(dx), w, 8);
   grid.mark(xb - w / 2, yBar, w, yEnd - yBar, 8);
 }
@@ -1557,6 +1622,8 @@ for (const p of placements) {
 // labels: everything else is faded or hidden under the lens, so its room is free for the lens's
 // conflicts, arrows, pictures and turning-point cards.
 const LENS_ARROW_MAX = 30000;
+/** Signatories further apart than this are not joined by a line (decision 66). */
+const TREATY_REACH = 4500;
 const lensEntries: FolioEntry[] = [];
 const lensPlaced = new Map<string, [number, number, number, number]>();
 for (const c of lensContents) {
@@ -1587,9 +1654,13 @@ for (const c of lensContents) {
     let placedName: { x: number; y: number; w: number; size: number } | null = null;
     // Inside the band first; then just around it (short wars are thin bands). A narrow wrap stacks
     // the words so the name can stand between lanes.
-    const areas: [number, number, number, number][] = [[x0 + 60, x1 - 60, ya + 30, Math.max(yb - 20, ya + 30)], [x0 - 1600, x1 + 1600, ya - 700, yb + 400]];
-    search: for (const [ax0, ax1, ay0, ay1] of areas) {
-      for (const size of k.prominence <= 1 ? [240, 190, 150, 120] : [190, 150, 120, 100]) {
+    const areas: [number, number, number, number][] = [[x0 + 60, x1 - 60, ya + 30, Math.max(yb - 20, ya + 30)], [x0 - 1600, x1 + 1600, ya - 700, yb + 400], [x0 - 3200, x1 + 3200, ya - 1100, yb + 900]];
+    // A wide band crosses lanes that took no part, so the name stands beside one that did: the first
+    // listed (where it was fought) if it can, then any. A name that fits nowhere near them is left out; the band still opens.
+    const sideGap = (x: number, w: number, of: PlacedLane[]) => Math.min(...of.map((q) => Math.max(0, q.cxAt(mid) - q.halfAt(mid) - x - w, x - q.cxAt(mid) - q.halfAt(mid))));
+    const tries = ([[500, ps.slice(0, 1)], [500, ps], [800, ps]] as [number, PlacedLane[]][]).flatMap(([gap, of]) => areas.slice(0, of.length < ps.length ? 2 : 3).map((area) => ({ area, gap, of })));
+    search: for (const { area: [ax0, ax1, ay0, ay1], gap, of } of tries) {
+      for (const size of k.prominence <= 1 ? [240, 190, 150, 120, 95, 80] : [190, 150, 120, 100, 80]) {
         const longestWord = Math.max(...name.split(/\s+/).map((word) => fitWidth({ role: 'region', text: word, size, color: ink, align: 'left' })));
         for (const wrap of [Math.max(longestWord + 20, Math.min(x1 - x0 - 120, 2600)), longestWord + 20]) {
           const m = measure(ck, fonts, { role: 'region', text: name, size, color: ink, align: 'left', w: wrap });
@@ -1598,9 +1669,10 @@ for (const c of lensContents) {
           let best: { x: number; y: number; d: number } | null = null;
           for (let y = ay0; y + m.h <= Math.max(ay1, ay0 + m.h); y += 50) {
             for (let x = ax0; x + w <= Math.max(ax1, ax0 + w); x += 70) {
-              if (!g.isFree(x, y, w, m.h)) continue;
-              // Nearest to the band's top-left corner.
-              const d = Math.hypot(Math.max(0, x0 - x, x + w - x1), Math.max(0, ya - y, y + m.h - yb)) + Math.abs(y - ya) * 0.1;
+              const side = sideGap(x, w, of);
+              if (side > gap || !g.isFree(x, y, w, m.h)) continue;
+              // Nearest to the band's start and to a lane that fought.
+              const d = Math.hypot(Math.max(0, x0 - x, x + w - x1), Math.max(0, ya - y, y + m.h - yb)) + Math.abs(y - ya) * 0.1 + side * 0.5;
               if (!best || d < best.d) best = { x, y, d };
             }
           }
@@ -1616,6 +1688,64 @@ for (const c of lensContents) {
       laneId: ps[0]!.lane.id, laneName: ps[0]!.lane.name, prominence: k.prominence, drawn: true, sides: k.sides, cause: k.cause, consequence: k.consequence,
       involved: ps.map((q) => ({ laneId: q.lane.id, laneName: q.lane.name })), themes: def.themes,
       wikipedia: k.sources.find((x) => x.startsWith('wikipedia:'))?.slice(10), sources: k.sources.map(sourceLink), box: [x0, ya, x1 - x0, yb - ya],
+    });
+  }
+
+  // Treaties: a thin line at the year of signing, with a ring on every lane that signed. Signatories a
+  // long way apart are not joined by a rule across the chart: each group carries the treaty's name.
+  let unnamed = 0;
+  const treatyBlocks = [...placements.filter((p) => p.kind === 'label' && p.lens?.includes(c.lens)).map((p) => p.box), ...fixedTitles, ...movementBoxes.filter((m) => m.lens.includes(c.lens)).map((m) => m.box)];
+  for (const t of [...c.treaties].sort((a, b) => a.prominence - b.prominence)) {
+    const d = parseDate(t.date);
+    const yy = Y(d.year);
+    const ps = t.lanes.map((id) => placed.get(id)).filter((q): q is PlacedLane => !!q && q.top <= yy + 60 && q.bottom >= yy - 60).sort((a, b) => a.cxAt(yy) - b.cxAt(yy));
+    if (d.year < year0 || d.year > year1 || !ps.length) continue;
+    const groups: PlacedLane[][] = [];
+    for (const q of ps) {
+      const last = groups.at(-1)?.at(-1);
+      if (last && q.cxAt(yy) - last.cxAt(yy) <= TREATY_REACH) groups.at(-1)!.push(q); else groups.push([q]);
+    }
+    for (const grp of groups) {
+      const xa = grp[0]!.cxAt(yy), xb = grp.at(-1)!.cxAt(yy);
+      // The line stops short of any lettering in its way, and waits for the era view: at the wall the colours speak.
+      let runs: [number, number][] = grp.length > 1 ? [[xa, xb]] : [];
+      for (const [bx, by, bw, bh] of treatyBlocks) if (by < yy + 10 && by + bh > yy - 10) runs = runs.flatMap(([a, b]): [number, number][] => (bx - 24 >= b || bx + bw + 24 <= a ? [[a, b]] : [[a, bx - 24], [bx + bw + 24, b]])).filter(([a, b]) => b - a > 60);
+      if (runs.length) layers.links.push({ k: 'path', d: runs.map(([a, b]) => `M ${r1(a)} ${r1(yy)} L ${r1(b)} ${r1(yy)}`).join(' '), stroke: ink, sw: 1.4, hair: true, alpha: 0.7, fade: [0.025, 0.045], layer, ref: t.id, b: [xa, yy - 30, xb, yy + 30] });
+      for (const q of grp) layers.lens.push({ k: 'rect', x: q.cxAt(yy), y: yy, w: 0, h: 0, dot: 5, fill: PAPER, stroke: ink, sw: 2.2, fade: [0.025, 0.045], layer, ref: t.id, b: [q.cxAt(yy) - 400, yy - 400, q.cxAt(yy) + 400, yy + 400] });
+      // An event that is this treaty already names it here.
+      if (grp.some((q) => q.lane.events.some((e) => e.prominence <= 3 && isTreatyEvent(e, t) && placements.some((pl) => pl.id === e.id)))) continue;
+      let done = false;
+      for (const size of t.prominence <= 1 ? [84, 64, 48] : [64, 48, 38]) {
+        const pre = `${formatDate(d)}  `;
+        const m = measure(ck, fonts, { role: 'label-strong', text: t.name, pre, size, color: ink, align: 'left', w: size * 11 });
+        const w = Math.ceil(m.longest * 1.02) + 8;
+        let best: { x: number; y: number; cost: number; q: PlacedLane; side: 1 | -1 } | null = null;
+        for (const q of grp) for (const side of [1, -1] as const) for (let dy = -480; dy <= 480; dy += 24) for (const off of [40, 160, 320]) {
+          const x = side === 1 ? q.cxAt(yy) + q.halfAt(yy) + off : q.cxAt(yy) - q.halfAt(yy) - off - w;
+          const y = yy + dy - m.h / 2;
+          // Beside its line, not on it.
+          if (y < yy + 12 && y + m.h > yy - 12 && grp.length > 1 && x + w > xa && x < xb) continue;
+          const cost = Math.abs(dy) + off * 0.6;
+          if ((best && cost >= best.cost) || !g.isFree(x, y, w, m.h)) continue;
+          best = { x, y, cost, q, side };
+        }
+        if (!best) continue;
+        const { x, y, q, side } = best;
+        g.mark(x, y, w, m.h, 14);
+        const edge = q.cxAt(yy) + side * q.halfAt(yy), tick = edge + side * 18, ly = y + m.lineH / 2, near = side === 1 ? x - 8 : x + w + 8;
+        layers.lens.push({ k: 'path', d: `M ${r1(edge)} ${r1(yy)} L ${r1(tick)} ${r1(yy)} L ${r1(tick)} ${r1(ly)} L ${r1(near)} ${r1(ly)}`, stroke: ink, sw: 1, hair: true, alpha: 0.7, fade: [0.05, 0.09], layer, b: [Math.min(edge, near) - 4, Math.min(yy, ly) - 4, Math.max(edge, near) + 4, Math.max(yy, ly) + 4] });
+        layers.lens.push(lensText({ role: 'label-strong', text: t.name, pre, size, color: ink, align: side === 1 ? 'left' : 'right', w, x, y, ref: t.id }));
+        done = true;
+        break;
+      }
+      if (!done) { unnamed++; if (process.env.VERBOSE) console.warn(`  ↓ no room for the name of ${t.id} beside ${grp[0]!.lane.id}`); }
+    }
+    const box: [number, number, number, number] = [groups[0]![0]!.cxAt(yy) - 1200, yy - 700, 2400, 1400];
+    lensEntries.push({
+      id: t.id, kind: 'treaty', title: t.name, dates: formatDate(d), years: [d.year, d.year], region: 'Across the chart', laneId: ps[0]!.lane.id, laneName: ps[0]!.lane.name,
+      prominence: t.prominence, drawn: true, cause: t.cause, consequence: t.consequence, themes: def.themes,
+      involved: t.lanes.map((id) => ({ laneId: id, laneName: laneById.get(id)!.name })),
+      wikipedia: t.sources.find((x) => x.startsWith('wikipedia:'))?.slice(10), sources: t.sources.map(sourceLink), box,
     });
   }
 
@@ -1657,18 +1787,19 @@ for (const c of lensContents) {
   const placeLensPicture = (p: PlacedLane, img: LaneImage, yy: number, card?: { id: string; title: string; text: string }) => {
     const asset = manifest[img.id];
     if (!asset) { console.warn(`  ! lens image ${img.id} not processed yet (run pnpm images)`); return false; }
-    for (const shrink of [1, 0.82, 0.66, 0.52, 0.42, 0.33]) {
+    for (const shrink of [1, 0.82, 0.66, 0.52, 0.42, 0.33, 0.27]) {
       const long = IMAGE_LONG[card ? 2 : img.prominence] * shrink;
       const aspect = asset.width / asset.height;
       const w = aspect >= 1 ? long : long * aspect, h = aspect >= 1 ? long / aspect : long;
       const capSize = card ? 0 : CAPTION_SIZE[img.prominence];
-      const textW = Math.max(w, card ? 900 : 520);
+      // Words narrow with the picture, down to a column that still reads.
+      const textW = Math.max(w, card ? Math.max(shrink < 0.3 ? 500 : 620, 900 * shrink) : Math.max(380, 520 * shrink));
       const title = card ? measure(ck, fonts, { role: 'label-strong', text: card.title, size: LABEL_SIZE[1], color: ink, align: 'left', w: textW }) : null;
       const body = card ? measure(ck, fonts, { role: 'label', text: card.text, size: LABEL_SIZE[3], color: INK, align: 'left', w: textW }) : measure(ck, fonts, { role: 'caption', text: img.caption, size: capSize, color: INK_SOFT, align: 'center', w: textW });
       const boxW = Math.max(w, textW), boxH = h + 40 + (title ? title.h + 16 : 0) + body.h + 30;
       const m = asset.treatment === 'plate' ? Math.max(w, h) * 0.05 : 0;
       const cands: { x: number; y: number; cost: number }[] = [];
-      for (let dy = -900; dy <= 2000; dy += 50) for (let dx = 0; dx <= 2600; dx += 70) {
+      for (let dy = -1400; dy <= 2400; dy += 50) for (let dx = 0; dx <= (card ? 3400 : 2600); dx += 70) {
         const top = yy - boxH / 2 + dy;
         cands.push({ x: p.cxAt(yy) + p.halfAt(yy) + 80 + m + dx, y: top, cost: Math.abs(dy) + dx * 0.6 });
         cands.push({ x: p.cxAt(yy) - p.halfAt(yy) - 80 - m - boxW - dx, y: top, cost: Math.abs(dy) + dx * 0.6 + 100 });
@@ -1706,7 +1837,7 @@ for (const c of lensContents) {
     const asset = manifest[img.id];
     lensEntries.push({
       id: k.id, kind: 'turning-point', title: k.title, dates: formatDate(d), years: [d.year, d.year], region: p.region.name, laneId: p.lane.id, laneName: p.lane.name,
-      prominence: 1, drawn: lensPlaced.has(k.id), note: k.text, cause: k.cause, consequence: k.consequence, themes: def.themes,
+      prominence: 1, drawn: lensPlaced.has(k.id), note: k.text, cause: k.cause, consequence: k.consequence, themes: def.themes, lensName: def.name,
       wikipedia: k.sources.find((x) => x.startsWith('wikipedia:'))?.slice(10), sources: k.sources.map(sourceLink), box: lensPlaced.get(k.id) ?? [p.cxAt(Y(d.year)), Y(d.year), 400, 400],
       image: asset ? { caption: img.caption, title: img.caption, credit: asset.credit, license: asset.license, url: asset.url, sizes: asset.sizes, width: asset.width, height: asset.height, treatment: asset.treatment } : undefined,
     });
@@ -1725,7 +1856,7 @@ for (const c of lensContents) {
     });
   }
   const shown = layers.lens.filter((it) => it.layer === layer && it.k === 'image').length;
-  console.log(`  lens ${c.lens}: ${c.conflicts.length} conflicts · ${shown} pictures and cards · ${Object.keys(c.notes).length} notes`);
+  console.log(`  lens ${c.lens}: ${c.conflicts.length} conflicts · ${c.treaties.length} treaties (${unnamed} names without room) · ${Object.keys(c.governments).length} governments · ${shown} pictures and cards · ${Object.keys(c.notes).length} notes`);
 }
 
 // ---------------------------------------------------------------- atmosphere: engravings in the open paper
@@ -1812,7 +1943,7 @@ for (const it of [...layers.lanes, ...layers.links]) if (!it.layer) it.lk ??= 'l
 for (const it of layers.images) if (!it.layer) it.lk ??= 'image';
 for (const it of [...layers.text, ...layers.marks]) {
   if (it.lk || !it.ref) continue;
-  if (laneIds.has(it.ref)) it.lk = 'lane';
+  if (laneIds.has(it.ref)) { it.lk = 'lane'; it.lens ??= lensLanes.get(it.ref) ?? []; }
   else if (imageIds.has(it.ref)) it.lk = 'image';
 }
 
@@ -1834,11 +1965,13 @@ for (const lane of lanes) {
   const entry: FolioEntry = {
     id: lane.id, kind: 'lane', title: lane.name, dates: formatSpan(parseSpan(lane.span)), years: spanYears(lane.span), region, laneId: lane.id, laneName: lane.name,
     prominence: lane.prominence, drawn: !!p, basis: lane.basis, endonym: lane.endonym, wikidata: lane.wikidata, wikipedia: wiki, note: notes.lanes[lane.id],
-    sources: [...lane.sources.map(sourceLink), ...(lane.wikidata ? [sourceLink(`wikidata:${lane.wikidata}`)] : [])],
+    sources: [...lane.sources.map(sourceLink), ...(governedOf(lane.id)[0]?.[1].some((s, i, all) => ['democracy', 'unfree'].includes(s.form.id) && (all[i + 1]?.from ?? 9999) > 1789) ? [{ label: 'Form of government since 1789: V-Dem (2026), via Our World in Data', url: 'https://ourworldindata.org/grapher/political-regime' }] : []), ...(lane.wikidata ? [sourceLink(`wikidata:${lane.wikidata}`)] : [])],
     segments: lane.segments.map((s) => ({ name: s.name, dates: formatSpan(parseSpan(s.span)) })),
     relations: lane.relations.flatMap((r) => (r.lanes ?? (r.lane ? [r.lane] : [])).map((id) => ({ type: r.type, laneId: id, laneName: laneById.get(id)?.name ?? id, dates: formatDate(parseDate(r.at)) }))),
     events: [...lane.events].sort((a, b) => parseDate(a.date).year - parseDate(b.date).year)
       .map((e) => ({ id: e.id, dates: formatDate(parseDate(e.date)), label: e.label, drawn: placedBox.has(e.id) })),
+    governed: governed(lane),
+    governedRemark: lensContents.map((c) => c.remarks[lane.id]).find(Boolean),
     images: lane.images.filter((i) => manifest[i.id]).map((i) => i.id),
     people: people.filter((w) => w.lane === lane.id).sort((a, b) => parseSpan(a.life).start.year - parseSpan(b.life).start.year)
       .map((w) => ({ id: w.id, dates: formatSpan(parseSpan(w.life)), name: w.name, role: w.role, drawn: placedBox.has(w.id) })),
@@ -1894,6 +2027,25 @@ for (const lane of lanes) {
   }
 }
 
+/** How a state was governed, form by form, each change with the event that brought it. */
+function governed(lane: Lane): FolioEntry['governed'] {
+  const steps = governedOf(lane.id)[0]?.[1];
+  if (!steps) return undefined;
+  const sp = parseSpan(lane.span), now = new Date().getFullYear();
+  // A battle explains rule from abroad or by force; for anything else only a political event counts as what brought it.
+  const events = lane.events.filter((e) => e.prominence <= 4 && !lensContents.some((c) => c.coincidences.includes(e.id)));
+  const explains = (e: Lane['events'][number], form: string) => e.themes.some((t) => t === 'government' || t === 'diplomacy' || (t === 'war' && ['abroad', 'party', 'none'].includes(form)));
+  return steps.map((s, i) => {
+    const from = s.from === -Infinity ? sp.start.year : s.from, to = steps[i + 1]?.from ?? sp.end.year;
+    const by = s.from === -Infinity ? undefined : events.filter((e) => explains(e, s.form.id)).map((e) => ({ e, d: Math.abs(parseDate(e.date).year - s.from) })).filter((x) => x.d <= 1).sort((a, b) => a.d - b.d || a.e.prominence - b.e.prominence)[0]?.e;
+    return {
+      name: s.form.name, color: s.form.color, note: s.form.note,
+      dates: to >= now - 1 && i === steps.length - 1 ? `${formatYear(from)} – today` : `${formatYear(from)} – ${formatYear(to)}`,
+      event: by && { id: by.id, label: by.label },
+    };
+  });
+}
+
 folio.threads = threadsOut;
 for (const era of sheet.eras) {
   if (!eraBoxes[era.id]) continue;
@@ -1923,7 +2075,7 @@ const dl: DisplayList = {
   height,
   time: { y0: HEADER, year0, year1, unitsPerYear: UNITS_PER_YEAR, segments: timeSegs.length > 1 ? timeSegs : undefined },
   regions: regionLayouts.map((r) => ({ x0: r.x0, x1: r.x1, name: r.name, short: r.short, samples: r.samples })),
-  lenses: lensDefs.map((l) => ({ id: l.id, name: l.name, color: l.color, note: l.note, count: lensCount.get(l.id) ?? 0 })),
+  lenses: lensDefs.map((l) => ({ id: l.id, name: l.name, color: l.color, note: l.note, count: lensCount.get(l.id) ?? 0, forms: lensContents.find((c) => c.lens === l.id)?.forms.map(({ name, color, note }) => ({ name, color, note })) })).map((l) => (l.forms?.length ? l : { ...l, forms: undefined })),
   items,
   stats: { ...stats, items: items.length },
 };
