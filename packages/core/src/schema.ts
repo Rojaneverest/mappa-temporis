@@ -359,3 +359,5 @@ export const LensContent = z.object({
   notes: z.record(z.string(), z.object({ ...WhyAndAfter, ask: z.enum(['fought', 'happened']).optional() })).default({}),
 });
 export type LensContent = z.infer<typeof LensContent>;
+/** content/why.yaml: why an event happened and what it changed, where no lens tells it. */
+export const WhyFile = z.object({ why: z.record(z.string(), z.object(WhyAndAfter)) });

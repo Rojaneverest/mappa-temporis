@@ -14,7 +14,7 @@ import { createRequire } from 'node:module';
 import YAML from 'yaml';
 import subsetFont from 'subset-font';
 import type { CanvasKit, FontCollection } from 'canvaskit-wasm';
-import { AtmosphereFile, DailyFile, FieldFile, LaneFile, LensContent as LensContentSchema, LensFile, MarginsFile, NotesFile, PeopleFile, Sheet, ThreadFile, VoicesFile, type Lane, type LaneImage, type LensContent, type Person, type Prominence, type Voice } from '../packages/core/src/schema.ts';
+import { AtmosphereFile, DailyFile, FieldFile, LaneFile, LensContent as LensContentSchema, LensFile, MarginsFile, NotesFile, PeopleFile, Sheet, ThreadFile, VoicesFile, WhyFile, type Lane, type LaneImage, type LensContent, type Person, type Prominence, type Voice } from '../packages/core/src/schema.ts';
 import { loadSheet } from '../packages/core/src/sheet.ts';
 import { parseDate, parseSpan, formatDate, formatSpan, formatYear, roundYears } from '../packages/core/src/dates.ts';
 import { makeTimescale, yearToYOf, yToYearOf, upyAt } from '../packages/core/src/timescale.ts';
@@ -223,6 +223,10 @@ function isArrivalEvent(lens: string, e: Lane['events'][number], s: LensContent[
 function isTreatyEvent(e: Lane['events'][number], t: LensContent['treaties'][number]): boolean {
   return Math.abs(parseDate(e.date).year - parseDate(t.date).year) <= 1 && e.sources.some((s) => t.sources.includes(s));
 }
+// Everything else that matters is explained in why.yaml.
+const why = WhyFile.parse(loadYaml(join(ROOT, 'content/why.yaml'))).why;
+const whyTwice = Object.keys(why).filter((id) => lensContents.some((c) => c.notes[id]));
+for (const [id, w] of Object.entries(why)) if (!eventNotes.has(id)) eventNotes.set(id, { ...w, ask: 'happened' });
 /** Our own words on the landmarks: every P1 lane has some, and every P1 event that no lens explains. */
 const notes = NotesFile.parse(loadYaml(join(ROOT, 'content/notes.yaml')));
 {
@@ -231,9 +235,12 @@ const notes = NotesFile.parse(loadYaml(join(ROOT, 'content/notes.yaml')));
     ...Object.keys(notes.lanes).filter((id) => !laneById.has(id)).map((id) => `unknown lane ${id}`),
     ...Object.keys(notes.events).filter((id) => !events.has(id)).map((id) => `unknown event ${id}`),
     ...lanes.filter((l) => l.prominence === 1 && !notes.lanes[l.id]).map((l) => `landmark lane ${l.id} has no note`),
+    ...Object.keys(why).filter((id) => !events.has(id)).map((id) => `why.yaml: unknown event ${id}`),
+    ...whyTwice.map((id) => `why.yaml: ${id} is already explained in a lens`),
+    ...[...events.values()].filter((e) => e.prominence === 2 && !notes.events[e.id] && !eventNotes.has(e.id)).map((e) => `major event ${e.id} has no why (content/why.yaml)`),
     ...[...events.values()].filter((e) => e.prominence === 1 && !notes.events[e.id] && !eventNotes.has(e.id)).map((e) => `landmark event ${e.id} has no note`),
   ];
-  if (bad.length) { console.error(`✗ content/notes.yaml:\n  ${bad.join('\n  ')}`); process.exit(1); }
+  if (bad.length) { console.error(`✗ content/notes.yaml and why.yaml:\n  ${bad.join('\n  ')}`); process.exit(1); }
 }
 /** The receding tint of a lane colour under a lens it isn't part of: greyed and lightened, still solid. */
 const recede = (color: string) => mix(mix(color, INK_SOFT, 0.35), PAPER, 0.62);

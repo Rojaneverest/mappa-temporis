@@ -1,0 +1,707 @@
+# Why it happened and what it changed, for events that no lens explains (decision 68). Shown in the side
+# panel. The build requires a why for every major event (P1 and P2): here, in a lens, or, for a landmark,
+# a text in notes.yaml. An event explained in a lens must not be explained here too.
+# Claude drafts, Rojan reviews (decision 6).
+why:
+  west-african-iron:
+    cause: "West Africa had rich ore and plenty of wood for charcoal. Whether smiths there worked it out alone or learned from the north is still argued, because the earliest dates are uncertain."
+    consequence: "Iron axes cleared forest and iron hoes turned it into fields, so more people could live on the same land. Smiths were honoured and a little feared. Bantu-speaking farmers took iron across half the continent."
+  bantu-languages:
+    cause: "Yam and palm farmers in Cameroon needed new land as their numbers grew, and a drier climate opened gaps in the rainforest for them to move through."
+    consequence: "Over some two thousand years they reached the far south, mixing with foragers and herders or pushing them aside. A third of Africans now speak one of some 500 related languages."
+  camel-caravans:
+    cause: "Horses and oxen died in the desert. The camel, which can go a week or more without water, had come to North Africa from Arabia and was now bred in large numbers."
+    consequence: "The Sahara turned from a wall into a sea with ports on both shores. Gold, salt, enslaved people and, later, Islam crossed it for more than a thousand years."
+  ghana-gold-salt:
+    cause: "Ghana lay between the goldfields to the south and the salt mines of the desert, and people in hot countries cannot live without salt."
+    consequence: "Its kings taxed every load that came in or went out. The wealth paid for an army and a court, and rumours of a land of gold drew merchants, scholars and in the end invaders."
+  meroe-pyramids:
+    cause: "Kush's rulers had lost Egypt but not its idea of kingship. Power was moving south to Meroë, away from the priests of the old capital and nearer to iron ore, farmland and trade."
+    consequence: "Kings and ruling queens were buried there for six hundred years. Kush made its own gods, art and alphabet, which can be read aloud today but is barely understood."
+  sahara-dries:
+    cause: "The tilt of the Earth's axis slowly changed, and the summer rains that had made grassland and lakes of the Sahara moved south again."
+    consequence: "Herders crowded towards the Nile, and the mixing of peoples there helped to make Egypt. Others went to the Sahel and took their cattle with them. Desert cut Africa in two."
+  kerma-peak:
+    cause: "Kerma held the Nile above the cataracts, where Egypt's boats had to stop, and grew rich from gold, ivory and cattle that Egypt wanted."
+    consequence: "Its kings were buried under huge mounds with hundreds of people. Allied with the Hyksos, it nearly crushed Egypt, and the pharaohs of the New Kingdom destroyed it in return."
+  sundiata:
+    cause: "The Sosso king Sumanguru had conquered the Mandinka chiefs. Sundiata, said to have been a lame child driven into exile, came back and led them to victory at Kirina."
+    consequence: "Mali took over Ghana's gold and salt trade and grew into one of the largest states in the world. Griots have sung his story ever since, and West Africans still grow up on it."
+  ife-heads:
+    cause: "Ife was the holy city where the Yoruba say the world was made. Its rulers wanted portraits for altars or funerals and had metal brought from across the Sahara."
+    consequence: "The craft passed to Benin. When Europeans dug the heads up in 1910 and 1938 some refused to believe that Africans had made them. They are now among the best-known works of African art."
+  benin-bronzes:
+    cause: "The Obas of Benin had their history cast in brass, much of it from the bracelets that Portuguese traders brought to pay for pepper, ivory and people."
+    consequence: "British troops burned the palace in 1897 and sold thousands of pieces to museums. They changed how Europe saw African art, and Nigeria is now getting some of them back."
+  kilwa:
+    cause: "Kilwa was as far south as a ship from Arabia could sail and return in one year of monsoon winds, and it controlled the gold coming from Zimbabwe."
+    consequence: "Its sultan built a palace with a hundred rooms and a pool. The Portuguese sacked the town in 1505 to take the trade for themselves, and it never recovered."
+  swahili-coast:
+    cause: "The monsoon blows towards Africa for half the year and back for the other half, so merchants could come, wait, marry and return."
+    consequence: "African towns built in coral stone traded gold, ivory and people for cloth and porcelain. A shared language, Swahili, grew there, and some 100 million people or more speak it today."
+  ibn-battuta:
+    cause: "He was twenty-one and set out to make the pilgrimage to Mecca. As a trained judge he found work and welcome wherever Islamic law was followed, and simply kept going."
+    consequence: "He travelled for nearly thirty years, as far as China and Mali. His book is our best eyewitness to the 14th century, and shows how far one faith had joined the world."
+  slave-trade-peak:
+    cause: "Europe had acquired a taste for sugar, coffee and cotton. Planters found it cheaper to work people to death and buy more than to keep them alive."
+    consequence: "Nearly two million died on the crossing. It enriched ports from Liverpool to Rio, armed some African kingdoms and emptied others. Its scale also created the first mass movement to end it."
+  morel-casement:
+    cause: "King Leopold II owned the Congo as private property, and the world suddenly wanted rubber for tyres. Villages that did not bring enough had hostages taken and hands cut off."
+    consequence: "With the shipping clerk E. D. Morel, Casement turned it into the first international human rights campaign. Leopold had to hand the colony to Belgium in 1908. Millions had already died."
+  green-belt:
+    cause: "Women in the Kenyan countryside told Maathai that streams were drying up and that they walked further each year for firewood. Forests had been cut for tea, coffee and timber."
+    consequence: "Her movement paid women a little for each tree that lived, and planted over 50 million. It also stood up to a dictator over land. In 2004 she was the first African woman to win the Nobel Peace Prize."
+  mpesa:
+    cause: "Most Kenyans had no bank, but many had a phone, and people were already sending each other airtime as a kind of money."
+    consequence: "Within a few years most adults used it, and studies found that it lifted many families, above all those run by women, out of the worst poverty. Other poor countries skipped banks in the same way."
+  kairouan:
+    cause: "Uqba's army was far from Egypt and needed a base, safe from Byzantine ships on the coast and from Berbers in the hills."
+    consequence: "A camp became a holy city and a centre of law whose teachings most of North and West Africa still follow. Its great mosque was the pattern for others from there to Spain."
+  hopewell-trade:
+    cause: "There was no empire behind it. People travelled along the rivers to great earthworks for ceremonies, and brought rare and shining things as gifts for the dead."
+    consequence: "Ideas and styles came to be shared from the Great Lakes to Florida. After about 400 CE the gatherings stopped, perhaps as the bow and then maize changed how people lived."
+  la-venta:
+    cause: "San Lorenzo, the first Olmec centre, had declined after its river shifted. The new rulers built on an island in a swamp, on an exact north–south line."
+    consequence: "Its pyramid, jade offerings and carved thrones set a pattern that the Maya, Teotihuacan and the Aztecs would all follow. It was abandoned about 400 BCE, and some of its monuments were smashed."
+  colossal-heads:
+    cause: "Rulers wanted their own faces before their people, and had basalt blocks of up to 40 tonnes dragged from mountains 60 kilometres away, without wheels or animals."
+    consequence: "They are the oldest portraits of rulers in the Americas, and show that one person could already command the work of thousands. Seventeen have been found, each with a face of its own."
+  pyramid-sun:
+    cause: "Volcanic eruptions had driven people into the valley of Teotihuacan. Its leaders set them to building over a tunnel that may have stood for the place where the world was born."
+    consequence: "It was one of the largest buildings on Earth and drew pilgrims and settlers for centuries. The Aztecs found it in ruins and thought that gods had made it."
+  teotihuacan-peak:
+    cause: "It controlled the best obsidian, the stone used for blades, and refugees and craftsmen came from all over Mexico. The city housed most of them in solid apartment blocks."
+    consequence: "Its style and perhaps its armies reached the Maya, a thousand kilometres away. About 550 its palaces were burned, it seems by its own people. No one knows its real name."
+  pakal:
+    cause: "Palenque had just been sacked twice by its enemy Calakmul, and the royal line had almost run out of men. His mother may have ruled until he was old enough."
+    consequence: "He reigned for 68 years and rebuilt the city. His tomb, found in 1952 deep inside a pyramid, showed that Maya pyramids could be royal graves like Egypt's."
+  classic-collapse:
+    cause: "Long droughts struck cities that had cleared their forests, filled up with people and fought each other without end. Kings who promised rain could not deliver it."
+    consequence: "Cities of tens of thousands were left to the jungle. The Maya did not vanish: they moved north and to the highlands, and more than six million speak Maya languages today."
+  poverty-point-earthworks:
+    cause: "Fish, nuts and game were so plentiful on the lower Mississippi that people could gather in large numbers without farming. Why they built is unknown."
+    consequence: "One of its mounds holds over 200,000 cubic metres of earth and may have gone up within months. It changed the belief that only farmers with chiefs could build on such a scale."
+  potato:
+    cause: "Grain grows badly above 3,500 metres. People around the lake picked the less bitter wild tubers and replanted them, and learned to freeze-dry them in the cold night air."
+    consequence: "It fed every Andean state down to the Inca. Carried to Europe, it made famine rarer and numbers grow fast; and when a disease struck it in Ireland in 1845, a million people died."
+  chaco:
+    cause: "A run of wetter years let farmers grow a surplus in a dry canyon. A few families, who seem to have inherited their rank through their mothers, organised roads, trade and ceremonies."
+    consequence: "Macaws and chocolate came from Mexico over 2,000 kilometres. A fifty-year drought ended it in the 12th century. The Pueblo peoples of today see it as a stage on their ancestors' journey."
+  virginia-1619:
+    cause: "English privateers had taken them from a Portuguese slave ship and needed food. Virginia's tobacco planters needed workers, and fewer English servants were willing to come."
+    consequence: "At first some could win their freedom. Within fifty years the colony had made slavery last for life and pass from mother to child, by law and by colour. America has lived with it since."
+  trail-of-tears:
+    cause: "Cotton had made the land of the Cherokee, Choctaw, Creek, Chickasaw and Seminole worth a fortune, and gold was found in Georgia. President Jackson ignored a Supreme Court ruling for the Cherokee."
+    consequence: "About 60,000 people were marched west, and thousands died on the way. Their land was filled with cotton and enslaved workers, which strengthened the South before the Civil War."
+  crash-1929:
+    cause: "Millions had bought shares with borrowed money, sure that prices only went up. When they fell, loans were called in, banks failed and people lost their savings."
+    consequence: "Trade and jobs collapsed around the world. It brought Roosevelt's New Deal to America and helped bring Hitler to power in Germany, and taught governments that they must act in a slump."
+  trinity:
+    cause: "Scientists who had fled Hitler feared that Germany was building an atomic bomb. Germany was already beaten when the test was made, but Japan was still fighting."
+    consequence: "Three weeks later two cities were destroyed. War between great powers became a threat to everyone on Earth, and fallout from the test reached families in New Mexico who had not been warned."
+  internet-born:
+    cause: "The US military had paid for a network with no centre that could fail. By then there were several networks which could not talk to one another."
+    consequence: "One shared set of rules let any network join any other without asking permission. It grew from a few hundred computers to billions, and changed work, news, shopping, friendship and politics."
+  spanish-flu:
+    cause: "It spread through army camps and troop ships at the end of the war. Countries at war hid the news. Neutral Spain reported it, so the flu was named after Spain."
+    consequence: "It killed more people than the war, and most of all healthy young adults. Many countries set up health ministries because of it, yet it was half forgotten until 2020."
+  jazz:
+    cause: "In New Orleans African rhythms, blues, church music, brass bands and European dances met in the same streets. The first record was made by a white band, from music Black musicians had created."
+    consequence: "Records and the Great Migration carried it to Chicago, New York and Paris. It was the first American art to conquer the world, and swing, rock and hip-hop all descend from it."
+  tenochtitlan:
+    cause: "The Mexica were latecomers whom nobody wanted. Legend says their god promised a sign, an eagle on a cactus; in truth a swampy island was the only land left to them."
+    consequence: "Gardens built in the lake fed what became one of the largest cities in the world. Spain built Mexico City over it, and the eagle on its cactus is on Mexico's flag."
+  cocoliztli:
+    cause: "The people of the Americas had never met Europe's and Africa's diseases and had no resistance. War, forced labour and drought made them weaker still. DNA points to a kind of salmonella in 1545."
+    consequence: "Mexico fell from perhaps 20 million people to under two. Empty fields were taken for cattle and haciendas, and enslaved Africans were brought to replace the dead."
+  manila-galleon:
+    cause: "China wanted silver for its taxes, and Spain had mountains of it in America and wanted silk and porcelain. In 1565 the pilot Urdaneta found the winds that blow back east."
+    consequence: "For 250 years one or two ships a year tied four continents together. Chillies, maize and sweet potatoes reached Asia, and Mexican silver became the money of China."
+  pachacuti:
+    cause: "The Chanka had attacked Cusco and the old king had fled. His younger son stayed, won, and took the throne, with the name \"he who turns the world over\"."
+    consequence: "In two generations a small highland kingdom ruled 4,000 kilometres of mountains. He planned Cusco in stone, moved whole peoples about, and probably had Machu Picchu built."
+  potosi:
+    cause: "An Andean man, Diego Huallpa, is said to have found silver on the mountain. Spain revived the Inca labour tax and sent thousands of villagers down the mines every year."
+    consequence: "It gave perhaps half of the world's silver for a century, paid for Spain's wars, pushed up prices in Europe and filled China's treasury. Uncounted miners died of dust and mercury."
+  thule:
+    cause: "The climate had warmed and opened the Arctic waters to bowhead whales. Hunters from Alaska followed them, and perhaps also looked for iron from meteorites in Greenland."
+    consequence: "In two or three centuries they settled the whole Arctic coast, and the Dorset people who lived there before them died out. All of today's Inuit, from Alaska to Greenland, descend from them."
+  plains-horse:
+    cause: "Horses, extinct in America for ten thousand years, came back with the Spanish. The Pueblo revolt of 1680 set herds loose, and they were traded from nation to nation."
+    consequence: "Farmers became mounted hunters who could follow the bison all year. The Comanche and Lakota built powers that held back Spain and the United States, until the bison were destroyed."
+  hohokam-canals:
+    cause: "The desert has two rivers and almost no rain. Villages had to work together to dig the channels, keep them clear and share the water fairly."
+    consequence: "It was the largest irrigation system north of Peru and fed tens of thousands. Salt in the soil, floods and quarrels ended it about 1450. Settlers found the old canals, and Phoenix rose again on top of them."
+  mixtec-codices:
+    cause: "Dozens of small kingdoms were tied by marriage, and a lord's right to rule depended on proving his descent. Painters recorded births, weddings, wars and murders in pictures."
+    consequence: "Only about eight survived the burning of books by Spanish priests. They give us the life of a conqueror, Lord Eight Deer, and the only written history in the Americas that goes back a thousand years."
+  marley:
+    cause: "Marley had been shot in his home in Kingston two days before a concert meant to calm Jamaica's political gangs. He left for London and recorded the album there."
+    consequence: "It made reggae, and the Rastafari hope of a return to Africa, known all over the world. He sang at Zimbabwe's independence in 1980 and died of cancer the next year, at thirty-six."
+  san-agustin:
+    cause: "The lords of the upper Magdalena showed their power in their graves, with mounds and stone figures that are part human and part jaguar, eagle or snake."
+    consequence: "There are some 500 statues, the largest group in South America. Who the people were, and why they stopped carving about 900 CE, is unknown: they left no writing."
+  el-dorado:
+    cause: "To the Muisca, gold was not money but an offering that pleased the gods. A new ruler took office by giving it to the lake."
+    consequence: "Spaniards heard of it and turned a man into a city of gold. Expeditions searched for two centuries, killing and dying, and mapped the Amazon and Orinoco as they went. The lake itself was drained several times."
+  hundred-years-solitude:
+    cause: "García Márquez wanted to tell his country's wars and massacres in the voice of his grandmother, who spoke of ghosts as if they were neighbours."
+    consequence: "It sold tens of millions of copies and made Latin American writers known around the world. Novelists from India to Africa saw that they could tell their own histories in their own way."
+  venezuela-exodus:
+    cause: "Nearly all the country's income came from oil. Years of mismanagement and corruption, then a fall in the price and later US sanctions, emptied shops and hospitals."
+    consequence: "Over seven million people have left, the largest flight of people in the history of the Americas. Most went to Colombia, Peru and Brazil, and many on foot."
+  valdivia-quake:
+    cause: "The floor of the Pacific slides under South America here. Centuries of strain gave way along almost a thousand kilometres in a few minutes, with a magnitude of about 9.5."
+    consequence: "The wave crossed the ocean and killed people in Hawaii and Japan. It helped to prove that the Earth's plates move, and led to a warning system for the whole Pacific and to strict building rules in Chile."
+  fu-hao:
+    cause: "She was one of King Wu Ding's many wives and is named on over 200 oracle bones, which ask about her childbirths, her toothache and the armies she led, one of 13,000 men."
+    consequence: "Hers is the only Shang royal tomb ever found unrobbed. It proved in 1976 that the oracle bones tell of real people, and that a woman of her rank could command and sacrifice."
+  confucius:
+    cause: "The old order of the Zhou was breaking up and its states were at war. Confucius thought the cure was not force but good manners, learning and rulers who deserved respect."
+    consequence: "He died thinking that he had failed. Four centuries later his teaching became that of the Chinese state, and it still shapes families, schools and government across East Asia."
+  sunzi:
+    cause: "States were fielding ever larger armies, and a lost battle could mean the end of a kingdom. War was too serious to be left to brave noblemen."
+    consequence: "\"The best victory is won without fighting.\" Generals in China and Japan learned it by heart. Mao used it, and today it is read in staff colleges and by people in business."
+  terracotta:
+    cause: "The First Emperor feared death and sent ships to look for a drug to prevent it. If he had to die, he meant to go on ruling, with an army around him."
+    consequence: "Some 8,000 soldiers stood guard, each with his own face. The dynasty fell within four years, as its people rose against the labour he had demanded. Farmers digging a well found the army in 1974."
+  shiji:
+    cause: "Sima Qian had promised his dying father to finish his history of China. He angered the emperor by defending a general, and chose castration over death so that he could complete it."
+    consequence: "It covers over two thousand years, with emperors beside assassins, merchants and jokers. Every later dynasty had its history written on his plan, so China has the longest unbroken record of any country."
+  sui-reunifies:
+    cause: "The north had grown strong under rulers of steppe descent, with land shared out to farmers who also served as soldiers. The southern court was rich, and divided."
+    consequence: "China could have stayed two countries, as Rome's empire stayed broken. The Sui wore people out with canals and wars and lasted only 37 years, but the Tang built a golden age on their work."
+  grand-canal:
+    cause: "The court and the armies were in the north and the rice was in the south. Emperor Yang drove millions of workers to join rivers into one waterway."
+    consequence: "Deaths and taxes set off the revolts that ended his dynasty. But the canal tied China together for over a thousand years. Parts of it, the longest canal in the world, still carry barges."
+  li-bai:
+    cause: "The Tang court prized poetry so much that it was part of the examination for office. Then the An Lushan rebellion of 755 threw both men onto the roads."
+    consequence: "Li Bai wrote of wine, the moon and friendship, Du Fu of hunger and war. Chinese children still learn them by heart, and they shaped poetry in Japan and Korea as well."
+  changan-largest:
+    cause: "It was the capital of an empire that reached into Central Asia, and the eastern end of the Silk Road. Its walls and wards were laid out by plan."
+    consequence: "Perhaps a million people lived there, with Persian, Arab, Korean and Japanese quarters, Zoroastrian temples and a church. Nara and Kyoto were built in its image."
+  rice-japan:
+    cause: "Farmers from the Korean peninsula crossed the strait, probably in waves and perhaps because of wars in China and Korea. They brought rice, bronze and iron with them."
+    consequence: "Japan's numbers grew many times over, and villages became chiefdoms that fought over water and land. Modern Japanese descend from both these newcomers and the older Jōmon hunters."
+  movable-type:
+    cause: "Carving a whole page in wood took days, and the block was useless for anything else. Bi Sheng, a commoner, baked single characters in clay that could be used again."
+    consequence: "With thousands of characters to sort, wood blocks stayed cheaper in China, so it changed little there. Korea cast type in metal, and Gutenberg, with only 26 letters, made it pay in Europe."
+  gunpowder-formula:
+    cause: "Daoists looking for a medicine to live for ever had mixed sulphur, charcoal and saltpetre, and burned their beards. The Song, pressed by armies on horseback, put it into a military manual."
+    consequence: "Fire arrows and bombs came first, then guns by about 1300. The Mongols spread it. It broke castles, steppe cavalry and empires from Constantinople to the Americas."
+  compass:
+    cause: "Chinese diviners had used magnetic stones for centuries to place houses and graves. Shen Kuo, a curious official, noticed that a needle points not quite to the north."
+    consequence: "Song ships were steering by it within a few decades, and Arab and European ones by about 1200. Sailors could now leave the coast under a cloudy sky, and cross oceans."
+  qingming-scroll:
+    cause: "Zhang Zeduan painted the capital Kaifeng for a court that enjoyed peace and wealth as never before, or perhaps as a hidden warning about what was going wrong."
+    consequence: "It shows over 800 people, with boats, shops and camels, and is our best picture of everyday life in the Middle Ages anywhere. Invaders took the city within a generation. China has copied the scroll ever since."
+  great-wall-ming:
+    cause: "Ming armies had failed to beat the Mongols in the open, and the capital was close to the steppe. Generals such as Qi Jiguang rebuilt the old earth walls in brick, with towers."
+    consequence: "It slowed raids and cost a fortune. In 1644 a Ming general opened a gate to the Manchus, and the dynasty fell. It became a symbol of China mainly in the 20th century."
+  great-leap:
+    cause: "Mao wanted to overtake Britain in fifteen years. Farmers were put into communes and told to make steel in backyards, and officials sent up false harvest figures so as not to seem disloyal."
+    consequence: "Grain was taken from villages that were starving. It was the worst famine in history. Mao stepped back, and his wish to regain power led to the Cultural Revolution."
+  cultural-revolution:
+    cause: "Mao felt pushed aside after the famine and feared that China was turning its back on revolution. He called on students to attack \"the old\" and those in power."
+    consequence: "Teachers were beaten, temples were smashed, and perhaps a million or more died. Schools and universities closed for years. The shock prepared China for Deng Xiaoping's turn to the market."
+  covid:
+    cause: "A new coronavirus, probably from animals, appeared in Wuhan. Local officials first silenced doctors who warned of it, and planes took it around the world within weeks."
+    consequence: "Over seven million deaths were counted, and the real number may be three times higher. Half the world was told to stay at home. Vaccines were made in under a year, and working from home became normal."
+  jikji:
+    cause: "Buddhist monks wanted many books in small numbers, and good wood for blocks was hard to spare. Korean bronze casters already made coins and bells in fine sand."
+    consequence: "It was printed 78 years before Gutenberg's Bible. It had little effect beyond the court and temples, as books were not made to be sold. The only copy is in Paris."
+  imjin:
+    cause: "Hideyoshi had just united Japan and had armies with nothing to do. He meant to conquer China and asked Korea to let him through."
+    consequence: "Yi's ships cut the Japanese supply lines, and Ming China sent troops. Korea was left in ruins with perhaps a million dead or more. The cost weakened the Ming, and potters taken to Japan founded its porcelain."
+  sakoku:
+    cause: "The shoguns had seen Spain follow its missionaries with soldiers elsewhere, and a rising of Christian peasants in 1637 frightened them. Foreign trade had also made distant lords rich."
+    consequence: "Only the Dutch and Chinese could trade, at Nagasaki. Japan had two centuries of peace and a rich town culture of its own, and was badly outgunned when American warships arrived in 1853."
+  jade-dragon:
+    cause: "Jade is harder than steel and has to be ground with sand for weeks. Only people with power over others' time could have it, and they were buried with it."
+    consequence: "It is one of the oldest dragons in China, half pig and half snake. The dragon became the sign of emperors, and jade has meant virtue and long life there ever since."
+  plague-1894:
+    cause: "The disease had come down from Yunnan with trade and war, and Hong Kong's poor lived crowded together. Yersin, refused a place in the hospital, worked in a straw hut."
+    consequence: "He found the germ, and within four years it was known that rat fleas carry it. Steamships took that plague around the world, and it killed some 12 million people, most of them in India."
+  farming-europe:
+    cause: "Anatolia's farmers had large families and needed new fields. They moved by boat and along the valleys, a few kilometres in each generation."
+    consequence: "They reached Britain about 4000 BCE and mostly replaced the hunters they met. Bread, cattle, houses and villages came to Europe with them, and so did inequality and new diseases."
+  nebra:
+    cause: "Farmers needed to know when to sow. The disc shows the Pleiades, which appear and vanish at just those times, and seems to show how the Moon and Sun could be brought into step."
+    consequence: "It is the oldest known picture of real objects in the sky, with gold from Cornwall and copper from the Alps. Treasure hunters dug it up in 1999 and it was recovered in a police trap."
+  knossos:
+    cause: "Crete lay in the middle of the sea routes between Egypt, the Levant and Greece, and grew rich on oil, wool and fine pottery. Palaces gathered it in and gave it out."
+    consequence: "It was Europe's first civilisation with writing and cities. The Greeks remembered it in the story of the Minotaur in his maze, and took over its palaces and script."
+  thera:
+    cause: "The island is the top of a huge volcano where two plates meet. Earthquakes gave a warning, and the people seem to have got away before it blew up."
+    consequence: "Ash buried a whole town with its paintings, like a Bronze Age Pompeii. Waves struck Crete, but Minoan life went on for some time. Its exact date is still one of the great arguments of archaeology."
+  goths-danube:
+    cause: "The Huns had broken the Gothic kingdoms north of the Black Sea. Tens of thousands begged to be let in. Roman officers sold them dog meat in exchange for their children."
+    consequence: "They rebelled, and killed the emperor Valens and most of his army at Adrianople. From then on Rome had whole armed peoples living inside its borders, and in 410 one of them sacked the city."
+  pompeii:
+    cause: "Nobody knew that the mountain was a volcano. It had been quiet for centuries, and its slopes were covered with vineyards."
+    consequence: "Ash kept two towns just as they were, with bread in the ovens and slogans on the walls. Their discovery in the 18th century set a fashion for all things Roman and gave birth to archaeology."
+  colosseum:
+    cause: "Vespasian had won the throne in a civil war and wanted to be loved. He built on the lake of the hated Nero's palace, and paid for it with the spoils of Jerusalem."
+    consequence: "Fifty thousand people could watch men and animals die, for free. It showed how emperors ruled: by giving as well as by force. Stadiums are still built on its plan."
+  trajan-extent:
+    cause: "Trajan wanted glory like Alexander's, and the gold mines of Dacia paid for his campaigns. He got as far as the Persian Gulf, and wept that he was too old to go further."
+    consequence: "The empire held some 60 million people. His successor Hadrian gave up the new lands at once and built walls instead. From then on Rome defended what it had."
+  constantinople-founded:
+    cause: "The dangerous frontiers and the richest provinces were in the east, and the old Rome was full of old gods and old families. The new site could be attacked only from one side."
+    consequence: "It was the largest city in Europe for most of the next nine centuries. When the west fell, the empire lived on there until 1453. As Istanbul it is still one of the great cities of the world."
+  pantheon:
+    cause: "Hadrian rebuilt a burned temple and wanted a hall in which the whole sky seemed to rest. His builders mixed lighter stone into the concrete as they went up."
+    consequence: "It became a church in 609 and so was never torn down. Brunelleschi studied it before building in Florence, and domes from Istanbul to Washington look back to it."
+  olympics:
+    cause: "The Greeks were split into hundreds of cities that were often at war. Every four years they met to honour Zeus at Olympia, and stopped fighting to let people travel."
+    consequence: "The games ran for over a thousand years. They gave the Greeks a shared calendar and the sense of being one people, and were brought back for the whole world in 1896."
+  greek-alphabet:
+    cause: "Greek traders met Phoenicians all over the Mediterranean and saw how useful writing was. Greek cannot be read easily without vowels, so they used the letters they had no sounds for."
+    consequence: "With about two dozen signs anyone could learn to read in weeks. It made philosophy, drama and citizens' law possible, and the Latin and Cyrillic alphabets both come from it."
+  homer:
+    cause: "Singers had told of the war at Troy for centuries without writing, using set phrases that helped them to remember. The alphabet arrived just as one or two of them surpassed all the rest."
+    consequence: "Greeks learned to read from these poems and took their gods and heroes from them. Western literature begins with an angry man and one trying to get home."
+  socrates:
+    cause: "Athens had lost a long war, and some of Socrates' pupils had been among the tyrants who followed. He asked awkward questions of important people, in public, and would not stop."
+    consequence: "He could have escaped and chose to drink the poison. His pupil Plato gave his life to writing down what he had taught. Philosophy has had its founding martyr ever since."
+  alexandria-founded:
+    cause: "Alexander had taken Egypt without a fight and wanted a Greek port facing the Mediterranean. He is said to have marked out the streets himself with barley flour."
+    consequence: "He never saw it built. Under the Ptolemies it passed Athens as the centre of Greek science, and its mix of Greeks, Egyptians and Jews shaped Christianity as well."
+  justinian-plague:
+    cause: "Plague came out of Central Asia or Africa to Egypt, and grain ships carried rats and fleas to Constantinople. The years before had been the coldest for centuries, with failed harvests."
+    consequence: "It came back in waves for two hundred years and may have killed tens of millions. It ended Justinian's hope of restoring the Roman Empire, and left it weaker when the Arabs came."
+  shakespeare:
+    cause: "London had new public theatres that needed plays every week, for an audience of everyone from lords to apprentices. He had lost his only son, Hamnet, four years before."
+    consequence: "A hero who thinks aloud was something new on the stage. The plays added hundreds of words to English, and are performed more than any others, in almost every language."
+  railway:
+    cause: "Coal had to get from the mines of Darlington to the sea, and horses were slow and dear. George Stephenson, a miner's son, persuaded the owners to try steam."
+    consequence: "Within thirty years iron rails crossed Britain, Europe and America. People could live away from their work, food came fresh to cities, and clocks everywhere had to be set to one time."
+  penicillin:
+    cause: "Fleming came back from holiday to find that mould had spoiled one of his dishes, and that the bacteria around it were dead. He could not make enough of it to use."
+    consequence: "Florey, Chain and Heatley did so in Oxford in 1940, and American factories made it for the war. Antibiotics have added years to the average life. Overuse is now making some of them useless."
+  dna:
+    cause: "Several teams were racing to find what carries heredity. Rosalind Franklin's X-ray photograph, shown to Watson without her knowledge, gave away the shape."
+    consequence: "The structure showed at once how life copies itself. It led to genetic tests, new medicines, DNA evidence in court and the reading of our own past in old bones. Franklin died before the Nobel Prize was given."
+  vaccination:
+    cause: "Smallpox killed perhaps 400,000 Europeans a year. Milkmaids said that they were safe because they had caught cowpox. Jenner tested it on his gardener's eight-year-old son."
+    consequence: "It was safer than the older method of giving people a mild smallpox, which had come from Asia and Africa. In 1980 smallpox became the first human disease to be wiped out."
+  maxwell:
+    cause: "Faraday had pictured electricity and magnetism as fields that fill space, but lacked the mathematics. Maxwell supplied it, and found that waves in the field would move at the speed of light."
+    consequence: "Hertz made such waves in a laboratory in 1887, and radio, television, radar and mobile phones followed. Einstein, who kept Maxwell's portrait on his wall, began from these equations."
+  irish-famine:
+    cause: "A third of the Irish lived on potatoes alone, because their land had been taken and rents were high. A mould from America rotted the crop for several years running."
+    consequence: "Britain trusted to the market, and food went on being exported. Ireland has fewer people today than before it. Those who left for America took their anger with them, and paid for the fight for independence."
+  cordoba-caliphate:
+    cause: "Abd al-Rahman III had spent twenty years beating rebels. The Fatimids in Africa had just claimed to be caliphs, and he would not be ranked below them."
+    consequence: "Córdoba had street lamps, hundreds of baths and a library said to hold 400,000 books. The caliphate broke up within a century, but its learning passed through Toledo into Latin Europe."
+  alhambra:
+    cause: "Granada was the last Muslim state in Spain, and paid Castile to leave it alone. Its sultans spent what they had on a palace of water, light and poems carved in plaster."
+    consequence: "Ferdinand and Isabella kept it when they took the city in 1492, as they found it too beautiful to pull down. Its patterns have drawn mathematicians and artists, among them Escher."
+  magellan:
+    cause: "Portugal held the way to the spice islands around Africa. Magellan, a Portuguese who had fallen out with his king, told Spain that he could reach them by sailing west."
+    consequence: "He was killed in the Philippines, and 18 of about 270 men came home under Elcano. They had proved that the oceans are joined, and that the Pacific is far larger than anyone had thought."
+  carolingian-minuscule:
+    cause: "Charlemagne ruled many peoples whose scribes could hardly read each other's writing. He wanted every monastery to have correct texts."
+    consequence: "Monks copied almost every Latin author we still have in the clear new hand, with spaces between words. Renaissance scholars took it for Roman writing, and printers made it the letters on this screen."
+  notre-dame:
+    cause: "Paris was growing fast as the seat of kings and schools, and its bishop wanted a church to match. Pointed arches and ribs had just made it possible to build higher and let in light."
+    consequence: "The flying buttresses added to hold up its walls became the mark of the Gothic style all over Europe. It burned in 2019 and opened again in 2024, rebuilt by hand with medieval methods."
+  curie:
+    cause: "Marie Curie noticed that some uranium ore gave off more rays than its uranium could explain. The couple boiled down tonnes of it in a leaking shed."
+    consequence: "Radium was used to treat cancer, and showed that atoms are not unchanging, which opened the way to nuclear physics. She was the first person to win two Nobel Prizes. The radiation killed her."
+  photography:
+    cause: "Artists had long traced pictures thrown by a lens. Niépce found a way to fix one in the 1820s, and Daguerre, a painter of stage sets, cut the time from hours to minutes."
+    consequence: "France bought the method and gave it away. Ordinary families could now have portraits, painters were set free from copying what they saw, and the world could look at wars and distant places."
+  metric:
+    cause: "Every French town had its own pound and its own foot, and lords had used that to cheat. The Revolution wanted measures \"for all people, for all time\", and took them from the size of the Earth."
+    consequence: "Napoleon's armies spread it and scientists adopted it. All but a handful of countries now use it, the United States being the best-known exception. The revolutionaries' ten-hour day was dropped."
+  vinland:
+    cause: "Greenland had no timber. Leif Erikson sailed west towards a coast that another ship had seen when blown off course."
+    consequence: "The Norse stayed only a few years: they were few, home was far, and they fought with the people who lived there. Remains found in Newfoundland in 1960 proved that the sagas were true, five centuries before Columbus."
+  linnaeus:
+    cause: "Ships were bringing home thousands of unknown plants and animals, and each scholar used his own long names for them."
+    consequence: "Two Latin words for each species gave all scientists one language. He set humans among the apes, which shocked many, and also ranked human \"varieties\", which fed later racism. Darwin explained why the groups exist."
+  nobel:
+    cause: "Alfred Nobel grew rich from dynamite. A newspaper is said to have printed his obituary by mistake and called him a merchant of death, and he left his fortune for prizes."
+    consequence: "They became the world's highest honour for science, writing and peace. The first went to Röntgen for X-rays and to Dunant, founder of the Red Cross. Women have won only a small share of them."
+  amundsen:
+    cause: "Amundsen had meant to be first at the North Pole, heard that others had claimed it, and secretly turned south. Scott was already on his way there."
+    consequence: "He used dogs, skis and furs, as the Inuit had taught him, and lost no one. Scott's party arrived a month later and died on the way back. Antarctica became a continent for science."
+  voc:
+    cause: "Dutch merchants were outbidding one another for pepper, and the country was at war with Spain. The state made them join, and gave the company the right to wage war and make treaties."
+    consequence: "Anyone could buy a share, and the first stock exchange grew up around it. It paid rich dividends for two centuries, from spices won by massacre in the Banda Islands and by forced labour."
+  marco-polo:
+    cause: "The Mongols had made the roads across Asia safe. His father and uncle, merchants of Venice, had already met Kublai and were going back with letters from the pope."
+    consequence: "He was away for 24 years and dictated his story in a Genoese prison. Many thought it was lies, but mapmakers used it, and Columbus took a copy with notes in the margin."
+  brunelleschi:
+    cause: "Florence had begun a cathedral so wide that nobody knew how to roof it, and it had stood open for decades. A goldsmith won the contest with a plan that needed no wooden frame."
+    consequence: "He built two shells, with bricks laid in a spiral so that they held themselves up. It is still the largest brick dome in the world, and made the architect an artist rather than a mason."
+  fibonacci:
+    cause: "He grew up in a trading post in Algeria, where his father was a customs officer, and learned to reckon from Arab teachers with nine signs and a zero."
+    consequence: "Merchants could work out interest and exchange on paper rather than with counters. Florence banned the new numbers at first, for fear of fraud. Banking, and later science, could not have grown without them."
+  bologna:
+    cause: "A copy of Roman law had come to light, and merchants and rulers needed people who understood it. Students from all over Europe hired teachers, and formed a union to protect themselves."
+    consequence: "The students ran it, and fined professors who started late. Oxford and Paris followed. Universities gave Europe a place where arguing was a profession, and the degree it invented is used everywhere."
+  marx:
+    cause: "Factories had made some people rich and kept others in misery. Revolution was in the air, and a small group of German exiles in London asked two young men for a programme."
+    consequence: "Few read it that year. A century later a third of the world's people lived under governments that claimed to follow it, and the labour parties and welfare states of the rest had been shaped by it too."
+  haber:
+    cause: "Crops need nitrogen, and the world's supply came from Chilean saltpetre that was running out. Air is mostly nitrogen, but in a form plants cannot use."
+    consequence: "About half of humanity is fed by fertiliser made this way. It also let Germany go on making explosives in 1914. Haber then led its poison gas programme, and his wife Clara killed herself."
+  slavs-balkans:
+    cause: "The plague had emptied the Roman Balkans, and the army was away fighting Persia. Slavs came over the Danube, often with or under the Avars, and stayed to farm."
+    consequence: "Latin and Greek gave way inland to the languages that became Bulgarian, Serbian and Croatian. The empire lost the land bridge between its two halves, and east and west drifted further apart."
+  st-petersburg:
+    cause: "Peter had worked in Dutch shipyards and wanted Russia to have a navy and a port open to Europe. He took a marsh at the mouth of the Neva from Sweden in the middle of a war."
+    consequence: "Tens of thousands of labourers died building it. It was the capital for two centuries and the home of Pushkin, Dostoevsky and the Revolution. Russia has argued ever since about whether it belongs to Europe."
+  gagarin:
+    cause: "The rocket had been made to carry a nuclear warhead to America. Sergei Korolev, its designer, who had survived the Gulag, saw that it could also carry a man."
+    consequence: "One turn around the Earth took 108 minutes and made a carpenter's son the most famous man alive. America answered within weeks with the promise to reach the Moon."
+  ukraine-invasion:
+    cause: "Putin held that Ukraine was not a real nation and belonged with Russia. Ukraine had thrown out a pro-Russian president in 2014, and was moving towards the European Union and NATO."
+    consequence: "Kyiv did not fall, and hundreds of thousands have been killed or wounded. Millions fled. Finland and Sweden joined NATO, Europe began to rearm, and grain and gas prices rose around the world."
+  cyrillic:
+    cause: "The pupils of Cyril and Methodius had been driven out of Moravia. Bulgaria's ruler wanted a Church that did not depend on Greek priests, and gave them schools at Preslav and Ohrid."
+    consequence: "They built on the Greek letters, adding signs for Slavic sounds. About 250 million people use it now, from Serbia to Mongolia, and it is one of the official alphabets of the European Union."
+  olympics-1896:
+    cause: "A French baron, Pierre de Coubertin, believed that sport could build character and bring nations together. Excavations at Olympia had just brought the old games back to mind."
+    consequence: "Fourteen nations or so came, and no women were allowed. A Greek water-carrier, Spyridon Louis, won the marathon. The games have since mirrored the world's wars, boycotts and ambitions."
+  lady-elche:
+    cause: "Iberian nobles on the coast traded with Greeks and Phoenicians and took up their stone carving for their own gods and tombs. A hollow in her back may have held ashes."
+    consequence: "A farm boy found her in 1897 and within weeks she was sold to the Louvre. She came back in 1941, and is the best-known face of Spain before Rome. Who she was is unknown."
+  nuraghe-barumini:
+    cause: "Clans of herders and metalworkers needed strongholds for people, grain and water, and perhaps a way to show neighbours their strength."
+    consequence: "Over 7,000 towers were built without mortar, more per square kilometre than castles almost anywhere. They are still the landmark of Sardinia, though their builders left no writing."
+  pythagoras:
+    cause: "He had left Samos because of its tyrant and founded a brotherhood in southern Italy. Its members noticed that strings sound well together when their lengths make simple ratios."
+    consequence: "The idea that nature obeys numbers lies behind all of science. The theorem that bears his name was known in Babylon a thousand years before. His followers also believed in rebirth, and did not eat beans."
+  panagyurishte:
+    cause: "Thracian kings lived between Greeks and Macedonians and drank their wine from Greek gold to show their rank. Somebody buried the set, perhaps as Celtic raiders came near."
+    consequence: "Three brothers digging clay found it in 1949. The Thracians left almost no writing of their own, so such treasures are the main thing that speaks for them."
+  snorri:
+    cause: "Iceland had been Christian for two hundred years and young poets no longer understood the old stories their art was full of. Snorri wrote them a handbook."
+    consequence: "Nearly all we know of Odin, Thor and Loki comes from him and one other book. Wagner and Tolkien drew on it. He was murdered in his cellar in 1241 on the orders of Norway's king."
+  laki:
+    cause: "A crack 25 kilometres long opened where two plates of the Earth are pulling apart, and poured out lava and poisonous gas for eight months."
+    consequence: "Grass was poisoned and most of the livestock died. The haze killed thousands in Britain, and a hard winter and bad harvests followed as far away as Egypt and Japan. Some see it as one cause of unrest in France."
+  ghent-altarpiece:
+    cause: "A rich merchant and his wife wanted prayers for their souls. Van Eyck had learned to lay thin glazes of oil paint one over another, so that light seems to come from within."
+    consequence: "Painters travelled to see it, and oil became the paint of Europe. It is also the most often stolen work of art: Napoleon and Hitler both had it, and one panel has been missing since 1934."
+  mercator:
+    cause: "Sailors steer by compass, and on older maps a steady course was a curve. Mercator stretched the map towards the poles so that it became a straight line."
+    consequence: "Navigators used it for four centuries, and web maps still do. It makes Greenland look as large as Africa, which is fourteen times bigger, and has shaped how people think of the world."
+  vesalius:
+    cause: "Doctors had trusted Galen for 1,300 years, though he had mostly cut up monkeys and pigs. Vesalius, aged 28, took the knife in his own hand and used the bodies of the hanged."
+    consequence: "He corrected more than 200 mistakes, and his printed pictures went all over Europe. In the same year Copernicus moved the Earth. Looking for oneself began to count for more than old books."
+  red-cross:
+    cause: "Dunant, a Swiss businessman, had come upon 40,000 dead and wounded left on the field of Solferino in 1859. He helped the villagers to nurse them, then wrote a book that shook Europe."
+    consequence: "The first Geneva Convention followed in 1864: the wounded, and those who care for them, must not be attacked. It is the beginning of the laws of war that nearly every state has signed."
+  tabula-rogeriana:
+    cause: "King Roger II, a Norman ruling Arabs and Greeks, wanted to know the world as it really was. Al-Idrisi questioned travellers for fifteen years and kept what they agreed on."
+    consequence: "It was the best map in the world for about three centuries. It has the south at the top, and was first cut into a great disc of silver, which rioters stole a few years later."
+  shevchenko:
+    cause: "Artists in St Petersburg had bought his freedom for the price of a painting. He wrote in Ukrainian, which educated people thought fit only for peasants."
+    consequence: "It proved that the language could carry great poetry, and became the foundation of Ukraine's national feeling. The tsar sent him to the steppe as a soldier for ten years, \"forbidden to write and to paint\"."
+  babi-yar:
+    cause: "German troops had taken Kyiv ten days before. When Soviet mines blew up the buildings they were using, they blamed the Jews, whom the SS had already begun to kill everywhere it went."
+    consequence: "It was one of the largest massacres of the Holocaust, and some 100,000 people died there in all. The Soviet state would not say that the victims were Jews. A poem by Yevtushenko broke the silence in 1961."
+  hieroglyphs-first:
+    cause: "The kings of Upper Egypt were gathering oil, cloth and grain from many places, and officials had to record what came from where."
+    consequence: "From labels it grew into a script for gods, laws and love poems, used for 3,500 years. Workers in Sinai later borrowed some signs for a simpler script, the root of nearly every alphabet, including this one."
+  step-pyramid:
+    cause: "Kings had been buried under flat mud-brick tombs. Imhotep stacked six of them in stone, perhaps as a stairway for the king to climb to the stars."
+    consequence: "It was the first large building in stone anywhere, and within a century led to the Great Pyramid. Feeding and organising the workers made Egypt a state. Imhotep was later worshipped as a god of medicine."
+  hatshepsut:
+    cause: "Her husband the king had died and the heir was a small child. She ruled for him, then took the full titles of a king, saying that the god Amun was her father."
+    consequence: "Egypt had twenty years of peace, trade and building. After her death her name was chiselled out of the walls, so she was forgotten until the 19th century. She was among the first women known to rule a great state."
+  akhenaten:
+    cause: "The priests of Amun had grown almost as rich as the king. Akhenaten may have wanted to break them, and he seems truly to have believed that the sun's disc was the only god."
+    consequence: "He built a new capital in the desert and closed the old temples. After his death it was all undone and his name was cursed. Some have wondered if the idea lived on among the Hebrews, without proof."
+  tutankhamun:
+    cause: "His father had shut the temples. The boy, or rather his ministers, opened them again. He died at about eighteen, and was buried quickly in a tomb meant for someone else."
+    consequence: "That small tomb was overlooked by robbers. When Howard Carter opened it in 1922, the 5,000 objects made an unimportant king the most famous of all, and ancient Egypt a craze around the world."
+  abu-simbel:
+    cause: "Ramesses II wanted every boat that came down from Nubia to see who ruled, and had four of himself carved in the cliff, each 20 metres high."
+    consequence: "Sand covered it until 1813. When the Aswan Dam would have drowned it in the 1960s, fifty countries helped to cut it up and raise it 65 metres. The idea of World Heritage was born there."
+  einkorn:
+    cause: "Wild herds near the villages were being hunted out. People began to spare the females and young animals, then to keep them in pens beside their fields of wheat and barley."
+    consequence: "Meat, milk and wool could now be had at home, and dung fed the fields. Many human diseases also came from living so close to animals. Nearly every sheep and goat alive descends from those herds."
+  wheel:
+    cause: "Potters already turned clay on a spinning disc. Carts needed more: a fixed axle, smooth round discs of wood, roads of a kind and a tamed ox to pull."
+    consequence: "One ox could now move what had taken many people. The idea spread from Mesopotamia or the Black Sea to all of Eurasia within a few centuries. The Americas had it only on toys, as they lacked animals to pull."
+  first-city:
+    cause: "The marshes and canals of southern Iraq gave more food than farmers needed. Temples gathered it in and fed builders, weavers and potters, and people moved in from the villages."
+    consequence: "Writing, the official and the mass-produced bowl all began there. Gilgamesh was said to have built its walls. Every city since has had its problems: crowds, taxes, disease and envy."
+  ur-royal-tombs:
+    cause: "Ur was a port at the head of the Gulf and took in gold, carnelian and lapis lazuli from as far as Afghanistan and India. Its rulers took that wealth with them when they died."
+    consequence: "Dozens of servants, guards and musicians were killed to go with them, a custom that soon ended. Leonard Woolley's finds in the 1920s showed how rich the first cities had been."
+  enheduanna:
+    cause: "Her father Sargon had conquered the Sumerian cities and made her high priestess at Ur, to tie their gods to his own dynasty."
+    consequence: "Her hymns speak in her own voice, of exile and of anger at a rebel who threw her out. They were copied in schools for five hundred years. She comes 1,500 years before Homer."
+  ziggurat-ur:
+    cause: "King Ur-Nammu had brought the Sumerian cities back under one rule, and built a mountain of brick for the moon god on a plain without hills."
+    consequence: "It was the stairway by which the god came down. The Tower of Babel in the Bible remembers such buildings. A Babylonian king restored it 1,500 years later, and part of it was rebuilt in the 1980s."
+  cairo-founded:
+    cause: "The Fatimids had taken Egypt from Tunisia almost without a battle. As Shia rulers of a Sunni people they wanted a walled city of their own, beside the old town."
+    consequence: "It became the largest city of the Muslim world after Baghdad's fall, and is the largest in the Arab world now. Al-Azhar, founded to teach Shia Islam, has been the leading Sunni university since Saladin."
+  ibn-al-haytham:
+    cause: "He had promised the caliph to tame the Nile, saw that it could not be done, and is said to have pretended to be mad. Shut in his house, he studied light."
+    consequence: "He showed by experiment that we see because light enters the eye, and not the other way round. Translated into Latin, the book guided Roger Bacon, Kepler and the painters who worked out perspective."
+  suez:
+    cause: "The voyage from Europe to India went all the way round Africa. Ferdinand de Lesseps had won the friendship of Egypt's ruler, and sold shares to the French public."
+    consequence: "The route became 7,000 kilometres shorter, and the canal the artery of the British Empire. Its cost ruined Egypt, so that Britain occupied it in 1882. Nasser took it back in 1956."
+  rosetta-decoded:
+    cause: "Napoleon's soldiers had found a stone with the same text in three scripts. Champollion had learned Coptic, the last form of Egyptian, and saw that hieroglyphs were partly sounds."
+    consequence: "Three thousand years of writing that nobody had been able to read for fourteen centuries opened up. Egypt stopped being a land of mysteries and became one with a history."
+  ibn-sina:
+    cause: "He was a doctor at sixteen and worked for one prince after another as dynasties fell, writing at night, on horseback and in prison."
+    consequence: "His five books brought Greek, Persian and Indian medicine into one order, with rules for testing new drugs. Medical students from Bukhara to Montpellier read them until the 1600s."
+  baghdad-founded:
+    cause: "The Abbasids had overthrown the Umayyads of Damascus with Persian help, and wanted a capital nearer to Persia, where the Tigris and Euphrates almost meet."
+    consequence: "Within fifty years it was perhaps the largest city in the world, and merchants, poets and scholars of every faith came there. The Mongols ended that in 1258."
+  house-of-wisdom:
+    cause: "The caliphs needed astronomy for prayer times, medicine for themselves and arguments for debates with other faiths. Paper had just come from China, and books became cheap."
+    consequence: "Christians, Jews and Muslims put Aristotle, Galen, Euclid and Indian mathematics into Arabic. Algebra was born there. Much Greek science reached Europe only because of them."
+  isfahan:
+    cause: "Shah Abbas had pushed back the Ottomans and Uzbeks and wanted a capital in the centre of Iran, safe from both. He moved whole towns of Armenian silk merchants there."
+    consequence: "Its great square held mosque, palace, bazaar and polo ground together. Merchants came from England, Holland and India. An Afghan siege starved the city in 1722, but the square still stands."
+  euclid:
+    cause: "Greek mathematicians had found many separate truths over three centuries. Euclid, working under the first Ptolemy, showed that they could all be built up from a few simple statements."
+    consequence: "No textbook has been used longer: over two thousand years, in Arabic, Latin and Chinese. Newton, Lincoln and Einstein learned from it what it means to prove something."
+  library-alexandria:
+    cause: "The Ptolemies were Macedonians ruling Egypt and wanted to be the heirs of Greek culture. Ships in port were searched for books, and the library kept the originals and gave back copies."
+    consequence: "Scholars were paid simply to think. They measured the Earth, mapped the stars and fixed the text of Homer. It died slowly, from wars, cuts and neglect rather than in a single fire."
+  eratosthenes:
+    cause: "He had heard that at noon in midsummer the sun shone straight down a well at Aswan. In Alexandria, at the same hour, a stick cast a shadow."
+    consequence: "From that angle and the distance between the cities he found the size of the Earth, very nearly right. Columbus later preferred a smaller, wrong figure, and that is why he thought that he had reached Asia."
+  rosetta:
+    cause: "Ptolemy V was thirteen and Upper Egypt had been in revolt for years. He bought the support of the priests with tax cuts, and they thanked him with a decree to be set up in every temple."
+    consequence: "It was written so that gods, officials and Greeks could all read it. That made it the key to hieroglyphs 2,000 years later. Egypt has asked Britain to give it back."
+  cleopatra-dies:
+    cause: "Octavian had beaten her and Mark Antony at Actium and was in Alexandria. He meant to lead her in chains through Rome."
+    consequence: "Egypt's grain now fed Rome and its treasure paid Octavian's soldiers, so he could become Augustus. The last of the kingdoms left by Alexander was gone, and three thousand years of pharaohs were over."
+  paul-letters:
+    cause: "Paul had founded small groups from Antioch to Corinth and could not be everywhere. They wrote to him with quarrels over food, sex, money and who was in charge."
+    consequence: "He answered before any Gospel had been written. His words on love, grace and law made a Jewish movement into a faith for anyone. Augustine and Luther both changed their lives on reading him."
+  ashurbanipal-library:
+    cause: "Ashurbanipal was one of the few Assyrian kings who could read. He sent agents to take or copy every useful text in Babylonia, above all omens that could warn him of danger."
+    consequence: "When Nineveh burned in 612 BCE the fire baked the clay tablets and saved them. In 1872 George Smith read there a story of a great flood, older than the Bible's."
+  ishtar-gate:
+    cause: "Nebuchadnezzar had destroyed Jerusalem and ruled the richest empire of his time. Every New Year the gods were carried through this gate, between rows of glazed lions and dragons."
+    consequence: "The exiles from Judah walked under it, and Babylon became the Bible's image of pride. German archaeologists took it in pieces to Berlin, where it was put together in 1930."
+  babylon-539:
+    cause: "Babylon's king Nabonidus had offended the priests of the city's god by preferring the moon. Cyrus's army walked in almost without a fight."
+    consequence: "He said that he came to restore the temples, and let deported peoples go home, among them the Jews. The greatest city in the world now belonged to an empire that stretched to the Aegean."
+  persepolis:
+    cause: "Darius had taken the throne by killing a man he called an impostor, and had to show that he was the rightful king of all. Craftsmen came from every land he ruled."
+    consequence: "Its stairs show 23 peoples bringing gifts, calmly and not in chains. Alexander's army burned it in 330 BCE, some said in a drunken party, and the ash kept the carvings safe."
+  yazdegerd:
+    cause: "He had been crowned at eight, after a plague and a civil war with Rome had ruined the state. The Arabs beat his armies twice, and his own governors closed their gates to him."
+    consequence: "A miller is said to have killed him for his jewels. Four hundred years of Sasanian rule were over. His son went to China to ask for help, and Zoroastrians still count their years from his reign."
+  troy-treasure:
+    cause: "Troy sat at the mouth of the Dardanelles, where ships had to wait for the wind, and took its share of what passed."
+    consequence: "Schliemann dug through the city he was looking for and found gold a thousand years too old. He smuggled it out of Turkey. It vanished from Berlin in 1945 and turned up in Moscow in the 1990s."
+  ebla-archive:
+    cause: "Ebla's palace kept accounts of wool, silver and gifts to some hundred other towns. An enemy, perhaps Sargon of Akkad, set fire to it."
+    consequence: "The tablets, found in 1975 lying as they had fallen from their shelves, showed that northern Syria had a great state and diplomacy as early as Sumer did. They hold some of the oldest known dictionaries."
+  tel-dan:
+    cause: "Hazael, king of Damascus, had beaten the kings of Israel and Judah, and put up a stone in a town he had taken from them to say so."
+    consequence: "Many scholars had doubted that King David ever lived. Found in 1993, broken and reused in a wall, it is the first mention of his dynasty outside the Bible, less than 150 years after his time."
+  aramaic:
+    cause: "The Assyrians moved whole populations of Aramaeans around their empire. Their language could be written with 22 letters in ink, much faster than cuneiform in clay."
+    consequence: "Persia used it to run its empire from Egypt to India. Jesus spoke it. The Hebrew, Arabic and Indian scripts all come from its letters, and a few hundred thousand people still speak it."
+  al-sufi:
+    cause: "Ptolemy's list of the stars was eight hundred years old and had been copied with mistakes. Al-Sufi checked each star with his own eyes, for a prince in Isfahan who had been his pupil."
+    consequence: "He noted a \"little cloud\" in Andromeda, the first record of another galaxy. Many stars still carry the Arabic names that he helped to spread, such as Aldebaran, Betelgeuse and Vega."
+  hafez:
+    cause: "Shiraz had escaped the Mongols by paying them, and changed rulers again and again. Hafez knew the Quran by heart, and mocked people who were pious only in public."
+    consequence: "Wine, love and God are hard to tell apart in his verses, and that is their charm. Iranians still open his book at random to learn their future. Goethe wrote a whole volume in answer to him."
+  baku-oil:
+    cause: "Oil had seeped from the ground here for ever, and fires at its gas vents had been holy to Zoroastrians. Russia opened the fields to private money in 1872, and the Nobel brothers came."
+    consequence: "It made fortunes and one of the most rebellious working classes in the empire, where the young Stalin organised strikes. Hitler's drive to seize the oil ended at Stalingrad."
+  mocha:
+    cause: "The plant grew wild in Ethiopia. Sufis across the Red Sea found that the drink kept them awake through a night of prayer, and the port of Mocha kept the trade to itself."
+    consequence: "Coffee houses spread to Cairo, Istanbul, London and Paris, where people met to talk business and politics. Rulers tried to ban them. Colonies from Java to Brazil were planted with it, by forced labour."
+  first-fleet:
+    cause: "Britain's prisons were full, and it could no longer send convicts to America. Cook's botanist Joseph Banks had suggested Botany Bay, and the government also wanted to keep France out."
+    consequence: "Within about a year smallpox had killed perhaps half of the Aboriginal people around Sydney. Britain declared the land empty and took a continent without a treaty. The High Court rejected that idea only in 1992."
+  aotearoa-settled:
+    cause: "The islands of central Polynesia were full, and sailors could read swells, birds and stars well enough to look for land for months and still get home."
+    consequence: "In the last large land on Earth without people they found giant birds that did not fear them. The moa were gone within 150 years or so. In the cold a new culture grew, the Māori's."
+  lapita-tonga:
+    cause: "Younger sons had little land to expect, and founding a new island made a man an ancestor. Their double canoes carried pigs, chickens, taro and whole families against the wind."
+    consequence: "It was the greatest movement over open ocean so far. Here, over the next thousand years, the language and customs of Polynesia took shape, and from here people later reached Hawaiʻi and New Zealand."
+  kuk:
+    cause: "People who gathered wild taro and bananas in the highlands began to clear the forest and dig drains, to keep the swamp just wet enough."
+    consequence: "New Guinea is one of the few places on Earth where farming began by itself. Its bananas and sugar cane now grow all over the tropics. Without grain to store, it never had kings or cities."
+  samoa-flu:
+    cause: "The Talune docked with sick passengers on board, and New Zealand's administrator did not put it in quarantine. He also refused help from American Samoa."
+    consequence: "American Samoa, which had closed its harbour, did not lose a single person. Anger at New Zealand grew into the Mau movement for independence. Its prime minister apologised in 2002."
+  taputapuatea:
+    cause: "Raiatea was held to be the birthplace of the gods. Chiefs from Hawaiʻi to New Zealand carried a stone from this temple to found their own."
+    consequence: "It tied together peoples who lived thousands of kilometres apart. The meetings ended after a killing at a ceremony, tradition says. Canoes from all over Polynesia came back in 1995, and met again."
+  transit-venus:
+    cause: "Timing Venus as it crosses the Sun from many places on Earth would give the distance to the Sun. Tahiti, which Europeans had only just found, was in the right place."
+    consequence: "Cook then opened secret orders to look for a southern continent. Tupaia drew him a map of 74 islands and spoke for him with the Māori. Britain's claim to Australia came out of the voyage."
+  marianas-settled:
+    cause: "Sailors from the Philippines crossed more open sea than anyone had before them. Whether they were blown there or went looking is unknown."
+    consequence: "It may have been the first time that people left sight of land for weeks. Their descendants, the Chamorro, were also the first Pacific islanders to meet Europeans, in 1521, and nearly died out under Spain."
+  latte:
+    cause: "Chamorro families of high rank wanted houses lifted off the ground, away from floods and rats. The pillars were quarried whole from coral and carried for kilometres."
+    consequence: "The largest, on Rota, weigh over 30 tonnes and were never finished. Spain forced people into towns and the building stopped. The stone is now the symbol of Guam and the Marianas."
+  rai:
+    cause: "Yap had no limestone that shines, and Palau, 450 kilometres away, did. The danger of bringing a disc home by canoe was part of what it was worth."
+    consequence: "Everybody knows who owns which stone, so it need not be moved to be spent. One lies at the bottom of the sea and is still good. Economists use Yap to explain what money really is."
+  stick-charts:
+    cause: "The Marshalls are low atolls that cannot be seen until a canoe is almost upon them. But each bends the ocean's swell, and a trained person can feel that through the hull."
+    consequence: "Navigators learned them by heart on land and did not take them along. They are the oldest known maps of waves. The knowledge was a family secret, and only a few people hold it now."
+  bikini:
+    cause: "The United States wanted a hydrogen bomb that could be dropped from a plane. It was two and a half times as strong as its makers had expected, and the wind had turned."
+    consequence: "Ash fell like snow on Rongelap, where children played in it. A Japanese fishing crew was also burned. The fear it caused led to Godzilla and to the test ban of 1963. Bikini is still unsafe to live on."
+  mau-piailug:
+    cause: "Hawaiians wanted to prove that their ancestors had settled the Pacific on purpose and not by drifting. Nobody in Hawaiʻi still knew how, so they asked a man from the tiny island of Satawal."
+    consequence: "He steered 4,000 kilometres without instruments. He then broke custom and taught outsiders, so that the art would not die with him. Voyaging canoes sail again all over the Pacific."
+  blackbirding:
+    cause: "Queensland's sugar planters wanted cheap labour just as slavery had been outlawed. Ships' captains lured islanders aboard with goods, or simply took them."
+    consequence: "Over 60,000 people were brought to Australia, and many died. Then the White Australia policy of 1901 deported most of those who were left. Their descendants were recognised as a people only in 1994."
+  indus-script:
+    cause: "Merchants in the Indus cities marked their goods with square seals, showing an animal and a few signs. Whether it was a full script or a set of emblems is still argued."
+    consequence: "The texts are very short, five signs on average, and there is no Rosetta Stone for them. So one of the three oldest city civilisations is silent: we do not know its kings, its gods or its language."
+  indus-decline:
+    cause: "The summer monsoon slowly weakened and one of the rivers that fed the towns dried up. Trade with Mesopotamia faded at about the same time."
+    consequence: "There was no great battle. People moved east to the Ganges plain and back into villages, and writing and city planning were lost for over a thousand years."
+  qutb-minar:
+    cause: "The Ghurid general Qutb al-Din Aibak had taken Delhi and wanted a sign of it that could be seen for miles. The mosque beside it used stones from 27 Hindu and Jain temples."
+    consequence: "It is the tallest brick minaret in the world. Delhi was the capital of Muslim dynasties for most of the next 650 years, and Indian and Persian building grew together there."
+  guru-nanak:
+    cause: "Nanak grew up in the Punjab between Hindus and Muslims. At about thirty he vanished into a river for three days, and came out saying: there is no Hindu, there is no Muslim."
+    consequence: "He walked as far as Mecca and Tibet, then founded a farming town where everybody ate together whatever their caste. Some 25 million Sikhs follow his teaching today."
+  india-share-world:
+    cause: "India had rich farmland and the finest cotton weavers on Earth. Europeans had little to offer in return except silver from the Americas, and the Mughals collected taxes in it."
+    consequence: "That wealth drew the trading companies of Europe. After Britain took over Bengal, weavers lost their markets to Lancashire's machines. By 1947 India's share of the world's output was under a twentieth."
+  bollywood:
+    cause: "India was ten years old. Mehboob Khan made the story of a village mother who would sooner shoot her own son than let him do wrong, as a picture of the nation."
+    consequence: "It was the first Indian film nominated for an Oscar. Hindi films gave a country of many languages shared songs and heroes, and were loved from Egypt to the Soviet Union and Nigeria."
+  brahmagupta-zero:
+    cause: "Indian numerals already had a dot for an empty place. Brahmagupta, an astronomer, treated nothing as a number in its own right and wrote down how to add and multiply with it."
+    consequence: "He called positive numbers fortunes and negative ones debts. His book was translated in Baghdad, and from there the numbers we all use reached Europe. Computers run on his zero, and on one."
+  brihadeeswara:
+    cause: "Rajaraja had made the Cholas the strongest power in the south and had conquered northern Sri Lanka. He gave the spoils to Shiva, in a temple named after himself."
+    consequence: "Its tower was among the tallest buildings in India, and its walls list every gift, dancer and cook. A temple like this was also a bank, a school and an employer. It is still in use."
+  chola-bronzes:
+    cause: "The gods left their temples in processions, so that people who were not allowed inside could see them. They needed figures light enough to carry."
+    consequence: "Each was cast once from a wax model that was then lost. Shiva dancing in his ring of fire became the best-known image of Hinduism. One stands at CERN, where physicists study the dance of particles."
+  hampi:
+    cause: "Two brothers had founded Vijayanagara to keep the armies of the northern sultans out of the south. It grew rich on cotton, spices and horses from Arabia."
+    consequence: "Portuguese visitors thought it as large as Rome. In 1565 the sultans joined forces, won a battle and took months to destroy it. Half a million people left a city that is now a field of stones."
+  three-durbar-squares:
+    cause: "A king had divided the valley among his sons, and the three small kingdoms tried to outdo each other in temples, palaces and festivals, with money from the trade with Tibet."
+    consequence: "It made the valley one of the densest places for art in the world. Their rivalry also let the Gorkha king take all three by 1769 and found Nepal. The earthquake of 2015 damaged them badly."
+  kanishka:
+    cause: "The Kushans were nomads from China's border who had become rulers of the roads between India, Persia and China. Kanishka needed something that all his peoples could share."
+    consequence: "He called a council and built a stupa that was among the tallest buildings in the world. Under him a Buddhism open to everyone, the Mahayana, set out for China, with the first statues of the Buddha."
+  chandragupta:
+    cause: "Alexander's campaign had shaken the northwest, and the Nanda kings were hated for their taxes. Chandragupta was young and of humble birth, and had the clever adviser Chanakya."
+    consequence: "He got Alexander's lands in the east in return for 500 elephants, and ruled India's first empire. Tradition says that he gave it all up and starved himself to death as a Jain monk."
+  aryabhata:
+    cause: "Indian astronomers needed exact calendars for rituals and had the numerals to do hard sums. Aryabhata, aged 23, compared the sky to a riverbank that seems to move when you are in the boat."
+    consequence: "He worked out pi to four decimals and explained eclipses by shadows and not by demons. His sine tables travelled through Baghdad to Europe. India named its first satellite after him."
+  sanchi:
+    cause: "The stupa stood near a rich trading town, and over 600 people, among them women, monks, gardeners and bankers, paid for its stones. Ivory carvers made one of the gates."
+    consequence: "The stories of the Buddha's lives could be read by people who had no letters. He himself is never shown, only a tree or a footprint. It is the best-preserved monument of early Buddhism."
+  bengal-giraffe:
+    cause: "Admiral Zheng He's fleets were visiting the ports of the Indian Ocean, and Bengal's sultan wanted China's favour. He passed on an animal that he had been given from Africa."
+    consequence: "The court took it for a qilin, a beast that appears only under a perfect ruler, which suited an emperor who had stolen the throne. Twenty years later China stopped the voyages for good."
+  rajatarangini:
+    cause: "Kalhana was the son of a minister who had lost his post when a king was murdered. He had seen civil war, and wanted to write \"like a judge, without love or hate\"."
+    consequence: "It is the first Indian work that tries to be history in our sense, with sources and doubts. Persian and later writers carried it on, so Kashmir has a record that most of India lacks."
+  out-of-taiwan:
+    cause: "Farmers had come to Taiwan from China with rice and millet. The island filled up, and they learned to steady a sailing canoe with an outrigger."
+    consequence: "No people before modern times spread further. Their descendants live from Madagascar to Easter Island, half the way around the world, and speak over a thousand related languages."
+  malacca-trade:
+    cause: "The monsoons meet here, so ships from India and China both had to stop and wait. The sultans kept order, fair weights and a harbour master for each group of merchants."
+    consequence: "Whoever held Malacca, a Portuguese wrote, had his hand on the throat of Venice. Portugal took it in 1511. Muslim merchants moved to other ports, and took their faith to more islands."
+  tambora:
+    cause: "Magma had been building up under the mountain for centuries. It was the largest eruption in recorded history, and about 80,000 people died on Sumbawa and Lombok."
+    consequence: "Ash dimmed the sun around the world. Snow fell in New England in June, and Europe had its last great famine. Kept indoors by the rain near Geneva, Mary Shelley began Frankenstein."
+  banaue:
+    cause: "Rice needs flat, flooded land, and the mountains of Luzon have none. Families moved up into them perhaps to stay free of the Spanish in the lowlands; some think that the terraces are much older."
+    consequence: "Walls of stone and mud follow the slopes up to 1,500 metres, watered from forests above that the community protects. Spain never really conquered the Ifugao. Young people are now leaving the work."
+  bronze-drums:
+    cause: "Rice farming in the Red River valley had made chiefs rich, and the mountains nearby had copper and tin. A drum called people to war, to feasts and to pray for rain."
+    consequence: "They are found from south China to eastern Indonesia, with boats, houses and dancers on them. When China conquered the region its general melted drums down. Vietnam now sees them as the sign of its beginnings."
+  dvaravati-wheel:
+    cause: "Mon towns in central Thailand traded with India and had taken up its Buddhism. The wheel stood for the Buddha's first sermon, which set his teaching turning."
+    consequence: "Setting them up on pillars had been an Indian custom, already forgotten there. The Mon passed their faith and script to the Thai and the Burmese, who later became their rulers."
+  laguna-copperplate:
+    cause: "A family had paid off a debt of gold and wanted proof that they and their children were free of it. It was hammered into copper so that nobody could deny it."
+    consequence: "Found by a man dredging sand in 1989, it is the oldest written document in the Philippines. It names places near Manila and shows links to Java, 600 years before Magellan."
+  rubber-malaya:
+    cause: "Brazil had the only good rubber trees. Henry Wickham took 70,000 seeds out in 1876, and the few that sprouted at Kew were sent on to Asia, where the blight that kills them was absent."
+    consequence: "When cars arrived Malaya could supply the whole world, and Brazil's rubber cities went bankrupt. Workers brought from India and China made Malaya a country of many peoples."
+  raffles:
+    cause: "The Dutch controlled the straits. Raffles, of the East India Company, found an island with a deep harbour and a local prince who could be recognised as sultan in return for a port."
+    consequence: "He charged no customs duties, and ships came at once. A village of perhaps a thousand became the hub of Britain's trade with China. Today it is one of the busiest ports in the world."
+  yamnaya-europe:
+    cause: "Herders with wagons and perhaps horses could now live on the open steppe, and moved west with their animals. A plague may have thinned out the farmers before them."
+    consequence: "In some regions they replaced most of the men, and in Britain nearly everyone. English, Russian, Greek, Persian and Hindi all come from what is thought to have been their language."
+  chariot:
+    cause: "People of the southern Urals had tamed horses, bronze tools and ore in the hills. A wheel with spokes weighs a fraction of a solid one, and a pair of horses could now pull a cart at a gallop."
+    consequence: "Within 500 years armies from Egypt to China had chariots, and a warrior class to drive them. Some of the first drivers were buried with their horses, and the Indo-Iranian languages spread with them."
+  modu:
+    cause: "China had just been united and had pushed the nomads out of their pastures. Modu's father had tried to have him killed; he trained his men to shoot wherever his arrow went, then aimed at his father."
+    consequence: "It was the first steppe empire. China paid it silk and princesses for sixty years and built walls against it. Turks and Mongols later ruled in the same way, by tens, hundreds and thousands."
+  bumin:
+    cause: "The Turks were ironworkers for the Rouran khan. When Bumin asked for his daughter, the khan called him \"my blacksmith slave\". He married a Chinese princess instead, and revolted."
+    consequence: "In a generation the Turks ruled from Manchuria to the Black Sea, and dealt with Persia, China and Constantinople as equals. Their language is now spoken from the Balkans to Siberia."
+  black-death-caffa:
+    cause: "Plague had been moving across the steppe with caravans. A Mongol army besieging the Genoese port fell sick, and one writer says that it threw its dead over the walls."
+    consequence: "Ships took it to Constantinople, Sicily and Genoa within a year or two. It killed perhaps half the people of Europe, and the peasants who survived could ask for wages and freedom."
+  shahnameh:
+    cause: "Three centuries after the Arab conquest Persian was coming back as a written language. Ferdowsi, a country gentleman, spent over thirty years putting the old kings and heroes into verse."
+    consequence: "He used hardly any Arabic words, and Iranians can still read him without help. Sultan Mahmud paid him badly, it is said, and sent the gold only as his coffin was being carried out."
+  ulugh-beg:
+    cause: "Timur's grandson cared more for mathematics than for war. He brought the best scholars to Samarkand and built an arc of stone three storeys high to measure the stars."
+    consequence: "His length for the year was out by less than a minute, and his star table was used as far as Oxford. His own son had him beheaded, and the observatory was pulled down."
+  samarkand-built:
+    cause: "Timur claimed the mantle of Genghis Khan and wanted a capital to match. From each city he destroyed, he sent the best tile-makers, weavers and masons home."
+    consequence: "The work of men from Shiraz, Damascus and Delhi joined into one style. His descendants carried it to Herat, and Babur took it to India, where it led to the Taj Mahal."
+  baghdad-mongols:
+    cause: "The caliph had refused to submit and to send troops. His advisers quarrelled and his army was small, and Hülegü had orders to bring the Muslim world to heel."
+    consequence: "The killing went on for a week or more, and the caliph was rolled in a carpet and trampled. Five hundred years of Abbasid rule were over, and Cairo became the centre of Arabic learning."
+  tarim-mummies:
+    cause: "Herders lived by rivers that ran out into the desert. The dead were buried in boat-shaped coffins, and dry, salty sand kept their skin, hair and clothes."
+    consequence: "Their looks led people to think that they came from the West. DNA in 2021 showed a people who had lived in Asia since the Ice Age and had borrowed cheese, wheat and wool from all sides."
+  shigir:
+    cause: "Hunters at the end of the Ice Age cut faces and patterns into a larch over five metres tall. It may have stood for a spirit, or warned people away. It sank into a bog, which saved it."
+    consequence: "It is more than twice as old as the pyramids. It shows that great carvings were not a gift of the first farmers, but already belonged to people who moved with the seasons."
+  trans-siberian:
+    cause: "Russia feared losing its far east to China and Japan, and wanted settlers for empty land. Soldiers, convicts and peasants laid the track from both ends."
+    consequence: "Five million people moved to Siberia within twenty-five years. Japan saw it as a threat and attacked in 1904 before it was finished. At 9,289 kilometres it is still the longest railway line in the world."
+  tunguska:
+    cause: "A lump of rock or ice some 50 metres wide hit the air at great speed and blew up before it reached the ground, with the force of a large hydrogen bomb."
+    consequence: "Almost nobody lived there. Four hours later the turning Earth would have put St Petersburg beneath it. It is the reason why astronomers now watch for asteroids, and the world marks the day each 30 June."
+  congo-free-state:
+    cause: "King Leopold II of Belgium wanted a colony that his parliament would not pay for. He told the Berlin Conference that he would fight the slave trade, and the powers let him have the Congo to keep one another out."
+    consequence: "It was one man's private property, a land eighty times the size of Belgium. His agents forced villages to bring ivory and then rubber, and millions died. The outcry made Belgium take it from him in 1908."
+  bison-slaughter:
+    cause: "Railways reached the Plains just as factories wanted strong leather for their belts. Hunters shot the animals by the million for the hide alone, and army officers were pleased to see the Plains nations lose their food."
+    consequence: "Some thirty million bison fell to a few hundred in twenty years. The Lakota, Comanche and others had to live on rations inside reservations. A few people saved small herds, and there are about half a million today."
+  jomon-pottery:
+    cause: "Hunters in the Japanese islands lived well on fish, nuts and game as the Ice Age ended. They needed something to boil fish and take the bitterness out of acorns."
+    consequence: "Pots had been thought to come with farming. Here people made them, with flame-like rims and cord patterns, for over ten thousand years without it, in villages that stayed in one place."
+  herodotus:
+    cause: "He was born a subject of Persia in a Greek town and wanted to know why the two peoples had fought. He travelled from Egypt to the Black Sea, asking questions."
+    consequence: "He called his work historia, an inquiry, and gave us the word. He weighed stories against each other and wrote of Persians and Egyptians with respect. Much of what he was mocked for has since been dug up."
+  sistine:
+    cause: "Pope Julius II wanted Rome to outshine every city. Michelangelo, who thought of himself as a sculptor, tried to refuse the work, and suspected that rivals had put his name forward so that he would fail."
+    consequence: "He painted over 300 figures in four years, standing with his head bent back. Artists have measured the human body against them ever since. Popes are still elected beneath the ceiling."
+  fission:
+    cause: "Hahn and Strassmann in Berlin fired neutrons at uranium and found barium, which made no sense. Lise Meitner, who had led the work until she had to flee as a Jew, saw on a walk in Sweden that the atom had split."
+    consequence: "Within months physicists knew that a chain reaction, and so a bomb, was possible, and war was about to start. It led to Hiroshima and to nuclear power. Hahn alone was given the Nobel Prize."
+  hittite-collapse:
+    cause: "Years of drought had emptied the granaries, and the king begged for grain from Egypt and Ugarit. Enemies from the north and raiders from the sea pressed in, and rivals fought over the throne."
+    consequence: "The capital Hattusa was left and burned. With Mycenae and Ugarit gone at the same time, the trade of the Bronze Age came apart. The Hittites were forgotten until their archives were found in 1906."
+  steppe-wagons:
+    cause: "Herders could not stay long away from the rivers, where there was water and shelter. Ox-drawn wagons, an idea new from the south or the west, let them carry both along with the family."
+    consequence: "The open grassland, empty until then, became home to peoples on the move. Families were buried with their wagons under mounds. Within a few centuries their descendants had spread from the Altai to the Danube and beyond."
