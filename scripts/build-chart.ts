@@ -1991,7 +1991,7 @@ function usePlate(id?: string): string | undefined {
   if (!plateCaption.has(id)) throw new Error(`no engraving called ${id} in content/atmosphere.yaml`);
   const m = manifest[id];
   if (!m) { console.log(`  · engraving ${id} not fetched yet (pnpm images)`); return undefined; }
-  plates[id] ??= { caption: plateCaption.get(id)!, w: m.width, h: m.height, sizes: m.sizes };
+  plates[id] ??= { caption: plateCaption.get(id)!, w: m.width, h: m.height };
   return id;
 }
 

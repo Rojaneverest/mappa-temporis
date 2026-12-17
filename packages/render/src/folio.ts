@@ -75,7 +75,7 @@ export interface Folio {
   /** Threads drawn on this sheet (optional layers "thread:<id>"), with the events they pass through. */
   threads: { id: string; name: string; color: string; note?: string; plate?: string; events: string[]; box: [number, number, number, number] }[];
   /** The engravings the interface shows, by id: files live at /img/<id>/<size>.webp. */
-  plates: Record<string, { caption: string; w: number; h: number; sizes: number[] }>;
+  plates: Record<string, { caption: string; w: number; h: number }>;
   /** What stands on each page of the index before anything is pointed at. */
   pages: { lenses?: string; threads?: string; time?: string };
 }

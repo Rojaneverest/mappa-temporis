@@ -5,7 +5,7 @@
 //
 // Stages are cached in .cache/images so re-runs are cheap. Output goes to
 // apps/explorer/public/img/<id>/<size>.webp plus manifest.json (credits included).
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -253,7 +253,6 @@ for (const img of images) {
     console.error(`✗ ${img.id}: ${(err as Error).message}`);
   }
 }
-writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 
 // The title page takes one of these a day, cut to its wide window.
 for (const c of covers) {
@@ -268,13 +267,21 @@ for (const c of covers) {
 // Without transparency they weigh a quarter as much.
 for (const img of images) {
   const m = manifest[img.id];
-  if (!m || img.treatment !== 'backdrop') continue;
+  if (!m?.sizes.length || img.treatment !== 'backdrop') continue;
   for (const width of [640, 900]) {
     const to = join(OUT, img.id, `plate-${width}.webp`);
     if (existsSync(to) && !FORCE) continue;
     await sharp(join(OUT, img.id, `${m.sizes.at(-1)}.webp`)).resize({ width, height: width, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).webp({ quality: 60, effort: 6, smartSubsample: true }).toFile(to);
   }
 }
+
+// What only the interface shows keeps just those two.
+for (const p of plates) {
+  const m = manifest[p.id];
+  for (const s of m?.sizes ?? []) rmSync(join(OUT, p.id, `${s}.webp`), { force: true });
+  if (m) m.sizes = [];
+}
+writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 
 // Human-readable credits, kept in the repo so attribution never depends on a build.
 const rows = Object.values(manifest).sort((a, b) => a.id.localeCompare(b.id))

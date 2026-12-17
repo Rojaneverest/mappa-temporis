@@ -8247,13 +8247,7 @@
     "treatment": "backdrop",
     "width": 1001,
     "height": 1441,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1441
-    ]
+    "sizes": []
   },
   "atm-caravan": {
     "id": "atm-caravan",
@@ -8771,13 +8765,7 @@
     "treatment": "backdrop",
     "width": 1600,
     "height": 1097,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-reeling-silk": {
     "id": "pl-reeling-silk",
@@ -8792,13 +8780,7 @@
     "treatment": "backdrop",
     "width": 1600,
     "height": 1118,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-clockmakers": {
     "id": "pl-clockmakers",
@@ -8813,13 +8795,7 @@
     "treatment": "backdrop",
     "width": 1600,
     "height": 1060,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-compass": {
     "id": "pl-compass",
@@ -8834,13 +8810,7 @@
     "treatment": "backdrop",
     "width": 1600,
     "height": 1112,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-gunpowder": {
     "id": "pl-gunpowder",
@@ -8855,13 +8825,7 @@
     "treatment": "backdrop",
     "width": 1600,
     "height": 1114,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-plague-doctor": {
     "id": "pl-plague-doctor",
@@ -8876,13 +8840,7 @@
     "treatment": "backdrop",
     "width": 1162,
     "height": 1600,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-womens-march": {
     "id": "pl-womens-march",
@@ -8897,13 +8855,7 @@
     "treatment": "backdrop",
     "width": 1600,
     "height": 673,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-arithmetic": {
     "id": "pl-arithmetic",
@@ -8918,13 +8870,7 @@
     "treatment": "backdrop",
     "width": 1269,
     "height": 1600,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-papermaker": {
     "id": "pl-papermaker",
@@ -8939,13 +8885,7 @@
     "treatment": "backdrop",
     "width": 1223,
     "height": 1600,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-daibutsu": {
     "id": "pl-daibutsu",
@@ -8960,13 +8900,7 @@
     "treatment": "backdrop",
     "width": 1066,
     "height": 1600,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "atm-zuni": {
     "id": "atm-zuni",
@@ -9356,13 +9290,7 @@
     "treatment": "backdrop",
     "width": 976,
     "height": 1600,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-champollion": {
     "id": "pl-champollion",
@@ -9377,13 +9305,7 @@
     "treatment": "backdrop",
     "width": 1253,
     "height": 1600,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-calendar-wheel": {
     "id": "pl-calendar-wheel",
@@ -9398,13 +9320,7 @@
     "treatment": "backdrop",
     "width": 1597,
     "height": 1600,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-dance-of-death": {
     "id": "pl-dance-of-death",
@@ -9419,13 +9335,7 @@
     "treatment": "backdrop",
     "width": 1600,
     "height": 1365,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   },
   "pl-small-horse": {
     "id": "pl-small-horse",
@@ -9440,12 +9350,6 @@
     "treatment": "backdrop",
     "width": 1063,
     "height": 1600,
-    "sizes": [
-      128,
-      256,
-      512,
-      1024,
-      1600
-    ]
+    "sizes": []
   }
 }

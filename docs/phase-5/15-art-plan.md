@@ -3,7 +3,7 @@
 Rojan, after decision 70: the navigation works, but "the buttons, the texts used, the icons … feel like it's for some
 different commercial website", while the chart, zoomed in, gives engravings and artistic writing. Samples of the
 direction, next to today's version: `art/1-parts.webp`, `2-screen.webp`, `3-sheet.webp`, `4-title.webp`.
-**Waiting for Rojan's go.**
+**Approved and built the same day: see `16-atlas.md`.**
 
 ## What I see
 Decision 70 took the chart's geometry (bars, dots, rings) and left its hand behind.
@@ -74,4 +74,4 @@ Steps 1 to 3 are on screen all the time, so they come first. Each step can be pu
 - The year in the calendar of the state under the pointer (1093 AH, Kangxi 21).
 - Modern colour photographs printed in the chart's ink, with paintings and objects left in colour: to be tried, not assumed.
 
-`art/*.mjs` are the drawings behind the samples: `kit.mjs` (the marks) and `map.mjs` (the engraved map) are meant to be reused.
+The drawings behind the samples became `apps/explorer/src/marks.ts` and `atlas-worker.ts`.
