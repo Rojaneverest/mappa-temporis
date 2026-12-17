@@ -142,6 +142,7 @@ lanes:
     events:
       - { id: yijing, date: 671 CE, label: "The Chinese monk Yijing studies Sanskrit at Srivijaya", prominence: 3, themes: [religion, ideas], sources: [wikipedia:Yijing_(monk)] }
       - { id: srivijaya-straits, date: c. 800 CE, label: "Srivijaya controls the Strait of Malacca: Buddhist scholars study at Palembang", prominence: 3, themes: [trade, religion], sources: [wikipedia:Srivijaya] }
-      - { id: kedukan-bukit, date: 682 CE, label: "The Kedukan Bukit inscription records Srivijaya's founding expedition", prominence: 3, sources: [wikipedia:Kedukan_Bukit_inscription] }
+      - { id: kedukan-bukit, date: 683 CE, label: "The Kedukan Bukit inscription records Srivijaya's founding expedition", prominence: 3, sources: [wikipedia:Kedukan_Bukit_inscription] }
+      - { id: madagascar, date: c. 700 CE, label: "Austronesian sailors from Borneo settle Madagascar, 7,000 km away", prominence: 3, themes: [migration], confidence: disputed, sources: [wikipedia:Malagasy_people] }
       - { id: chola-srivijaya, date: 1025 CE, label: "Chola fleets raid Srivijaya", prominence: 3, themes: [war], sources: [wikipedia:Chola_invasion_of_Srivijaya] }
     sources: [wikipedia:Srivijaya]

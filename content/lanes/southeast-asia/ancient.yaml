@@ -43,7 +43,6 @@ lanes:
     events:
       - { id: out-of-taiwan, date: c. 3000 BCE, label: "Outrigger canoes carry farmers from Taiwan into the Philippines", prominence: 2, themes: [migration, exploration], sources: [wikipedia:Austronesian_expansion] }
       - { id: austronesian-indonesia, date: c. 2000 BCE, label: "Austronesians spread through Indonesia — and eventually to Madagascar and Easter Island", prominence: 3, themes: [migration], sources: [wikipedia:Austronesian_peoples] }
-      - { id: madagascar, date: c. 500 BCE, label: "Austronesians cross the Indian Ocean toward Madagascar (by c. 500 CE)", prominence: 3, themes: [migration], confidence: disputed, sources: [wikipedia:Malagasy_people] }
       - { id: dapenkeng, date: c. 3500 BCE, label: "Rice and millet farmers settle the coasts of Taiwan", prominence: 4, sources: [wikipedia:Dapenkeng_culture] }
       - { id: sa-huynh, date: c. 1000 BCE, label: "Sa Huỳnh people of central Vietnam bury their dead in jars", prominence: 4, themes: [religion], sources: [wikipedia:Sa_Huỳnh_culture] }
       - { id: jade-road, date: c. 1000 BCE, label: "Taiwanese jade is carried across the South China Sea", prominence: 4, themes: [trade], confidence: probable, sources: [wikipedia:Lingling-o] }

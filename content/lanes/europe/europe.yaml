@@ -264,7 +264,7 @@ lanes:
       - { id: peloponnesian-war, date: 431 BCE, label: "The Peloponnesian War with Sparta begins", prominence: 2, themes: [war], sources: [wikipedia:Peloponnesian_War] }
       - { id: socrates, date: 399 BCE, label: "Socrates is sentenced to death", prominence: 2, themes: [ideas], sources: [wikipedia:Trial_of_Socrates], people: [p-socrates] }
       - { id: academy, date: c. 387 BCE, label: "Plato founds the Academy", prominence: 3, themes: [ideas], sources: [wikipedia:Platonic_Academy] }
-      - { id: lyceum, date: 335 BCE, label: "Aristotle opens the Lyceum", prominence: 3, themes: [ideas], sources: [wikipedia:Lyceum] }
+      - { id: lyceum, date: 335 BCE, label: "Aristotle opens the Lyceum", prominence: 3, themes: [ideas], sources: [wikipedia:Lyceum_(classical)] }
     images:
       - { id: parthenon-west, source: "commons:File:Parthenon from west.jpg", date: 432 BCE, prominence: 1, treatment: plate, caption: "The Parthenon, Athens" }
       - { id: coin-athena, source: "commons:File:Tetradrachm Athens 450 obverse CdM Paris.jpg", date: c. 450 BCE, prominence: 3, treatment: coin, caption: "Athena on an Athenian silver 'owl'" }

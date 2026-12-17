@@ -35,7 +35,7 @@ lanes:
     cliopatria: ["Pala Empire", "Palas"]
     events:
       - { id: vikramashila, date: c. 800 CE, label: "Nalanda and Vikramashila, Buddhist universities, at their height", prominence: 3, themes: [ideas, religion], sources: [wikipedia:Vikramashila] }
-      - { id: atisha, date: 1042 CE, label: "Atiśa leaves Vikramashila to revive Buddhism in Tibet", prominence: 4, themes: [religion], sources: [wikipedia:Atiśa], threads: [buddhism] }
+      - { id: atisha, date: 1042 CE, label: "Atiśa reaches Tibet to revive its Buddhism", prominence: 4, themes: [religion], sources: [wikipedia:Atiśa], threads: [buddhism] }
     sources: [wikipedia:Pala_Empire]
 
   - id: ghurids
@@ -346,7 +346,7 @@ lanes:
       - { name: Kandy, span: 1597 – 1815 CE, weight: 3 }
     events:
       - { id: parakramabahu, date: 1153 CE, label: "Parakramabahu I builds the Sea of Parakrama reservoir", prominence: 3, themes: [technology], sources: [wikipedia:Parakrama_Samudra] }
-      - { id: tooth-relic, date: 1592 CE, label: "Kandy keeps the Tooth Relic against the Portuguese and Dutch", prominence: 4, themes: [religion], sources: [wikipedia:Temple_of_the_Tooth] }
+      - { id: tooth-relic, date: c. 1595 CE, label: "Kandy builds a temple for the Tooth Relic, kept from the Portuguese", prominence: 4, themes: [religion], sources: [wikipedia:Temple_of_the_Tooth] }
       - { id: gal-vihara, date: c. 1150 CE, label: "The Gal Vihara Buddhas", prominence: 3, themes: [art, religion], sources: [wikipedia:Gal_Vihara] }
     sources: [wikipedia:Polonnaruwa_Kingdom]
 
