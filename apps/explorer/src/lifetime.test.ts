@@ -4,7 +4,7 @@ import { birthYear, lifetimeFacts } from './lifetime.ts';
 
 const entry = (id: string, kind: FolioEntry['kind'], years: [number, number], prominence = 2, dates = String(years[0])) =>
   ({ id, kind, title: id, dates, years, prominence, region: '', laneId: '', laneName: '', drawn: true, sources: [], box: [0, 0, 0, 0] }) as FolioEntry;
-const folio = (...es: FolioEntry[]): Folio => ({ entries: Object.fromEntries(es.map((e) => [e.id, e])), lanes: [], threads: [] });
+const folio = (...es: FolioEntry[]): Folio => ({ entries: Object.fromEntries(es.map((e) => [e.id, e])), lanes: [], threads: [], plates: {}, pages: {} });
 
 describe('your lifetime', () => {
   it('accepts only a year someone alive could be born in', () => {

@@ -16,14 +16,15 @@ import { ask } from './ask.ts';
 const TILE = 256;
 const MAX_SCALE = 1.2;
 const MAX_TILES = 260;
-const HEADER_H = 48;
+const HEADER_H = 54;
 const LANE_HEADER_H = 26;
 /** The overview is drawn once at this width, for the locator. */
 const MINI_W = 180;
 const RED = '#B8392D';
-const SANS = "'Plex Cond UI', 'Arial Narrow', sans-serif";
+/** The frame is lettered like the interface (decision 71): names in carved capitals, everything else in the book face. */
+const SERIF = "'Book UI', Georgia, serif", CAPS = "'Cinzel UI', 'Book UI', Georgia, serif";
 /** Zoom factors of the four depths, as the locator offers them. */
-export const DEPTHS = [{ name: 'Wall', z: 1 }, { name: 'Era', z: 4 }, { name: 'Century', z: 12 }, { name: 'Detail', z: 34 }];
+export const DEPTHS = [{ name: 'the wall', z: 1 }, { name: 'an age', z: 4 }, { name: 'a century', z: 12 }, { name: 'a lifetime', z: 34 }];
 
 interface CachedTile { bitmap: ImageBitmap; used: number }
 type Slot = { w: Worker; busy: boolean; ready: boolean; failed?: boolean };
@@ -132,7 +133,7 @@ export class Viewer {
       FONT_FILES.forEach((f, i) => { if (f.family.startsWith('Noto')) void new FontFace(f.family, bufs[i]!.slice(0)).load().then((face) => document.fonts.add(face)).catch(() => {}); });
     });
     // The frame is lettered in the interface's own faces: draw it again once they are here.
-    void document.fonts.ready.then(() => { this.dirty = true; });
+    void Promise.all([`600 16px ${CAPS}`, `600 14px ${SERIF}`, `italic 600 14px ${SERIF}`].map((f) => document.fonts.load(f))).then(() => { this.dirty = true; });
     for (let i = 0; i < n; i++) {
       const w = new Worker(new URL('./tile-worker.ts', import.meta.url), { type: 'module' });
       const slot: Slot = { w, busy: false, ready: false };
@@ -172,7 +173,7 @@ export class Viewer {
     this.cssH = Math.max(1, window.innerHeight);
     this.canvas.width = Math.round(this.cssW * this.dpr);
     this.canvas.height = Math.round(this.cssH * this.dpr);
-    this.rulerW = this.cssW < 720 ? 56 : 72;
+    this.rulerW = this.cssW < 720 ? 56 : 78;
     document.documentElement.style.setProperty('--ruler', `${this.rulerW}px`);
     this.fitScale = Math.max(1e-4, Math.max((this.cssW - this.rulerW) / this.dl.width, (this.cssH - HEADER_H) / this.dl.height));
   }
@@ -227,12 +228,18 @@ export class Viewer {
     this.dirty = true;
   }
 
+  /** A jump lands before the sheets have finished sliding in or out: count them as there already. */
+  private settle() {
+    if (this.insetFrom) { this.inset = { ...this.insetGoal }; this.insetFrom = null; }
+  }
+
   get view(): ViewState {
     return { cx: this.x0 + this.cssW / 2 / this.s, cy: this.y0 + this.cssH / 2 / this.s, z: this.s / this.fitScale };
   }
 
   setView(v: ViewState) {
     this.stopFlight();
+    this.settle();
     this.s = Math.min(MAX_SCALE, Math.max(this.fitScale, v.z * this.fitScale));
     this.x0 = v.cx - this.cssW / 2 / this.s;
     this.y0 = v.cy - this.cssH / 2 / this.s;
@@ -317,8 +324,10 @@ export class Viewer {
       if (t < 1) this.flight = requestAnimationFrame(step);
       else { this.flight = null; this.moved(); }
     };
-    if (instant || calm) step(Infinity);
-    else this.flight = requestAnimationFrame(step);
+    if (instant || calm) {
+      this.settle();
+      step(Infinity);
+    } else this.flight = requestAnimationFrame(step);
   }
 
   setBand(band: { from: number; to: number; label: string } | null) {
@@ -816,16 +825,20 @@ export class Viewer {
     ctx.fillRect(this.rulerW, a, this.cssW - this.rulerW, b - a);
     ctx.fillStyle = RED;
     ctx.fillRect(this.rulerW, a, this.cssW - this.rulerW, 1.5);
-    // Its name hangs from the line of birth as a lane of its own, at the side the chart is open.
-    ctx.font = `600 13px ${SANS}`;
+    // Its name stands on a slip of paper on the line of birth, at the side the chart is open.
+    ctx.font = `italic 600 14.5px ${SERIF}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const w = ctx.measureText(label).width + 22, x = this.rulerW + this.inset.l + 12;
-    ctx.beginPath();
-    ctx.roundRect(x, a - 11, w, 22, 11);
-    ctx.fill();
-    ctx.fillStyle = '#FFFDF6';
-    ctx.fillText(label, x + w / 2, a + 0.5);
+    const w = ctx.measureText(label).width + 24, x = this.rulerW + this.inset.l + 12;
+    ctx.fillStyle = 'rgba(43, 36, 32, 0.13)';
+    ctx.fillRect(x + 2.5, a - 9, w, 23);
+    ctx.fillStyle = '#F7F0E1';
+    ctx.fillRect(x, a - 11.5, w, 23);
+    ctx.strokeStyle = 'rgba(184, 57, 45, 0.6)';
+    ctx.lineWidth = 0.8;
+    ctx.strokeRect(x, a - 11.5, w, 23);
+    ctx.fillStyle = RED;
+    ctx.fillText(label, x + w / 2, a + 1);
   }
 
   // ------------------------------------------------------------------ the frame
@@ -855,30 +868,32 @@ export class Viewer {
     }
 
     // Region names, over the part of their column that can be seen; any that would collide are left out.
-    ctx.fillStyle = INK;
-    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const leftEdge = R + this.inset.l + 8, rightEdge = this.cssW - this.inset.r - 8;
-    let lastRight = -Infinity;
     const midY = this.y0 + this.middle.y / this.s;
-    for (const r of this.dl.regions) {
+    const columns = this.dl.regions.flatMap((r) => {
       const ext = regionExtentAt(r, midY);
-      if (!ext) continue;
-      const a = Math.max(leftEdge, (ext[0] - this.x0) * this.s);
-      const b = Math.min(rightEdge, (ext[1] - this.x0) * this.s);
-      if (b - a < 40) continue;
-      const fits = (name: string, size: number) => { ctx.font = `600 ${size}px ${SANS}`; track(ctx, 0.17 * size); return ctx.measureText(name.toUpperCase()).width <= b - a - 6; };
-      const [name, size] = fits(r.name, 13.5) ? [r.name, 13.5] : r.short && fits(r.short, 13.5) ? [r.short, 13.5] : [r.short ?? r.name, 10.5];
-      if (!fits(name, size)) continue;
-      const w = ctx.measureText(name.toUpperCase()).width, cx = (a + b) / 2;
-      if (cx - w / 2 < lastRight + 10) continue;
-      // Tracking also follows the last letter: shift by half of it to stay centred.
-      ctx.fillText(name.toUpperCase(), cx + (0.17 * size) / 2, HEADER_H / 2 + 0.5);
-      lastRight = cx + w / 2;
+      if (!ext) return [];
+      const a = Math.max(leftEdge, (ext[0] - this.x0) * this.s), b = Math.min(rightEdge, (ext[1] - this.x0) * this.s);
+      return b - a < 44 ? [] : [{ r, a, b }];
+    });
+    // All in one size, the largest at which every column keeps its own; a name may lean a little over its edges.
+    for (const size of [16, 14.5, 13, 11.5]) {
+      const last = size === 11.5;
+      let right = -Infinity;
+      const names = columns.map(({ r, a, b }) => {
+        const name = [r.name, r.short ?? r.name].find((n) => this.carved(n, size) <= b - a - 6) ?? r.short ?? r.name, w = this.carved(name, size);
+        const x = Math.min(rightEdge - w, Math.max(leftEdge, (a + b - w) / 2)), fits = w <= (b - a) * 1.3 && x >= right + 14;
+        if (fits) right = x + w;
+        return { name, x, fits };
+      });
+      if (!last && names.some((n) => !n.fits)) continue;
+      for (const n of names) if (n.fits) this.carve(n.name, n.x, HEADER_H / 2 - 2.5, size);
+      break;
     }
-    track(ctx, 0);
     if (laneHeads.length) {
-      ctx.font = `600 13px ${SANS}`;
+      ctx.font = `600 14px ${SERIF}`;
+      ctx.textAlign = 'center';
       let last = -Infinity;
       for (const l of [...laneHeads].sort((a, b) => a.prominence - b.prominence || a.cx - b.cx).reduce<{ l: (typeof laneHeads)[number]; x: number; w: number }[]>((kept, l) => {
         // The weightier lanes choose first; a name that would touch one already there is left out.
@@ -890,97 +905,141 @@ export class Viewer {
         if (l.x < last) continue;
         last = l.x;
         ctx.fillStyle = INK;
-        ctx.fillText(l.l.name, l.x, HEADER_H + LANE_HEADER_H / 2 - 5);
+        ctx.fillText(l.l.name, l.x, HEADER_H + LANE_HEADER_H / 2 - 10);
         // The lane itself reaches up into the frame, in the ink it wears at the top of the view.
         const ink = this.inks.get(l.l.id), item = ink && this.dl.items[ink.item]!;
         const lw = Math.max(5, Math.min(26, item ? (item.b![2] - item.b![0]) * this.s * 0.8 : 5));
         ctx.fillStyle = this.alone(inkAt(ink, lens, viewTop));
         const r = Math.min(5, lw / 2);
         ctx.beginPath();
-        ctx.roundRect(l.x - lw / 2, headerH - 8, lw, 6.5, [r, r, 0, 0]);
+        ctx.roundRect(l.x - lw / 2, headerH - 12.5, lw, 7.5, [r, r, 0, 0]);
         ctx.fill();
       }
     }
 
-    // The years: steps adapt to the local scale, as each stretch of the time axis has its own.
+    // The years, beside a map's scale: black and white by turns, a pair to every stretch between two years. Steps adapt
+    // to the local scale, as each stretch of the time axis has its own.
     const steps = [1, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000];
     const yTop = yToYear(this.dl, this.y0 + headerH / this.s);
     const yBot = yToYear(this.dl, this.y0 + this.cssH / this.s);
     const t = this.dl.time;
     const parts = t.segments ?? [{ year0: t.year0, year1: t.year1, upy: t.unitsPerYear }];
     const tagY = this.cursor && this.cursor.y > headerH ? this.cursor.y : null;
-    const slim = R < 60, size = slim ? 11.5 : 13;
+    const slim = R < 60, size = slim ? 12 : 13.5, strip = slim ? 6 : 8, x1 = R - (slim ? 4.5 : 5.5), x0 = x1 - strip;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, headerH, R, this.cssH - headerH);
+    ctx.clip();
     ctx.textAlign = 'right';
     let lastLabel = -Infinity;
     for (const seg of parts) {
-      const a = Math.max(seg.year0, yTop, t.year0);
-      const b = Math.min(seg.year1 - 1e-9, yBot, t.year1);
-      if (b < a) continue;
+      const a = Math.max(seg.year0, t.year0), b = Math.min(seg.year1, t.year1);
+      if (b < yTop || a > yBot) continue;
       const pxPerYear = seg.upy * this.s;
       const step = steps.find((st) => st * pxPerYear >= 46) ?? 5000;
       const minor = steps.find((st) => st * pxPerYear >= 9) ?? step;
-      const majors = new Set(roundYears(Math.ceil(a), Math.floor(b), step));
-      for (const yr of roundYears(Math.ceil(a), Math.floor(b), minor)) {
+      const from = Math.max(a, yTop - step * 1.1), to = Math.min(b, yBot + step * 1.1);
+      const majors = roundYears(Math.ceil(from), Math.floor(to - 1e-9), step);
+      ctx.fillStyle = INK;
+      const edges = [...(majors[0] !== undefined && majors[0] > a && majors[0] - step < a ? [a] : []), ...majors];
+      edges.forEach((yr, i) => {
+        const next = edges[i + 1] ?? Math.min(b, yr + step), y0 = yOf(yr);
+        ctx.fillRect(x0, y0, strip, yOf(yr + (next - yr) / 2) - y0);
+      });
+      ctx.globalAlpha = 0.55;
+      for (const yr of roundYears(Math.ceil(from), Math.floor(to - 1e-9), minor)) ctx.fillRect(x0 - (slim ? 2 : 3), yOf(yr) - 0.4, slim ? 2 : 3, 0.8);
+      ctx.globalAlpha = 1;
+      for (const yr of majors) {
         const py = Math.round(yOf(yr)) + 0.5;
-        if (py < headerH + 6) continue;
-        const major = majors.has(yr) && py - lastLabel >= 16;
-        ctx.fillStyle = major ? INK : 'rgba(43, 36, 32, 0.38)';
-        const tick = (major ? 9 : 5) - (slim ? 3 : 0);
-        ctx.fillRect(R - tick, py - 0.5, tick, 1);
-        if (!major) continue;
-        lastLabel = py;
-        // The tag with the year under the pointer takes the place of any year it would cover.
-        if (tagY !== null && Math.abs(tagY - py) < 17) continue;
-        const [n, era] = yearParts(yr), bold = `600 ${n.length > 5 ? size - 1 : size}px ${SANS}`, light = `400 ${size - 3}px ${SANS}`;
-        let x = R - (slim ? 9 : 13);
-        ctx.font = light;
-        const ew = era ? ctx.measureText(era).width + 2.5 : 0;
-        ctx.font = bold;
-        // The longest year, "10,000 BCE", has to stay clear of the window's edge: on a phone its BCE goes.
-        if (era && x - ew - ctx.measureText(n).width >= 2) {
-          ctx.font = light;
-          ctx.fillStyle = INK_SOFT;
-          ctx.fillText(era, x, py + 1);
-          x -= ew;
-          ctx.font = bold;
-        }
+        if (py < headerH + 8 || py - lastLabel < 16) continue;
         ctx.fillStyle = INK;
-        ctx.fillText(n, x, py + 0.5);
+        ctx.fillRect(x0 - (slim ? 3.5 : 5), py - 0.5, slim ? 3.5 : 5, 1);
+        lastLabel = py;
+        // The needle with the year under the pointer takes the place of any year it would cover.
+        if (tagY !== null && Math.abs(tagY - py) < 17) continue;
+        this.letterYear(yr, x0 - (slim ? 5 : 7.5), py + 0.5, size, INK, INK_SOFT);
       }
     }
     if (this.band) {
-      const a = Math.max(headerH, yOf(this.band.from)), b = Math.min(this.cssH, yOf(this.band.to));
+      const a = yOf(this.band.from), b = yOf(this.band.to);
       ctx.fillStyle = RED;
-      if (b > a) ctx.fillRect(R - 5, a, 5, Math.max(2, b - a));
+      ctx.fillRect(x0, a, strip, Math.max(2, b - a));
     }
-    // One firm line closes the frame.
     ctx.fillStyle = INK;
-    ctx.fillRect(0, headerH - 1.5, this.cssW, 1.5);
-    ctx.fillRect(R - 1.5, headerH, 1.5, this.cssH - headerH);
+    ctx.fillRect(x0 - 0.8, headerH, 0.8, this.cssH - headerH);
+    ctx.fillRect(x1, headerH, 0.8, this.cssH - headerH);
 
-    // The year under the pointer: a short lane on the ruler, and a hairline across the chart.
+    // The year under the pointer: a red needle on the scale, and a hairline across the chart.
     if (tagY !== null) {
       const yr = Math.round(yToYear(this.dl, this.y0 + tagY / this.s));
       if (yr >= t.year0 && yr <= t.year1) {
-        ctx.fillStyle = 'rgba(184, 57, 45, 0.55)';
-        ctx.fillRect(R, tagY, this.cssW - R, 0.75);
+        ctx.fillStyle = PAPER;
+        ctx.fillRect(0, tagY - 12, x0 - 5, 24);
         ctx.fillStyle = RED;
         ctx.beginPath();
-        ctx.roundRect(3, tagY - 11, R + 4, 22, 11);
+        ctx.moveTo(x0 - 4, tagY - 5);
+        ctx.quadraticCurveTo(x0 - 1.5, tagY, x0 - 4, tagY + 5);
+        ctx.lineTo(x1 + 1, tagY);
         ctx.fill();
-        const [n, era] = yearParts(yr);
-        ctx.fillStyle = '#FFFDF6';
-        ctx.textAlign = 'left';
-        ctx.font = `600 ${size + 0.5}px ${SANS}`;
-        const nw = ctx.measureText(n).width;
-        ctx.font = `400 ${size - 3}px ${SANS}`;
-        const ew = era ? ctx.measureText(era).width + 2.5 : 0;
-        const x = 5 + (R - nw - ew) / 2;
-        if (era) ctx.fillText(era, x + nw + 2.5, tagY + 1);
-        ctx.font = `600 ${size + 0.5}px ${SANS}`;
-        ctx.fillText(n, x, tagY + 0.5);
+        this.letterYear(yr, x0 - (slim ? 5 : 7.5), tagY + 0.5, size + 0.5, RED, RED);
       }
     }
+    ctx.restore();
+    if (tagY !== null) {
+      ctx.fillStyle = 'rgba(184, 57, 45, 0.55)';
+      ctx.fillRect(R, tagY, this.cssW - R, 0.75);
+    }
+    // The frame closes with a map's double line: one fine, one firm.
+    ctx.fillStyle = INK;
+    ctx.fillRect(0, headerH - 2.6, this.cssW, 2.6);
+    ctx.fillRect(0, headerH - 4.9, this.cssW, 0.8);
+    ctx.fillRect(R - (slim ? 2 : 2.6), headerH - 2.6, slim ? 2 : 2.6, this.cssH);
+  }
+
+  /** A name in carved capitals, drawn from its left end; its ampersand in the book face's italic. */
+  private carve(name: string, x: number, y: number, size: number, measure = false): number {
+    const { ctx } = this;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = INK;
+    const gap = 0.18 * size;
+    name.split(' & ').forEach((part, i) => {
+      if (i) {
+        track(ctx, 0);
+        ctx.font = `italic 500 ${size * 1.08}px ${SERIF}`;
+        x += gap * 1.6;
+        if (!measure) ctx.fillText('&', x, y);
+        x += ctx.measureText('&').width + gap * 2.4;
+      }
+      ctx.font = `600 ${size}px ${CAPS}`;
+      track(ctx, gap);
+      if (!measure) ctx.fillText(part, x, y);
+      x += ctx.measureText(part).width;
+    });
+    track(ctx, 0);
+    return x - gap; // tracking also follows the last letter
+  }
+  private widths = new Map<string, number>();
+  private carved(name: string, size: number): number {
+    const key = `${name}|${size}`, ready = document.fonts.check(`600 16px ${CAPS}`);
+    let w = this.widths.get(key);
+    if (w === undefined) { w = this.carve(name, 0, 0, size, true); if (ready) this.widths.set(key, w); }
+    return w;
+  }
+
+  /** A year on the ruler, set from its right end: BCE beside it in small letters, or under it where there is no room. */
+  private letterYear(yr: number, right: number, y: number, size: number, ink: string, soft: string) {
+    const { ctx } = this, [n, era] = yearParts(yr), bold = `600 ${size}px ${SERIF}`, light = `500 ${size - 4}px ${SERIF}`;
+    ctx.textAlign = 'right';
+    ctx.font = light;
+    const ew = era ? ctx.measureText(era).width + 2.5 : 0;
+    ctx.font = bold;
+    const beside = !!era && right - ew - ctx.measureText(n).width >= 2;
+    ctx.fillStyle = ink;
+    ctx.fillText(n, beside ? right - ew : right, y);
+    if (!era) return;
+    ctx.font = light;
+    ctx.fillStyle = soft;
+    ctx.fillText(era, right, beside ? y + 1 : y + size * 0.86);
   }
 
   /** Timings of the tile workers (D), for debugging. */

@@ -7,7 +7,7 @@
 //   5. place labels and images by priority (P1 first), sliding/demoting when crowded
 //   6. enforce density budgets per screen-sized window at each zoom level     (packages/layout/budget)
 //   7. emit the display list; text is measured with the same Skia engine the renderer uses
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, copyFileSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, copyFileSync, statSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -564,6 +564,10 @@ const layers = { substrate: [] as Item[], atmosphere: [] as Item[], grid: [] as 
 const stats = { lanes: visibleLanes.length, events: 0, drawnEvents: 0, images: 0, drawnImages: 0, picturesAtHome: 0, grown: 0, slid: 0, demoted: 0, archived: 0, budgetDemotions: 0, engravings: 0, engravingsSkipped: 0, people: 0, voices: 0, drawnPeople: 0, drawnVoices: 0 };
 
 function text(spec: TextSpec & { x: number; y: number; rot?: 0 | -90; fade?: Fade; alpha?: number; ref?: string; layer?: string; tints?: Item['tints'] }): TextItem {
+  // The label face has no ʻokina and borrows one that stands too wide: the opening quote is the same shape.
+  if (spec.role !== 'endonym') spec = { ...spec, text: spec.text.replace(/ʻ/g, '‘') };
+  // The Bactrian letter sho looks exactly like thorn, which our book face does have.
+  else spec = { ...spec, text: spec.text.replace(/Ϸ/g, 'Þ') };
   const m = measure(ck, fonts, spec);
   const t: TextItem = { k: 'text', ...spec, lines: m.lines, lineH: m.lineH, h: m.h };
   t.b = spec.rot === -90 ? [spec.x, spec.y, spec.x + m.h, spec.y + spec.w] : [spec.x, spec.y, spec.x + spec.w, spec.y + m.h];
@@ -572,12 +576,19 @@ function text(spec: TextSpec & { x: number; y: number; rot?: 0 | -90; fade?: Fad
 const fitWidth = (spec: Omit<TextSpec, 'w'>) => measure(ck, fonts, { ...spec, w: 1e6 }).longest;
 
 // ---------------------------------------------------------------- frame: title, regions, eras, grid
-layers.text.push(text({ role: 'title', text: sheet.title, size: 300, color: INK, align: 'left', w: 6000, x: MARGIN_L, y: 380 }));
-layers.text.push(text({ role: 'subtitle', text: sheet.subtitle, size: 150, color: INK_SOFT, align: 'left', w: 9000, x: MARGIN_L, y: 760 }));
-layers.text.push(text({
-  role: 'specimen', size: 70, color: INK_SOFT, align: 'left', w: 9000, x: MARGIN_L, y: 1020,
-  text: 'Names in their own scripts — Sumer 𒆠𒂗𒄀 · Egypt 𓆎𓅓𓏏𓊖 · Persia 𐎱𐎠𐎼𐎿 · Hellas Ἑλλάς · Han 漢 · Aksum አክሱም',
-}));
+// The sheet's own title stands in the top margin, large enough to be read with the whole wall in view (decision 71).
+{
+  const room = (width - MARGIN_L - MARGIN_R) * 0.46;
+  const size = Math.min(1560, (1560 * room) / fitWidth({ role: 'title', text: sheet.title, size: 1560, color: INK, align: 'left' }));
+  const w = Math.ceil(fitWidth({ role: 'title', text: sheet.title, size, color: INK, align: 'left' })) + 40, x = MARGIN_L - 60, base = 1560;
+  layers.text.push(text({ role: 'title', text: sheet.title, size, color: INK, align: 'left', w, x, y: base - size * 1.02 }));
+  const x2 = x + w + size * 0.5, sub = size * 0.36;
+  layers.text.push(text({ role: 'subtitle', text: sheet.subtitle, size: sub, color: INK_SOFT, align: 'left', w: width, x: x2, y: base - size * 0.74 }));
+  layers.text.push(text({
+    role: 'specimen', size: sub * 0.56, color: INK_SOFT, align: 'left', w: width, x: x2, y: base - size * 0.2,
+    text: 'Names in their own scripts: Sumer 𒆠𒂗𒄀 · Egypt 𓆎𓅓𓏏𓊖 · Persia 𐎱𐎠𐎼𐎿 · Hellas ΕΛΛΑΣ · Han 漢 · Aksum አክሱም',
+  }));
+}
 grid.mark(0, 0, width, yTop - 40);
 
 // Region names over the columns they hold at the top of the sheet (the frozen headers follow them down).
@@ -1172,18 +1183,18 @@ const straddles = (x: number, y: number, w: number, h: number) =>
  * Set a title in the free paper of an area: the largest size that fits, on one line or stacked word by
  * word, at the spot that scores best (`cost`, lower is better). Marks the grid it was placed on.
  */
-function placeTitle(g: Grid, title: string, area: [number, number, number, number], sizes: number[], cost: (x: number, y: number, w: number, h: number) => number): { x: number; y: number; w: number; h: number; size: number } | null {
+function placeTitle(g: Grid, title: string, area: [number, number, number, number], sizes: number[], cost: (x: number, y: number, w: number, h: number) => number, role: TextRole = 'movement', tail = 0): { x: number; y: number; w: number; h: number; size: number } | null {
   const words = title.split(/\s+/);
   const [ax0, ay0, ax1, ay1] = area;
   for (const size of sizes) {
-    const widthOf = (t: string) => fitWidth({ role: 'movement', text: t, size, color: INK, align: 'center' });
+    const widthOf = (t: string) => fitWidth({ role, text: t, size, color: INK, align: 'center' });
     // Every way of breaking the title evenly, from one line to one word a line.
     const wraps = new Map<number, number>();
     for (let n = 1; n <= words.length; n++) {
       const per = Math.ceil(words.length / n);
       const lines = Array.from({ length: Math.ceil(words.length / per) }, (_, i) => words.slice(i * per, (i + 1) * per).join(' '));
       const w = Math.ceil(Math.max(...lines.map(widthOf)) * 1.03) + 24;
-      const h = measure(ck, fonts, { role: 'movement', text: title, size, color: INK, align: 'center', w }).h;
+      const h = measure(ck, fonts, { role, text: title, size, color: INK, align: 'center', w }).h + tail * size;
       if (!wraps.has(w)) wraps.set(w, h);
     }
     let best: { x: number; y: number; w: number; h: number; size: number; c: number } | null = null;
@@ -1282,6 +1293,26 @@ function placeMovements(which: (p: number) => boolean): void {
   }
 }
 
+/** The few voices set large (decision 71): in the book face's italic, on open paper near their lane and their date. */
+const VOICE_SIZES = [250, 215, 185, 160, 135];
+const largeVoices = new Map<string, [number, number, number, number]>();
+function placeVoices(): void {
+  for (const v of voices.filter((q) => q.large)) {
+    const p = placed.get(v.lane), year = parseDate(v.date).year;
+    if (!p || year < year0 || year > year1) continue;
+    const y = Y(year), cx = p.cxAt(y), words = `“${v.text}”`;
+    const spot = placeTitle(grid, words, [Math.max(fieldX0, cx - 6500), Math.max(yTop + 60, y - 1500), Math.min(fieldX1, cx + 6500), Math.min(yBottom - 60, y + 2600)], VOICE_SIZES,
+      (x, yy, w, h) => Math.max(0, Math.abs(x + w / 2 - cx) - w / 2 - p.halfAt(y) - 250) + Math.abs(yy + h * 0.4 - y) * 0.9 + Math.abs(w / h - 3.4) * 120, 'caption', 0.72);
+    if (!spot) { console.warn(`  ↓ no open paper for the voice ${v.id}`); continue; }
+    const lens = lensesOf(v.themes), h = spot.h - 0.72 * spot.size;
+    layers.text.push({ ...text({ role: 'caption', text: words, size: spot.size, color: FIELD_INK, align: 'center', w: spot.w, x: spot.x, y: spot.y, ref: v.id }), lk: 'label', lens });
+    layers.text.push({ ...text({ role: 'specimen', text: v.speaker, size: spot.size * 0.46, color: INK_SOFT, align: 'center', w: spot.w, x: spot.x, y: spot.y + h + spot.size * 0.12, ref: v.id }), lk: 'label', lens });
+    largeVoices.set(v.id, [spot.x, spot.y, spot.w, spot.h]);
+    stats.voices++;
+    stats.drawnVoices++;
+  }
+}
+
 /** The chart's structure before any label or picture: where the lens passes start from. */
 const structureGrid = grid.clone();
 
@@ -1349,7 +1380,7 @@ for (const who of people) {
 }
 for (const v of voices) {
   const p = placed.get(v.lane);
-  if (!p) continue;
+  if (!p || v.large) continue;
   if (v.prominence === 5) { stats.archived++; continue; }
   const d = parseDate(v.date);
   if (d.year < year0 || d.year > year1) continue;
@@ -1362,7 +1393,7 @@ jobs.sort((a, b) => rank(a) - rank(b) || a.prom - b.prom || a.yy - b.yy);
 // The field's titles go in after the landmark labels and pictures, before everything quieter.
 let stage = 0;
 for (const job of jobs) {
-  if (stage < 1 && rank(job) >= 2) { placeMovements((p) => p === 1); placeZones(); placeTurningTitles(); placeMovements((p) => p > 1); stage = 1; }
+  if (stage < 1 && rank(job) >= 2) { placeMovements((p) => p === 1); placeZones(); placeTurningTitles(); placeMovements((p) => p > 1); placeVoices(); stage = 1; }
   if (job.kind === 'label') placeLabel(job.lane, job.spec, job.yy, job.prom);
   else placeImage(job.lane, job.img, job.yy, job.prom);
 }
@@ -1410,9 +1441,9 @@ function placeLabel(p: PlacedLane, ev: LabelSpec, yy: number, prom: Prominence, 
     if (!m) { m = measure(ck, fonts, { role: st.role, text: ev.text, pre, size: st.size, color: st.color, align, w: Math.abs(key) }); measured.set(key, m); }
     return { m, w: Math.abs(key) };
   };
-  // Never wrap narrower than the longest word (no mid-word breaks).
+  // Never wrap narrower than the longest word (no mid-word breaks), with room for the rounding in measureAt.
   const longestWord = Math.max(...`${pre ?? ''} ${ev.text}`.split(/\s+/).filter(Boolean).map((word) => fitWidth({ role: st.role, text: word, size: st.size, color: st.color, align: 'left' })));
-  const minWrap = Math.max(Math.min(320, LABEL_MAX_W[prom]), longestWord + 12);
+  const minWrap = Math.max(Math.min(320, LABEL_MAX_W[prom]), longestWord + 22);
   /** A spot beside the lane on one side, `reach` past the usual gap, shifted `shift` from the date. */
   const tryAt = (side: 1 | -1, reach: number, shift: number) => {
     const edge = side === 1 ? p.cxAt(yy) + p.halfAt(yy) : p.cxAt(yy) - p.halfAt(yy);
@@ -1888,40 +1919,55 @@ for (const c of lensContents) {
 }
 
 // ---------------------------------------------------------------- atmosphere: engravings in the open paper
-// Placed last, into whatever room the content left: each one takes the emptiest spot inside its
-// region and span, shrinking if it must, and is skipped (with a note) if there is no room at all.
-const atmosphere = AtmosphereFile.parse(loadYaml(join(ROOT, 'content/atmosphere.yaml'))).engravings;
+// Placed last, into whatever room the content left: each one takes an empty spot inside its region and span, beside
+// its own state if it can, shrinking if it must, and is skipped (with a note) if there is no room at all. Those with
+// the fewest places to go choose first.
+const { engravings: atmosphere, plates: plateDefs, pages: indexPages } = AtmosphereFile.parse(loadYaml(join(ROOT, 'content/atmosphere.yaml')));
 const occupied = grid.occupancy(4);
 const engravingBoxes: [number, number, number, number][] = [];
-const overlapsEngraving = (x: number, y: number, w: number, h: number) =>
-  engravingBoxes.some(([bx, by, bw, bh]) => x < bx + bw + 400 && bx < x + w + 400 && y < by + bh + 400 && by < y + h + 400);
-for (const e of atmosphere) {
-  const region = regionById.get(e.region);
-  const asset = manifest[e.id];
-  const sp = parseSpan(e.span);
-  if (!region || !asset || sp.end.year < year0 || sp.start.year > year1) continue;
-  const ya = Y(Math.max(year0, sp.start.year)), yb = Y(Math.min(year1, sp.end.year + 1));
-  const ext = regionExtent(region, ya, yb);
-  if (!ext) { console.log(`  · no room for engraving ${e.id} in ${e.region}`); stats.engravingsSkipped++; continue; }
-  const [rx0, rx1] = ext;
-  const long = ENGRAVING_SIZE[e.size];
-  let best: { x: number; y: number; w: number; h: number; score: number } | null = null;
-  // A strict pass first; crowded columns get a second, more lenient one (smaller, a little overlap).
-  const passes: [number, number][] = [[1, 1], [0.85, 1], [0.7, 1], [0.55, 1], [0.55, 2], [0.45, 2]];
-  for (const [f, slack] of passes) {
-    const maxOcc = ENGRAVING_MAX_OCCUPIED * slack;
-    const k = (long * f) / Math.max(asset.width, asset.height);
-    const w = asset.width * k, h = asset.height * k;
-    if (h > yb - ya || w > rx1 - rx0) continue;
-    const step = Math.max(150, Math.min(w, h) / 8);
-    for (let y = ya; y + h <= yb; y += step) {
-      for (let x = rx0; x + w <= rx1; x += step) {
-        const occ = occupied(x, y, w, h);
-        if (occ > maxOcc || overlapsEngraving(x, y, w, h)) continue;
-        // Prefer the emptiest spot, then the middle of the span.
-        const score = occ + Math.abs(y + h / 2 - (ya + yb) / 2) / (yb - ya) * 0.02;
-        if (!best || score < best.score) best = { x, y, w, h, score };
-      }
+const overlapsEngraving = (x: number, y: number, w: number, h: number, gap: number) =>
+  engravingBoxes.some(([bx, by, bw, bh]) => x < bx + bw + gap && bx < x + w + gap && y < by + bh + gap && by < y + h + gap);
+interface Spot { x: number; y: number; w: number; h: number; occ: number }
+/** Every place an engraving could take at a size (1 = as large as it wants), with how much is already written there. */
+function spotsFor(e: (typeof atmosphere)[number], f: number, slack: number, ya: number, yb: number, rx0: number, rx1: number): Spot[] {
+  const asset = manifest[e.id]!, out: Spot[] = [];
+  const k = (ENGRAVING_SIZE[e.size] * f) / Math.max(asset.width, asset.height), w = asset.width * k, h = asset.height * k;
+  if (h > yb - ya || w > rx1 - rx0) return out;
+  const step = Math.max(150, Math.min(w, h) / 8);
+  for (let y = ya; y + h <= yb; y += step) {
+    for (let x = rx0; x + w <= rx1; x += step) {
+      const occ = occupied(x, y, w, h);
+      if (occ <= ENGRAVING_MAX_OCCUPIED * slack) out.push({ x, y, w, h, occ });
+    }
+  }
+  return out;
+}
+const waiting = atmosphere.flatMap((e) => {
+  const region = regionById.get(e.region), sp = parseSpan(e.span);
+  if (!region || !manifest[e.id] || sp.end.year < year0 || sp.start.year > year1) return [];
+  const ya = Y(Math.max(year0, sp.start.year)), yb = Y(Math.min(year1, sp.end.year + 1)), ext = regionExtent(region, ya, yb);
+  return [{ e, ya, yb, ext, room: ext ? spotsFor(e, 0.7, 1, ya, yb, ...ext).length : 0 }];
+}).sort((a, b) => a.room - b.room);
+for (const { e, ya, yb, ext } of waiting) {
+  const asset = manifest[e.id]!;
+  const homes = e.lanes.map((id) => placed.get(id)).filter((p) => !!p);
+  /** How far a spot is from its own state, as that state stands at the spot's date. */
+  const away = (s: Spot) => {
+    const mid = s.y + s.h / 2;
+    return homes.length ? Math.min(...homes.map((p) => { const x = p.cxAt(Math.min(Math.max(mid, p.top), p.bottom)); return Math.max(0, s.x - x, x - s.x - s.w) + Math.max(0, p.top - mid, mid - p.bottom); })) : 0;
+  };
+  // Prefer the emptiest spot, then the nearest to home, then the middle of the span.
+  const score = (s: Spot) => s.occ + Math.abs(s.y + s.h / 2 - (ya + yb) / 2) / (yb - ya) * 0.02 + Math.min(away(s) / 40000, 0.2);
+  let best: Spot | undefined;
+  // Strict passes first; crowded columns get more lenient ones (a little overlap, then small vignettes set closer).
+  // Those with a home try beside it before they try anywhere else, though the largest don't shrink much for it.
+  const passes: [size: number, slack: number, gap: number][] = [[1, 1, 400], [0.85, 1, 400], [0.7, 1, 400], [0.55, 1, 400], [0.55, 2, 400], [0.45, 2, 300], [0.36, 1.6, 200], [0.28, 1.6, 200]];
+  for (const reach of homes.length ? [2200, Infinity] : [Infinity]) {
+    for (const [f, slack, gap] of ext ? passes : []) {
+      if (reach < Infinity && f < (e.size === 'l' ? 0.7 : 0.45)) break;
+      best = spotsFor(e, f, slack, ya, yb, ...ext!).filter((s) => away(s) <= reach && !overlapsEngraving(s.x, s.y, s.w, s.h, gap))
+        .reduce<Spot | undefined>((a, b) => (a && score(a) <= score(b) ? a : b), undefined);
+      if (best) break;
     }
     if (best) break;
   }
@@ -1933,6 +1979,20 @@ for (const e of atmosphere) {
     alpha: ENGRAVING_ALPHA, layer: 'atmosphere', b: [x, y, x + w, y + h],
   });
   stats.engravings++;
+}
+
+// ---------------------------------------------------------------- plates: the same engravings, for the interface
+// Lenses, threads, ages and states name one; only those that are named (and fetched) are shipped.
+const plateCaption = new Map([...atmosphere, ...plateDefs, ...sheet.eras.flatMap((e) => (e.map ? [e.map] : []))].map((p) => [p.id, p.caption] as const));
+const plateOfLane = new Map([...plateDefs, ...atmosphere].flatMap((p) => p.lanes.map((l) => [l, p.id] as const)).reverse());
+const plates: Folio['plates'] = {};
+function usePlate(id?: string): string | undefined {
+  if (!id) return undefined;
+  if (!plateCaption.has(id)) throw new Error(`no engraving called ${id} in content/atmosphere.yaml`);
+  const m = manifest[id];
+  if (!m) { console.log(`  · engraving ${id} not fetched yet (pnpm images)`); return undefined; }
+  plates[id] ??= { caption: plateCaption.get(id)!, w: m.width, h: m.height };
+  return id;
 }
 
 // ---------------------------------------------------------------- threads (optional layers)
@@ -1960,7 +2020,7 @@ for (const th of threadDefs) {
   }
   const first = stops[0]!;
   layers.threads.push(text({ role: 'caption', text: th.name, size: 64, color: th.color, align: 'left', w: 900, x: first.x + 40, y: first.y - 110, layer, ref: layer } as Parameters<typeof text>[0]));
-  threadsOut.push({ id: th.id, name: th.name, color: th.color, note: th.note, events: stops.map((st) => st.id), box: [box[0], box[1], box[2] - box[0], box[3] - box[1]] });
+  threadsOut.push({ id: th.id, name: th.name, color: th.color, note: th.note, plate: usePlate(th.plate), events: stops.map((st) => st.id), box: [box[0], box[1], box[2] - box[0], box[3] - box[1]] });
 }
 
 // ---------------------------------------------------------------- lens roles
@@ -1980,10 +2040,11 @@ const items: Item[] = [layers.substrate, layers.atmosphere, layers.grid, layers.
 for (const it of items) if (!it.b) throw new Error(`item without bbox: ${JSON.stringify(it).slice(0, 120)}`);
 
 // ---------------------------------------------------------------- folio (side-panel data)
-const folio: Folio = { entries: {}, lanes: [], threads: [] };
+const folio: Folio = { entries: {}, lanes: [], threads: [], plates, pages: { lenses: usePlate(indexPages.lenses), threads: usePlate(indexPages.threads), time: usePlate(indexPages.time) } };
 const dateYears = (s: string): [number, number] => { const d = parseDate(s); return [d.year, d.year]; };
 const spanYears = (s: string): [number, number] => { const sp = parseSpan(s); return [sp.start.year, sp.end.year]; };
 const placedBox = new Map(placements.map((p) => [p.id, p.box]));
+for (const [id, box] of largeVoices) placedBox.set(id, box);
 for (const lane of lanes) {
   const p = placed.get(lane.id);
   const region = sheet.regions.find((r) => r.id === lane.region)?.name ?? lane.region;
@@ -1991,7 +2052,7 @@ for (const lane of lanes) {
   const laneBox: [number, number, number, number] = p ? [p.cxAt(p.top) - 260, p.top, 1000, p.bottom - p.top] : [0, 0, 0, 0];
   if (p) folio.lanes.push({ id: lane.id, name: lane.name, cx: p.cxAt(p.top), top: p.top, bottom: p.bottom, prominence: lane.prominence });
   const entry: FolioEntry = {
-    id: lane.id, kind: 'lane', title: lane.name, dates: formatSpan(parseSpan(lane.span)), years: spanYears(lane.span), region, laneId: lane.id, laneName: lane.name,
+    id: lane.id, kind: 'lane', title: lane.name, plate: usePlate(plateOfLane.get(lane.id)), dates: formatSpan(parseSpan(lane.span)), years: spanYears(lane.span), region, laneId: lane.id, laneName: lane.name,
     prominence: lane.prominence, drawn: !!p, basis: lane.basis, endonym: lane.endonym, wikidata: lane.wikidata, wikipedia: wiki, note: notes.lanes[lane.id],
     sources: [...lane.sources.map(sourceLink), ...coursesOf(lane.id).flatMap(([lens, steps]) => {
       const credit = lensContents.find((c) => c.lens === lens)?.statesCredit;
@@ -2087,7 +2148,7 @@ for (const era of sheet.eras) {
   if (!eraBoxes[era.id]) continue;
   folio.entries[`era:${era.id}`] = {
     id: `era:${era.id}`, kind: 'era', title: era.name, dates: formatSpan(parseSpan(era.span)), region: 'The whole world', laneId: '', laneName: '',
-    prominence: 1, drawn: true, forces: era.forces, color: era.ink ?? era.tint,
+    prominence: 1, drawn: true, forces: era.forces, color: era.ink ?? era.tint, plate: usePlate(era.plate ?? era.map?.id),
     note: [era.turningPoint && `Turning point: ${era.turningPoint.label} (${formatSpan(parseSpan(era.turningPoint.span))}).`, era.note].filter(Boolean).join(' '),
     sources: era.sources.map(sourceLink), wikipedia: era.sources.find((s) => s.startsWith('wikipedia:'))?.slice(10), box: eraBoxes[era.id]!,
   };
@@ -2111,7 +2172,7 @@ const dl: DisplayList = {
   height,
   time: { y0: HEADER, year0, year1, unitsPerYear: UNITS_PER_YEAR, segments: timeSegs.length > 1 ? timeSegs : undefined },
   regions: regionLayouts.map((r) => ({ x0: r.x0, x1: r.x1, name: r.name, short: r.short, samples: r.samples })),
-  lenses: lensDefs.map((l) => ({ id: l.id, name: l.name, color: l.color, note: l.note, count: lensCount.get(l.id) ?? 0, forms: lensContents.find((c) => c.lens === l.id)?.forms.map(({ name, color, note }) => ({ name, color, note })) })).map((l) => (l.forms?.length ? l : { ...l, forms: undefined })),
+  lenses: lensDefs.map((l) => ({ id: l.id, name: l.name, color: l.color, note: l.note, plate: usePlate(l.plate), count: lensCount.get(l.id) ?? 0, forms: lensContents.find((c) => c.lens === l.id)?.forms.map(({ name, color, note }) => ({ name, color, note })) })).map((l) => (l.forms?.length ? l : { ...l, forms: undefined })),
   items,
   stats: { ...stats, items: items.length },
 };
@@ -2136,18 +2197,24 @@ for (const { file } of FONT_FILES) {
   writeFileSync(join(OUT, 'fonts', SHEET_ID, file), out);
   fontBytes += out.length;
 }
-// The interface speaks with the chart's own faces (decision 70): the same files as web fonts, with every
-// Latin, Greek and Cyrillic letter, because the side panel also shows text from Wikipedia.
+// The interface is set in two of the chart's own faces (decision 71): the book face with every Latin, Greek and
+// Cyrillic letter, because the side panel also shows text from Wikipedia, and the carved capitals. Their old-style
+// figures and small capitals come along. The title page has eight names in eight scripts, each cut to those signs.
 {
   const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => String.fromCodePoint(a + i)).join('');
   const letters = [[0x20, 0x7e], [0xa0, 0x24f], [0x250, 0x2ff], [0x300, 0x36f], [0x370, 0x3ff], [0x400, 0x4ff], [0x1e00, 0x1fff], [0x2000, 0x206f], [0x2070, 0x209c], [0x20a0, 0x20bf], [0x2100, 0x214f], [0x2150, 0x218f], [0x2190, 0x21ff], [0x2200, 0x22ff]].map(([a, b]) => range(a!, b!)).join('');
-  const ui: [string, string, string, Record<string, number | { min: number; max: number }>?][] = [
-    ['PlexCond-Regular.ttf', 'plex-400.woff2', letters], ['PlexCond-Italic.ttf', 'plex-400i.woff2', letters], ['PlexCond-SemiBold.ttf', 'plex-600.woff2', letters],
-    ['SourceSerif4.ttf', 'serif.woff2', letters, { opsz: 14, wght: { min: 400, max: 600 } }], ['SourceSerif4-Italic.ttf', 'serif-i.woff2', letters, { opsz: 14, wght: 400 }],
-    ['Cinzel.ttf', 'cinzel.woff2', range(0x20, 0x7e), { wght: 600 }],
+  const latin = [[0x20, 0x7e], [0xa0, 0x17f], [0x1e00, 0x1eff], [0x2010, 0x2026], [0x2bb, 0x2bf]].map(([a, b]) => range(a!, b!)).join('');
+  const keepFeatures = ['kern', 'liga', 'mark', 'mkmk', 'ccmp', 'locl', 'calt', 'onum', 'pnum', 'lnum', 'smcp', 'c2sc', 'case'];
+  const ui: [string, string, string, object?][] = [
+    ['SourceSerif4.ttf', 'serif', letters, { keepFeatures, variationAxes: { opsz: 17, wght: { min: 400, max: 700 } } }],
+    ['SourceSerif4-Italic.ttf', 'serif-i', letters, { keepFeatures, variationAxes: { opsz: 17, wght: { min: 400, max: 600 } } }],
+    ['Cinzel.ttf', 'cinzel', latin, { keepFeatures, variationAxes: { wght: { min: 500, max: 700 } } }],
+    ['NotoSansCuneiform.ttf', 'names-cuneiform', '𒆠𒂗𒄀'], ['NotoSansEgyptianHieroglyphs.ttf', 'names-hieroglyphs', '𓆎𓅓𓏏𓊖'], ['NotoSansOldPersian.ttf', 'names-persian', '𐎱𐎠𐎼𐎿'],
+    ['NotoSerifTC.ttf', 'names-han', '漢'], ['NotoSansEthiopic.ttf', 'names-ethiopic', 'አክሱም'], ['NotoSerifDevanagari.ttf', 'names-devanagari', 'भारत'], ['NotoNaskhArabic.ttf', 'names-arabic', 'العرب'],
   ];
+  rmSync(join(OUT, 'fonts/ui'), { recursive: true, force: true });
   mkdirSync(join(OUT, 'fonts/ui'), { recursive: true });
-  for (const [from, to, text, variationAxes] of ui) writeFileSync(join(OUT, 'fonts/ui', to), await subsetFont(readFileSync(join(ROOT, 'assets/fonts', from)), text, { targetFormat: 'woff2', variationAxes }));
+  for (const [from, to, text, options] of ui) writeFileSync(join(OUT, 'fonts/ui', `${to}.woff2`), await subsetFont(readFileSync(join(ROOT, 'assets/fonts', from)), text, { targetFormat: 'woff2', ...options }));
 }
 copyFileSync(join(ckDir, 'canvaskit.wasm'), join(OUT, 'canvaskit/canvaskit.wasm'));
 

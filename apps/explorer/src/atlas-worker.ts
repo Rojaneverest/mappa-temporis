@@ -1,8 +1,9 @@
-// Atlas worker: loads the Cliopatria era files, sorts and projects the borders, and draws the
-// map onto an OffscreenCanvas, so none of that work competes with panning on the main thread.
+// Atlas worker: loads the Cliopatria era files, sorts and projects the borders, and engraves the map onto an
+// OffscreenCanvas, so none of that work competes with panning on the main thread. It is drawn as an atlas of 1800 would
+// (decision 71): lines that follow the coast into the sea, dotted borders, and hand colouring gathered at the edges.
 import { geoEqualEarth, geoPath, geoContains } from 'd3-geo';
 import { feature } from 'topojson-client';
-import type { Feature, FeatureCollection, Geometry } from 'geojson';
+import type { Feature, FeatureCollection, Geometry, Position } from 'geojson';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import { ask } from './ask.ts';
 
@@ -21,15 +22,19 @@ export type ToAtlas =
 
 export type FromAtlas = { type: 'state'; year: number; name: string | null; hoverLane: string | null };
 
-// Land and sea are the same paper as the sheet around them: only the states carry ink.
-const LAND = '#DDD1B8';
-const UNLINKED = '#C6B798';
-const SEAM = '#EFE6D2';
-const INK = '#2B2420';
+const INK = '#2B2420', RED = '#B8392D';
+/** The land is a shade lighter than the sheet; a state without a lane wears a plain brown. */
+const LAND = 'rgba(255, 250, 238, 0.5)', UNLINKED = '#A8966F';
 let W = 0, H = 0, dpr = 2;
 let ctx: OffscreenCanvasRenderingContext2D;
 const projection = geoEqualEarth();
 let path: ReturnType<typeof geoPath>;
+/** Every outline at this size, ready to be drawn again and again. */
+let shapes = new Map<object, Path2D>();
+/** The states have a sheet of their own: a small one laid over an empire hides what is under it. */
+let states: OffscreenCanvasRenderingContext2D;
+/** Line weights grow a little with the map. */
+let k = 1;
 /** The land: the same for every year, drawn once per size. */
 let base: OffscreenCanvas | null = null;
 let land: FeatureCollection | null = null;
@@ -74,7 +79,10 @@ function resize(w: number, h: number) {
   const [, top] = projection([0, 79])!, [, bottom] = projection([0, -56])!;
   const [tx, ty] = projection.translate();
   projection.translate([tx, ty + (H - (bottom - top)) / 2 - top]);
-  path = geoPath(projection, ctx as unknown as CanvasRenderingContext2D);
+  path = geoPath(projection).digits(1);
+  shapes = new Map();
+  k = Math.min(1.5, Math.max(0.62, W / 560));
+  states = new OffscreenCanvas(ctx.canvas.width, ctx.canvas.height).getContext('2d')!;
   base = null;
   drawn = '';
   schedule();
@@ -82,11 +90,14 @@ function resize(w: number, h: number) {
 
 async function init(m: Extract<ToAtlas, { type: 'init' }>) {
   dpr = m.dpr;
+  // The names of the seas are lettered like the rest of the interface.
+  const face = new FontFace('Book UI', `url(${import.meta.env.BASE_URL}fonts/ui/serif-i.woff2)`, { style: 'italic' });
+  void face.load().then(() => { (self as unknown as { fonts: FontFaceSet }).fonts.add(face); base = null; drawn = ''; schedule(); }).catch(() => {});
   ctx = m.canvas.getContext('2d')!;
   resize(m.w, m.h);
-  const base = new URL(m.indexUrl.replace(/\.atlas\.json$/, '/'));
+  const folder = new URL(m.indexUrl.replace(/\.atlas\.json$/, '/'));
   const index = await ask(m.indexUrl, { cache: 'no-cache' }).then((r) => r.json()) as { chunks: { from: number; to: number; url: string }[] };
-  chunks.push(...index.chunks.map((c) => ({ ...c, url: new URL(c.url, base).href })));
+  chunks.push(...index.chunks.map((c) => ({ ...c, url: new URL(c.url, folder).href })));
   await ensure(year);
 }
 
@@ -108,9 +119,19 @@ function load(c: (typeof chunks)[number]) {
     c.polities = (feature(topo, topo.objects.polities) as FeatureCollection<Geometry, PolityProps>).features
       // Smaller shapes last, so vassals and city-states sit on top of the empires around them.
       .map((p) => ({ p, a: areaPath.area(p) ?? 0 })).sort((a, b) => b.a - a.a).map(({ p }) => p);
-    if (!land) { land = feature(topo, topo.objects.land) as FeatureCollection; base = null; }
+    if (!land) { land = lived(feature(topo, topo.objects.land) as FeatureCollection); base = null; }
   }).catch((err) => { c.loading = undefined; throw err; }); // asked for again the next time it is needed
   return c.loading;
+}
+
+/** The land without Antarctica, which nobody here ever held: its coast would only fringe the foot of the map. */
+function lived(all: FeatureCollection): FeatureCollection {
+  const north = (rings: Position[][]) => rings[0]!.some(([, lat]) => lat! > -58);
+  return { ...all, features: all.features.flatMap((f) => {
+    const g = f.geometry;
+    if (g.type === 'Polygon') return north(g.coordinates) ? [f] : [];
+    return g.type === 'MultiPolygon' ? [{ ...f, geometry: { ...g, coordinates: g.coordinates.filter(north) } }] : [f];
+  }) };
 }
 
 const alive = () => polities.filter((p) => p.properties.f <= year && p.properties.t >= year);
@@ -130,12 +151,46 @@ function schedule() {
   setTimeout(() => { scheduled = false; draw(); }, 0);
 }
 
+const shapeOf = (of: Polity | FeatureCollection): Path2D => {
+  let d = shapes.get(of);
+  if (!d) shapes.set(of, (d = new Path2D(path(of) ?? '')));
+  return d;
+};
+
+/** The land, and the sea around it: lines that follow the coast, fainter as they leave it. */
 function drawBase() {
   base = new OffscreenCanvas(ctx.canvas.width, ctx.canvas.height);
   const b = base.getContext('2d')!;
   b.scale(dpr, dpr);
   if (!land) return;
-  b.beginPath(); geoPath(projection, b as unknown as CanvasRenderingContext2D)(land); b.fillStyle = LAND; b.fill();
+  const coast = shapeOf(land);
+  b.lineJoin = 'round';
+  b.strokeStyle = INK;
+  for (const [reach, strength] of [[13, 0.16], [9.4, 0.26], [6.2, 0.4], [3.4, 0.6]] as const) {
+    b.globalAlpha = strength;
+    b.lineWidth = (reach + 0.9) * k;
+    b.stroke(coast);
+    b.globalAlpha = 1;
+    b.globalCompositeOperation = 'destination-out';
+    b.lineWidth = reach * k;
+    b.stroke(coast);
+    b.globalCompositeOperation = 'source-over';
+  }
+  b.globalCompositeOperation = 'destination-out';
+  b.fill(coast);
+  b.globalCompositeOperation = 'source-over';
+  b.fillStyle = LAND;
+  b.fill(coast);
+  b.lineWidth = 0.8 * k;
+  b.stroke(coast);
+  if (W > 500) {
+    // Seas are named in italics, where there is room for it.
+    b.fillStyle = 'rgba(43, 36, 32, 0.72)';
+    b.font = "italic 400 15.5px 'Book UI', Georgia, serif";
+    if ('letterSpacing' in b) b.letterSpacing = '2px';
+    b.textAlign = 'center';
+    for (const [sea, at] of [['Pacific Ocean', [-141, 2]], ['Atlantic Ocean', [-43, 28]], ['Indian Ocean', [80, -20]]] as [string, [number, number]][]) b.fillText(sea, ...projection(at)!);
+  }
 }
 
 function draw() {
@@ -144,28 +199,41 @@ function draw() {
   if (key === drawn) return;
   drawn = key;
   if (!base) drawBase();
+  const now = alive(), focusOn = !!focus && now.some((p) => p.properties.l === focus);
+  states.setTransform(1, 0, 0, 1, 0, 0);
+  states.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  states.setTransform(dpr, 0, 0, dpr, 0, 0);
+  states.lineJoin = states.lineCap = 'round';
+  for (const p of now) {
+    const d = shapeOf(p), mine = focusOn && p.properties.l === focus, dim = focusOn && !mine, plain = !p.properties.l;
+    // Pale in the middle, and gathered along the border, where the brush stopped.
+    states.save();
+    states.clip(d);
+    states.globalCompositeOperation = 'destination-out';
+    states.fill(d);
+    states.globalCompositeOperation = 'source-over';
+    states.fillStyle = states.strokeStyle = colorOf(p);
+    states.globalAlpha = mine ? 0.55 : dim ? 0.09 : plain ? 0.1 : 0.24;
+    states.fill(d);
+    states.globalAlpha = mine ? 0.95 : dim ? 0.32 : plain ? 0.4 : 0.8;
+    states.lineWidth = (mine ? 8 : 5.6) * k;
+    states.stroke(d);
+    states.restore();
+    states.strokeStyle = INK;
+    states.globalAlpha = dim ? 0.55 : 0.85;
+    states.lineWidth = (mine ? 1.1 : 0.62) * k;
+    states.setLineDash(mine ? [] : [1.1 * k, 1.6 * k]);
+    states.stroke(d);
+    states.globalAlpha = 1;
+  }
+  states.setLineDash([]);
+  if (hoverPolity) { states.strokeStyle = RED; states.lineWidth = 1.5 * k; states.stroke(shapeOf(hoverPolity)); }
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   ctx.drawImage(base!, 0, 0);
+  ctx.drawImage(states.canvas, 0, 0);
   ctx.restore();
-  const now = alive(), large = W > 500;
-  const focusOn = !!focus && now.some((p) => p.properties.l === focus);
-  ctx.lineJoin = 'round';
-  for (const p of now) {
-    const mine = p.properties.l === focus;
-    ctx.beginPath(); path(p);
-    ctx.globalAlpha = focusOn && !mine ? 0.28 : 1;
-    ctx.fillStyle = colorOf(p);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = SEAM;
-    ctx.lineWidth = large ? 0.9 : 0.6;
-    ctx.stroke();
-  }
-  const outline = (p: Polity, width: number) => { ctx.beginPath(); path(p); ctx.strokeStyle = INK; ctx.lineWidth = width; ctx.stroke(); };
-  for (const p of now) if (p.properties.l === focus) outline(p, large ? 2 : 1.5);
-  if (hoverPolity) outline(hoverPolity, large ? 2 : 1.5);
   const name = hoverPolity?.properties.n ?? (focusOn ? now.find((p) => p.properties.l === focus)?.properties.n ?? null : null);
   post({ type: 'state', year, name, hoverLane: hoverPolity?.properties.l ?? null });
 }

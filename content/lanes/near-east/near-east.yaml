@@ -38,7 +38,7 @@ lanes:
 
   - id: ptolemaic
     name: Ptolemaic Egypt
-    endonym: { text: "Αἴγυπτος", script: Grek, translit: "Aígyptos" }
+    endonym: { text: "ΑΙΓΥΠΤΟΣ", script: Grek, translit: "Aígyptos" }
     region: near-east
     group: egypt
     sphere: hellenic
@@ -360,7 +360,7 @@ lanes:
 
   - id: seleucid
     name: Seleucid Empire
-    endonym: { text: "Βασιλεία τῶν Σελευκιδῶν", script: Grek, translit: "Basileía tôn Seleukidôn" }
+    endonym: { text: "ΒΑΣΙΛΕΙΑ ΤΩΝ ΣΕΛΕΥΚΙΔΩΝ", script: Grek, translit: "Basileía tôn Seleukidôn" }
     region: near-east
     group: iran
     sphere: hellenic

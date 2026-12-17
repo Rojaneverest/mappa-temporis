@@ -59,6 +59,8 @@ export interface FolioEntry {
   images?: string[];
   /** The picture's own id, where it isn't the entry's (a turning point shows one of its lens's pictures). */
   picture?: string;
+  /** Lanes, ages: the engraving their page opens with. */
+  plate?: string;
   /** Ages: the ink they are listed in. */
   color?: string;
   image?: { caption: string; title: string; credit: string; license: string; url: string; sizes: number[]; width: number; height: number; treatment: string };
@@ -71,7 +73,11 @@ export interface Folio {
   /** Lanes with their fixed centre line, for the pinned lane headers. */
   lanes: { id: string; name: string; cx: number; top: number; bottom: number; prominence: number }[];
   /** Threads drawn on this sheet (optional layers "thread:<id>"), with the events they pass through. */
-  threads: { id: string; name: string; color: string; note?: string; events: string[]; box: [number, number, number, number] }[];
+  threads: { id: string; name: string; color: string; note?: string; plate?: string; events: string[]; box: [number, number, number, number] }[];
+  /** The engravings the interface shows, by id: files live at /img/<id>/<size>.webp. */
+  plates: Record<string, { caption: string; w: number; h: number }>;
+  /** What stands on each page of the index before anything is pointed at. */
+  pages: { lenses?: string; threads?: string; time?: string };
 }
 
 export function sourceLink(key: string): FolioSource {

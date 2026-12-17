@@ -1,6 +1,7 @@
-// The locator: the bottom-right corner of the frame says where you are on the sheet and how deep. The whole
-// chart in small, with the part in view, and a line with the four depths; both can be used to travel.
+// The locator: the bottom-right corner of the frame says where you are on the sheet and how deep. The whole chart in
+// small, with the part in view, and the sheet's scale, black and white by turns; both can be used to travel.
 import { DEPTHS } from './viewer.ts';
+import { scaleBar } from './marks.ts';
 
 export class Locator {
   private el: HTMLElement;
@@ -16,7 +17,7 @@ export class Locator {
     this.el = el;
     this.sheet = sheet;
     el.innerHTML = `<div class="overview"><canvas></canvas><i></i></div>
-      <div class="depths">${DEPTHS.map((d) => `<button type="button" data-z="${d.z}">${d.name}</button>`).join('')}<b></b></div>`;
+      <div class="depths">${scaleBar(216, DEPTHS.length - 1)}<b></b><div>${DEPTHS.map((d) => `<button type="button" data-z="${d.z}">${d.name}</button>`).join('')}</div></div>`;
     this.canvas = el.querySelector('canvas')!;
     this.frame = el.querySelector('.overview i')!;
     this.bead = el.querySelector('.depths b')!;
@@ -47,12 +48,11 @@ export class Locator {
     this.el.classList.toggle('near', z >= 1.6);
     const pc = (v: number, of: number) => `${Math.max(0, Math.min(100, (v / of) * 100))}%`;
     this.frame.style.cssText = `left:${pc(x, this.sheet.w)};top:${pc(y, this.sheet.h)};right:${pc(this.sheet.w - x - w, this.sheet.w)};bottom:${pc(this.sheet.h - y - h, this.sheet.h)}`;
-    // The bead slides between the words, evenly from one depth to the next.
+    // The needle slides along the scale, evenly from one depth to the next.
     let i = DEPTHS.findIndex((d) => d.z > z * 1.001);
     i = i < 0 ? DEPTHS.length - 1 : Math.max(1, i);
     const a = DEPTHS[i - 1]!, b = DEPTHS[i]!, t = Math.max(0, Math.min(1, Math.log(z / a.z) / Math.log(b.z / a.z)));
-    const mid = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2;
-    this.bead.style.transform = `translateX(${(mid(this.stops[i - 1]!) * (1 - t) + mid(this.stops[i]!) * t).toFixed(1)}px)`;
+    this.bead.style.transform = `translateX(${((((i - 1 + t) / (DEPTHS.length - 1)) * (this.bead.parentElement!.clientWidth - 2)) + 1).toFixed(1)}px)`;
     const nearest = t < 0.5 ? i - 1 : i;
     this.stops.forEach((s, k) => { if (k === nearest) s.setAttribute('aria-current', 'true'); else s.removeAttribute('aria-current'); });
   }

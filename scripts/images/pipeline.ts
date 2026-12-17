@@ -5,7 +5,7 @@
 //
 // Stages are cached in .cache/images so re-runs are cheap. Output goes to
 // apps/explorer/public/img/<id>/<size>.webp plus manifest.json (credits included).
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -63,9 +63,10 @@ if (existsSync(join(ROOT, 'content/lenses'))) {
 }
 // Atmosphere engravings: printed like the era maps, but with the old paper cut away harder.
 const engravings = new Map<string, { crop?: [number, number, number, number] }>();
-for (const e of AtmosphereFile.parse(YAML.parse(readFileSync(join(ROOT, 'content/atmosphere.yaml'), 'utf8'))).engravings) {
+const { engravings: printed, plates, covers } = AtmosphereFile.parse(YAML.parse(readFileSync(join(ROOT, 'content/atmosphere.yaml'), 'utf8')));
+for (const e of [...printed, ...plates]) {
   engravings.set(e.id, { crop: e.crop });
-  images.push({ id: e.id, source: e.source, date: e.span, prominence: 3, treatment: 'backdrop', caption: e.caption, ofItsTime: e.ofItsTime, invert: e.invert, lift: e.lift });
+  images.push({ id: e.id, source: e.source, date: '', prominence: 3, treatment: 'backdrop', caption: e.caption, ofItsTime: e.ofItsTime, invert: e.invert, lift: e.lift });
 }
 const manifestPath = join(OUT, 'manifest.json');
 const manifest: Record<string, ManifestEntry> = existsSync(manifestPath) && !FORCE ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
@@ -152,7 +153,7 @@ async function download(meta: ImageMeta): Promise<string> {
   if (!r.ok) throw new Error(`${r.status} downloading ${meta.downloadUrl}`);
   // Normalise everything to a PNG/JPEG the Vision tool can read.
   const buf = Buffer.from(await r.arrayBuffer());
-  await sharp(buf).rotate().jpeg({ quality: 95 }).toFile(path + '.jpg');
+  await sharp(buf).rotate().flatten({ background: '#ffffff' }).jpeg({ quality: 95 }).toFile(path + '.jpg');
   writeFileSync(path, ''); // marker
   return path + '.jpg';
 }
@@ -233,8 +234,9 @@ for (const img of images) {
       : engravings.has(img.id) ? await engrave(rawPath, img.invert, engravings.get(img.id)!.crop)
       : img.treatment === 'backdrop' ? await inkPrint(img.lift ? liftPath(img, rawPath) : rawPath, img.invert)
       : await sharp(rawPath).png().toBuffer();
-    // Cap the master at 2048 on the long side.
-    buf = await sharp(buf).resize({ width: 2048, height: 2048, fit: 'inside', withoutEnlargement: true }).png().toBuffer();
+    // Cap the master at 2048 on the long side; an engraving is printed faintly, so it can be lighter.
+    const faint = engravings.has(img.id), cap = faint ? 1600 : 2048;
+    buf = await sharp(buf).resize({ width: cap, height: cap, fit: 'inside', withoutEnlargement: true }).png().toBuffer();
     const { width = 1, height = 1 } = await sharp(buf).metadata();
     const long = Math.max(width, height);
     const sizes = SIZES.filter((s) => s <= long);
@@ -242,7 +244,7 @@ for (const img of images) {
     mkdirSync(join(OUT, img.id), { recursive: true });
     for (const size of sizes) {
       await sharp(buf).resize({ width: size, height: size, fit: 'inside' })
-        .webp({ quality: 84, alphaQuality: 90, effort: 5 }).toFile(join(OUT, img.id, `${size}.webp`));
+        .webp(faint ? { quality: 70, alphaQuality: 60, effort: 5 } : { quality: 84, alphaQuality: 90, effort: 5 }).toFile(join(OUT, img.id, `${size}.webp`));
     }
     manifest[img.id] = { ...meta, treatment: img.treatment, width, height, sizes };
     done++;
@@ -250,6 +252,34 @@ for (const img of images) {
   } catch (err) {
     console.error(`✗ ${img.id}: ${(err as Error).message}`);
   }
+}
+
+// The title page takes one of these a day, cut to its wide window.
+for (const c of covers) {
+  const m = manifest[c.plate], to = join(OUT, c.plate, 'cover.webp');
+  if (!m || (existsSync(to) && !FORCE)) continue;
+  const src = sharp(join(OUT, c.plate, `${m.sizes.at(-1)}.webp`)), { width = 1, height = 1 } = await src.metadata(), [l, t, r, b] = c.crop;
+  await src.extract({ left: Math.round(l * width), top: Math.round(t * height), width: Math.round((r - l) * width), height: Math.round((b - t) * height) })
+    .resize({ width: 1800, withoutEnlargement: true }).flatten({ background: '#ffffff' }).webp({ quality: 56, effort: 6, smartSubsample: true }).toFile(to);
+}
+
+// The interface shows engravings too (decision 71): the same print, flat on white, to be multiplied onto its paper.
+// Without transparency they weigh a quarter as much.
+for (const img of images) {
+  const m = manifest[img.id];
+  if (!m?.sizes.length || img.treatment !== 'backdrop') continue;
+  for (const width of [640, 900]) {
+    const to = join(OUT, img.id, `plate-${width}.webp`);
+    if (existsSync(to) && !FORCE) continue;
+    await sharp(join(OUT, img.id, `${m.sizes.at(-1)}.webp`)).resize({ width, height: width, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).webp({ quality: 60, effort: 6, smartSubsample: true }).toFile(to);
+  }
+}
+
+// What only the interface shows keeps just those two.
+for (const p of plates) {
+  const m = manifest[p.id];
+  for (const s of m?.sizes ?? []) rmSync(join(OUT, p.id, `${s}.webp`), { force: true });
+  if (m) m.sizes = [];
 }
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 

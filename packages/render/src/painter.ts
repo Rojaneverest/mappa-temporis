@@ -172,7 +172,9 @@ export class Painter {
       // Lanes the lens doesn't touch recede into a solid paper tint rather than going see-through.
       const tint = lens && item.lk === 'lane' && item.alt && !item.lens?.includes(lens) ? item.alt : undefined;
       const bands = lens ? item.tints?.[lens] : undefined;
-      const alpha = (item.alpha ?? 1) * fadeAt(item.fade, zoom) * (item.fadeOut ? 1 - fadeAt(item.fadeOut, zoom) : 1) * (lit && item.k === 'text' && item.ref && lit.has(item.ref) ? 1 : lensDim(item, lens));
+      const alpha = (item.alpha ?? 1) * fadeAt(item.fade, zoom) * (item.fadeOut ? 1 - fadeAt(item.fadeOut, zoom) : 1) * (lit && item.k === 'text' && item.ref && lit.has(item.ref) ? 1 : lensDim(item, lens))
+        // An engraving is a shadow in the paper from afar, and comes forward as you come closer.
+        * (item.layer === 'atmosphere' ? 1 + 0.75 * fadeAt([0.04, 0.12], zoom) : 1);
       if (alpha <= 0.01) continue;
       switch (item.k) {
         case 'text': this.drawText(canvas, i, item, only && bands && item.ref && this.formAt(item.ref, lens!, item.y + (item.rot ? item.w / 2 : 0)) !== only ? alpha * 0.4 : alpha, view.s, bands?.[0]?.[1]); break;

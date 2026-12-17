@@ -124,7 +124,7 @@ export interface DisplayList {
    *  region's extent down the sheet; x0/x1 are its limits over all time. */
   regions: { x0: number; x1: number; name: string; short?: string; samples?: { y: number; x0: number; x1: number }[] }[];
   /** Lenses offered by the viewer, with how many drawn labels each lights up. */
-  lenses?: { id: string; name: string; color: string; note: string; count: number; forms?: { name: string; color: string; note: string }[] }[];
+  lenses?: { id: string; name: string; color: string; note: string; count: number; plate?: string; forms?: { name: string; color: string; note: string }[] }[];
   items: Item[];
   stats: Record<string, number>;
 }
