@@ -1,11 +1,13 @@
-// The Folio side panel: details, people, voices of the sources, daily life, images and links for one item.
+// The side sheet: what you picked, told at length. A lane keeps its colour here: it runs down the side of the
+// sheet as it runs down the chart, changing where the chart changes, with its events as stops along it.
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
+import { letteringOn } from './inks.ts';
+import { CROSS } from './contents.ts';
 
-const PROMINENCE = ['', 'Landmark', 'Major', 'Standard', 'Whisper', 'Archive'];
 const RELATION: Record<string, string> = {
-  succeeds: 'Succeeds', becomes: 'Becomes', 'splits-into': 'Splits into', 'merges-into': 'Absorbed by',
-  conquers: 'Conquers', influences: 'Influences',
+  succeeds: 'After', becomes: 'Becomes', 'splits-into': 'Splits into', 'merges-into': 'Absorbed by', conquers: 'Conquers', influences: 'Influences',
 };
+const LENS_OF: Partial<Record<FolioEntry['kind'], string>> = { conflict: 'war', treaty: 'power', spread: 'religion' };
 
 const wikiCache = new Map<string, Promise<{ extract: string; url: string } | null>>();
 function wikiSummary(title: string) {
@@ -21,149 +23,199 @@ function wikiSummary(title: string) {
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const ink = (c: string) => `--c:${c};--on:${letteringOn(c)}`;
+/** "843 – 2026" reads as "843 – today"; a range keeps one era when both ends share it. */
+export const plainDates = (s: string) => s.replace(/ – 2026( CE)?$/, ' – today').replace(/^(.*?) CE – /, '$1 – ').replace(/^(.*?) BCE – (.* BCE)$/, '$1 – $2').replace(/\b(\d\d)(\d{3})\b/g, '$1,$2');
+const ARROW = (d: 1 | -1) => `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="${d > 0 ? 'M2 8h11M8.5 3.5L13 8l-4.5 4.500' : 'M14 8H3M7.5 3.500L3 8l4.5 4.500'}"/></svg>`;
+
+/** Native names stand as large as they fit: a Chinese sign is as wide as it is high, a letter about half. */
+function nativeSize(text: string): number {
+  let em = 0;
+  for (const ch of text) em += /[ᄀ-ᇿ　-鿿가-힯\u{12000}-\u{1254f}\u{13000}-\u{1342f}]/u.test(ch) ? 1.04 : /\p{M}/u.test(ch) ? 0 : 0.6;
+  return Math.round(Math.max(20, Math.min(74, 350 / em)));
+}
 
 export class Panel {
   private el: HTMLElement;
   private body: HTMLElement;
   private folio: Folio;
   private onSelect: (id: string, fly: boolean) => void;
+  private inkOf: (laneId: string, year?: number) => string;
+  private lensColor: (id: string) => string | undefined;
   current: string | null = null;
-  /** The lens that is on, if any: its section of a state's panel comes first. */
+  /** The lens that is on, if any: its section of a state's sheet comes first. */
   lens: string | null = null;
   /** The thread being followed stop by stop, if any. */
   following: string | null = null;
   /** Called with a year when a Meanwhile link is clicked; with a thread id to follow (or null to stop). */
   onMeanwhile: (year: number) => void = () => {};
   onFollow: (threadId: string | null) => void = () => {};
+  /** Called when the sheet opens or closes. */
+  onToggle: (open: boolean) => void = () => {};
 
-  constructor(el: HTMLElement, folio: Folio, onSelect: (id: string, fly: boolean) => void) {
+  constructor(el: HTMLElement, folio: Folio, onSelect: (id: string, fly: boolean) => void, inkOf: (laneId: string, year?: number) => string, lensColor: (id: string) => string | undefined) {
     this.el = el;
     this.folio = folio;
     this.onSelect = onSelect;
-    el.innerHTML = '<button class="close" aria-label="Close">×</button><div class="body"></div>';
+    this.inkOf = inkOf;
+    this.lensColor = lensColor;
+    el.innerHTML = `<button type="button" class="close" aria-label="Close">${CROSS}</button><div class="body" tabindex="-1"></div>`;
     this.body = el.querySelector('.body')!;
+    el.inert = true;
     el.querySelector('.close')!.addEventListener('click', () => this.onSelect('', false));
     el.addEventListener('click', (e) => {
       const t = e.target as HTMLElement;
-      const mw = t.closest('[data-mw]') as HTMLElement | null;
+      const mw = t.closest<HTMLElement>('[data-mw]');
       if (mw) { e.preventDefault(); this.onMeanwhile(Number(mw.dataset.mw)); return; }
-      const fl = t.closest('[data-follow]') as HTMLElement | null;
+      const fl = t.closest<HTMLElement>('[data-follow]');
       if (fl) { e.preventDefault(); this.onFollow(fl.dataset.follow || null); return; }
-      const a = t.closest('[data-go]') as HTMLElement | null;
+      if (t.closest('[data-more]')) { this.body.querySelector('.wiki')!.classList.remove('short'); return; }
+      const a = t.closest<HTMLElement>('[data-go]');
       if (a) { e.preventDefault(); this.onSelect(a.dataset.go!, true); }
     });
   }
 
-  show(id: string | null) {
+  private reveal(open: boolean) {
+    this.el.classList.toggle('open', open);
+    this.el.inert = !open;
+    this.onToggle(open);
+  }
+
+  /** `keep`: the same thing in new colours, so stay where the reader is. */
+  show(id: string | null, keep = false) {
     this.current = id;
     const entry = id ? this.folio.entries[id] : undefined;
-    this.el.classList.toggle('open', !!entry);
-    if (!entry) return;
-    this.body.innerHTML = this.render(entry);
-    this.body.scrollTop = 0;
+    if (!entry) { this.reveal(false); return; }
+    this.fill(this.render(entry), this.colorOf(entry), keep);
     if (entry.wikipedia) {
       const slot = this.body.querySelector('.wiki');
-      wikiSummary(entry.wikipedia).then((w) => {
+      void wikiSummary(entry.wikipedia).then((w) => {
         if (this.current !== id || !slot) return;
-        slot.innerHTML = w
-          ? `<p>${esc(w.extract)}</p><p class="attr">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0</p>`
-          : '';
+        if (!w) { slot.closest('section')?.remove(); return; }
+        slot.innerHTML = `<p>${esc(w.extract)}</p><button type="button" class="word" data-more>Read on</button><p class="from">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0</p>`;
+        slot.classList.toggle('short', slot.classList.contains('second') && w.extract.length > 330);
       });
     }
   }
 
-  /** Show ready-made HTML (Meanwhile) under an id of its own, so deep links can name it. */
-  showHtml(id: string, html: string) {
+  /** Show a ready-made page (Meanwhile, your lifetime) under an id of its own, so deep links can name it. */
+  showHtml(id: string, html: string, color = '#2B2420') {
     this.current = id;
-    this.el.classList.add('open');
-    this.body.innerHTML = html;
-    this.body.scrollTop = 0;
+    this.fill(html, color);
   }
 
-  /** While following a thread: where this stop sits, with the previous and next stops. */
+  private fill(html: string, color: string, keep = false) {
+    const at = this.body.scrollTop;
+    // A new page arrives; the same page in new colours just changes.
+    if (!keep) this.body.getAnimations().forEach((a) => { a.cancel(); a.play(); });
+    this.el.style.cssText = ink(color);
+    this.body.innerHTML = html;
+    this.body.scrollTop = keep ? at : 0;
+    this.reveal(true);
+  }
+
+  /** The ink of a thing: its lane's at that date, or its lens's, or its own. */
+  private colorOf(e: FolioEntry): string {
+    const lens = LENS_OF[e.kind];
+    if (lens) return this.lensColor(lens) ?? '#2B2420';
+    if (e.kind === 'thread') return this.folio.threads.find((t) => `thread:${t.id}` === e.id)?.color ?? '#2B2420';
+    if (e.color) return e.color;
+    return e.laneId ? this.inkOf(e.laneId, e.kind === 'lane' ? undefined : e.years?.[0]) : '#2B2420';
+  }
+
+  /** While following a thread: the whole way as a row of stops, this one lit, with the last and the next. */
   private followBar(e: FolioEntry): string {
     const th = this.following ? this.folio.threads.find((t) => t.id === this.following) : undefined;
     const i = th ? th.events.indexOf(e.id) : -1;
     if (!th || i < 0) return '';
     const prev = th.events[i - 1], next = th.events[i + 1];
-    return `<div class="follow"><span class="bar" style="background:${th.color}"></span><a href="#" data-go="thread:${esc(th.id)}">${esc(th.name)}</a>
-      <span class="stop">${i + 1} / ${th.events.length}</span>
-      <button ${prev ? `data-go="${esc(prev)}"` : 'disabled'} aria-label="Previous stop">◀</button>
-      <button ${next ? `data-go="${esc(next)}"` : 'disabled'} aria-label="Next stop">▶</button>
-      <button data-follow="" aria-label="Stop following">✕</button></div>`;
+    return `<nav class="follow" style="${ink(th.color)}" aria-label="${esc(th.name)}"><button type="button" ${prev ? `data-go="${esc(prev)}"` : 'disabled'} aria-label="The stop before">${ARROW(-1)}</button>
+      <div><a href="#" data-go="thread:${esc(th.id)}">${esc(th.name)}</a><span>${i + 1} of ${th.events.length}</span>
+        <ol>${th.events.map((id, k) => `<li${k === i ? ' class="here"' : ''}><a href="#" data-go="${esc(id)}" title="${esc(this.folio.entries[id]?.title ?? '')}" tabindex="-1"></a></li>`).join('')}</ol></div>
+      <button type="button" ${next ? `data-go="${esc(next)}"` : 'disabled'} aria-label="The next stop">${ARROW(1)}</button>
+      <button type="button" data-follow="" aria-label="Leave the thread">${CROSS}</button></nav>`;
   }
 
   private render(e: FolioEntry): string {
-    const kind = ({ lane: 'Civilization · state · period', event: 'Event', thread: 'Thread', image: 'Object', era: 'Era', climate: 'Climate', population: 'People', person: 'Person', voice: 'Voice', daily: 'Daily life', conflict: 'War', treaty: 'Treaty', spread: 'How it spread', 'turning-point': `Turning point${e.lensName ? ` · ${esc(e.lensName)}` : ''}`, movement: 'Movement', zone: 'Regional period' } as const)[e.kind];
+    const at = e.years?.[0];
     const parts: string[] = [this.followBar(e)];
-    const laneLink = e.laneId ? ` · <a href="#" data-go="${esc(e.laneId)}">${esc(e.laneName)}</a>` : '';
-    parts.push(`<div class="kicker">${kind} · ${esc(e.region)}${e.kind !== 'lane' ? laneLink : ''}</div>`);
-    if (e.endonym) parts.push(`<div class="endonym">${esc(e.endonym.text)}${e.endonym.translit ? `<span>${esc(e.endonym.translit)}</span>` : ''}</div>`);
-    parts.push(`<h2>${esc(e.title)}</h2>`);
-    // Daily-life cards live only here by design: no prominence, nothing "missing" from the chart.
-    const badges = e.kind === 'daily' ? [] : [`<span class="badge p${e.prominence}">${PROMINENCE[e.prominence]}</span>`];
-    if (e.confidence && e.confidence !== 'attested') badges.push(`<span class="badge warn">${esc(e.confidence)}</span>`);
-    if (e.basis === 'people') badges.push('<span class="badge">a people, not a state</span>');
-    else if (e.basis && e.basis !== 'texts') badges.push(`<span class="badge warn">known from ${esc(e.basis)}</span>`);
-    if (!e.drawn && e.kind !== 'daily') badges.push('<span class="badge">not drawn on the chart</span>');
-    parts.push(`<div class="dates">${esc(e.dates)} ${badges.join(' ')}</div>`);
-    if (e.image) {
-      // Some Commons works are titled only by their file name ("HouMuWuDingFullView"): leave that out.
-      const title = /\s/.test(e.image.title) ? e.image.title : '';
-      const size = e.image.sizes.find((z) => z >= 900) ?? e.image.sizes[e.image.sizes.length - 1];
-      parts.push(`<figure class="${e.image.treatment}"><img src="${import.meta.env.BASE_URL}img/${esc(e.id)}/${size}.webp" alt="${esc(e.image.caption)}"><figcaption>${title ? `${esc(title)}<br>` : ''}<span>${esc(e.image.credit)} · ${esc(e.image.license)}</span></figcaption></figure>`);
+    const size = e.title.length <= 22 ? 'xl' : e.title.length <= 52 ? 'l' : 'm';
+    const native = e.endonym ? `<p class="native" style="font-size:${nativeSize(e.endonym.text)}px">${esc(e.endonym.text)}${e.endonym.translit ? `<small>${esc(e.endonym.translit)}</small>` : ''}</p>` : '';
+    const picture = e.image ? this.picture(e) : '';
+    const isLane = e.kind === 'lane' || e.kind === 'era' || e.kind === 'thread';
+    if (isLane) {
+      const over = e.kind === 'lane' ? esc(e.region) : e.kind === 'era' ? 'An age of the world' : 'A thread';
+      parts.push(`<header class="head block"><p class="over">${over}</p>${native}<h2 class="${size}">${esc(e.title)}</h2><p class="dates">${esc(plainDates(e.dates))}</p></header>`);
+    } else {
+      const lane = e.laneId ? `<a href="#" data-go="${esc(e.laneId)}"><i class="stub" style="--c:${this.inkOf(e.laneId, at)}"></i>${esc(e.laneName)}</a>` : esc(e.region);
+      const about = e.kind === 'conflict' ? 'A war' : e.kind === 'treaty' ? 'A treaty' : e.kind === 'spread' ? 'How a faith travelled' : e.kind === 'turning-point' ? `A turning point${e.lensName ? ` in ${esc(e.lensName.toLowerCase())}` : ''}` : '';
+      parts.push(`${picture}<header class="head stop"><p class="over">${about || lane}</p>${native}<h2 class="${size}">${e.kind === 'voice' ? esc(e.quote!.speaker) : esc(e.title)}</h2><p class="dates">${esc(plainDates(e.dates))}${about && e.kind === 'turning-point' ? `<span class="of">${lane}</span>` : ''}</p></header>`);
     }
-    if (e.role) parts.push(`<p class="note">${esc(e.role[0]!.toUpperCase() + e.role.slice(1))}.</p>`);
-    if (e.quote) {
-      parts.push(`<blockquote class="voice">“${esc(e.quote.text)}”<cite>— ${esc(e.quote.speaker)}, <i>${esc(e.quote.work)}</i>${e.quote.translation ? ` · tr. ${esc(e.quote.translation)}` : ''}</cite></blockquote>`);
-    }
-    if (e.note) parts.push(...e.note.split(/\n\s*\n/).map((para) => `<p class="note">${esc(para)}</p>`));
-    // Lens detail (decision 59): what caused it and what it changed — the two things worth knowing.
-    if (e.sides) parts.push(`<p class="sides">${esc(e.sides)}</p>`);
-    if (e.cause) parts.push(`<h3>${e.kind === 'turning-point' ? 'Why it came about' : e.kind === 'treaty' ? 'Why it was made' : e.kind === 'spread' ? 'Why it travelled' : e.ask === 'happened' ? 'Why it happened' : 'Why it was fought'}</h3><p class="note">${esc(e.cause)}</p>`);
-    if (e.consequence) parts.push(`<h3>What it changed</h3><p class="note">${esc(e.consequence)}</p>`);
-    if (e.involved?.length) parts.push(`<h3>${e.kind === 'conflict' ? 'Who was involved' : e.kind === 'treaty' ? 'Who it bound' : e.kind === 'spread' ? 'From where, to where' : 'Where'}</h3><ul class="list">` + e.involved.map((l) => `<li><a href="#" data-go="${esc(l.laneId)}">${esc(l.laneName)}</a></li>`).join('') + '</ul>');
-    if (e.forces?.length) parts.push('<div class="forces">' + e.forces.map((f) => `<span class="force ${esc(f)}">${esc(f)}</span>`).join('') + '</div>');
-    if (e.wikipedia) parts.push('<div class="wiki"><p class="loading">Loading summary…</p></div>');
+
+    // First the words that are ours: what it was, why it happened, what it changed.
+    const own: string[] = [];
+    if (e.role) own.push(`<p class="lead">${esc(e.role[0]!.toUpperCase() + e.role.slice(1))}.</p>`);
+    if (e.quote) own.push(`<blockquote>${esc(e.quote.text)}<cite>${esc(e.quote.speaker)}, <i>${esc(e.quote.work)}</i>${e.quote.translation ? `, translated by ${esc(e.quote.translation)}` : ''}</cite></blockquote>`);
+    if (e.sides) own.push(`<p class="sides">${esc(e.sides)}</p>`);
+    if (e.note) own.push(...e.note.split(/\n\s*\n/).map((para) => `<p class="lead">${esc(para)}</p>`));
+    const remarks = [
+      e.confidence === 'legendary' || e.basis === 'legend' ? 'Known from legend.' : e.confidence === 'disputed' ? 'Historians disagree about this.' : e.confidence === 'probable' ? 'Probable, not certain.' : '',
+      e.basis === 'archaeology' ? 'Known from archaeology.' : e.basis === 'people' ? 'A people, not a state.' : '',
+      !e.drawn && e.kind !== 'daily' ? 'There was no room for it on the chart.' : '',
+    ].filter(Boolean);
+    if (remarks.length) own.push(`<p class="remark">${remarks.join(' ')}</p>`);
+    if (e.forces?.length) own.push(`<p class="remark">Driven by ${esc(e.forces.length > 1 ? `${e.forces.slice(0, -1).join(', ')} and ${e.forces.at(-1)}` : e.forces[0]!)}.</p>`);
+    if (own.length) parts.push(`<section>${own.join('')}</section>`);
+    if (e.cause) parts.push(`<section><h3>${e.kind === 'turning-point' ? 'Why it came about' : e.kind === 'treaty' ? 'Why it was made' : e.kind === 'spread' ? 'Why it travelled' : e.ask === 'happened' ? 'Why it happened' : 'Why it was fought'}</h3><p class="lead">${esc(e.cause)}</p></section>`);
+    if (e.consequence) parts.push(`<section><h3>What it changed</h3><p class="lead">${esc(e.consequence)}</p></section>`);
+    const told = !!(e.note || e.cause || e.quote);
+    const wiki = e.wikipedia ? `<section>${told ? '<h3>In short</h3>' : ''}<div class="wiki${told ? ' second' : ''}"><p class="wait">Fetching a summary</p></div></section>` : '';
+    if (!told) parts.push(wiki);
+
+    if (e.involved?.length) parts.push(`<section><h3>${e.kind === 'conflict' ? 'Who fought' : e.kind === 'treaty' ? 'Who it bound' : e.kind === 'spread' ? 'From where, to where' : 'Where'}</h3><ul class="lanes">${e.involved.map((l) => this.laneLink(l.laneId, l.laneName, at)).join('')}</ul></section>`);
     // What the lenses colour this state by: the one that is on comes first and open, the rest fold away.
     const courses = [...(e.courses ?? [])].sort((a, b) => Number(b.lens === this.lens) - Number(a.lens === this.lens));
     for (const c of courses) {
-      parts.push(`<details class="course" ${c.lens === this.lens || !courses.some((x) => x.lens === this.lens) ? 'open' : ''}><summary>${esc(c.heading)}</summary><ul class="list governed">` + c.steps.map((g, i, all) =>
-        `<li><i style="background:${esc(g.color)}"></i><div><b>${esc(g.name)}</b><span>${esc(g.dates)}</span>${all.findIndex((o) => o.name === g.name) === i ? `<p>${esc(g.note)}</p>` : ''}${g.event ? `<a href="#" data-go="${esc(g.event.id)}">${esc(g.event.label)}</a>` : ''}</div></li>`).join('') + '</ul>' + (c.remark ? `<p class="note">${esc(c.remark)}</p>` : '') + '</details>');
+      const open = c.lens === this.lens || !courses.some((x) => x.lens === this.lens);
+      parts.push(`<section class="steps"><details ${open ? 'open' : ''}><summary><h3>${esc(c.heading)}</h3></summary><ol>${c.steps.map((g, i, all) =>
+        `<li style="--c:${g.color}"><b>${esc(g.name)}</b><span class="dates">${esc(plainDates(g.dates))}</span>${all.findIndex((o) => o.name === g.name) === i ? `<p>${esc(g.note)}</p>` : ''}${g.event ? `<a href="#" data-go="${esc(g.event.id)}">${esc(g.event.label)}</a>` : ''}</li>`).join('')}</ol>${c.remark ? `<p class="remark">${esc(c.remark)}</p>` : ''}</details></section>`);
     }
-    if (e.segments?.length) {
-      parts.push('<h3>Phases</h3><ul class="list">' + e.segments.map((s) => `<li><span>${esc(s.dates)}</span>${esc(s.name)}</li>`).join('') + '</ul>');
-    }
-    if (e.kind === 'thread' && e.events?.length) parts.push(`<button class="start" data-follow="${esc(e.id.slice('thread:'.length))}">Follow this thread, stop by stop ▶</button>`);
+    if (e.segments && e.segments.length > 1) parts.push(`<section class="steps phases"><h3>Its chapters</h3><ol>${e.segments.map((s) => `<li><b>${esc(s.name)}</b><span class="dates">${esc(plainDates(s.dates))}</span></li>`).join('')}</ol></section>`);
+    if (e.kind === 'thread' && e.events?.length) parts.push(`<section><button type="button" class="lane-button big" data-follow="${esc(e.id.slice('thread:'.length))}">Follow it, stop by stop ${ARROW(1)}</button></section>`);
     if (e.events?.length) {
-      parts.push(`<h3>${e.kind === 'thread' ? 'Stops along the way' : 'Events'}</h3><ul class="list events">` + e.events.map((ev) =>
-        `<li><a href="#" data-go="${esc(ev.id)}"><span>${esc(ev.dates)}</span>${esc(ev.label)}</a>${ev.drawn ? '' : ' <em>(off the chart)</em>'}</li>`).join('') + '</ul>');
+      const years = (id: string) => this.folio.entries[id]?.years?.[0];
+      parts.push(`<section class="stops"><h3>${e.kind === 'thread' ? 'The stops' : 'What happened'}</h3><ol>${e.events.map((ev) => {
+        const lane = e.kind === 'lane' ? e.laneId : this.folio.entries[ev.id]?.laneId;
+        return `<li${lane && e.kind !== 'person' ? ` style="--c:${e.kind === 'thread' ? 'inherit' : this.inkOf(lane, years(ev.id))}"` : ''}><a href="#" data-go="${esc(ev.id)}"><time>${esc(plainDates(ev.dates))}</time><span>${esc(ev.label)}</span></a></li>`;
+      }).join('')}</ol></section>`);
     }
-    if (e.people?.length) {
-      parts.push('<h3>People</h3><ul class="list">' + e.people.map((p) =>
-        `<li><a href="#" data-go="${esc(p.id)}"><span>${esc(p.dates)}</span>${esc(p.name)}, ${esc(p.role)}</a>${p.drawn ? '' : ' <em>(off the chart)</em>'}</li>`).join('') + '</ul>');
-    }
-    if (e.voices?.length) {
-      parts.push('<h3>Voices</h3><ul class="list voices">' + e.voices.map((v) =>
-        `<li><a href="#" data-go="${esc(v.id)}"><span>${esc(v.dates)}</span><q>${esc(v.text)}</q> — ${esc(v.speaker)}</a></li>`).join('') + '</ul>');
-    }
-    if (e.daily?.length) {
-      parts.push('<h3>Daily life</h3><ul class="list">' + e.daily.map((d) =>
-        `<li><a href="#" data-go="${esc(d.id)}"><span>${esc(d.dates)}</span>${esc(d.title)}</a></li>`).join('') + '</ul>');
-    }
+    if (e.people?.length) parts.push(`<section><h3>Who lived then</h3><ul class="list">${e.people.map((p) => `<li><a href="#" data-go="${esc(p.id)}"><time>${esc(plainDates(p.dates))}</time><span><b>${esc(p.name)}</b> ${esc(p.role)}</span></a></li>`).join('')}</ul></section>`);
     if (e.images?.length) {
-      parts.push('<h3>Objects</h3><div class="thumbs">' + e.images.map((id) => {
+      parts.push(`<section><h3>What they left</h3><div class="things">${e.images.map((id) => {
         const img = this.folio.entries[id]?.image;
-        return img ? `<a href="#" data-go="${esc(id)}" title="${esc(img.caption)}"><img src="${import.meta.env.BASE_URL}img/${esc(id)}/256.webp" alt="${esc(img.caption)}"></a>` : '';
-      }).join('') + '</div>');
+        return img ? `<a href="#" data-go="${esc(id)}" title="${esc(img.caption)}"><img src="${import.meta.env.BASE_URL}img/${esc(id)}/256.webp" alt="${esc(img.caption)}" loading="lazy"></a>` : '';
+      }).join('')}</div></section>`);
     }
-    if (e.relations?.length) {
-      parts.push('<h3>Connections</h3><ul class="list">' + e.relations.map((r) =>
-        `<li><span>${esc(r.dates)}</span>${RELATION[r.type] ?? r.type} <a href="#" data-go="${esc(r.laneId)}">${esc(r.laneName)}</a></li>`).join('') + '</ul>');
-    }
-    if (e.sources.length) {
-      parts.push('<h3>Sources</h3><ul class="sources">' + e.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a></li>`).join('') + '</ul>');
-    }
+    if (e.voices?.length) parts.push(`<section><h3>In their words</h3><ul class="voices">${e.voices.map((v) => `<li><a href="#" data-go="${esc(v.id)}"><q>${esc(v.text)}</q><span>${esc(v.speaker)}, ${esc(plainDates(v.dates))}</span></a></li>`).join('')}</ul></section>`);
+    if (e.daily?.length) parts.push(`<section><h3>Daily life</h3><ul class="list">${e.daily.map((d) => `<li><a href="#" data-go="${esc(d.id)}"><time>${esc(plainDates(d.dates))}</time><span>${esc(d.title)}</span></a></li>`).join('')}</ul></section>`);
+    if (e.relations?.length) parts.push(`<section><h3>Before and after</h3><ul class="lanes">${e.relations.map((r) => this.laneLink(r.laneId, r.laneName, undefined, RELATION[r.type] ?? r.type, r.dates)).join('')}</ul></section>`);
+    if (told) parts.push(wiki);
+    if (e.sources.length) parts.push(`<section class="sources"><h3>Sources</h3><ul>${e.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label.replace(/^Wikipedia — /, 'Wikipedia: '))}</a></li>`).join('')}</ul></section>`);
+    // The lane runs on to the foot of the sheet if it still runs today.
+    parts.push(`<div class="rest${e.kind === 'lane' && !/ – 2026( CE)?$/.test(e.dates) ? ' ends' : ''}"></div>`);
     return parts.join('');
+  }
+
+  private laneLink(id: string, name: string, year?: number, before = '', after = ''): string {
+    return `<li>${before ? `<small>${esc(before)}</small>` : ''}<a href="#" data-go="${esc(id)}"><i class="stub" style="--c:${this.inkOf(id, year)}"></i>${esc(name)}</a>${after ? `<small class="after">${esc(after)}</small>` : ''}</li>`;
+  }
+
+  private picture(e: FolioEntry): string {
+    const img = e.image!;
+    // Some Commons works are titled only by their file name ("HouMuWuDingFullView"): leave that out.
+    const title = /\s/.test(img.title) && img.title !== img.caption ? img.title : '';
+    const size = img.sizes.find((z) => z >= 900) ?? img.sizes[img.sizes.length - 1];
+    const ground = img.treatment === 'cutout' || img.treatment === 'coin' ? 'thing' : 'plate';
+    return `<figure class="${ground}"><img src="${import.meta.env.BASE_URL}img/${esc(e.picture ?? e.id)}/${size}.webp" alt="${esc(img.caption)}" width="${img.width}" height="${img.height}"><figcaption>${title ? `${esc(title)}. ` : ''}${esc(img.credit)}, ${esc(img.license)}</figcaption></figure>`;
   }
 }

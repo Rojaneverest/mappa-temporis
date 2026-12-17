@@ -1866,6 +1866,7 @@ for (const c of lensContents) {
       id: k.id, kind: 'turning-point', title: k.title, dates: formatDate(d), years: [d.year, d.year], region: p.region.name, laneId: p.lane.id, laneName: p.lane.name,
       prominence: 1, drawn: lensPlaced.has(k.id), note: k.text, cause: k.cause, consequence: k.consequence, themes: def.themes, lensName: def.name,
       wikipedia: k.sources.find((x) => x.startsWith('wikipedia:'))?.slice(10), sources: k.sources.map(sourceLink), box: lensPlaced.get(k.id) ?? [p.cxAt(Y(d.year)), Y(d.year), 400, 400],
+      picture: img.id,
       image: asset ? { caption: img.caption, title: img.caption, credit: asset.credit, license: asset.license, url: asset.url, sizes: asset.sizes, width: asset.width, height: asset.height, treatment: asset.treatment } : undefined,
     });
   }
@@ -2086,7 +2087,7 @@ for (const era of sheet.eras) {
   if (!eraBoxes[era.id]) continue;
   folio.entries[`era:${era.id}`] = {
     id: `era:${era.id}`, kind: 'era', title: era.name, dates: formatSpan(parseSpan(era.span)), region: 'The whole world', laneId: '', laneName: '',
-    prominence: 1, drawn: true, forces: era.forces,
+    prominence: 1, drawn: true, forces: era.forces, color: era.ink ?? era.tint,
     note: [era.turningPoint && `Turning point: ${era.turningPoint.label} (${formatSpan(parseSpan(era.turningPoint.span))}).`, era.note].filter(Boolean).join(' '),
     sources: era.sources.map(sourceLink), wikipedia: era.sources.find((s) => s.startsWith('wikipedia:'))?.slice(10), box: eraBoxes[era.id]!,
   };
@@ -2124,6 +2125,9 @@ writeFileSync(join(OUT, `chart/${SHEET_ID}.folio.json`), JSON.stringify(folio));
 // font fallback behaves exactly as it did when the build measured the text).
 const used = new Set<string>(' 0123456789.,;:–—-·()[]’\'"?!/&BCEADc');
 for (const it of items) if (it.k === 'text') for (const ch of (it.pre ?? '') + it.text) used.add(ch);
+// Native names also stand in the side panel, drawn on the chart or not.
+for (const l of lanes) for (const ch of l.endonym?.text ?? '') used.add(ch);
+for (const p of people) for (const ch of p.endonym?.text ?? '') used.add(ch);
 const charset = [...used].join('');
 let fontBytes = 0;
 for (const { file } of FONT_FILES) {
@@ -2131,6 +2135,19 @@ for (const { file } of FONT_FILES) {
   const out = await subsetFont(src, charset, { targetFormat: 'truetype' });
   writeFileSync(join(OUT, 'fonts', SHEET_ID, file), out);
   fontBytes += out.length;
+}
+// The interface speaks with the chart's own faces (decision 70): the same files as web fonts, with every
+// Latin, Greek and Cyrillic letter, because the side panel also shows text from Wikipedia.
+{
+  const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => String.fromCodePoint(a + i)).join('');
+  const letters = [[0x20, 0x7e], [0xa0, 0x24f], [0x250, 0x2ff], [0x300, 0x36f], [0x370, 0x3ff], [0x400, 0x4ff], [0x1e00, 0x1fff], [0x2000, 0x206f], [0x2070, 0x209c], [0x20a0, 0x20bf], [0x2100, 0x214f], [0x2150, 0x218f], [0x2190, 0x21ff], [0x2200, 0x22ff]].map(([a, b]) => range(a!, b!)).join('');
+  const ui: [string, string, string, Record<string, number | { min: number; max: number }>?][] = [
+    ['PlexCond-Regular.ttf', 'plex-400.woff2', letters], ['PlexCond-Italic.ttf', 'plex-400i.woff2', letters], ['PlexCond-SemiBold.ttf', 'plex-600.woff2', letters],
+    ['SourceSerif4.ttf', 'serif.woff2', letters, { opsz: 14, wght: { min: 400, max: 600 } }], ['SourceSerif4-Italic.ttf', 'serif-i.woff2', letters, { opsz: 14, wght: 400 }],
+    ['Cinzel.ttf', 'cinzel.woff2', range(0x20, 0x7e), { wght: 600 }],
+  ];
+  mkdirSync(join(OUT, 'fonts/ui'), { recursive: true });
+  for (const [from, to, text, variationAxes] of ui) writeFileSync(join(OUT, 'fonts/ui', to), await subsetFont(readFileSync(join(ROOT, 'assets/fonts', from)), text, { targetFormat: 'woff2', variationAxes }));
 }
 copyFileSync(join(ckDir, 'canvaskit.wasm'), join(OUT, 'canvaskit/canvaskit.wasm'));
 

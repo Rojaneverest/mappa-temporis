@@ -3,6 +3,7 @@
 // people said. Built from the Folio in the browser, so it costs nothing until it is opened.
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
 import { formatYear } from '../../../packages/core/src/dates.ts';
+import { plainDates } from './panel.ts';
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
@@ -27,11 +28,13 @@ export function roundYear(year: number): number {
 export class Meanwhile {
   private folio: Folio;
   private regions: string[];
+  private inkOf: (laneId: string, year?: number) => string;
   private byKind: Record<string, FolioEntry[]> = {};
 
-  constructor(folio: Folio, regionNames: string[]) {
+  constructor(folio: Folio, regionNames: string[], inkOf: (laneId: string, year?: number) => string) {
     this.folio = folio;
     this.regions = regionNames;
+    this.inkOf = inkOf;
     for (const e of Object.values(folio.entries)) if (e.years) (this.byKind[e.kind] ??= []).push(e);
   }
 
@@ -45,12 +48,13 @@ export class Meanwhile {
     const people = (this.byKind.person ?? []).filter(alive);
     const voices = (this.byKind.voice ?? []).filter(near);
     const daily = (this.byKind.daily ?? []).filter(alive);
-    const span = `${formatYear(year - w)} – ${formatYear(year + w)}`;
+    const count = (n: number, one: string, many: string) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
+    const [n, era] = formatYear(year).split(' ');
+    const item = (id: string, when: string, what: string) => `<li><a href="#" data-go="${esc(id)}"><time>${esc(when)}</time><span>${what}</span></a></li>`;
     const parts: string[] = [
-      `<div class="kicker">Meanwhile · the whole world</div>`,
-      `<h2>Around ${esc(formatYear(year))}</h2>`,
-      `<div class="dates">${states.length} states and peoples · ${events.length} events between ${esc(span)} · ${people.length} people alive</div>`,
-      `<div class="mw-nav"><button data-mw="${year - w}">◀ ${w} years earlier</button><button data-mw="${year + w}">${w} years later ▶</button></div>`,
+      `<header class="head year"><p class="over">Meanwhile, around</p><h2>${Number(n).toLocaleString('en-US', { useGrouping: Number(n) >= 10000 })}${era || year < 1000 ? `<small>${era ?? 'CE'}</small>` : ''}</h2>
+        <p class="dates">${count(states.length, 'state or people', 'states and peoples')}, ${count(people.length, 'person we know', 'people we know')}, and ${count(events.length, 'event', 'events')} within ${w} years</p>
+        <p class="turns"><button type="button" class="lane-button" data-mw="${year - w}">${w} years earlier</button><button type="button" class="lane-button" data-mw="${year + w}">${w} years later</button></p></header>`,
     ];
     for (const region of this.regions) {
       const inRegion = (e: FolioEntry) => e.region === region;
@@ -60,23 +64,13 @@ export class Meanwhile {
       const vv = voices.filter(inRegion);
       const dd = daily.filter(inRegion);
       if (!st.length && !ev.length && !pp.length) continue;
-      parts.push(`<section class="mw-region"><h3>${esc(region)}</h3>`);
-      if (st.length) {
-        parts.push('<div class="mw-states">' + st.map((s) => {
-          const name = esc(s.title);
-          return `<a href="#" data-go="${esc(s.id)}">${s.prominence <= 2 ? `<b>${name}</b>` : name}</a>`;
-        }).join(' · ') + '</div>');
-      }
-      if (ev.length) {
-        parts.push('<ul class="list events">' + ev.map((e) =>
-          `<li><a href="#" data-go="${esc(e.id)}"><span>${esc(e.dates)}</span>${esc(e.title)}</a>${e.drawn ? '' : ' <em class="mw-off">(off the chart)</em>'}</li>`).join('') + '</ul>');
-      }
-      if (pp.length) {
-        parts.push('<ul class="list">' + pp.map((p) =>
-          `<li><a href="#" data-go="${esc(p.id)}"><span>aged ${Math.max(0, year - p.years![0])}</span>${esc(p.title)}, ${esc(p.role ?? '')}</a></li>`).join('') + '</ul>');
-      }
-      for (const v of vv) parts.push(`<blockquote class="voice">“${esc(v.quote!.text)}”<cite>— ${esc(v.quote!.speaker)}, ${esc(v.dates)}</cite></blockquote>`);
-      if (dd.length) parts.push('<ul class="list">' + dd.map((d) => `<li><a href="#" data-go="${esc(d.id)}"><span>daily life</span>${esc(d.title)}</a></li>`).join('') + '</ul>');
+      parts.push(`<section class="there"><h3>${esc(region)}</h3>`);
+      // Who shared the region, each with a slip of its own ink.
+      if (st.length) parts.push(`<p class="states">${st.map((s) => `<a href="#" data-go="${esc(s.id)}"${s.prominence <= 2 ? ' class="great"' : ''}><i class="stub" style="--c:${this.inkOf(s.id, year)}"></i>${esc(s.title)}</a>`).join(' ')}</p>`);
+      if (ev.length) parts.push(`<ul class="list">${ev.map((e) => item(e.id, plainDates(e.dates), esc(e.title))).join('')}</ul>`);
+      if (pp.length) parts.push(`<ul class="list">${pp.map((p) => item(p.id, `aged ${Math.max(0, year - p.years![0])}`, `<b>${esc(p.title)}</b> ${esc(p.role ?? '')}`)).join('')}</ul>`);
+      for (const v of vv) parts.push(`<blockquote>${esc(v.quote!.text)}<cite>${esc(v.quote!.speaker)}, ${esc(plainDates(v.dates))}</cite></blockquote>`);
+      if (dd.length) parts.push(`<ul class="list">${dd.map((d) => item(d.id, 'daily life', esc(d.title))).join('')}</ul>`);
       parts.push('</section>');
     }
     return parts.join('');

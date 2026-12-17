@@ -13,6 +13,7 @@ A deep-zoom atlas of world history (UsefulCharts-style, much larger, calm by def
 - Lens content lives in `content/lenses/<id>.yaml`. `power.yaml` gives every state lane a form of government and `religion.yaml` a faith (`states:`); a new state lane needs an entry in both, or it recedes under those lenses.
 - Movements, zones (region-period boxes) live in `content/field.yaml`; `basis: people` on a lane draws a people or language family as dots. The layout finds their place.
 - Layout lives in `packages/layout` (tracks, collision grid, density budgets); never hand-place lanes — use the optional `column:` pin only as a last resort.
+- The interface is drawn in the chart's own ink (decision 70, `apps/explorer/src/style.css`): a surface is a square sheet on the frame or a round lane, the type is the chart's, and colour must mean something. No floating cards, shadows or second typeface. New lenses, threads and ages appear in the index by themselves.
 - Run `pnpm build:chart` to compile `content/` into the display list, `pnpm dev` to open the explorer, `pnpm test` for unit tests.
 
 ## Working agreement

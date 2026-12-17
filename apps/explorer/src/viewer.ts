@@ -1,36 +1,44 @@
-// The deep-zoom viewer: camera, input, tile scheduling across a worker pool, GPU
-// compositing of paper + ink tiles, picking, and the frozen HUD (year ruler, region
-// and lane headers, minimap, status).
-import type { DisplayList } from '../../../packages/render/src/displaylist.ts';
+// The deep-zoom viewer: camera, input, tile scheduling across a worker pool, GPU compositing of
+// paper + ink tiles, picking, and the frame: year ruler, region names and the heads of the lanes.
+import type { DisplayList, Item } from '../../../packages/render/src/displaylist.ts';
 import { yToYear, yearToY, regionExtentAt } from '../../../packages/render/src/displaylist.ts';
 import type { Folio } from '../../../packages/render/src/folio.ts';
-import { paperPixels, MOTTLE_OCTAVES, mottleOpacity } from '../../../packages/render/src/painter.ts';
+import { paperPixels, MOTTLE_OCTAVES, mottleOpacity, fadeAt, stepBack } from '../../../packages/render/src/painter.ts';
 import { PAPER, INK, INK_SOFT } from '../../../packages/core/src/palette.ts';
 import { formatYear, roundYears } from '../../../packages/core/src/dates.ts';
 import type { FromWorker, ToWorker } from './tile-worker.ts';
 import { Picker } from './picker.ts';
 import { FONT_FILES } from '../../../packages/render/src/fonts.ts';
+import { inkAt, type LaneInk } from './inks.ts';
+import { ask } from './ask.ts';
 
 /** Tile edge in CSS pixels. */
 const TILE = 256;
 const MAX_SCALE = 1.2;
 const MAX_TILES = 260;
-const RULER_W = 64;
-const HEADER_H = 44;
-const LANE_HEADER_H = 22;
-const MINI_W = 150;
-const ACCENT = '#B8392D';
+const HEADER_H = 48;
+const LANE_HEADER_H = 26;
+/** The overview is drawn once at this width, for the locator. */
+const MINI_W = 180;
+const RED = '#B8392D';
+const SANS = "'Plex Cond UI', 'Arial Narrow', sans-serif";
+/** Zoom factors of the four depths, as the locator offers them. */
+export const DEPTHS = [{ name: 'Wall', z: 1 }, { name: 'Era', z: 4 }, { name: 'Century', z: 12 }, { name: 'Detail', z: 34 }];
 
 interface CachedTile { bitmap: ImageBitmap; used: number }
-type Slot = { w: Worker; busy: boolean; ready: boolean };
+type Slot = { w: Worker; busy: boolean; ready: boolean; failed?: boolean };
 
 export interface ViewState { cx: number; cy: number; z: number }
+/** How much of each side of the screen is covered by sheets: the camera keeps to what is left. */
+export interface Insets { l: number; r: number; b: number }
 
 export class Viewer {
   private ctx: CanvasRenderingContext2D;
   private dpr = Math.min(2, window.devicePixelRatio || 1);
   private cssW = 0;
   private cssH = 0;
+  /** The year ruler is slimmer on a phone. */
+  private rulerW = 64;
   /** Camera: world coordinate at the viewport's top-left, and CSS pixels per world unit. */
   private x0 = 0;
   private y0 = 0;
@@ -48,19 +56,29 @@ export class Viewer {
   private renderMs: number[] = [];
   private showStats = false;
   private cursor: { x: number; y: number } | null = null;
+  /** Height on screen of the year being held while the pointer visits the map. */
+  private held: number | null = null;
   private velocity = { x: 0, y: 0 };
   private patterns: { mottle: CanvasPattern; grain: CanvasPattern } | null = null;
   private status: HTMLElement;
   private dl: DisplayList;
   private folio: Folio;
+  private inks: Map<string, LaneInk>;
   private canvas: HTMLCanvasElement;
   private picker: Picker;
   private hover: string | null = null;
   private selected: string | null = null;
   private flight: number | null = null;
-  private mini: { bitmap: ImageBitmap; s: number; x: number; y: number; w: number; h: number } | null = null;
-  private miniRequested = false;
-  private showMini = true;
+  /** Generation of the overview last asked for; it follows the lens. */
+  private miniGen = -1;
+  /** Sheets over the chart: where they are heading, and where they are now (they slide). */
+  private insetGoal: Insets = { l: 0, r: 0, b: 0 };
+  private inset: Insets = { l: 0, r: 0, b: 0 };
+  private insetFrom: { at: number; inset: Insets } | null = null;
+  /** Display-list items by the id they belong to, for drawing what is pointed at. */
+  private byRef = new Map<string, number[]>();
+  private shapes = new Map<number, Path2D>();
+  private laneAt = new Map<string, Folio['lanes'][number]>();
   /** Optional layers switched on, and a generation counter so tiles from an older state are ignored. */
   private layers = new Set<string>();
   private gen = 0;
@@ -77,17 +95,28 @@ export class Viewer {
   onRulerClick: (year: number) => void = () => {};
   /** Called (debounced by the caller) whenever the camera settles somewhere new. */
   onViewChange: (v: ViewState) => void = () => {};
-  /** Called every frame drawn: the year under the cursor (or at the centre) and what is hovered / selected. */
-  onFocus: (year: number, hover: string | null, selected: string | null) => void = () => {};
-  /** Distance of the minimap from the bottom edge (other panels may sit below it). */
-  miniBottom = 48;
+  /** Called every frame drawn: the year (and height) under the cursor, or at the centre, and what is hovered / selected. */
+  onFocus: (year: number, y: number, hover: string | null, selected: string | null) => void = () => {};
+  /** Called every frame drawn with the part of the sheet in view [x, y, w, h] and the zoom factor. */
+  onFrame: (view: [number, number, number, number], z: number) => void = () => {};
+  /** Called when the pointer comes to rest on something, or leaves it: what, where, and how large its words are on screen. */
+  onPoint: (ref: string | null, x: number, y: number, textPx: number | null) => void = () => {};
+  /** Called with the overview of the whole sheet, again whenever the lens changes. */
+  onMini: (bitmap: ImageBitmap) => void = () => {};
+  /** Called as the chart gets ready: 0 to 1, where 1 is the first view drawn. */
+  onProgress: (part: number) => void = () => {};
+  /** Called when nothing can be drawn at all: the fonts or the drawing engine never arrived. */
+  onFail: () => void = () => {};
 
-  constructor(canvas: HTMLCanvasElement, dl: DisplayList, folio: Folio, chartBytes: ArrayBuffer, status: HTMLElement) {
+  constructor(canvas: HTMLCanvasElement, dl: DisplayList, folio: Folio, inks: Map<string, LaneInk>, chartBytes: ArrayBuffer, status: HTMLElement) {
     this.canvas = canvas;
     this.dl = dl;
     this.folio = folio;
+    this.inks = inks;
     this.status = status;
     this.picker = new Picker(dl);
+    dl.items.forEach((it, i) => { if (it.ref) (this.byRef.get(it.ref) ?? this.byRef.set(it.ref, []).get(it.ref)!).push(i); });
+    for (const l of folio.lanes) this.laneAt.set(l.id, l);
     this.ctx = canvas.getContext('2d', { alpha: false })!;
     this.resize();
     this.fit();
@@ -95,7 +124,15 @@ export class Viewer {
     // Tiles take ~5–10 ms each, so four workers keep up; each holds its own copy of the chart and pictures.
     const n = Math.max(2, Math.min(4, (navigator.hardwareConcurrency || 4) - 1));
     // Fonts, like the chart, are downloaded once and copied to each worker.
-    const fonts = Promise.all(FONT_FILES.map((f) => fetch(`${import.meta.env.BASE_URL}${dl.fonts}${f.file}`).then((r) => r.arrayBuffer())));
+    const fonts = Promise.all(FONT_FILES.map((f) => ask(`${import.meta.env.BASE_URL}${dl.fonts}${f.file}`).then((r) => r.arrayBuffer())));
+    fonts.catch(() => this.onFail());
+    // The same files give the side panel its native names, in every script the chart knows.
+    void fonts.then((bufs) => {
+      this.onProgress(0.5);
+      FONT_FILES.forEach((f, i) => { if (f.family.startsWith('Noto')) void new FontFace(f.family, bufs[i]!.slice(0)).load().then((face) => document.fonts.add(face)).catch(() => {}); });
+    });
+    // The frame is lettered in the interface's own faces: draw it again once they are here.
+    void document.fonts.ready.then(() => { this.dirty = true; });
     for (let i = 0; i < n; i++) {
       const w = new Worker(new URL('./tile-worker.ts', import.meta.url), { type: 'module' });
       const slot: Slot = { w, busy: false, ready: false };
@@ -135,14 +172,16 @@ export class Viewer {
     this.cssH = Math.max(1, window.innerHeight);
     this.canvas.width = Math.round(this.cssW * this.dpr);
     this.canvas.height = Math.round(this.cssH * this.dpr);
-    this.fitScale = Math.max(1e-4, Math.max((this.cssW - RULER_W) / this.dl.width, (this.cssH - HEADER_H) / this.dl.height));
+    this.rulerW = this.cssW < 720 ? 56 : 72;
+    document.documentElement.style.setProperty('--ruler', `${this.rulerW}px`);
+    this.fitScale = Math.max(1e-4, Math.max((this.cssW - this.rulerW) / this.dl.width, (this.cssH - HEADER_H) / this.dl.height));
   }
 
   /** The opening view: the paper filling the screen, from the top of time. */
   fit() {
     this.s = this.fitScale;
-    this.x0 = -Infinity;
-    this.y0 = -Infinity;
+    this.x0 = -(this.rulerW + this.inset.l) / this.s;
+    this.y0 = -HEADER_H / this.s;
     this.clamp();
     this.dirty = true;
   }
@@ -154,13 +193,38 @@ export class Viewer {
       const lo = -lead / this.s, hi = size - screen / this.s;
       return hi < lo ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v));
     };
-    this.x0 = fitAxis(this.x0, RULER_W, this.cssW, this.dl.width);
-    this.y0 = fitAxis(this.y0, HEADER_H, this.cssH, this.dl.height);
+    // A sheet over one side, or in a corner, lets the paper be pulled out from under it: nothing is ever stuck behind one.
+    this.x0 = fitAxis(this.x0, this.rulerW + Math.max(this.inset.l, this.corners.l), this.cssW - this.inset.r - this.corners.r, this.dl.width);
+    this.y0 = fitAxis(this.y0, HEADER_H, this.cssH - this.inset.b, this.dl.height);
+  }
+
+  /** The middle of the chart that isn't covered by a sheet, in screen pixels. */
+  private get middle(): { x: number; y: number } {
+    return { x: (this.rulerW + this.inset.l + this.cssW - this.inset.r) / 2, y: (HEADER_H + this.cssH - this.inset.b) / 2 };
+  }
+
+  /** The year at a height on screen. */
+  yearAt(py: number): number {
+    return yToYear(this.dl, this.y0 + py / this.s);
   }
 
   /** The year at the middle of the screen. */
   get centerYear(): number {
-    return Math.round(yToYear(this.dl, this.y0 + (HEADER_H + (this.cssH - HEADER_H) / 2) / this.s));
+    return Math.round(yToYear(this.dl, this.y0 + this.middle.y / this.s));
+  }
+
+  /** How wide the sheets in the bottom corners are. */
+  corners = { l: 0, r: 0 };
+  /** Corners that fill the left side between them: flights land beside them, though the paper still runs under them. */
+  aimLeft = 0;
+
+  /** Sheets have opened or closed: slide the safe area along with them. */
+  setInsets(goal: Insets) {
+    const g = this.insetGoal;
+    if (g.l === goal.l && g.r === goal.r && g.b === goal.b) return;
+    this.insetFrom = { at: performance.now(), inset: { ...this.inset } };
+    this.insetGoal = goal;
+    this.dirty = true;
   }
 
   get view(): ViewState {
@@ -168,7 +232,7 @@ export class Viewer {
   }
 
   setView(v: ViewState) {
-    if (this.flight) { cancelAnimationFrame(this.flight); this.flight = null; }
+    this.stopFlight();
     this.s = Math.min(MAX_SCALE, Math.max(this.fitScale, v.z * this.fitScale));
     this.x0 = v.cx - this.cssW / 2 / this.s;
     this.y0 = v.cy - this.cssH / 2 / this.s;
@@ -200,42 +264,60 @@ export class Viewer {
     this.moved();
   }
 
-  /** Smoothly fly (or, with `instant`, jump) so that the world box [x, y, w, h] fills a comfortable part of the screen. */
-  flyTo(box: [number, number, number, number], opts: { maxZ?: number; panel?: boolean; instant?: boolean } = {}) {
-    // Keep clear of the side panel, unless the screen is so narrow (a phone) that it covers the chart anyway.
-    const room = this.cssW - RULER_W - 80;
-    const panelW = opts.panel && room - 400 >= 200 ? 400 : 0;
-    const usableW = room - panelW;
-    const usableH = this.cssH - HEADER_H - LANE_HEADER_H - 80;
+  /** Smoothly fly (or, with `instant`, jump) so that the world box [x, y, w, h] fills a comfortable part of the open chart. */
+  flyTo(box: [number, number, number, number], opts: { maxZ?: number; instant?: boolean } = {}) {
+    // Aim for the part of the chart the sheets leave open, where they will be when the flight lands.
+    const g = this.insetGoal, left = this.rulerW + Math.max(g.l, this.aimLeft), right = this.cssW - g.r, bottom = this.cssH - g.b;
+    const usableW = Math.max(120, right - left - 80), usableH = Math.max(120, bottom - HEADER_H - LANE_HEADER_H - 60);
     let s = Math.min(usableW / Math.max(box[2], 1), usableH / Math.max(box[3], 1));
     s = Math.min(MAX_SCALE, (opts.maxZ ?? 40) * this.fitScale, Math.max(this.fitScale, s));
-    const target = {
-      s,
-      cx: box[0] + box[2] / 2,
-      cy: box[1] + box[3] / 2,
-    };
-    const offsetX = (RULER_W - panelW) / 2;
-    const from = { s: this.s, cx: this.x0 + (this.cssW / 2 + offsetX) / this.s, cy: this.y0 + (this.cssH / 2) / this.s };
+    const at = { x: (left + right) / 2, y: (HEADER_H + LANE_HEADER_H / 2 + bottom) / 2 };
+    const target = { s, cx: box[0] + box[2] / 2, cy: box[1] + box[3] / 2 };
+    this.glide({ s: this.s, cx: this.x0 + at.x / this.s, cy: this.y0 + at.y / this.s }, target, at, opts.instant);
+  }
+
+  /** Fly to a depth (see DEPTHS), keeping what is in the middle of the open chart in the middle. */
+  zoomTo(z: number) {
+    const at = this.middle, cx = this.x0 + at.x / this.s, cy = this.y0 + at.y / this.s;
+    this.glide({ s: this.s, cx, cy }, { s: Math.min(MAX_SCALE, z * this.fitScale), cx, cy }, at);
+  }
+
+  /** Put a point of the sheet in the middle of the open chart (the locator). */
+  jumpTo(wx: number, wy: number) {
+    this.stopFlight();
+    const at = this.middle;
+    this.x0 = wx - at.x / this.s;
+    this.y0 = wy - at.y / this.s;
+    this.moved();
+  }
+
+  private stopFlight() {
+    if (this.flight) cancelAnimationFrame(this.flight);
+    this.flight = null;
+  }
+
+  /** Travel from one camera to another, both given as the world point under the screen point `at`. */
+  private glide(from: { s: number; cx: number; cy: number }, target: { s: number; cx: number; cy: number }, at: { x: number; y: number }, instant = false) {
     // Zoom out a little mid-flight when travelling far, like a map.
     const dist = Math.hypot(target.cx - from.cx, target.cy - from.cy);
     const peak = Math.min(from.s, target.s, (Math.min(this.cssW, this.cssH) * 0.9) / Math.max(dist, 1));
     const start = performance.now();
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dur = Math.min(1400, 450 + Math.sqrt(dist * from.s) * 18);
-    if (this.flight) cancelAnimationFrame(this.flight);
+    this.stopFlight();
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / dur);
       const e = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
       const logS = Math.log(from.s) * (1 - e) + Math.log(target.s) * e;
       const dip = Math.sin(Math.PI * e) * Math.max(0, Math.log(Math.min(from.s, target.s)) - Math.log(peak));
       this.s = Math.exp(logS - dip);
-      const cx = from.cx + (target.cx - from.cx) * e, cy = from.cy + (target.cy - from.cy) * e;
-      this.x0 = cx - (this.cssW / 2 + offsetX) / this.s;
-      this.y0 = cy - (this.cssH / 2) / this.s;
+      this.x0 = from.cx + (target.cx - from.cx) * e - at.x / this.s;
+      this.y0 = from.cy + (target.cy - from.cy) * e - at.y / this.s;
       this.dirty = true;
       if (t < 1) this.flight = requestAnimationFrame(step);
       else { this.flight = null; this.moved(); }
     };
-    if (opts.instant) step(Infinity);
+    if (instant || calm) step(Infinity);
     else this.flight = requestAnimationFrame(step);
   }
 
@@ -257,6 +339,12 @@ export class Viewer {
     this.dirty = true;
   }
 
+  /** The lens switched on, if any. */
+  private get lens(): string | null {
+    for (const l of this.layers) if (l.startsWith('lens:')) return l.slice(5);
+    return null;
+  }
+
   select(ref: string | null) {
     this.selected = ref;
     this.dirty = true;
@@ -271,7 +359,7 @@ export class Viewer {
     const c = this.canvas;
     c.addEventListener('wheel', (e) => {
       e.preventDefault();
-      if (this.flight) { cancelAnimationFrame(this.flight); this.flight = null; }
+      this.stopFlight();
       const r = c.getBoundingClientRect();
       const px = e.clientX - r.left, py = e.clientY - r.top;
       const lines = e.deltaMode === 1 ? 33 : 1;
@@ -286,15 +374,8 @@ export class Viewer {
 
     let drag: { x: number; y: number; t: number; sx: number; sy: number } | null = null;
     c.addEventListener('pointerdown', (e) => {
-      if (this.flight) { cancelAnimationFrame(this.flight); this.flight = null; }
-      const r = c.getBoundingClientRect();
-      if (this.miniHit(e.clientX - r.left, e.clientY - r.top)) {
-        this.miniJump(e.clientX - r.left, e.clientY - r.top);
-        c.setPointerCapture(e.pointerId);
-        drag = null;
-        (c as HTMLCanvasElement & { miniDrag?: boolean }).miniDrag = true;
-        return;
-      }
+      this.stopFlight();
+      this.point(null);
       c.setPointerCapture(e.pointerId);
       drag = { x: e.clientX, y: e.clientY, t: performance.now(), sx: e.clientX, sy: e.clientY };
       this.velocity = { x: 0, y: 0 };
@@ -303,14 +384,17 @@ export class Viewer {
     c.addEventListener('pointermove', (e) => {
       const r = c.getBoundingClientRect();
       const px = e.clientX - r.left, py = e.clientY - r.top;
-      this.cursor = { x: px, y: py };
+      // A finger has no hover: it would leave its line and highlight behind.
+      this.cursor = e.pointerType === 'touch' ? null : { x: px, y: py };
       this.dirty = true;
-      if ((c as HTMLCanvasElement & { miniDrag?: boolean }).miniDrag) { this.miniJump(px, py); return; }
       if (!drag) {
         const w = this.toWorld(px, py);
-        const hit = px > RULER_W && py > HEADER_H && !this.miniHit(px, py) ? this.picker.pick(w.x, w.y, this.s) : null;
+        const onRuler = px <= this.rulerW && py > this.hudH;
+        const hit = !onRuler && py > this.hudH && e.pointerType !== 'touch' ? this.picker.pick(w.x, w.y, this.s) : null;
         const ref = hit?.ref ?? null;
-        if (ref !== this.hover) { this.hover = ref; c.style.cursor = ref ? 'pointer' : ''; }
+        if (ref !== this.hover) this.hover = ref;
+        c.style.cursor = ref || onRuler ? 'pointer' : '';
+        this.point(ref, px, py, hit?.item.k === 'text' ? hit.item.size * this.s : null);
         return;
       }
       const now = performance.now();
@@ -321,7 +405,6 @@ export class Viewer {
       drag = { ...drag, x: e.clientX, y: e.clientY, t: now };
     });
     const end = (e: PointerEvent) => {
-      (c as HTMLCanvasElement & { miniDrag?: boolean }).miniDrag = false;
       if (drag) {
         const still = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4;
         if (performance.now() - drag.t > 80 || still) this.velocity = { x: 0, y: 0 };
@@ -329,9 +412,9 @@ export class Viewer {
           const r = c.getBoundingClientRect();
           const px = e.clientX - r.left, py = e.clientY - r.top;
           const w = this.toWorld(px, py);
-          if (px <= RULER_W && py > HEADER_H) this.onRulerClick(Math.round(yToYear(this.dl, w.y)));
+          if (px <= this.rulerW && py > this.hudH) this.onRulerClick(Math.round(yToYear(this.dl, w.y)));
           else {
-            const hit = px > RULER_W && py > HEADER_H ? this.picker.pick(w.x, w.y, this.s) : null;
+            const hit = px > this.rulerW && py > this.hudH ? this.picker.pick(w.x, w.y, this.s) : null;
             this.onPick(hit?.ref ?? null);
           }
         }
@@ -341,7 +424,14 @@ export class Viewer {
     };
     c.addEventListener('pointerup', end);
     c.addEventListener('pointercancel', end);
-    c.addEventListener('pointerleave', () => { this.cursor = null; this.hover = null; this.dirty = true; });
+    c.addEventListener('pointerleave', (e) => {
+      // Moving onto the map of that moment keeps the moment: the year must not jump away from under the pointer.
+      this.held = (e.relatedTarget as HTMLElement | null)?.closest?.('#moment') && this.cursor ? this.cursor.y : null;
+      this.cursor = null;
+      this.hover = null;
+      this.point(null);
+      this.dirty = true;
+    });
     c.addEventListener('dblclick', (e) => {
       const r = c.getBoundingClientRect();
       this.animateZoom(e.clientX - r.left, e.clientY - r.top, e.shiftKey ? 0.5 : 2);
@@ -349,7 +439,7 @@ export class Viewer {
     window.addEventListener('keydown', (e) => {
       if ((e.target as HTMLElement)?.closest?.('input, textarea')) return;
       const step = 120;
-      const cx = this.cssW / 2, cy = this.cssH / 2;
+      const { x: cx, y: cy } = this.middle;
       if (e.key === '0') { this.fit(); this.userMoved = false; this.onViewChange(this.view); }
       else if (e.key === '+' || e.key === '=') this.animateZoom(cx, cy, 2);
       else if (e.key === '-') this.animateZoom(cx, cy, 0.5);
@@ -357,10 +447,16 @@ export class Viewer {
       else if (e.key === 'ArrowRight') this.panBy(-step, 0);
       else if (e.key === 'ArrowUp') this.panBy(0, step);
       else if (e.key === 'ArrowDown') this.panBy(0, -step);
-      else if (e.key === 'd' || e.key === 'D') { this.showStats = !this.showStats; this.dirty = true; }
-      else if (e.key === 'm' || e.key === 'M') { this.showMini = !this.showMini; this.dirty = true; }
+      else if (e.key === 'd' || e.key === 'D') { this.showStats = !this.showStats; this.status.hidden = !this.showStats; this.dirty = true; }
       else if (e.key === 'Escape') this.onPick(null);
     });
+  }
+
+  private pointed: string | null = null;
+  private point(ref: string | null, x = 0, y = 0, textPx: number | null = null) {
+    if (!ref && !this.pointed) return;
+    this.pointed = ref;
+    this.onPoint(ref, x, y, textPx);
   }
 
   private animateZoom(px: number, py: number, factor: number) {
@@ -408,7 +504,7 @@ export class Viewer {
   private pump() {
     for (const slot of this.workers) {
       if (!slot.ready || slot.busy) continue;
-      if (!this.mini && !this.miniRequested) { this.requestMini(slot); continue; }
+      if (this.miniGen !== this.gen && !this.queue.length) { this.requestMini(slot); continue; }
       const job = this.queue.shift();
       if (!job) return;
       const sDev = 2 ** job.k * this.dpr;
@@ -420,21 +516,26 @@ export class Viewer {
     }
   }
 
+  /** The whole sheet in small, for the locator: wearing the lens that is on, after the view itself is drawn. */
   private requestMini(slot: Slot) {
-    this.miniRequested = true;
+    this.miniGen = this.gen;
     const s = (MINI_W * this.dpr) / this.dl.width;
     slot.busy = true;
-    slot.w.postMessage({ type: 'tile', id: 'mini', x0: 0, y0: 0, s, zoom: s / this.dpr, w: Math.round(this.dl.width * s), h: Math.round(this.dl.height * s), layers: [] } satisfies ToWorker);
+    slot.w.postMessage({ type: 'tile', id: 'mini', x0: 0, y0: 0, s, zoom: s / this.dpr, w: Math.round(this.dl.width * s), h: Math.round(this.dl.height * s), layers: ['overview', ...[...this.layers].filter((l) => l.startsWith('lens:') || l.startsWith('only:'))] } satisfies ToWorker);
   }
 
   private onWorker(slot: Slot, msg: FromWorker) {
-    if (msg.type === 'ready') { slot.ready = true; document.getElementById('loading')?.remove(); this.dirty = true; this.pump(); return; }
-    if (msg.type === 'error') { console.error('tile worker:', msg.message); slot.busy = false; return; }
+    if (msg.type === 'ready') { slot.ready = true; this.onProgress(0.75); this.dirty = true; this.pump(); return; }
+    if (msg.type === 'error') {
+      console.error('tile worker:', msg.message);
+      slot.busy = false;
+      slot.failed = !slot.ready; // it never got going
+      if (this.workers.every((w) => w.failed)) this.onFail();
+      return;
+    }
     slot.busy = false;
     if (msg.id === 'mini') {
-      const h = (MINI_W * this.dl.height) / this.dl.width;
-      this.mini = { bitmap: msg.bitmap, s: MINI_W / this.dl.width, x: 12, y: 0, w: MINI_W, h };
-      this.dirty = true;
+      this.onMini(msg.bitmap);
       this.pump();
       return;
     }
@@ -446,7 +547,9 @@ export class Viewer {
     this.evict();
     this.dirty = true;
     this.pump();
+    if (!this.opened && !this.inflight.size && !this.queue.length) { this.opened = true; this.onProgress(1); }
   }
+  private opened = false;
 
   private evict() {
     if (this.cache.size <= MAX_TILES) return;
@@ -455,29 +558,6 @@ export class Viewer {
       t.bitmap.close();
       this.cache.delete(id);
     }
-  }
-
-  // ------------------------------------------------------------------ minimap
-  private miniRect() {
-    if (!this.mini || !this.showMini || this.s / this.fitScale < 1.6) return null;
-    const h = Math.min(this.mini.h, this.cssH * 0.45);
-    const w = (h / this.mini.h) * this.mini.w;
-    return { x: RULER_W + 12, y: this.cssH - h - this.miniBottom, w, h };
-  }
-
-  private miniHit(px: number, py: number) {
-    const r = this.miniRect();
-    return !!r && px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h;
-  }
-
-  private miniJump(px: number, py: number) {
-    const r = this.miniRect();
-    if (!r) return;
-    const wx = ((px - r.x) / r.w) * this.dl.width;
-    const wy = ((py - r.y) / r.h) * this.dl.height;
-    this.x0 = wx - this.cssW / 2 / this.s;
-    this.y0 = wy - this.cssH / 2 / this.s;
-    this.moved();
   }
 
   // ------------------------------------------------------------------ drawing
@@ -493,6 +573,10 @@ export class Viewer {
       mottle: this.ctx.createPattern(toCanvas(px.mottle), 'repeat')!,
       grain: this.ctx.createPattern(toCanvas(px.grain), 'repeat')!,
     };
+    // The sheets are cut from the same paper as the frame.
+    const root = document.documentElement.style;
+    root.setProperty('--grain', `url(${toCanvas(px.grain).toDataURL()})`);
+    root.setProperty('--grain-size', `${px.grain.size / this.dpr}px`);
   }
 
   private tick() {
@@ -502,9 +586,15 @@ export class Viewer {
       this.velocity.x *= 0.92;
       this.velocity.y *= 0.92;
     }
+    if (this.insetFrom) {
+      const t = Math.min(1, (performance.now() - this.insetFrom.at) / 280), e = 1 - (1 - t) ** 3, a = this.insetFrom.inset, g = this.insetGoal;
+      this.inset = { l: a.l + (g.l - a.l) * e, r: a.r + (g.r - a.r) * e, b: a.b + (g.b - a.b) * e };
+      if (t === 1) this.insetFrom = null;
+      this.dirty = true;
+    }
     if (!this.dirty) return;
     this.dirty = false;
-    this.clamp();
+    if (!this.flight) this.clamp();
     this.draw();
   }
 
@@ -524,13 +614,15 @@ export class Viewer {
 
     this.drawPaperTexture();
     this.drawBand();
-    this.drawHighlight(this.hover, 0.45, 1.2);
-    this.drawHighlight(this.selected, 0.9, 2);
-    this.drawHud(k);
-    this.drawMinimap();
-    const focusY = this.cursor && this.cursor.y > HEADER_H ? this.cursor.y : this.cssH / 2;
-    const year = Math.min(this.dl.time.year1, Math.max(this.dl.time.year0, yToYear(this.dl, this.y0 + focusY / this.s)));
-    this.onFocus(year, this.hover, this.selected);
+    if (this.selected) this.drawPointed(this.selected, RED);
+    if (this.hover && this.hover !== this.selected) this.drawPointed(this.hover, INK);
+    this.drawFrame();
+    if (this.showStats) this.drawStats(k);
+    const focusY = this.held ?? (this.cursor && this.cursor.y > this.hudH ? this.cursor.y : this.middle.y);
+    const wy = this.y0 + focusY / this.s;
+    const year = Math.min(this.dl.time.year1, Math.max(this.dl.time.year0, yToYear(this.dl, wy)));
+    this.onFocus(year, wy, this.hover, this.selected);
+    this.onFrame([this.x0 + this.rulerW / this.s, this.y0 + this.hudH / this.s, (this.cssW - this.rulerW) / this.s, (this.cssH - this.hudH) / this.s], this.s / this.fitScale);
   }
 
   /** Draw tile (k,i,j), or the best coarser ancestor's matching region while it renders. */
@@ -580,21 +672,139 @@ export class Viewer {
     ctx.fillRect(0, 0, this.cssW, this.cssH);
   }
 
-  private drawHighlight(ref: string | null, alpha: number, width: number) {
-    if (!ref) return;
-    const box = this.picker.boxOf(ref, this.s) ?? this.folio.entries[ref]?.box.map((v, i) => (i < 2 ? v : 0)) as [number, number, number, number] | undefined;
-    if (!box) return;
-    const pad = 6;
-    const x = (box[0] - this.x0) * this.s - pad, y = (box[1] - this.y0) * this.s - pad;
-    const w = (box[2] - box[0]) * this.s + 2 * pad, h = (box[3] - box[1]) * this.s + 2 * pad;
-    const { ctx } = this;
-    ctx.globalAlpha = alpha;
-    ctx.strokeStyle = ACCENT;
-    ctx.lineWidth = width;
+  private shape(i: number): Path2D {
+    let p = this.shapes.get(i);
+    if (!p) this.shapes.set(i, (p = new Path2D((this.dl.items[i] as Extract<Item, { k: 'path' }>).d)));
+    return p;
+  }
+
+  /**
+   * Mark what is pointed at, or picked, by its own shape: a lane gets an edge of ink, and swells when it is too thin to
+   * show one; words are underlined; a picture gets a frame; an event also gets its ring on the lane at its date.
+   */
+  private drawPointed(ref: string, color: string) {
+    const { ctx, s } = this;
+    const entry = this.folio.entries[ref], lens = this.lens;
+    ctx.save();
+    ctx.translate(-this.x0 * s, -this.y0 * s);
+    ctx.scale(s, s);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    const ink = entry?.kind === 'lane' ? this.inks.get(ref) : undefined;
+    if (ink) {
+      const it = this.dl.items[ink.item] as Extract<Item, { k: 'path' }>, b = it.b!, w = (b[2] - b[0]) * s;
+      if (it.fill) {
+        const p = this.shape(ink.item), thin = w < 16, grow = thin ? Math.max(1.6, (7 - w) / 2) : 0;
+        // The edge stands just outside the lane, so its name and colour stay whole.
+        ctx.save();
+        const outside = new Path2D();
+        outside.rect(b[0] - 60 / s, b[1] - 60 / s, b[2] - b[0] + 120 / s, b[3] - b[1] + 120 / s);
+        outside.addPath(p);
+        ctx.clip(outside, 'evenodd');
+        for (const [stroke, reach] of [[color, 4.1], [PAPER, 1.6]] as const) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = (2 * (grow + reach)) / s;
+          ctx.stroke(p);
+        }
+        ctx.restore();
+        if (thin) {
+          // Too slim to carry an edge: the lane itself is drawn again, a little stouter, in its own colours.
+          const steps = lens ? ink.tints[lens] : undefined;
+          for (const [from, c] of steps?.length ? steps : [[-Infinity, inkAt(ink, lens)] as [number, string]]) {
+            ctx.save();
+            if (from > b[1]) { ctx.beginPath(); ctx.rect(b[0] - 1e4, from, b[2] - b[0] + 2e4, 1e6); ctx.clip(); }
+            ctx.fillStyle = ctx.strokeStyle = this.alone(c);
+            ctx.lineWidth = (2 * grow) / s;
+            ctx.stroke(p);
+            ctx.fill(p);
+            ctx.restore();
+          }
+        }
+      } else {
+        // A people is a line of dots: a long ring around them.
+        const half = Math.max(5 / s, (it.hair ? 0 : (it.sw ?? 0) / 2) + 4 / s), cx = (b[0] + b[2]) / 2;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.9 / s;
+        ctx.beginPath();
+        ctx.roundRect(cx - half, b[1], half * 2, b[3] - b[1], half);
+        ctx.stroke();
+      }
+    } else {
+      const lane = entry && this.laneAt.get(entry.laneId);
+      const framed = !!entry?.image;
+      for (const i of this.byRef.get(ref) ?? []) {
+        const it = this.dl.items[i]!;
+        if ((it.layer && !this.layers.has(it.layer)) || fadeAt(it.fade, s) < 0.3) continue;
+        if (it.k === 'text') {
+          const px = it.size * s;
+          // A picture is framed; its words are left in peace.
+          if (px < 2.2 || framed) continue;
+          ctx.fillStyle = color;
+          const t = Math.max(1 / s, it.size * 0.06);
+          ctx.save();
+          if (it.rot === -90) { ctx.translate(it.x, it.y + it.w); ctx.rotate(-Math.PI / 2); } else ctx.translate(it.x, it.y);
+          it.lines.forEach((lw, k) => ctx.fillRect(it.align === 'center' ? (it.w - lw) / 2 : it.align === 'right' ? it.w - lw : 0, k * it.lineH + it.lineH * 0.9, lw, t));
+          ctx.restore();
+        } else if (it.k === 'image') {
+          const m = it.treatment === 'plate' ? Math.max(it.w, it.h) * 0.035 : 0;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.4 / s;
+          ctx.strokeRect(it.x - m - 1.2 / s, it.y - m - 1.2 / s, it.w + 2 * m + 2.4 / s, it.h + 2 * m + 2.4 / s);
+        } else if (it.k === 'rect' && it.dot) {
+          this.ring(it.x, it.y, it.dot + 2, color);
+        } else if (it.k === 'rect') {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.8 / s;
+          ctx.beginPath();
+          ctx.roundRect(it.x, it.y, it.w, it.h, it.r ?? 0);
+          ctx.stroke();
+        }
+      }
+      // Where it happened: a ring at the edge of its lane, at its date, where the line to its words begins.
+      if (lane && entry.years && entry.kind === 'event') {
+        const y = yearToY(this.dl, entry.years[0]), words = (this.byRef.get(ref) ?? []).map((i) => this.dl.items[i]!).find((it) => it.k === 'text');
+        if (y >= lane.top - 200 && y <= lane.bottom + 200) this.ring(this.edgeOf(lane, y, words && words.k === 'text' && words.x + words.w / 2 < lane.cx ? -1 : 1), y, 5, color);
+      }
+    }
+    ctx.restore();
+  }
+
+  /** While one colour of the lens is seen alone, every other steps back. */
+  private alone(color: string): string {
+    for (const l of this.layers) if (l.startsWith('only:')) return l.slice(5) === color ? color : stepBack(color);
+    return color;
+  }
+
+  /** Where a lane's side runs at a height: half its width changes as it swells and thins. */
+  private edgeOf(lane: Folio['lanes'][number], y: number, side: 1 | -1): number {
+    const key = `${lane.id}|${Math.round(y)}|${side}`, known = this.edges.get(key);
+    if (known !== undefined) return known;
+    const ink = this.inks.get(lane.id), it = ink && this.dl.items[ink.item];
+    let x = lane.cx;
+    if (it?.k === 'path' && it.fill) {
+      const { ctx } = this, p = this.shape(ink!.item), yy = Math.min(lane.bottom - 2, Math.max(lane.top + 2, y));
+      let a = 0, b = (it.b![2] - it.b![0]) / 2 + 2;
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      for (let k = 0; k < 12; k++) { const m = (a + b) / 2; if (ctx.isPointInPath(p, lane.cx + side * m, yy)) a = m; else b = m; }
+      ctx.restore();
+      x = lane.cx + side * a;
+    }
+    this.edges.set(key, x);
+    return x;
+  }
+  private edges = new Map<string, number>();
+
+  /** A ring of a fixed size on screen, in world space. */
+  private ring(x: number, y: number, r: number, color: string) {
+    const { ctx, s } = this;
     ctx.beginPath();
-    ctx.roundRect(x, y, w, h, 6);
+    ctx.arc(x, y, r / s, 0, Math.PI * 2);
+    ctx.fillStyle = PAPER;
+    ctx.fill();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.4 / s;
     ctx.stroke();
-    ctx.globalAlpha = 1;
   }
 
   private drawBand() {
@@ -602,95 +812,105 @@ export class Viewer {
     const { ctx } = this, { from, to, label } = this.band;
     const a = (yearToY(this.dl, from) - this.y0) * this.s, b = Math.max(a + 2, (yearToY(this.dl, to) - this.y0) * this.s);
     if (b < 0 || a > this.cssH) return;
-    ctx.fillStyle = 'rgba(184, 57, 45, 0.07)';
-    ctx.fillRect(RULER_W, a, this.cssW - RULER_W, b - a);
-    ctx.fillStyle = 'rgba(184, 57, 45, 0.55)';
-    ctx.fillRect(RULER_W, a, this.cssW - RULER_W, 1);
-    // The name sits on the line of birth, at the ruler, on a scrap of paper so that it can be read over anything.
-    ctx.font = '600 11px ui-sans-serif, -apple-system, sans-serif';
-    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(184, 57, 45, 0.08)';
+    ctx.fillRect(this.rulerW, a, this.cssW - this.rulerW, b - a);
+    ctx.fillStyle = RED;
+    ctx.fillRect(this.rulerW, a, this.cssW - this.rulerW, 1.5);
+    // Its name hangs from the line of birth as a lane of its own, at the side the chart is open.
+    ctx.font = `600 13px ${SANS}`;
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const w = ctx.measureText(label).width + 12;
-    ctx.fillStyle = PAPER;
-    ctx.fillRect(RULER_W + 6, a - 8, w, 16);
-    ctx.fillStyle = '#B8392D';
-    ctx.fillText(label, RULER_W + 12, a);
+    const w = ctx.measureText(label).width + 22, x = this.rulerW + this.inset.l + 12;
+    ctx.beginPath();
+    ctx.roundRect(x, a - 11, w, 22, 11);
+    ctx.fill();
+    ctx.fillStyle = '#FFFDF6';
+    ctx.fillText(label, x + w / 2, a + 0.5);
   }
 
-  private drawHud(k: number) {
+  // ------------------------------------------------------------------ the frame
+  /** The frame is one opaque sheet of the same paper: region names and lane heads above, the years at the side. */
+  private drawFrame() {
     const { ctx } = this;
+    const R = this.rulerW, lens = this.lens;
     const yOf = (year: number) => (yearToY(this.dl, year) - this.y0) * this.s;
 
-    // Pinned lane headers: when a lane's own name has scrolled away, keep it at the top.
+    // Heads of the lanes: when a lane's own name has scrolled away, keep it at the top.
     const z = this.s / this.fitScale;
     const viewTop = this.y0 + (HEADER_H + LANE_HEADER_H) / this.s;
     const viewBottom = this.y0 + this.cssH / this.s;
     const laneHeads = z < 2.2 ? [] : this.folio.lanes.filter((l) =>
       l.top < viewTop && l.bottom > viewTop + 40 / this.s && l.bottom < Infinity && l.top < viewBottom && l.prominence <= (z < 6 ? 2 : z < 15 ? 3 : 4));
     const headerH = HEADER_H + (laneHeads.length ? LANE_HEADER_H : 0);
-    // The compass rose (index.html) centres itself in the corner box, which grows with the lane headers.
+    // The sheets hang from the frame, which is taller while it holds lane heads.
     if (headerH !== this.hudH) { this.hudH = headerH; document.documentElement.style.setProperty('--hud-h', `${headerH}px`); }
 
-    ctx.globalAlpha = 0.93;
     ctx.fillStyle = PAPER;
     ctx.fillRect(0, 0, this.cssW, headerH);
-    ctx.globalAlpha = 1;
+    ctx.fillRect(0, headerH, R, this.cssH - headerH);
+    if (this.patterns) {
+      ctx.fillStyle = this.patterns.grain;
+      ctx.fillRect(0, 0, this.cssW, headerH);
+      ctx.fillRect(0, headerH, R, this.cssH - headerH);
+    }
+
+    // Region names, over the part of their column that can be seen; any that would collide are left out.
     ctx.fillStyle = INK;
-    ctx.font = '600 12px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    // Region names: shrink to fit their column; drop any that would collide.
+    const leftEdge = R + this.inset.l + 8, rightEdge = this.cssW - this.inset.r - 8;
     let lastRight = -Infinity;
-    const midY = this.y0 + this.cssH / 2 / this.s;
+    const midY = this.y0 + this.middle.y / this.s;
     for (const r of this.dl.regions) {
       const ext = regionExtentAt(r, midY);
       if (!ext) continue;
-      const a = Math.max(RULER_W + 8, (ext[0] - this.x0) * this.s);
-      const b = Math.min(this.cssW - 8, (ext[1] - this.x0) * this.s);
+      const a = Math.max(leftEdge, (ext[0] - this.x0) * this.s);
+      const b = Math.min(rightEdge, (ext[1] - this.x0) * this.s);
       if (b - a < 40) continue;
-      let label = spaced(r.name.toUpperCase());
-      let size = 12;
-      ctx.font = `600 ${size}px Georgia, serif`;
-      let w = ctx.measureText(label).width;
-      if (r.short && w * 8 / 12 > b - a - 6) { label = spaced(r.short.toUpperCase()); w = ctx.measureText(label).width; }
-      if (w > b - a - 6) { size = Math.max(8, Math.floor((size * (b - a - 6)) / w)); ctx.font = `600 ${size}px Georgia, serif`; w = ctx.measureText(label).width; }
-      const cx = (a + b) / 2;
-      if (w > b - a + 4 || cx - w / 2 < lastRight + 6) continue;
-      ctx.fillText(label, cx, HEADER_H / 2 + 1);
+      const fits = (name: string, size: number) => { ctx.font = `600 ${size}px ${SANS}`; track(ctx, 0.17 * size); return ctx.measureText(name.toUpperCase()).width <= b - a - 6; };
+      const [name, size] = fits(r.name, 13.5) ? [r.name, 13.5] : r.short && fits(r.short, 13.5) ? [r.short, 13.5] : [r.short ?? r.name, 10.5];
+      if (!fits(name, size)) continue;
+      const w = ctx.measureText(name.toUpperCase()).width, cx = (a + b) / 2;
+      if (cx - w / 2 < lastRight + 10) continue;
+      // Tracking also follows the last letter: shift by half of it to stay centred.
+      ctx.fillText(name.toUpperCase(), cx + (0.17 * size) / 2, HEADER_H / 2 + 0.5);
       lastRight = cx + w / 2;
     }
+    track(ctx, 0);
     if (laneHeads.length) {
-      ctx.font = '600 11px ui-sans-serif, -apple-system, sans-serif';
-      let lastRight = -Infinity;
-      for (const l of [...laneHeads].sort((a, b) => a.cx - b.cx)) {
-        const x = (l.cx - this.x0) * this.s;
-        if (x < RULER_W + 10 || x > this.cssW - 10) continue;
-        const w = ctx.measureText(l.name).width;
-        if (x - w / 2 < lastRight + 8) continue;
-        lastRight = x + w / 2;
-        ctx.fillStyle = l.prominence <= 2 ? INK : INK_SOFT;
-        ctx.fillText(l.name, x, HEADER_H + LANE_HEADER_H / 2);
-        ctx.fillRect(x - 0.5, HEADER_H + LANE_HEADER_H - 4, 1, 4);
+      ctx.font = `600 13px ${SANS}`;
+      let last = -Infinity;
+      for (const l of [...laneHeads].sort((a, b) => a.prominence - b.prominence || a.cx - b.cx).reduce<{ l: (typeof laneHeads)[number]; x: number; w: number }[]>((kept, l) => {
+        // The weightier lanes choose first; a name that would touch one already there is left out.
+        const x = (l.cx - this.x0) * this.s, w = ctx.measureText(l.name).width;
+        if (x - w / 2 < leftEdge || x + w / 2 > rightEdge || kept.some((k) => Math.abs(k.x - x) < (k.w + w) / 2 + 12)) return kept;
+        kept.push({ l, x, w });
+        return kept;
+      }, []).sort((a, b) => a.x - b.x)) {
+        if (l.x < last) continue;
+        last = l.x;
+        ctx.fillStyle = INK;
+        ctx.fillText(l.l.name, l.x, HEADER_H + LANE_HEADER_H / 2 - 5);
+        // The lane itself reaches up into the frame, in the ink it wears at the top of the view.
+        const ink = this.inks.get(l.l.id), item = ink && this.dl.items[ink.item]!;
+        const lw = Math.max(5, Math.min(26, item ? (item.b![2] - item.b![0]) * this.s * 0.8 : 5));
+        ctx.fillStyle = this.alone(inkAt(ink, lens, viewTop));
+        const r = Math.min(5, lw / 2);
+        ctx.beginPath();
+        ctx.roundRect(l.x - lw / 2, headerH - 8, lw, 6.5, [r, r, 0, 0]);
+        ctx.fill();
       }
     }
-    ctx.fillStyle = INK_SOFT;
-    ctx.fillRect(0, headerH - 1, this.cssW, 1);
 
-    // Frozen year ruler with steps that adapt to the zoom.
-    ctx.globalAlpha = 0.93;
-    ctx.fillStyle = PAPER;
-    ctx.fillRect(0, headerH, RULER_W, this.cssH - headerH);
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = INK_SOFT;
-    ctx.fillRect(RULER_W - 1, headerH, 1, this.cssH - headerH);
-    // Tick spacing follows the local scale: each stretch of the piecewise time axis gets its own steps.
+    // The years: steps adapt to the local scale, as each stretch of the time axis has its own.
     const steps = [1, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000];
     const yTop = yToYear(this.dl, this.y0 + headerH / this.s);
     const yBot = yToYear(this.dl, this.y0 + this.cssH / this.s);
     const t = this.dl.time;
     const parts = t.segments ?? [{ year0: t.year0, year1: t.year1, upy: t.unitsPerYear }];
+    const tagY = this.cursor && this.cursor.y > headerH ? this.cursor.y : null;
+    const slim = R < 60, size = slim ? 11.5 : 13;
     ctx.textAlign = 'right';
-    ctx.font = '11px ui-sans-serif, -apple-system, sans-serif';
     let lastLabel = -Infinity;
     for (const seg of parts) {
       const a = Math.max(seg.year0, yTop, t.year0);
@@ -701,72 +921,82 @@ export class Viewer {
       const minor = steps.find((st) => st * pxPerYear >= 9) ?? step;
       const majors = new Set(roundYears(Math.ceil(a), Math.floor(b), step));
       for (const yr of roundYears(Math.ceil(a), Math.floor(b), minor)) {
-        const py = yOf(yr);
+        const py = Math.round(yOf(yr)) + 0.5;
+        if (py < headerH + 6) continue;
         const major = majors.has(yr) && py - lastLabel >= 16;
-        ctx.fillStyle = major ? INK : INK_SOFT;
-        ctx.fillRect(RULER_W - (major ? 10 : 5), py, major ? 10 : 5, 1);
-        if (major) { ctx.fillText(rulerLabel(yr), RULER_W - 13, py); lastLabel = py; }
+        ctx.fillStyle = major ? INK : 'rgba(43, 36, 32, 0.38)';
+        const tick = (major ? 9 : 5) - (slim ? 3 : 0);
+        ctx.fillRect(R - tick, py - 0.5, tick, 1);
+        if (!major) continue;
+        lastLabel = py;
+        // The tag with the year under the pointer takes the place of any year it would cover.
+        if (tagY !== null && Math.abs(tagY - py) < 17) continue;
+        const [n, era] = yearParts(yr), bold = `600 ${n.length > 5 ? size - 1 : size}px ${SANS}`, light = `400 ${size - 3}px ${SANS}`;
+        let x = R - (slim ? 9 : 13);
+        ctx.font = light;
+        const ew = era ? ctx.measureText(era).width + 2.5 : 0;
+        ctx.font = bold;
+        // The longest year, "10,000 BCE", has to stay clear of the window's edge: on a phone its BCE goes.
+        if (era && x - ew - ctx.measureText(n).width >= 2) {
+          ctx.font = light;
+          ctx.fillStyle = INK_SOFT;
+          ctx.fillText(era, x, py + 1);
+          x -= ew;
+          ctx.font = bold;
+        }
+        ctx.fillStyle = INK;
+        ctx.fillText(n, x, py + 0.5);
       }
     }
     if (this.band) {
       const a = Math.max(headerH, yOf(this.band.from)), b = Math.min(this.cssH, yOf(this.band.to));
-      ctx.fillStyle = 'rgba(184, 57, 45, 0.8)';
-      if (b > a) ctx.fillRect(RULER_W - 4, a, 4, Math.max(2, b - a));
+      ctx.fillStyle = RED;
+      if (b > a) ctx.fillRect(R - 5, a, 5, Math.max(2, b - a));
     }
-    if (this.cursor && this.cursor.y > headerH) {
-      const yr = Math.round(yToYear(this.dl, this.y0 + this.cursor.y / this.s));
-      if (yr >= this.dl.time.year0 && yr <= this.dl.time.year1) {
-        ctx.fillStyle = 'rgba(184, 57, 45, 0.9)';
-        ctx.fillRect(0, this.cursor.y, RULER_W, 1);
-        ctx.fillRect(RULER_W, this.cursor.y, this.cssW - RULER_W, 0.5);
+    // One firm line closes the frame.
+    ctx.fillStyle = INK;
+    ctx.fillRect(0, headerH - 1.5, this.cssW, 1.5);
+    ctx.fillRect(R - 1.5, headerH, 1.5, this.cssH - headerH);
+
+    // The year under the pointer: a short lane on the ruler, and a hairline across the chart.
+    if (tagY !== null) {
+      const yr = Math.round(yToYear(this.dl, this.y0 + tagY / this.s));
+      if (yr >= t.year0 && yr <= t.year1) {
+        ctx.fillStyle = 'rgba(184, 57, 45, 0.55)';
+        ctx.fillRect(R, tagY, this.cssW - R, 0.75);
+        ctx.fillStyle = RED;
+        ctx.beginPath();
+        ctx.roundRect(3, tagY - 11, R + 4, 22, 11);
+        ctx.fill();
+        const [n, era] = yearParts(yr);
+        ctx.fillStyle = '#FFFDF6';
+        ctx.textAlign = 'left';
+        ctx.font = `600 ${size + 0.5}px ${SANS}`;
+        const nw = ctx.measureText(n).width;
+        ctx.font = `400 ${size - 3}px ${SANS}`;
+        const ew = era ? ctx.measureText(era).width + 2.5 : 0;
+        const x = 5 + (R - nw - ew) / 2;
+        if (era) ctx.fillText(era, x + nw + 2.5, tagY + 1);
+        ctx.font = `600 ${size + 0.5}px ${SANS}`;
+        ctx.fillText(n, x, tagY + 0.5);
       }
     }
-
-    const level = z < 2.5 ? 'The wall' : z < 7 ? 'The era' : z < 22 ? 'The century' : 'Detail';
-    const cursorYear = this.cursor ? formatYear(Math.round(yToYear(this.dl, this.y0 + this.cursor.y / this.s))) : '';
-    const hoverName = this.hover ? this.folio.entries[this.hover]?.title : undefined;
-    let text = `${level} · ×${z < 10 ? z.toFixed(1) : Math.round(z)}${cursorYear ? ' · ' + cursorYear : ''}${hoverName ? ' · ' + hoverName : ''}`;
-    if (this.showStats) {
-      const sorted = [...this.renderMs].sort((a, b) => a - b);
-      const med = sorted[Math.floor(sorted.length / 2)] ?? 0;
-      const p95 = sorted[Math.floor(sorted.length * 0.95)] ?? 0;
-      text += `\nlevel ${k} · tiles ${this.cache.size} cached, ${this.inflight.size} rendering, ${this.queue.length} queued\nrender median ${med.toFixed(1)} ms · p95 ${p95.toFixed(1)} ms · ${this.workers.length} workers`;
-    }
-    if (this.status.textContent !== text) this.status.textContent = text;
   }
 
-  private drawMinimap() {
-    const r = this.miniRect();
-    if (!r || !this.mini) return;
-    const { ctx } = this;
-    ctx.globalAlpha = 0.95;
-    ctx.fillStyle = PAPER;
-    ctx.fillRect(r.x - 4, r.y - 4, r.w + 8, r.h + 8);
-    ctx.globalAlpha = 1;
-    ctx.drawImage(this.mini.bitmap, r.x, r.y, r.w, r.h);
-    ctx.strokeStyle = INK_SOFT;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(r.x - 4, r.y - 4, r.w + 8, r.h + 8);
-    const k = r.w / this.dl.width;
-    const vx = r.x + this.x0 * k, vy = r.y + this.y0 * k, vw = (this.cssW / this.s) * k, vh = (this.cssH / this.s) * k;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(r.x, r.y, r.w, r.h);
-    ctx.clip();
-    ctx.fillStyle = 'rgba(184, 57, 45, 0.12)';
-    ctx.fillRect(vx, vy, Math.max(3, vw), Math.max(3, vh));
-    ctx.strokeStyle = ACCENT;
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(vx, vy, Math.max(3, vw), Math.max(3, vh));
-    ctx.restore();
+  /** Timings of the tile workers (D), for debugging. */
+  private drawStats(k: number) {
+    const sorted = [...this.renderMs].sort((a, b) => a - b), at = (q: number) => (sorted[Math.floor(sorted.length * q)] ?? 0).toFixed(1);
+    this.status.textContent = `level ${k} · tiles ${this.cache.size} cached, ${this.inflight.size} rendering, ${this.queue.length} queued\nrender median ${at(0.5)} ms · p95 ${at(0.95)} ms · ${this.workers.length} workers`;
   }
 }
 
-function spaced(s: string) {
-  return s.split('').join(' ');
+/** Letter-spacing on the canvas, where the browser has it (the names still read without). */
+function track(ctx: CanvasRenderingContext2D, px: number) {
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${px}px`;
 }
 
-function rulerLabel(yr: number) {
+/** A year for the ruler: "1594", or "10,000" with a small "BCE" after it. */
+function yearParts(yr: number): [string, string] {
   const t = formatYear(yr);
-  return t.replace(' BCE', ' BC').replace(' CE', '');
+  return t.endsWith(' BCE') ? [Number(t.slice(0, -4)).toLocaleString('en-US').replace(/^(\d),(\d{3})$/, '$1$2'), 'BCE'] : [t.replace(' CE', ''), ''];
 }

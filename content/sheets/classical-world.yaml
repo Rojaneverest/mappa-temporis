@@ -26,4 +26,4 @@ eras:
     name: Middle Ages
     span: 501 – 1500
     forces: [climate, migration, disease]
-    turningPoint: { title: Volcanic winter and plague, label: Volcanic winters of 536 · Plague of Justinian, span: 536 – 549 CE }
+    turningPoint: { title: Volcanic winter and plague, label: The volcanic winters of 536 and the Plague of Justinian, span: 536 – 549 CE }

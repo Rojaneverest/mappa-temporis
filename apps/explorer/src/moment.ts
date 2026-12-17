@@ -1,0 +1,126 @@
+// The moment: the bottom-left corner of the frame says when you are. The year under the pointer, its age,
+// and the world as it was (Cliopatria, Seshat Global History Databank, CC BY 4.0), in the colours the chart is
+// wearing. Loading, projecting and drawing the borders happen in a worker (atlas-worker.ts).
+import { formatYear } from '../../../packages/core/src/dates.ts';
+import type { FromAtlas, LensInks, ToAtlas } from './atlas-worker.ts';
+
+export type MapSize = 'folded' | 'small' | 'large';
+export interface Age { name: string; top: number; bottom: number }
+
+export class Moment {
+  private el: HTMLElement;
+  private worker: Worker | null = null;
+  private canvas: HTMLCanvasElement;
+  private yearEl: HTMLElement;
+  private ageEl: HTMLElement;
+  private placeEl: HTMLElement;
+  private ages: Age[];
+  private indexUrl: string;
+  private sent = '';
+  private inks: LensInks | null = null;
+  private now = { year: 0, y: 0, focus: null as string | null };
+  private hoverLane: string | null = null;
+  size: MapSize = 'small';
+  /** Clicking a state that has a lane picks that lane. */
+  onPickLane: (laneId: string) => void = () => {};
+  onMeanwhile: (year: number) => void = () => {};
+  onSize: (size: MapSize) => void = () => {};
+
+  constructor(el: HTMLElement, ages: Age[], indexUrl: string) {
+    this.el = el;
+    this.ages = ages;
+    this.indexUrl = indexUrl;
+    el.innerHTML = `
+      <div class="map"><canvas role="img" aria-label="The world in this year"></canvas><p class="credit">Borders: Cliopatria (Seshat), CC BY 4.0</p></div>
+      <div class="when"><output class="year"></output><button type="button" class="lane-button" data-meanwhile title="Everything happening around this year (Y)">Meanwhile</button>
+        <p class="where"><span class="age"></span><span class="place"></span></p>
+        <p class="map-tools"><button type="button" class="word" data-size="large">Larger</button><button type="button" class="word" data-size="folded" title="Fold the map away (A)">Fold</button><button type="button" class="word unfold" data-size="small" title="The world in this year (A)">Map</button></p></div>`;
+    this.canvas = el.querySelector('canvas')!;
+    this.yearEl = el.querySelector('.year')!;
+    this.ageEl = el.querySelector('.age')!;
+    this.placeEl = el.querySelector('.place')!;
+    el.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest('button');
+      if (t?.dataset.size) this.resize(this.size === 'large' && t.dataset.size === 'large' ? 'small' : (t.dataset.size as MapSize));
+      else if (t?.hasAttribute('data-meanwhile')) this.onMeanwhile(this.now.year);
+      else if (e.target === this.canvas && this.hoverLane) this.onPickLane(this.hoverLane);
+    });
+    // Pointer moves arrive far more often than frames: forward at most one per frame.
+    let pending: { x: number; y: number } | null = null;
+    this.canvas.addEventListener('pointermove', (e) => {
+      const r = this.canvas.getBoundingClientRect();
+      if (!pending) requestAnimationFrame(() => { if (pending) this.post({ type: 'hover', ...pending }); pending = null; });
+      pending = { x: e.clientX - r.left, y: e.clientY - r.top };
+    });
+    this.canvas.addEventListener('pointerleave', () => { pending = null; this.post({ type: 'leave' }); });
+    // Its corner is cut to the room there is, so the map follows its sheet rather than the window.
+    let was = 0;
+    new ResizeObserver(() => { const { w } = this.box(); if (w && w !== was) { was = w; this.fit(); } }).observe(this.canvas.parentElement!);
+  }
+
+  private post(msg: ToAtlas, transfer: Transferable[] = []) { this.worker?.postMessage(msg, transfer); }
+
+  /** The map's size on screen, from its sheet. */
+  private box() {
+    const w = this.canvas.parentElement!.clientWidth;
+    return { w, h: Math.round(w * 0.47) };
+  }
+
+  /** The map is fetched the first time there is something to see of it, not before. */
+  private start(w: number, h: number) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.canvas.width = Math.round(w * dpr);
+    this.canvas.height = Math.round(h * dpr);
+    this.canvas.style.height = `${h}px`;
+    this.worker = new Worker(new URL('./atlas-worker.ts', import.meta.url), { type: 'module' });
+    this.worker.onmessage = (e: MessageEvent<FromAtlas>) => {
+      this.hoverLane = e.data.hoverLane;
+      this.canvas.style.cursor = e.data.hoverLane ? 'pointer' : '';
+      this.placeEl.textContent = e.data.name ?? '';
+    };
+    const off = this.canvas.transferControlToOffscreen();
+    this.post({ type: 'init', canvas: off, indexUrl: new URL(this.indexUrl, location.href).href, w, h, dpr }, [off]);
+    this.post({ type: 'lens', inks: this.inks });
+    this.sent = '';
+    this.set(this.now.year, this.now.y, this.now.focus);
+  }
+
+  private fit() {
+    const { w, h } = this.box();
+    if (this.size === 'folded' || !w) return; // folded away, or standing aside for the index
+    if (!this.worker) { this.start(w, h); return; }
+    this.canvas.style.height = `${h}px`;
+    this.post({ type: 'size', w, h });
+  }
+
+  resize(size: MapSize) {
+    this.size = size;
+    this.el.dataset.size = size;
+    const larger = this.el.querySelector('[data-size="large"]') as HTMLButtonElement;
+    larger.textContent = size === 'large' ? 'Smaller' : 'Larger';
+    larger.title = size === 'large' ? 'Back to the corner' : 'A closer look at the borders';
+    if (size === 'folded') this.placeEl.textContent = '';
+    this.onSize(size);
+    this.fit();
+  }
+
+  /** The colours the chart is wearing (null: its own). */
+  setInks(inks: LensInks | null) {
+    this.inks = inks;
+    this.post({ type: 'lens', inks });
+  }
+
+  /** The year (astronomical), its height on the chart, and the lane in focus; only changes are passed on. */
+  set(year: number, y: number, focus: string | null) {
+    const yr = Math.round(year);
+    this.now = { year: yr, y, focus };
+    const key = `${yr}|${focus}|${this.inks ? Math.round(y / 40) : ''}`;
+    if (key === this.sent) return;
+    this.sent = key;
+    const [n, era] = formatYear(yr).split(' ');
+    this.yearEl.innerHTML = `${Number(n) >= 10000 ? Number(n).toLocaleString('en-US') : n}${era === 'BCE' ? '<small>BCE</small>' : yr <= 999 ? '<small>CE</small>' : ''}`;
+    const age = this.ages.find((a) => y < a.bottom) ?? this.ages[this.ages.length - 1];
+    if (age && this.ageEl.textContent !== age.name) this.ageEl.textContent = age.name;
+    this.post({ type: 'set', year: yr, y, focus });
+  }
+}

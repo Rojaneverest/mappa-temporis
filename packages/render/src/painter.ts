@@ -3,7 +3,7 @@
 import type { Canvas, CanvasKit, FontCollection, Image, Paint, Paragraph, Path } from 'canvaskit-wasm';
 import type { DisplayList, ImageItem, Item, TextItem } from './displaylist.ts';
 import { buildParagraph } from './text.ts';
-import { PAPER, INK_SOFT } from '../../core/src/palette.ts';
+import { PAPER, INK_SOFT, mix } from '../../core/src/palette.ts';
 
 /** Below this on-screen size text is drawn as soft grey lines ("greeking"). */
 export const GREEK_BELOW_PX = 5;
@@ -156,18 +156,26 @@ export class Painter {
     canvas.translate(-view.x0, -view.y0);
     const zoom = view.zoom ?? view.s;
     const lens = lensOf(view.layers);
+    // One colour of a lens's key, seen alone: every other form steps back (decision 70).
+    const only = lens ? layerValue(view.layers, 'only:') : null;
+    const alone = (c: string) => (only && c !== only ? stepBack(c) : c);
+    const overview = view.layers?.has('overview');
+    // The stops of a thread that is drawn keep their words, whatever the lens leaves out.
+    const lit = lens ? this.threadStops(view.layers!) : null;
     for (const i of indices) {
       const item = this.dl.items[i]!;
       if (item.layer && !view.layers?.has(item.layer)) continue;
+      // Dots keep their size on screen, so a sheet drawn very small would be all dots.
+      if (overview && item.k === 'rect' && item.dot) continue;
       // Under a lens the engravings step out entirely (decision 59).
       if (lens && item.layer === 'atmosphere') continue;
       // Lanes the lens doesn't touch recede into a solid paper tint rather than going see-through.
       const tint = lens && item.lk === 'lane' && item.alt && !item.lens?.includes(lens) ? item.alt : undefined;
       const bands = lens ? item.tints?.[lens] : undefined;
-      const alpha = (item.alpha ?? 1) * fadeAt(item.fade, zoom) * (item.fadeOut ? 1 - fadeAt(item.fadeOut, zoom) : 1) * lensDim(item, lens);
+      const alpha = (item.alpha ?? 1) * fadeAt(item.fade, zoom) * (item.fadeOut ? 1 - fadeAt(item.fadeOut, zoom) : 1) * (lit && item.k === 'text' && item.ref && lit.has(item.ref) ? 1 : lensDim(item, lens));
       if (alpha <= 0.01) continue;
       switch (item.k) {
-        case 'text': this.drawText(canvas, i, item, alpha, view.s, bands?.[0]?.[1]); break;
+        case 'text': this.drawText(canvas, i, item, only && bands && item.ref && this.formAt(item.ref, lens!, item.y + (item.rot ? item.w / 2 : 0)) !== only ? alpha * 0.4 : alpha, view.s, bands?.[0]?.[1]); break;
         case 'image': this.drawImage(canvas, item, alpha, view.s); break;
         case 'rect': {
           if (item.dot) {
@@ -218,7 +226,7 @@ export class Painter {
               if ((bands[j + 1]?.[0] ?? Infinity) < view.y0) continue;
               canvas.save();
               if (j > 0) canvas.clipRect(ck.LTRBRect(view.x0 - 1e4, y, view.x0 + view.widthPx / view.s + 1e4, y1 + 1e4), ck.ClipOp.Intersect, false);
-              canvas.drawPath(path, item.fill ? this.styled(color, alpha, 'fill') : this.styled(color, alpha, 'stroke', item.sw, item.hair, view.s, item.dash));
+              canvas.drawPath(path, item.fill ? this.styled(alone(color), alpha, 'fill') : this.styled(alone(color), alpha, 'stroke', item.sw, item.hair, view.s, item.dash));
               canvas.restore();
             }
             break;
@@ -273,6 +281,32 @@ export class Painter {
     p.setShader(null);
     grain.delete();
   }
+
+  /** Events on the threads switched on. */
+  private threadStops(layers: ReadonlySet<string>): Set<string> | null {
+    const on = [...layers].filter((l) => l.startsWith('thread:'));
+    if (!on.length) return null;
+    if (!this.stops) {
+      this.stops = new Map();
+      for (const it of this.dl.items) if (it.layer?.startsWith('thread:') && it.ref && it.ref !== it.layer) (this.stops.get(it.layer) ?? this.stops.set(it.layer, new Set()).get(it.layer)!).add(it.ref);
+    }
+    return new Set(on.flatMap((l) => [...(this.stops!.get(l) ?? [])]));
+  }
+  private stops: Map<string, Set<string>> | null = null;
+
+  /** The colour a state wears under a lens at a height on the sheet. */
+  private formAt(ref: string, lens: string, y: number): string | undefined {
+    if (!this.forms) {
+      this.forms = new Map();
+      // Branches carry a state's id too; the state itself is the tallest of its shapes.
+      for (const it of this.dl.items) if (it.k === 'path' && it.tints && it.ref && !it.layer) {
+        const h = it.b![3] - it.b![1], seen = this.forms.get(it.ref);
+        if (!seen || h > seen.h) this.forms.set(it.ref, { h, tints: it.tints });
+      }
+    }
+    return this.forms.get(ref)?.tints[lens]?.filter(([from]) => from <= y).at(-1)?.[1];
+  }
+  private forms: Map<string, { h: number; tints: Record<string, [number, string][]> }> | null = null;
 
   private styled(color: string, alpha: number, style: 'fill' | 'stroke', sw = 1, hair = false, s = 1, dash?: number[], multiply = false): Paint {
     const ck = this.ck;
@@ -358,9 +392,15 @@ export class Painter {
 
 /** The lens switched on, if any (the viewer passes it as the layer "lens:<id>"). */
 export function lensOf(layers: ReadonlySet<string> | undefined): string | null {
-  if (layers) for (const l of layers) if (l.startsWith('lens:')) return l.slice(5);
+  return layerValue(layers, 'lens:');
+}
+function layerValue(layers: ReadonlySet<string> | undefined, prefix: string): string | null {
+  if (layers) for (const l of layers) if (l.startsWith(prefix)) return l.slice(prefix.length);
   return null;
 }
+
+/** A colour gone quiet: greyed and lightened, still solid (as the build does for lanes outside a lens). */
+export const stepBack = (color: string) => mix(mix(color, INK_SOFT, 0.35), PAPER, 0.62);
 
 /**
  * Under a lens (decision 59): matching labels stay full and the rest fade; pictures outside the lens
