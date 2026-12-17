@@ -91,7 +91,7 @@ function resize(w: number, h: number) {
 async function init(m: Extract<ToAtlas, { type: 'init' }>) {
   dpr = m.dpr;
   // The names of the seas are lettered like the rest of the interface.
-  const face = new FontFace('Serif UI', `url(${import.meta.env.BASE_URL}fonts/ui/serif-i.woff2)`, { style: 'italic' });
+  const face = new FontFace('Book UI', `url(${import.meta.env.BASE_URL}fonts/ui/serif-i.woff2)`, { style: 'italic' });
   void face.load().then(() => { (self as unknown as { fonts: FontFaceSet }).fonts.add(face); base = null; drawn = ''; schedule(); }).catch(() => {});
   ctx = m.canvas.getContext('2d')!;
   resize(m.w, m.h);
@@ -186,7 +186,7 @@ function drawBase() {
   if (W > 500) {
     // Seas are named in italics, where there is room for it.
     b.fillStyle = 'rgba(43, 36, 32, 0.72)';
-    b.font = "italic 400 15.5px 'Serif UI', Georgia, serif";
+    b.font = "italic 400 15.5px 'Book UI', Georgia, serif";
     if ('letterSpacing' in b) b.letterSpacing = '2px';
     b.textAlign = 'center';
     for (const [sea, at] of [['Pacific Ocean', [-141, 2]], ['Atlantic Ocean', [-43, 28]], ['Indian Ocean', [80, -20]]] as [string, [number, number]][]) b.fillText(sea, ...projection(at)!);

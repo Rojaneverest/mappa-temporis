@@ -109,14 +109,14 @@ viewer.onViewChange = writeHash;
 
 function readHash(opened = false) {
   const params = new URLSearchParams(location.hash.slice(1));
-  const v = params.get('v')?.split(',').map(Number);
-  if (v && v.length === 3 && v.every(Number.isFinite)) viewer.setView({ cx: v[0]!, cy: v[1]!, z: v[2]! } satisfies ViewState);
-  const s = params.get('s');
-  if (s && folio.entries[s] && (!v || params.get('at') !== placeOf(s))) { select(s, opened ? 'instant' : true); return; }
-  if (s === 'lifetime') { if (born) showLifetime(false); return; }
-  if (s?.startsWith('meanwhile:') && Number.isFinite(Number(s.slice(10)))) { showMeanwhile(Number(s.slice(10))); return; }
-  viewer.select(s && folio.entries[s] ? s : null);
-  panel.show(s && folio.entries[s] ? s : null);
+  const v = params.get('v')?.split(',').map(Number), s = params.get('s');
+  const view = () => { if (v && v.length === 3 && v.every(Number.isFinite)) viewer.setView({ cx: v[0]!, cy: v[1]!, z: v[2]! } satisfies ViewState); };
+  if (s && folio.entries[s] && (!v || params.get('at') !== placeOf(s))) { view(); select(s, opened ? 'instant' : true); return; }
+  // First the page, then the view: how far the paper can be pulled depends on what lies over it.
+  if (s === 'lifetime') { if (born) showLifetime(false); }
+  else if (s?.startsWith('meanwhile:') && Number.isFinite(Number(s.slice(10)))) showMeanwhile(Number(s.slice(10)));
+  else { viewer.select(s && folio.entries[s] ? s : null); panel.show(s && folio.entries[s] ? s : null); }
+  view();
 }
 
 const THIS_YEAR = new Date().getFullYear();

@@ -39,6 +39,17 @@ Share of 1440 × 900 screens with something to look at, all lenses off:
 (The table in `15-art-plan.md` was counted more generously; both columns here use one measure.)
 The deepest view is still mostly words and open paper. More engravings alone will not change that: there are 1,870 such screens.
 
+## Put right along the way
+- A link opened on a phone showed the wrong centuries above the page: the camera jumped before it knew the page was
+  there. A link with a saved view moved for the same reason, on a desktop too near the right edge. Both now land exactly.
+- A typeface must never be named after a CSS keyword. The production build drops the quotes, browsers then ignore
+  `Serif UI`, and the site falls back to Georgia while the development server looks right. There is a test for it.
+
+## Checked
+On the production build, in a headless browser: every control (49 steps), links, keyboard only, calm motion and a phone
+(22), nine window sizes, eight saved links, the typefaces, and downloads that fail. 60 frames a second, as before.
+Not checked: Safari, Firefox and a real phone.
+
 ## Adding to it
 - An engraving: one line in `content/atmosphere.yaml` under its era. `lanes:` names the states it belongs to: the layout
   looks beside them first, and the first engraving in the file that names a state opens its page. Check the caption

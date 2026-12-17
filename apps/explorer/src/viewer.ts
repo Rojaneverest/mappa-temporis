@@ -22,7 +22,7 @@ const LANE_HEADER_H = 26;
 const MINI_W = 180;
 const RED = '#B8392D';
 /** The frame is lettered like the interface (decision 71): names in carved capitals, everything else in the book face. */
-const SERIF = "'Serif UI', Georgia, serif", CAPS = "'Cinzel UI', 'Serif UI', Georgia, serif";
+const SERIF = "'Book UI', Georgia, serif", CAPS = "'Cinzel UI', 'Book UI', Georgia, serif";
 /** Zoom factors of the four depths, as the locator offers them. */
 export const DEPTHS = [{ name: 'the wall', z: 1 }, { name: 'an age', z: 4 }, { name: 'a century', z: 12 }, { name: 'a lifetime', z: 34 }];
 
@@ -228,12 +228,18 @@ export class Viewer {
     this.dirty = true;
   }
 
+  /** A jump lands before the sheets have finished sliding in or out: count them as there already. */
+  private settle() {
+    if (this.insetFrom) { this.inset = { ...this.insetGoal }; this.insetFrom = null; }
+  }
+
   get view(): ViewState {
     return { cx: this.x0 + this.cssW / 2 / this.s, cy: this.y0 + this.cssH / 2 / this.s, z: this.s / this.fitScale };
   }
 
   setView(v: ViewState) {
     this.stopFlight();
+    this.settle();
     this.s = Math.min(MAX_SCALE, Math.max(this.fitScale, v.z * this.fitScale));
     this.x0 = v.cx - this.cssW / 2 / this.s;
     this.y0 = v.cy - this.cssH / 2 / this.s;
@@ -318,8 +324,10 @@ export class Viewer {
       if (t < 1) this.flight = requestAnimationFrame(step);
       else { this.flight = null; this.moved(); }
     };
-    if (instant || calm) step(Infinity);
-    else this.flight = requestAnimationFrame(step);
+    if (instant || calm) {
+      this.settle();
+      step(Infinity);
+    } else this.flight = requestAnimationFrame(step);
   }
 
   setBand(band: { from: number; to: number; label: string } | null) {
