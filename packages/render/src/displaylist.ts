@@ -28,6 +28,9 @@ interface Base {
   lens?: string[];
   /** Lanes under a lens they are not part of: drawn in this receding tint instead of their colour. */
   alt?: string;
+  /** Recoloured under a lens (the power lens: form of government): for each lens, the colour from each
+   *  world y downwards, top first. Text takes the first colour. */
+  tints?: Record<string, [number, string][]>;
 }
 
 export interface TextItem extends Base {
@@ -121,7 +124,7 @@ export interface DisplayList {
    *  region's extent down the sheet; x0/x1 are its limits over all time. */
   regions: { x0: number; x1: number; name: string; short?: string; samples?: { y: number; x0: number; x1: number }[] }[];
   /** Lenses offered by the viewer, with how many drawn labels each lights up. */
-  lenses?: { id: string; name: string; color: string; note: string; count: number }[];
+  lenses?: { id: string; name: string; color: string; note: string; count: number; forms?: { name: string; color: string; note: string }[] }[];
   items: Item[];
   stats: Record<string, number>;
 }

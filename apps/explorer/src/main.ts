@@ -151,6 +151,8 @@ setTools(recall('mt-tools') === 'open');
 // ---- lenses: one theme lit up, everything else steps back (Phase 4)
 const lensMenu = menu('lenses-btn', 'lenses-menu');
 const lensChip = document.getElementById('lens-chip')!;
+const lensKey = document.getElementById('lens-key')!;
+let keyOpen = recall('mt-key') ? recall('mt-key') === 'open' : window.innerWidth > 720;
 const lensDot = document.querySelector('#lenses-btn .dot') as HTMLElement;
 const activeLens = () => dl.lenses?.find((l) => on.has(`lens:${l.id}`)) ?? null;
 function setLens(id: string | null) {
@@ -165,7 +167,10 @@ function renderLenses() {
       <span class="swatch" style="background:${l.color}"></span><span>${l.name}<span class="desc">${l.note}</span></span><span class="n">${l.count}</span></div>`).join('')
     + `<div class="row" data-lens="">No lens</div><p>Lights up one theme across the whole chart; coloured dots mark it even when zoomed out. K toggles this menu.</p>`;
   lensChip.classList.toggle('on', !!cur);
-  lensChip.innerHTML = cur ? `<span class="swatch" style="background:${cur.color}"></span>${cur.name}<span class="n">${cur.count} marked</span><button aria-label="Turn the lens off">×</button>` : '';
+  lensChip.innerHTML = cur ? `<span class="swatch" style="background:${cur.color}"></span>${cur.forms ? `<button class="name" aria-expanded="${keyOpen}" aria-controls="lens-key" title="What the colours mean">${cur.name}</button>` : cur.name}<span class="n">${cur.count} marked</span><button class="off" aria-label="Turn the lens off">×</button>` : '';
+  // What the lane colours mean, for a lens that recolours them (decision 66).
+  lensKey.innerHTML = (cur?.forms ?? []).map((f) => `<li title="${f.note.replace(/"/g, '&quot;')}"><i style="background:${f.color}"></i>${f.name}</li>`).join('');
+  lensKey.classList.toggle('on', !!cur?.forms && keyOpen);
   lensDot.classList.toggle('on', !!cur);
   if (cur) lensDot.style.background = cur.color;
 }
@@ -175,7 +180,11 @@ lensMenu.el.addEventListener('click', (e) => {
   const id = row.dataset.lens || null;
   setLens(activeLens()?.id === id ? null : id);
 });
-lensChip.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('button')) setLens(null); });
+lensChip.addEventListener('click', (e) => {
+  const button = (e.target as HTMLElement).closest('button');
+  if (button?.classList.contains('off')) setLens(null);
+  else if (button) { keyOpen = !keyOpen; remember('mt-key', keyOpen ? 'open' : 'closed'); renderLenses(); }
+});
 hotkey('kK', () => lensMenu.toggle());
 
 // ---- threads: follow a story across regions (Phase 4)

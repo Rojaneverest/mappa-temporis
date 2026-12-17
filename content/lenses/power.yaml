@@ -1,0 +1,1177 @@
+# The Power & government lens (decision 66): drawn only while the lens is on.
+# forms — the kinds of government states are coloured by, and the legend; governments — how each state
+# was governed, from its start and from the date of each change; treaties — lines joining the lanes
+# that signed; images, cards, notes — as in war.yaml.
+# From 1789 on, "democracy" follows V-Dem's yearly classification (electoral or liberal democracy),
+# through Our World in Data; runs of only a few years are left out. Everything earlier is our own judgement.
+# Claude drafts, Rojan reviews (decision 6).
+lens: power
+
+forms:
+  - { id: clans, name: "Clans and peoples", color: "#9A8862", note: "Chiefs, elders or councils led by kinship and custom, with no standing state above them." }
+  - { id: city, name: "City-states", color: "#2E8C8C", note: "Each city ruled itself, under its own king, council or leading families." }
+  - { id: crown, name: "Kingdom", color: "#B5801F", note: "One king or queen, usually by birth, ruled with nobles, priests or officials." }
+  - { id: empire, name: "Empire", color: "#7E3567", note: "One ruler over many peoples and lands, governed from a single centre." }
+  - { id: faith, name: "Rule by religious leaders", color: "#4A8A42", note: "The ruler held power as the head of a faith: a caliph, a pope, a lama or a council of clerics." }
+  - { id: council, name: "Elected by a few", color: "#5E90C4", note: "A republic or a parliament ruled, but only some could vote: citizens by birth, men, the propertied, or one race." }
+  - { id: democracy, name: "Democracy", color: "#1F4C9A", note: "Most adults can vote, and their votes can change the government. Athens, the first, counted only free men." }
+  - { id: abroad, name: "Ruled from abroad", color: "#C0583A", note: "A foreign power held the government: a colony, a province, a mandate or an occupation." }
+  - { id: party, name: "One party, army or strongman", color: "#45434C", note: "Power was held by force or by a single party, and could not be voted out." }
+  - { id: unfree, name: "Elections, but not free", color: "#85808F", note: "People vote, but the rulers control the courts, the press or the count, so power rarely changes hands." }
+
+governments:
+  bantu-expansion: clans
+  ghana-empire: crown
+  kush: crown
+  dmt: crown
+  aksum: crown
+  garamantes: crown
+  carthage: council
+  numidia: crown
+  vandal-kingdom: crown
+  san: clans
+  kerma: crown
+  mali: empire
+  songhai: empire
+  kanem-bornu: empire
+  ife-benin: crown
+  ashanti: { start: empire, 1902 CE: abroad, 1957 CE: unfree, 1966 CE: party, 1996 CE: democracy }
+  nigeria: { start: faith, 1903 CE: abroad, 1960 CE: unfree, 1966 CE: party, 1999 CE: unfree, 2012 CE: democracy }
+  swahili: city
+  great-zimbabwe: crown
+  mutapa: crown
+  kongo: { start: crown, 1888 CE: abroad }
+  zulu: { start: crown, 1887 CE: abroad }
+  south-africa: { start: abroad, 1910 CE: council, 1994 CE: democracy }
+  colonial-africa: abroad
+  rwanda: { start: party, 2003 CE: unfree }
+  makuria: crown
+  zagwe: crown
+  ethiopia: { start: empire, 1974 CE: party, 1994 CE: unfree }
+  almoravids: empire
+  morocco: { start: crown, 1912 CE: abroad, 1956 CE: crown }
+  algeria: { start: abroad, 1962 CE: party, 1997 CE: unfree }
+  oyo: empire
+  dahomey: crown
+  merina-madagascar: { start: crown, 1896 CE: abroad, 1960 CE: unfree, 1994 CE: democracy, 2009 CE: party, 2014 CE: unfree }
+  oman-zanzibar: crown
+  sudan: { start: crown, 1821 CE: abroad, 1885 CE: faith, 1899 CE: abroad, 1956 CE: party }
+  hausa: crown
+  senegal: { start: crown, 1890 CE: abroad, 1960 CE: unfree, 1990 CE: democracy }
+  liberia-sierra-leone: { start: abroad, 1847 CE: council, 1980 CE: party, 2006 CE: democracy }
+  luba-lunda: crown
+  congo: { start: abroad, 1960 CE: unfree, 1965 CE: party, 2006 CE: unfree }
+  angola-mozambique: { start: abroad, 1975 CE: party, 1994 CE: unfree }
+  zimbabwe: { start: crown, 1894 CE: abroad, 1923 CE: council, 1980 CE: unfree }
+  buganda: { start: crown, 1894 CE: abroad, 1962 CE: unfree, 1966 CE: party, 1996 CE: unfree }
+  kenya: { start: abroad, 1963 CE: unfree, 2003 CE: democracy }
+  somalia: { start: crown, 1889 CE: abroad, 1960 CE: unfree, 1969 CE: party, 1991 CE: none, 2012 CE: unfree }
+  ifriqiya: { start: abroad, 800 CE: crown, 1574 CE: abroad, 1956 CE: party }
+  maya: city
+  zapotec: crown
+  mississippian: clans
+  ancestral-puebloans: { start: clans, 1598 CE: abroad }
+  haudenosaunee: clans
+  british-america: abroad
+  united-states: { start: council, 1920 CE: democracy }
+  new-france-canada: { start: abroad, 1867 CE: council, 1921 CE: democracy }
+  toltecs: crown
+  aztec: empire
+  new-spain: { start: abroad, 1821 CE: council, 1876 CE: party, 1928 CE: unfree, 1996 CE: democracy }
+  taino: { start: clans, 1511 CE: abroad }
+  haiti: { start: abroad, 1804 CE: party, 2006 CE: unfree }
+  cuba: { start: abroad, 1902 CE: unfree, 1952 CE: party }
+  chimu: crown
+  inca: { start: crown, 1438 CE: empire }
+  peru: { start: abroad, 1824 CE: council, 1968 CE: party, 1980 CE: democracy, 1992 CE: unfree, 2001 CE: democracy }
+  brazil: { start: abroad, 1822 CE: crown, 1889 CE: council, 1930 CE: party, 1946 CE: unfree, 1964 CE: party, 1985 CE: democracy }
+  argentina: { start: abroad, 1816 CE: council, 1943 CE: party, 1983 CE: democracy }
+  arctic-peoples: clans
+  northwest-coast: clans
+  plains-peoples: { start: clans, 1890 CE: abroad }
+  mixtec: city
+  tarascan: crown
+  central-america: { start: abroad, 1821 CE: council, 1931 CE: party, 1986 CE: unfree, 2000 CE: democracy }
+  jamaica: { start: abroad, 1962 CE: democracy }
+  muisca: clans
+  colombia: { start: abroad, 1819 CE: council, 1991 CE: democracy }
+  venezuela: { start: abroad, 1821 CE: council, 1899 CE: party, 1959 CE: democracy, 2002 CE: unfree }
+  chile: { start: clans, 1541 CE: abroad, 1818 CE: council, 1932 CE: unfree, 1959 CE: democracy, 1973 CE: party, 1990 CE: democracy }
+  paraguay: { start: abroad, 1811 CE: party, 1870 CE: council, 1954 CE: party, 1993 CE: democracy }
+  xia: crown
+  shang: crown
+  western-zhou: crown
+  yan: crown
+  qin-state: crown
+  zhou-eastern: crown
+  qin: empire
+  han: empire
+  cao-wei: empire
+  western-jin: empire
+  sui: empire
+  tang: empire
+  chu: crown
+  shu-han: empire
+  eastern-jin: empire
+  southern-dynasties: empire
+  qi: crown
+  eastern-wu: empire
+  jin-state: crown
+  three-jin: crown
+  sixteen-kingdoms: crown
+  northern-wei: empire
+  eastern-wei-qi: empire
+  western-wei-zhou: empire
+  gojoseon: crown
+  goguryeo: crown
+  lelang: abroad
+  baekje: crown
+  silla: crown
+  gaya: city
+  yayoi: clans
+  kofun: crown
+  asuka: crown
+  five-dynasties: empire
+  song: empire
+  liao: empire
+  western-xia: empire
+  jin-jurchen: empire
+  yuan: empire
+  ming: empire
+  qing: empire
+  roc: { start: party, 1996 CE: democracy }
+  prc: party
+  balhae: crown
+  goryeo: crown
+  joseon: crown
+  korean-empire: { start: crown, 1910 CE: abroad }
+  south-korea: { start: abroad, 1948 CE: unfree, 1961 CE: party, 1988 CE: democracy }
+  north-korea: party
+  nara-heian: crown
+  shogunate: crown
+  edo: crown
+  empire-japan: empire
+  japan-postwar: democracy
+  nanzhao: crown
+  taiwan-early: { start: clans, 1624 CE: abroad }
+  hong-kong: { start: abroad, 1997 CE: party }
+  ryukyu: crown
+  ainu: { start: clans, 1869 CE: abroad }
+  mycenaeans: crown
+  greek-dark-ages: clans
+  hallstatt: clans
+  la-tene: clans
+  germanic-peoples: clans
+  franks: crown
+  anglo-saxons: crown
+  visigoths: crown
+  etruscans: city
+  roman-kingdom: crown
+  roman-republic: council
+  roman-empire: empire
+  western-roman: empire
+  ostrogoths: crown
+  lombards: crown
+  greek-poleis: city
+  athens: { start: city, 508 BCE: democracy }
+  sparta: council
+  macedon: crown
+  alexander-empire: empire
+  antigonid: crown
+  eastern-roman: empire
+  england: { start: crown, 1649 CE: council, 1660 CE: crown, 1689 CE: council }
+  scotland: crown
+  united-kingdom: { start: council, 1918 CE: democracy }
+  gaelic-ireland: { start: clans, 1541 CE: abroad, 1922 CE: democracy }
+  al-andalus: crown
+  castile: crown
+  spain: { start: crown, 1834 CE: council, 1923 CE: party, 1931 CE: democracy, 1939 CE: party, 1978 CE: democracy }
+  portugal: { start: crown, 1910 CE: council, 1926 CE: party, 1976 CE: democracy }
+  carolingians: empire
+  france: { start: crown, 1792 CE: council, 1804 CE: empire, 1815 CE: crown, 1848 CE: council, 1852 CE: empire, 1871 CE: democracy, 1940 CE: party, 1944 CE: democracy }
+  vikings: clans
+  scandinavia: { start: crown, 1906 CE: democracy }
+  dutch: { start: council, 1815 CE: crown, 1848 CE: council, 1918 CE: democracy }
+  papal-states: faith
+  italian-cities: city
+  italy: { start: council, 1922 CE: party, 1946 CE: democracy }
+  holy-roman-empire: empire
+  germany: { start: crown, 1871 CE: empire, 1919 CE: democracy, 1933 CE: party, 1949 CE: democracy }
+  habsburg-austria: empire
+  hungary: { start: crown, 1867 CE: council, 1920 CE: unfree, 1945 CE: party, 1990 CE: democracy, 2018 CE: unfree }
+  poland: { start: crown, 1573 CE: council, 1795 CE: abroad, 1918 CE: democracy, 1926 CE: party, 1989 CE: democracy }
+  slavs: clans
+  rus: crown
+  muscovy: { start: crown, 1547 CE: empire, 1917 CE: party, 1991 CE: unfree }
+  lithuania: { start: crown, 1569 CE: council }
+  bulgaria: crown
+  serbia: { start: crown, 1459 CE: abroad, 1817 CE: crown, 1945 CE: party, 2000 CE: democracy, 2014 CE: unfree }
+  greece-modern: { start: crown, 1875 CE: council, 1936 CE: party, 1946 CE: unfree, 1967 CE: party, 1974 CE: democracy }
+  yugoslavia: { start: crown, 1945 CE: party }
+  roman-britain: { start: clans, 43 CE: abroad, 410 CE: clans }
+  iberians: { start: clans, 218 BCE: abroad }
+  nuragic: clans
+  magna-graecia: city
+  thracians-dacians: { start: clans, 106 CE: abroad }
+  iceland-country: { start: council, 1262 CE: abroad, 1904 CE: democracy }
+  aragon: crown
+  flanders-belgium: { start: crown, 1384 CE: abroad, 1830 CE: council, 1900 CE: democracy }
+  switzerland: { start: council, 1848 CE: democracy }
+  bohemia: { start: crown, 1620 CE: abroad, 1918 CE: democracy, 1939 CE: abroad, 1948 CE: party, 1990 CE: democracy }
+  prussia: { start: faith, 1525 CE: crown }
+  sicily-naples: crown
+  croatia-bosnia: { start: crown, 1102 CE: abroad, 1945 CE: party, 1991 CE: unfree, 2000 CE: democracy }
+  romania: { start: crown, 1938 CE: party, 1990 CE: democracy }
+  bulgaria-modern: { start: crown, 1944 CE: party, 1990 CE: democracy }
+  finland-baltics: { start: faith, 1561 CE: abroad, 1918 CE: democracy, 1940 CE: abroad, 1991 CE: democracy }
+  ukraine: { start: crown, 1349 CE: abroad, 1649 CE: council, 1764 CE: abroad, 1991 CE: unfree, 2019 CE: democracy }
+  egypt-early-dynastic: crown
+  egypt-old-kingdom: crown
+  egypt-first-intermediate: crown
+  egypt-middle-kingdom: crown
+  egypt-second-intermediate: crown
+  egypt-new-kingdom: empire
+  canaan: city
+  early-israel: clans
+  hittites: empire
+  uruk: city
+  sumer: city
+  akkad: empire
+  ur-iii: empire
+  old-babylon: crown
+  kassite-babylon: crown
+  assyria-early: { start: city, 1363 BCE: crown }
+  mitanni: crown
+  elam: crown
+  fatimids: faith
+  ayyubids: crown
+  mamluks: crown
+  modern-egypt: { start: crown, 1882 CE: abroad, 1922 CE: crown, 1952 CE: party }
+  crusader-states: crown
+  saudi: crown
+  israel: democracy
+  rum: crown
+  ottoman: { start: crown, 1453 CE: empire }
+  turkey: { start: party, 1946 CE: unfree, 1961 CE: democracy, 1980 CE: party, 1990 CE: democracy, 2013 CE: unfree }
+  abbasid: empire
+  seljuks: empire
+  ilkhanate: empire
+  safavids: { start: empire, 1925 CE: crown, 1979 CE: faith }
+  iraq: { start: crown, 1958 CE: party, 2005 CE: unfree }
+  syria-lebanon: { start: abroad, 1946 CE: unfree, 1963 CE: party }
+  egypt-third-intermediate: crown
+  egypt-late-period: { start: crown, 525 BCE: abroad, 404 BCE: crown, 343 BCE: abroad }
+  ptolemaic: crown
+  phoenicia: city
+  israel-kingdom: crown
+  judah: crown
+  second-temple-judea: { start: abroad, 140 BCE: crown, 63 BCE: abroad }
+  nabataea: crown
+  saba: crown
+  palmyra: crown
+  early-islam: faith
+  rashidun: faith
+  umayyad: empire
+  phrygia: crown
+  lydia: crown
+  urartu: crown
+  armenia: crown
+  pergamon: crown
+  neo-assyria: empire
+  neo-babylonian: empire
+  media: crown
+  achaemenid: empire
+  seleucid: empire
+  parthian: empire
+  sasanian: empire
+  troy-city: city
+  ebla-mari: city
+  dilmun: crown
+  aram: crown
+  buyids: crown
+  turkmen: crown
+  cilicia: crown
+  georgia: { start: crown, 1801 CE: abroad, 1991 CE: unfree }
+  kurds: clans
+  yemen: { start: faith, 1962 CE: party }
+  gulf: crown
+  jordan: { start: abroad, 1946 CE: crown }
+  colonial-australia: { start: abroad, 1858 CE: democracy }
+  east-polynesia: clans
+  tui-tonga: crown
+  nan-madol: crown
+  hawaii: { start: clans, 1795 CE: crown }
+  rapa-nui: { start: clans, 1888 CE: abroad }
+  maori: { start: clans, 1840 CE: abroad, 1890 CE: democracy }
+  fiji: { start: clans, 1874 CE: abroad, 1970 CE: democracy, 1987 CE: party, 1993 CE: democracy, 2000 CE: party, 2014 CE: unfree }
+  aboriginal-australia: { start: clans, 1788 CE: abroad }
+  lapita: clans
+  ancestral-polynesia: clans
+  new-guinea: { start: clans, 1884 CE: abroad, 1975 CE: democracy, 2008 CE: unfree }
+  samoa: { start: clans, 1900 CE: abroad, 1962 CE: council, 1990 CE: democracy }
+  tahiti: { start: clans, 1788 CE: crown, 1880 CE: abroad }
+  micronesia: { start: clans, 1668 CE: abroad, 1986 CE: democracy }
+  melanesia: { start: clans, 1853 CE: abroad, 1980 CE: democracy }
+  early-vedic: clans
+  vedic: clans
+  pratihara: crown
+  rajputs: crown
+  pala: crown
+  ghurids: crown
+  delhi-sultanate: crown
+  mughal: empire
+  sikh-empire: crown
+  british-raj: abroad
+  india: { start: democracy, 2017 CE: unfree }
+  pakistan: { start: unfree, 1958 CE: party, 2002 CE: unfree }
+  bangladesh: { start: unfree, 1975 CE: party, 1991 CE: democracy, 2002 CE: unfree }
+  rashtrakuta: crown
+  chola: empire
+  vijayanagara: empire
+  bahmani: crown
+  maratha: crown
+  mysore: { start: crown, 1799 CE: abroad }
+  polonnaruwa: crown
+  sri-lanka: { start: abroad, 1948 CE: democracy, 2005 CE: unfree, 2015 CE: democracy }
+  tibetan-empire: empire
+  tibet: { start: clans, 1244 CE: faith }
+  licchavi: crown
+  malla-nepal: crown
+  nepal: { start: crown, 1991 CE: unfree, 2008 CE: democracy }
+  bhutan: { start: faith, 1907 CE: crown, 2008 CE: democracy }
+  indo-greek: crown
+  indo-scythian: crown
+  kushan: empire
+  magadha: crown
+  nanda: crown
+  maurya: empire
+  shunga: crown
+  gupta: empire
+  harsha: crown
+  satavahana: crown
+  vakataka: crown
+  tamilakam: crown
+  pallava: crown
+  anuradhapura: crown
+  bengal-sultanate: crown
+  odisha: crown
+  ahom: crown
+  hoysala: crown
+  kashmir: { start: crown, 1586 CE: abroad }
+  maldives: { start: crown, 1968 CE: party, 2009 CE: democracy }
+  austronesians: clans
+  khmer: empire
+  cambodia: { start: crown, 1863 CE: abroad, 1953 CE: crown, 1970 CE: party, 1993 CE: unfree }
+  pagan: { start: crown, 1885 CE: abroad, 1948 CE: unfree, 1962 CE: party, 2011 CE: unfree, 2021 CE: party }
+  dai-viet: { start: crown, 1887 CE: abroad, 1954 CE: party }
+  siam: { start: crown, 1932 CE: party, 1998 CE: democracy, 2006 CE: unfree }
+  lan-xang: { start: crown, 1893 CE: abroad, 1953 CE: unfree, 1975 CE: party }
+  sailendra-mataram: crown
+  majapahit: empire
+  malacca: crown
+  aceh-mataram: crown
+  dutch-east-indies: { start: abroad, 1945 CE: unfree, 1959 CE: party, 1999 CE: democracy }
+  philippines: { start: abroad, 1946 CE: unfree, 1972 CE: party, 1987 CE: democracy, 2016 CE: unfree }
+  dong-son: clans
+  au-lac: crown
+  nanyue: crown
+  jiaozhi: abroad
+  funan: crown
+  chenla: crown
+  champa: crown
+  pyu: city
+  tarumanagara: crown
+  srivijaya: empire
+  mon-dvaravati: city
+  lan-na: crown
+  arakan: crown
+  tondo: clans
+  brunei-sulu: crown
+  malaysia: { start: crown, 1824 CE: abroad, 1957 CE: unfree }
+  singapore: { start: abroad, 1959 CE: unfree }
+  yamnaya: clans
+  xiongnu: clans
+  xianbei: clans
+  rouran: clans
+  gokturks: empire
+  southern-xiongnu: clans
+  hephthalites: clans
+  khazars: crown
+  volga-bulgaria: crown
+  cumans: clans
+  golden-horde: empire
+  crimean-khanate: crown
+  samanids: crown
+  ghaznavids: crown
+  kara-khanids: crown
+  khwarazm: crown
+  chagatai: crown
+  timurids: empire
+  uzbek-khanates: crown
+  kazakh-khanate: { start: crown, 1847 CE: abroad, 1991 CE: unfree }
+  central-asian-republics: { start: abroad, 1991 CE: unfree }
+  uyghur-khaganate: empire
+  kara-khitai: crown
+  mongol-empire: empire
+  mongolia: { start: crown, 1691 CE: abroad, 1911 CE: faith, 1924 CE: party, 1990 CE: democracy }
+  dzungars: crown
+  afghanistan: { start: crown, 1973 CE: party, 1996 CE: faith, 2001 CE: unfree, 2021 CE: faith }
+  scythians: clans
+  sarmatians: clans
+  huns: clans
+  avars: clans
+  greco-bactria: crown
+  yuezhi: clans
+  sogdians: city
+  tarim: city
+  siberia: { start: clans, 1639 CE: abroad }
+
+treaties:
+  - id: t-kadesh
+    name: "The peace of Ramesses and Hattusili"
+    date: 1259 BCE
+    lanes: [egypt-new-kingdom, hittites]
+    prominence: 1
+    cause: "Sixteen years after Kadesh neither empire could hold Syria, Assyria was growing on the Hittites' flank, and Hattusili, who had seized his throne, wanted another great king to recognise him."
+    consequence: "It fixed peace, mutual defence and the return of fugitives, and held until the Hittite Empire fell. Copies survive from both sides, in Egyptian and in Akkadian, the diplomatic language of the age."
+    sources: ["wikipedia:Egyptian–Hittite_peace_treaty"]
+  - id: t-callias
+    name: "The Peace of Callias"
+    date: c. 449 BCE
+    lanes: [athens, achaemenid]
+    prominence: 3
+    cause: "After fifty years of war Athens had swept Persia's ships from the Aegean but could not take Egypt or Cyprus. Both sides had more to gain from stopping. Historians still argue over whether a formal treaty was signed."
+    consequence: "Persia left the Greek cities of Ionia alone. With no enemy left, Athens went on collecting its allies' tribute and spent it on the Parthenon, and the alliance became an empire."
+    sources: ["wikipedia:Peace_of_Callias"]
+  - id: t-heqin
+    name: "Marriage and silk for peace"
+    date: 198 BCE
+    lanes: [han, xiongnu]
+    prominence: 3
+    cause: "The Xiongnu had surrounded the first Han emperor at Baideng two years before, and the new dynasty was too weak to fight cavalry on the steppe."
+    consequence: "The Han sent princesses, silk and grain, and treated the Xiongnu ruler as an equal. It bought sixty years to recover, until Emperor Wu felt strong enough to go to war instead."
+    sources: ["wikipedia:Heqin"]
+  - id: t-apamea
+    name: "The Treaty of Apamea"
+    date: 188 BCE
+    lanes: [roman-republic, seleucid, pergamon]
+    prominence: 3
+    cause: "Rome and Pergamon had beaten Antiochus III at Magnesia after he carried his empire's borders into Greece."
+    consequence: "The Seleucids gave up Anatolia, their elephants, most of their fleet and a huge indemnity. Rome took no land but became the judge of every quarrel in the Greek east."
+    sources: ["wikipedia:Treaty_of_Apamea"]
+  - id: t-baqt
+    name: "The Baqt: Nubia and the Caliphate"
+    date: 652 CE
+    lanes: [makuria, rashidun]
+    prominence: 3
+    cause: "Arab armies that had just taken Egypt were twice driven back from Dongola by Nubian archers, and neither side could win."
+    consequence: "Nubia and Muslim Egypt agreed not to attack each other and exchanged goods and captives every year. It lasted some six centuries, and Nubia stayed Christian long after its neighbours had changed."
+    sources: ["wikipedia:Baqt"]
+  - id: t-tang-tibet
+    name: "The Tang and Tibet swear peace"
+    date: 822 CE
+    lanes: [tang, tibetan-empire]
+    prominence: 3
+    cause: "Two centuries of war over the Silk Road had drained both empires, and each faced rebels or rivals at home."
+    consequence: "The border was fixed and the oath carved in Tibetan and Chinese on a pillar that still stands in Lhasa. Tibet's empire fell apart twenty years later, and the two never fought a great war again."
+    sources: ["wikipedia:Tibetan_Empire"]
+  - id: t-verdun
+    name: "The Treaty of Verdun"
+    date: 843 CE
+    lanes: [carolingians, france, holy-roman-empire]
+    prominence: 1
+    cause: "Frankish custom divided a kingdom among all the sons. Charlemagne's three grandsons fought a civil war over the shares until their nobles forced them to settle."
+    consequence: "The empire was cut in three. The western part became France and the eastern one Germany, and the strip between them was fought over for the next eleven hundred years."
+    sources: ["wikipedia:Treaty_of_Verdun"]
+  - id: t-chanyuan
+    name: "The Treaty of Chanyuan"
+    date: 1005 CE
+    lanes: [song, liao]
+    prominence: 2
+    cause: "A Khitan army had come within reach of the Song capital, but its general was dead and its supply lines were long. Neither side was sure of winning."
+    consequence: "The Song paid silk and silver every year and called the Liao emperor a brother and an equal. It cost far less than war, and brought over a century of peace and trade."
+    sources: ["wikipedia:Chanyuan_Treaty"]
+  - id: t-worms
+    name: "The Concordat of Worms"
+    date: 1122 CE
+    lanes: [papal-states, holy-roman-empire]
+    prominence: 2
+    cause: "Popes and emperors had fought for fifty years over who chose the bishops, who were both churchmen and the emperor's richest vassals."
+    consequence: "The Church gave a bishop his ring and staff, the emperor his lands. It drew one of Europe's first lines between spiritual and worldly power, and left the emperor weaker in Germany."
+    sources: ["wikipedia:Concordat_of_Worms"]
+  - id: t-constance
+    name: "The Peace of Constance"
+    date: 1183 CE
+    lanes: [italian-cities, holy-roman-empire]
+    prominence: 3
+    cause: "The Lombard cities had joined in a league and beaten Emperor Frederick Barbarossa at Legnano when he tried to rule them directly."
+    consequence: "The cities kept their own elected officials, walls and laws, and owed the emperor little more than loyalty. It became the legal ground for the Italian city-states."
+    sources: ["wikipedia:Peace_of_Constance"]
+  - id: t-edinburgh
+    name: "England recognises Scotland"
+    date: 1328 CE
+    lanes: [scotland, england]
+    prominence: 4
+    cause: "Robert the Bruce had won at Bannockburn and gone on raiding the north, while England was in turmoil after Edward II was deposed."
+    consequence: "England accepted Scotland as an independent kingdom. War began again within five years, but Scotland kept its own crown until 1603 and its own parliament until 1707."
+    sources: ["wikipedia:Treaty_of_Edinburgh–Northampton"]
+  - id: t-tordesillas
+    name: "The Treaty of Tordesillas"
+    date: 1494 CE
+    lanes: [spain, portugal]
+    prominence: 1
+    cause: "Columbus had just returned, and both crowns claimed the new lands. Portugal wanted to protect its route around Africa."
+    consequence: "A line in the Atlantic gave Spain the lands to the west and Portugal those to the east. That is why Brazil speaks Portuguese. The people who lived there were never asked."
+    sources: ["wikipedia:Treaty_of_Tordesillas"]
+  - id: t-zuhab
+    name: "The Treaty of Zuhab"
+    date: 1639 CE
+    lanes: [ottoman, safavids]
+    prominence: 3
+    cause: "The Ottomans and Safavids had fought over Iraq and the Caucasus for a hundred and fifty years. Murad IV had just retaken Baghdad, and both treasuries were empty."
+    consequence: "Iraq went to the Ottomans and Yerevan to Iran. The line it drew is still, roughly, the border between Iran and its neighbours Iraq and Turkey."
+    sources: ["wikipedia:Treaty_of_Zuhab"]
+  - id: t-westphalia
+    name: "The Peace of Westphalia"
+    date: 1648 CE
+    lanes: [holy-roman-empire, france, scandinavia, dutch, spain, habsburg-austria]
+    prominence: 1
+    cause: "Thirty years of war had killed millions in Germany without a winner. Nearly two hundred rulers and cities sent envoys, and talks took four years."
+    consequence: "The Dutch and the Swiss were recognised as independent, and the princes of the Empire ran their own affairs. It became the symbol of a world made of sovereign states."
+    sources: ["wikipedia:Peace_of_Westphalia"]
+  - id: t-nerchinsk
+    name: "The Treaty of Nerchinsk"
+    date: 1689 CE
+    lanes: [qing, muscovy]
+    prominence: 2
+    cause: "Cossacks hunting furs had reached the Amur, which the Qing saw as their homeland. The Qing wanted Russia kept out of their coming war with the Dzungars."
+    consequence: "Russia gave up the Amur and gained the right to trade. It was China's first treaty with a European power, agreed as equals, with Jesuits translating through Latin."
+    sources: ["wikipedia:Treaty_of_Nerchinsk"]
+  - id: t-karlowitz
+    name: "The Treaty of Karlowitz"
+    date: 1699 CE
+    lanes: [ottoman, habsburg-austria, poland]
+    prominence: 3
+    cause: "After failing to take Vienna in 1683 the Ottomans lost sixteen years of war against a league of Austria, Poland, Venice and Russia."
+    consequence: "Hungary passed to the Habsburgs. It was the first time the Ottomans signed away so much land, and from then on they were defending an empire rather than extending it."
+    sources: ["wikipedia:Treaty_of_Karlowitz"]
+  - id: t-montreal
+    name: "The Great Peace of Montreal"
+    date: 1701 CE
+    lanes: [haudenosaunee, new-france-canada]
+    prominence: 3
+    cause: "Almost a century of war over the fur trade had worn down the Haudenosaunee, the French and the French allies."
+    consequence: "Envoys of about forty nations signed with the marks of their clans. The Haudenosaunee promised to stay neutral between France and England, and the Great Lakes were at peace for a generation."
+    sources: ["wikipedia:Great_Peace_of_Montreal"]
+  - id: t-utrecht
+    name: "The Peace of Utrecht"
+    date: 1713 CE
+    lanes: [united-kingdom, france, spain, dutch, portugal]
+    prominence: 2
+    cause: "A grandson of Louis XIV had inherited Spain, and half of Europe fought for twelve years to stop France and Spain becoming one power."
+    consequence: "The two crowns could never be joined. Britain came away with Gibraltar and the right to sell enslaved Africans in Spanish America, and \"balance of power\" became the aim of diplomats."
+    sources: ["wikipedia:Peace_of_Utrecht"]
+  - id: t-allahabad
+    name: "The Treaty of Allahabad"
+    date: 1765 CE
+    lanes: [mughal, british-raj]
+    prominence: 2
+    cause: "The East India Company had beaten the Mughal emperor and his allies at Buxar, and the emperor needed money and protection."
+    consequence: "A trading company won the right to collect the taxes of Bengal, perhaps twenty million people or more. Its revenues paid for the army that conquered the rest of India."
+    sources: ["wikipedia:Treaty_of_Allahabad"]
+  - id: t-partition-poland
+    name: "The partition of Poland"
+    date: 1772 CE
+    lanes: [poland, prussia, habsburg-austria, muscovy]
+    prominence: 2
+    cause: "Poland's elected kings were weak and any noble could block its parliament. Its three strong neighbours preferred sharing it to fighting each other."
+    consequence: "Two more partitions followed, and by 1795 Poland was gone from the map. It returned only in 1918, when all three of the empires that had divided it had fallen."
+    sources: ["wikipedia:Partitions_of_Poland"]
+  - id: t-kaynarca
+    name: "The Treaty of Küçük Kaynarca"
+    date: 1774 CE
+    lanes: [ottoman, muscovy]
+    prominence: 3
+    cause: "Catherine the Great's armies had crossed the Danube and her fleet had burned the Ottoman navy at Çeşme."
+    consequence: "Russia reached the Black Sea, and Crimea was cut loose from the sultan and annexed nine years later. Russia used a vague clause to claim the right to protect Orthodox Christians in the empire."
+    sources: ["wikipedia:Treaty_of_Küçük_Kaynarca"]
+  - id: t-paris-1783
+    name: "Britain recognises the United States"
+    date: 1783 CE
+    lanes: [united-states, united-kingdom]
+    prominence: 2
+    cause: "Defeat at Yorktown turned Parliament against the war, and Britain hoped generous terms would pull America away from France."
+    consequence: "The United States was independent and reached to the Mississippi. The Native nations who lived on most of that land were not mentioned."
+    sources: ["wikipedia:Treaty_of_Paris_(1783)"]
+  - id: t-vienna
+    name: "The Congress of Vienna"
+    date: 1815 CE
+    lanes: [habsburg-austria, united-kingdom, muscovy, prussia, france]
+    prominence: 1
+    cause: "Napoleon had overturned every border in Europe. The powers that beat him wanted kings restored and no one state able to dominate again."
+    consequence: "They redrew the map and agreed to keep meeting. There was no war among all the great powers for a century, but peoples who wanted nations or constitutions were ignored, and rose in 1848."
+    sources: ["wikipedia:Congress_of_Vienna"]
+  - id: t-waitangi
+    name: "The Treaty of Waitangi"
+    date: 1840 CE
+    lanes: [maori, united-kingdom]
+    prominence: 1
+    cause: "Settlers and traders were arriving without any law over them. Britain wanted to act before France did, and many chiefs wanted order and protection."
+    consequence: "The English text gave Britain sovereignty, the Māori text only government. Land was taken for a century on the strength of the first. Since 1975 a tribunal has heard claims under both."
+    sources: ["wikipedia:Treaty_of_Waitangi"]
+  - id: t-nanjing
+    name: "The Treaty of Nanjing"
+    date: 1842 CE
+    lanes: [qing, united-kingdom, hong-kong]
+    prominence: 1
+    cause: "Steam gunships had beaten the Qing in a war Britain fought to keep selling opium and to open China's ports."
+    consequence: "China gave up Hong Kong, paid an indemnity and opened five ports. Other powers demanded the same, and China remembers the next hundred years as its century of humiliation."
+    sources: ["wikipedia:Treaty_of_Nanking"]
+  - id: t-guadalupe
+    name: "The Treaty of Guadalupe Hidalgo"
+    date: 1848 CE
+    lanes: [new-spain, united-states]
+    prominence: 2
+    cause: "American troops had occupied Mexico City in a war begun over Texas and the wish to reach the Pacific."
+    consequence: "Mexico lost more than half its territory, including California, for fifteen million dollars. Whether slavery would be allowed in the new land helped bring on the American Civil War."
+    sources: ["wikipedia:Treaty_of_Guadalupe_Hidalgo"]
+  - id: t-bowring
+    name: "The Bowring Treaty"
+    date: 1855 CE
+    lanes: [siam, united-kingdom]
+    prominence: 3
+    cause: "King Mongkut had watched what gunboats did to China and Burma, and chose to open his country before he was forced to."
+    consequence: "British traders paid almost no duty and answered only to their own consul. Siam lost income but kept its throne, and was the one country in Southeast Asia never colonised."
+    sources: ["wikipedia:Bowring_Treaty"]
+  - id: t-laramie
+    name: "The Treaty of Fort Laramie"
+    date: 1868 CE
+    lanes: [plains-peoples, united-states]
+    prominence: 3
+    cause: "Red Cloud's Lakota had closed the Bozeman Trail and made the army abandon its forts."
+    consequence: "The Black Hills were promised to the Lakota for ever. Gold was found there six years later and the land was taken. In 1980 the Supreme Court ruled that illegal; the Lakota refuse the money and want the hills."
+    sources: ["wikipedia:Treaty_of_Fort_Laramie_(1868)"]
+  - id: t-berlin
+    name: "The Berlin Conference"
+    date: 1885 CE
+    lanes: [germany, united-kingdom, france, portugal, flanders-belgium, colonial-africa]
+    prominence: 1
+    cause: "European states were racing for Africa's coasts and rivers, and Bismarck wanted rules so that the race did not become a war in Europe."
+    consequence: "A claim now counted only if a power really occupied the land, which set off a rush inland. Within thirty years nine tenths of Africa was under European rule. No African was at the table."
+    sources: ["wikipedia:Berlin_Conference"]
+  - id: t-wuchale
+    name: "The Treaty of Wuchale"
+    date: 1889 CE
+    lanes: [ethiopia, italy]
+    prominence: 2
+    cause: "Menelik II wanted weapons and recognition as emperor; Italy wanted a colony on the Red Sea."
+    consequence: "The Italian text made Ethiopia a protectorate, the Amharic text did not. Menelik tore it up, Italy invaded, and his victory at Adwa in 1896 kept Ethiopia independent."
+    sources: ["wikipedia:Treaty_of_Wuchale"]
+  - id: t-shimonoseki
+    name: "The Treaty of Shimonoseki"
+    date: 1895 CE
+    lanes: [qing, empire-japan, joseon]
+    prominence: 2
+    cause: "Japan's new army and navy had beaten China in a war over who would control Korea."
+    consequence: "China gave up Taiwan and its claim on Korea, which Japan annexed in 1910. The shock of losing to Japan convinced many Chinese that the old system of rule had to go."
+    sources: ["wikipedia:Treaty_of_Shimonoseki"]
+  - id: t-sykes
+    name: "The Sykes–Picot Agreement"
+    date: 1916 CE
+    lanes: [united-kingdom, france, ottoman]
+    prominence: 2
+    cause: "Britain and France expected the Ottoman Empire to fall and agreed in secret how to share its Arab lands, while Britain was promising the Arabs independence."
+    consequence: "The plan shaped the mandates of Syria, Lebanon, Iraq and Palestine. When the Bolsheviks published it in 1917 it became a lasting proof, to many Arabs, of betrayal."
+    sources: ["wikipedia:Sykes–Picot_Agreement"]
+  - id: t-versailles
+    name: "The Treaty of Versailles"
+    date: 1919 CE
+    lanes: [germany, france, united-kingdom, united-states, italy]
+    prominence: 1
+    cause: "Germany had lost a war that killed some nine million soldiers. France wanted safety and payment, Wilson a league of nations, and Germany was given no say."
+    consequence: "Germany lost land, its army and its colonies, and was made to accept the blame. Resentment fed the Nazis, the US Senate refused to ratify, and the League was weak from the start."
+    sources: ["wikipedia:Treaty_of_Versailles"]
+  - id: t-lausanne
+    name: "The Treaty of Lausanne"
+    date: 1923 CE
+    lanes: [turkey, greece-modern, united-kingdom]
+    prominence: 2
+    cause: "Atatürk's army had driven out the Greeks and torn up the harsher treaty forced on the Ottomans in 1920."
+    consequence: "Turkey was recognised in nearly its present borders. About 1.6 million people were made to move between Greece and Turkey, chosen by religion, and the promise of a Kurdish state was dropped."
+    sources: ["wikipedia:Treaty_of_Lausanne"]
+  - id: t-molotov
+    name: "The Nazi–Soviet pact"
+    date: 1939 CE
+    lanes: [germany, muscovy, poland, finland-baltics]
+    prominence: 1
+    cause: "Hitler wanted to attack Poland without fighting on two sides. Stalin distrusted Britain and France, and wanted time and land."
+    consequence: "A secret page divided Eastern Europe between them. Germany invaded Poland nine days later and the war began; the Soviet Union took eastern Poland and then the Baltic states."
+    sources: ["wikipedia:Molotov–Ribbentrop_Pact"]
+  - id: t-un
+    name: "The United Nations Charter"
+    date: 1945 CE
+    lanes: [united-states, united-kingdom, muscovy, roc, france]
+    prominence: 1
+    cause: "The League of Nations had failed to stop a second world war. The winners wanted a stronger body, but one that could never act against themselves."
+    consequence: "It outlawed wars of conquest and promised equal rights. Five powers got a veto, which has often left the UN unable to act, yet nearly every state on earth has joined."
+    sources: ["wikipedia:Charter_of_the_United_Nations"]
+  - id: t-san-francisco
+    name: "Peace with Japan"
+    date: 1951 CE
+    lanes: [japan-postwar, united-states, united-kingdom]
+    prominence: 2
+    cause: "The Korean War made the United States want Japan as an ally rather than an occupied enemy."
+    consequence: "Japan became independent again, gave up its empire and hosted American bases. China and Korea were not invited, and quarrels over islands and wartime wrongs go on."
+    sources: ["wikipedia:Treaty_of_San_Francisco"]
+  - id: t-rome
+    name: "The Treaty of Rome"
+    date: 1957 CE
+    lanes: [european-union, france, germany, italy, dutch, flanders-belgium]
+    prominence: 1
+    cause: "Two wars in thirty years had begun between France and Germany. Six countries hoped that shared trade would make a third impossible."
+    consequence: "It created a common market with its own court and commission, which grew into the European Union. No two of its members have ever gone to war with each other."
+    sources: ["wikipedia:Treaty_of_Rome"]
+  - id: t-camp-david
+    name: "Egypt and Israel make peace"
+    date: 1979 CE
+    lanes: [modern-egypt, israel, united-states]
+    prominence: 2
+    cause: "After four wars Anwar Sadat wanted Sinai back and American support, and flew to Jerusalem to ask for peace."
+    consequence: "Israel returned Sinai, and Egypt became the first Arab state to recognise it. The Arab League expelled Egypt, and Sadat was killed by his own soldiers in 1981. The peace has held."
+    sources: ["wikipedia:Egypt–Israel_peace_treaty"]
+  - id: t-good-friday
+    name: "The Good Friday Agreement"
+    date: 1998 CE
+    lanes: [gaelic-ireland, united-kingdom]
+    prominence: 2
+    cause: "Thirty years of violence in Northern Ireland had killed about 3,500 people and neither side could win it."
+    consequence: "Unionists and nationalists agreed to share power, and voters north and south approved it. Northern Ireland stays in the United Kingdom for as long as most of its people want to."
+    sources: ["wikipedia:Good_Friday_Agreement"]
+
+images:
+  - { id: gov-kinglist, lane: sumer, source: "commons:File:The Sumerian King List, Ashmolean Museum, Oxford.jpg", date: c. 2900 BCE, prominence: 1, treatment: cutout, caption: "The Sumerian King List: every king since kingship came down from heaven", ofItsTime: false }
+  - { id: gov-sargon, lane: akkad, source: "commons:File:Bronze head of an Akkadian ruler, discovered in Nineveh in 1931, presumably depicting either Sargon or Sargon's grandson Naram-Sin (Rijksmuseum van Oudheden).jpg", date: c. 2300 BCE, prominence: 1, treatment: plate, caption: "A king of Akkad in copper: Sargon, or his grandson" }
+  - { id: gov-naram-sin, lane: akkad, source: "commons:File:Victory stele of Naram Sin 9064.jpg", date: c. 2250 BCE, prominence: 3, treatment: plate, caption: "Naram-Sin climbs a mountain wearing the horned helmet of a god" }
+  - { id: gov-urnammu, lane: ur-iii, source: "commons:File:Ur Nammu code Istanbul cropped.jpg", date: c. 2100 BCE, prominence: 3, treatment: plate, caption: "The Code of Ur-Nammu, the oldest laws that survive" }
+  - { id: gov-hammurabi, lane: old-babylon, source: "commons:File:F0182 Louvre Code Hammourabi Bas-relief Sb8 rwk.jpg", date: c. 1754 BCE, prominence: 1, treatment: plate, caption: "Hammurabi receives the signs of rule from Shamash, god of justice" }
+  - { id: gov-ramesses, lane: egypt-new-kingdom, source: "commons:File:Statue of Ramesses II, granodiorite - Museo Egizio (Turin) C 1380 p01.jpg", date: c. 1250 BCE, prominence: 2, treatment: plate, caption: "Ramesses II enthroned, with the crook of a shepherd of his people" }
+  - { id: gov-kadesh, lane: hittites, source: "commons:File:1. Part of the clay tablet of Kadesh Treaty, written in Akkadian. 1269 BCE. From Boğazköy, Turkey. Clay tablet. Museum of the Ancient Orient, Istanbul, Turkey.jpg", date: 1259 BCE, prominence: 2, treatment: plate, caption: "The peace between Egypt and the Hittites, on clay" }
+  - { id: gov-cyrus, lane: achaemenid, source: "commons:File:Cyrus Cylinder 2.jpg", date: 539 BCE, prominence: 2, treatment: plate, caption: "The Cyrus Cylinder: the conqueror of Babylon sends its gods home" }
+  - { id: gov-persepolis, lane: achaemenid, source: "commons:File:Persepolis stairs of the Apadana relief.jpg", date: c. 500 BCE, prominence: 3, treatment: plate, caption: "Persepolis: the peoples of the empire bring the king their tribute" }
+  - { id: gov-ostraka, lane: athens, source: "commons:File:AGMA Ostrakon Thémistocle 1.jpg", date: 508 BCE, prominence: 1, treatment: plate, caption: "\"Themistocles, son of Neocles\": a vote to banish him, on a broken pot" }
+  - { id: gov-kleroterion, lane: athens, source: "commons:File:AGMA Kleroterion.jpg", date: c. 350 BCE, prominence: 3, treatment: plate, caption: "A machine for choosing Athens' jurors by lot" }
+  - { id: gov-brutus, lane: roman-republic, source: "commons:File:Capitoline Brutus Musei Capitolini MC1183.jpg", date: 509 BCE, prominence: 1, treatment: plate, caption: "A Roman face long said to be Brutus, founder of the Republic" }
+  - { id: gov-cicero, lane: roman-republic, source: "commons:File:Cicero Denounces Catiline in the Roman Senate by Cesare Maccari.png", date: 63 BCE, prominence: 3, treatment: plate, caption: "Cicero denounces Catiline in the Senate, painted in 1889", ofItsTime: false }
+  - { id: gov-augustus, lane: roman-empire, source: "commons:File:Statue-Augustus.jpg", date: c. 20 BCE, prominence: 1, treatment: plate, caption: "Augustus, emperor in all but name" }
+  - { id: gov-ashoka, lane: maurya, source: "commons:File:2018-10-22 0107 Indien, Varanasi, Sarnath-Museum, Löwenkapitell.jpg", date: c. 250 BCE, prominence: 2, treatment: plate, caption: "Ashoka's lions at Sarnath, now the emblem of India" }
+  - { id: gov-qin-edict, lane: qin, source: "commons:File:Edict bronze standard weight Qin dynasty.jpg", date: 221 BCE, prominence: 3, treatment: plate, caption: "The First Emperor's edict on a bronze: one standard for all China" }
+  - { id: gov-justinian, lane: eastern-roman, source: "commons:File:Mosaic of Justinian I - San Vitale - Ravenna 2016.jpg", date: 547 CE, prominence: 2, treatment: plate, caption: "Justinian between his soldiers and his clergy, Ravenna" }
+  - { id: gov-charlemagne, lane: carolingians, source: "commons:File:Aachen Cathedral, throne of Charlemagne.jpg", date: c. 800 CE, prominence: 2, treatment: plate, caption: "The throne at Aachen where German kings were crowned for 600 years" }
+  - { id: gov-crown, lane: holy-roman-empire, source: "commons:File:Holy Roman Empire Crown (Imperial Treasury)2.jpg", date: c. 970 CE, prominence: 2, treatment: plate, caption: "The imperial crown of the Holy Roman Empire" }
+  - { id: gov-exam, lane: song, source: "commons:File:Palastexamen-SongDynastie.jpg", date: c. 1000 CE, prominence: 1, treatment: plate, caption: "The palace examination at Kaifeng" }
+  - { id: gov-magna, lane: england, source: "commons:File:Magna Carta (British Library Cotton MS Augustus II.106).jpg", date: 1215 CE, prominence: 1, treatment: plate, caption: "Magna Carta, one of four copies left from 1215" }
+  - { id: gov-ife, lane: ife-benin, source: "commons:File:British Museum Room 25 Head of a king Ife 17022019 5147.jpg", date: c. 1350 CE, prominence: 2, treatment: plate, caption: "A king of Ife, cast in brass" }
+  - { id: gov-idia, lane: ife-benin, source: "commons:File:Queen Mother Pendant Mask- Iyoba MET DP231460.jpg", date: c. 1520 CE, prominence: 2, treatment: plate, caption: "Idia, first queen mother of Benin, in ivory" }
+  - { id: gov-kublai, lane: yuan, source: "commons:File:YuanEmperorAlbumKhubilaiPortrait.jpg", date: 1271 CE, prominence: 2, treatment: plate, caption: "Kublai Khan: a Mongol on the throne of China" }
+  - { id: gov-hongwu, lane: ming, source: "commons:File:A Seated Portrait of Ming Emperor Taizu.jpg", date: 1368 CE, prominence: 2, treatment: plate, caption: "The Hongwu Emperor, born a peasant, founder of the Ming" }
+  - { id: gov-hunmin, lane: joseon, source: "commons:File:Hunminjeongeum Haerye 03.jpg", date: 1446 CE, prominence: 3, treatment: plate, caption: "King Sejong's book of the Korean alphabet, so that all could read" }
+  - { id: gov-tughra, lane: ottoman, source: "commons:File:Tughra (Official Signature) of Sultan Süleiman the Magnificent (r. 1520–66) MET DP251197.jpg", date: c. 1555 CE, prominence: 2, treatment: plate, caption: "The tughra of Suleiman, the sultan's name as a state seal" }
+  - { id: gov-doge, lane: italian-cities, source: "commons:File:Giovanni Bellini, portrait of Doge Leonardo Loredan.jpg", date: 1501 CE, prominence: 2, treatment: plate, caption: "Leonardo Loredan, elected for life as Doge of Venice" }
+  - { id: gov-mendoza, lane: aztec, source: "commons:File:CodexMendoza01.jpg", date: c. 1500 CE, prominence: 2, treatment: plate, caption: "Tenochtitlan and its founders: the Codex Mendoza" }
+  - { id: gov-atahualpa, lane: inca, source: "commons:File:Brooklyn Museum - Atahualpa, Fourteenth Inca, 1 of 14 Portraits of Inca Kings - overall.jpg", date: 1532 CE, prominence: 3, treatment: plate, caption: "Atahualpa, the last Sapa Inca, as painted two centuries later", ofItsTime: false }
+  - { id: gov-hiawatha, lane: haudenosaunee, source: "commons:File:Hiawatha Wampum Belt (1909) (14779431751).jpg", date: c. 1600 CE, prominence: 2, treatment: plate, caption: "The Hiawatha belt: five nations joined in one league" }
+  - { id: gov-akbar, lane: mughal, source: "commons:File:Jesuits at Akbar's court.jpg", date: c. 1605 CE, prominence: 2, treatment: plate, caption: "Akbar listens as men of many faiths debate" }
+  - { id: gov-elizabeth, lane: england, source: "commons:File:Elizabeth I (Armada Portrait).jpg", date: 1588 CE, prominence: 2, treatment: plate, caption: "Elizabeth I, her hand on the globe" }
+  - { id: gov-charles, lane: england, source: "commons:File:The Execution of Charles I of England.jpg", date: 1649 CE, prominence: 2, treatment: plate, caption: "Parliament puts a king to death: Charles I, 1649" }
+  - { id: gov-leviathan, lane: england, source: "commons:File:Leviathan frontispiece cropped British Library.jpg", date: 1651 CE, prominence: 2, treatment: plate, caption: "Hobbes' Leviathan: a king made out of his people" }
+  - { id: gov-louis, lane: france, source: "commons:File:Louis XIV of France.jpg", date: 1701 CE, prominence: 1, treatment: plate, caption: "Louis XIV in his coronation robes, by Hyacinthe Rigaud" }
+  - { id: gov-declaration, lane: united-states, source: "commons:File:Declaration of Independence (1819), by John Trumbull.jpg", date: 1776 CE, prominence: 2, treatment: plate, caption: "The draft of the Declaration of Independence is laid before Congress", ofItsTime: false }
+  - { id: gov-constitution, lane: united-states, source: "commons:File:Constitution of the United States - DPLA - 9ca804144bd5965e992ae3528bc3c6a3 (page 1).jpg", date: 1787 CE, prominence: 1, treatment: plate, caption: "The first page of the US Constitution" }
+  - { id: gov-tennis, lane: france, source: "commons:File:Serment du Jeu de Paume - Jacques-Louis David.jpg", date: 1789 CE, prominence: 2, treatment: plate, caption: "The Tennis Court Oath: not to part until France has a constitution" }
+  - { id: gov-rights, lane: france, source: "commons:File:Declaration of the Rights of Man and of the Citizen in 1789.jpg", date: 1789 CE, prominence: 1, treatment: plate, caption: "The Rights of Man, set out like the tablets of Moses" }
+  - { id: gov-louverture, lane: haiti, source: "commons:File:Toussaint Louverture. Kupfer, 1806.jpg", date: 1801 CE, prominence: 2, treatment: plate, caption: "Toussaint Louverture, born enslaved, governor of Saint-Domingue" }
+  - { id: gov-bolivar, lane: venezuela, source: "commons:File:Bolivar Arturo Michelena.jpg", date: 1819 CE, prominence: 2, treatment: plate, caption: "Simón Bolívar, who freed six countries from Spain", ofItsTime: false }
+  - { id: gov-vienna, lane: habsburg-austria, source: "commons:File:Congresso de Viena, 1819.jpg", date: 1815 CE, prominence: 2, treatment: plate, caption: "The Congress of Vienna: diplomats redraw Europe" }
+  - { id: gov-kamehameha, lane: hawaii, source: "commons:File:Louis Choris (1795-1828) - Kamehameha, King of the Sandwich Islands by Louis Choris, (Russian), pen and watercolor.jpg", date: 1816 CE, prominence: 2, treatment: plate, caption: "Kamehameha I, who united Hawaiʻi, drawn from life" }
+  - { id: gov-waitangi, lane: maori, source: "commons:File:Treatyofwaitangi.jpg", date: 1840 CE, prominence: 2, treatment: plate, caption: "The Treaty of Waitangi, with the marks of the chiefs" }
+  - { id: gov-reich, lane: germany, source: "commons:File:A v Werner - Kaiserproklamation am 18 Januar 1871 (3. Fassung 1885).jpg", date: 1871 CE, prominence: 1, treatment: plate, caption: "The German Empire is proclaimed at Versailles" }
+  - { id: gov-meiji, lane: empire-japan, source: "commons:File:Mutsuhito, The Meiji Emperor MET DT8575.jpg", date: 1873 CE, prominence: 2, treatment: plate, caption: "The Meiji Emperor in Western uniform" }
+  - { id: gov-berlin, lane: colonial-africa, source: "commons:File:Kongokonferenz.jpg", date: 1884 CE, prominence: 2, treatment: plate, caption: "The Berlin Conference: Africa on the wall, and no African in the room" }
+  - { id: gov-suffragenz, lane: maori, source: "commons:File:Kate Sheppard.jpg", date: 1893 CE, prominence: 1, treatment: plate, caption: "Kate Sheppard, who led New Zealand's women to the vote" }
+  - { id: gov-sun, lane: roc, source: "commons:File:Sun Yat Sen portrait 2.jpg", date: 1912 CE, prominence: 2, treatment: plate, caption: "Sun Yat-sen, first president of the Chinese republic" }
+  - { id: gov-lenin, lane: muscovy, source: "commons:File:19190501-lenin speech red square.jpg", date: 1919 CE, prominence: 2, treatment: plate, caption: "Lenin speaks on Red Square, 1 May 1919" }
+  - { id: gov-versailles, lane: germany, source: "commons:File:Orpen, William (Sir) (RA) - The Signing of Peace in the Hall of Mirrors, Versailles, 28th June 1919 - Google Art Project.jpg", date: 1919 CE, prominence: 2, treatment: plate, caption: "The peace is signed at Versailles, by William Orpen" }
+  - { id: gov-ataturk, lane: turkey, source: "commons:File:Mustafa Kemal harf devriminde.jpg", date: 1928 CE, prominence: 2, treatment: plate, caption: "Atatürk teaches the new alphabet" }
+  - { id: gov-haile, lane: ethiopia, source: "commons:File:Coronation of Haile Selassie.jpg", date: 1930 CE, prominence: 2, treatment: plate, caption: "Haile Selassie's coronation, on the cover of a French magazine" }
+  - { id: gov-marchrome, lane: italy, source: "commons:File:Benito Mussolini marching into Rome.jpg", date: 1922 CE, prominence: 3, treatment: plate, caption: "Rome fills with Fascists, 1922" }
+  - { id: gov-nkrumah, lane: ashanti, source: "commons:File:Kwame Nkrumah - The National Archives UK - CO 1069-50-1.jpg", date: 1957 CE, prominence: 1, treatment: plate, caption: "Kwame Nkrumah, first leader of independent Ghana" }
+  - { id: gov-udhr, lane: united-states, source: "commons:File:Eleanor Roosevelt UDHR.jpg", date: 1949 CE, prominence: 2, treatment: plate, caption: "Eleanor Roosevelt with the Universal Declaration of Human Rights" }
+  - { id: gov-indiavote, lane: india, source: "commons:File:A refugee woman being given her ballot papers, at a polling station in Lajpat Nagar, 1952.jpg", date: 1952 CE, prominence: 2, treatment: plate, caption: "India's first general election: 173 million could vote" }
+  - { id: gov-selma, lane: united-states, source: "commons:File:Lyndon Johnson and Martin Luther King, Jr. - Voting Rights Act.jpg", date: 1965 CE, prominence: 2, treatment: plate, caption: "Johnson and King at the signing of the Voting Rights Act" }
+  - { id: gov-wall, lane: germany, source: "commons:File:West and East Germans at the Brandenburg Gate in 1989.jpg", date: 1989 CE, prominence: 2, treatment: plate, caption: "East and West Germans stand on the Wall, November 1989" }
+  - { id: gov-mandela, lane: south-africa, source: "commons:File:Mandela voting in 1994.jpg", date: 1994 CE, prominence: 2, treatment: plate, caption: "Nelson Mandela votes for the first time in his life" }
+
+cards:
+  - id: k-kings
+    title: "The first kings"
+    date: c. 2900 BCE
+    lane: sumer
+    image: gov-kinglist
+    text: "The list says kingship came down from heaven. It named one city at a time as ruler of all."
+    cause: "Cities of tens of thousands needed someone to lead in war, settle disputes and share out water and grain. Leaders chosen for an emergency kept the post, and passed it to their sons."
+    consequence: "Rule by one family, blessed by the gods, became the normal way to run a state almost everywhere for the next five thousand years."
+    sources: ["wikipedia:Sumerian_King_List"]
+  - id: k-empire
+    title: "The first empire"
+    date: c. 2300 BCE
+    lane: akkad
+    image: gov-sargon
+    text: "Sargon's dynasty ruled many peoples from one capital, through governors instead of local kings."
+    cause: "Sumer's cities had fought each other for centuries. Sargon of Akkad beat them one after another and kept them, putting his own people in charge and his daughter at the head of a great temple."
+    consequence: "It lasted under two centuries, but the idea of one king over many lands never went away. Every later empire of the Near East claimed to follow Akkad."
+    sources: ["wikipedia:Akkadian_Empire"]
+  - id: k-law
+    title: "Law in writing"
+    date: c. 1754 BCE
+    lane: old-babylon
+    image: gov-hammurabi
+    text: "Nearly 300 judgments carved in stone, so that \"the strong may not oppress the weak\"."
+    cause: "Hammurabi had conquered a patchwork of cities with different customs. Publishing his judgments showed all of them, and the gods, that he was a just king."
+    consequence: "Written law meant that a ruling could be known in advance and argued over. It was not equal: the penalty depended on whether you were noble, common or enslaved."
+    sources: ["wikipedia:Code_of_Hammurabi"]
+  - id: k-democracy
+    title: "Rule by the people"
+    date: 508 BCE
+    lane: athens
+    image: gov-ostraka
+    text: "With bits of pottery Athenians voted to banish a man who had grown too powerful."
+    cause: "Athenians had driven out a family of tyrants. To beat a rival backed by Sparta, the noble Cleisthenes offered ordinary citizens a share in power, and they took it."
+    consequence: "Citizens made the laws in person and filled most offices by lot. Women, foreigners and the enslaved, most of the people, had no vote. It lasted under two centuries, and the word outlived it."
+    sources: ["wikipedia:Athenian_democracy"]
+  - id: k-republic
+    title: "A state without a king"
+    date: 509 BCE
+    lane: roman-republic
+    image: gov-brutus
+    text: "Rome swore never again to have a king. Two consuls shared power, for one year only."
+    cause: "The last king, Tarquin, was remembered as a tyrant. The noble families who drove him out made sure no single man could hold power long enough to take his place."
+    consequence: "Offices had short terms, and each could block another. Rich families still ran it, and generals broke it in the end, but its senate and its checks were the model for the United States and France."
+    sources: ["wikipedia:Roman_Republic"]
+  - id: k-exams
+    title: "Officials by examination"
+    date: c. 1000 CE
+    lane: song
+    image: gov-exam
+    text: "The emperor himself set the last examination for men who hoped to govern China."
+    cause: "Emperors needed loyal officials who did not owe their places to great families. The Sui began written examinations; the Song, with printed books, opened them to thousands."
+    consequence: "Scholars, not warriors, ran China for nine hundred years. The exams were abolished in 1905, but the idea of a civil service chosen by test spread to British India and then the world."
+    sources: ["wikipedia:Imperial_examination"]
+  - id: k-charter
+    title: "The king under the law"
+    date: 1215 CE
+    lane: england
+    image: gov-magna
+    text: "No free man shall be imprisoned except by the law of the land, says King John's charter."
+    cause: "King John had lost a costly war in France and squeezed his barons for money. They took London and made him put his seal to a list of limits."
+    consequence: "John broke it within weeks, but later kings reissued it to win taxes. Parliament used it against Charles I, and Americans against George III."
+    sources: ["wikipedia:Magna_Carta"]
+  - id: k-sun-king
+    title: "The Sun King"
+    date: 1701 CE
+    lane: france
+    image: gov-louis
+    text: "Louis XIV, king by the grace of God, answered to no parliament for 54 years."
+    cause: "Louis was a boy of ten when nobles rebelled and he had to flee Paris. He decided no one would share his power, and drew the nobles to Versailles where he could watch them."
+    consequence: "One king with a standing army and paid officials became the model for rulers from Prussia to Russia. The wars and the palace left debts that helped bring the Revolution."
+    sources: ["wikipedia:Absolute_monarchy"]
+  - id: k-constitution
+    title: "We the People"
+    date: 1787 CE
+    lane: united-states
+    image: gov-constitution
+    text: "A government designed on paper, split into three branches that check one another."
+    cause: "Thirteen states joined only loosely could not pay their debts or put down a farmers' revolt. Their delegates wanted a stronger government that still could not become a tyranny."
+    consequence: "It is the oldest national constitution still in use, and nearly every country now has a written one. It left slavery in place, and the vote at first to few but white men with property."
+    sources: ["wikipedia:Constitution_of_the_United_States"]
+  - id: k-rights
+    title: "Rights of man and citizen"
+    date: 1789 CE
+    lane: france
+    image: gov-rights
+    text: "\"Men are born and remain free and equal in rights.\""
+    cause: "The crown was bankrupt and bread was dear. The Third Estate, which paid the taxes, declared that it was the nation, and wrote down what every citizen was owed."
+    consequence: "Power was now said to come from the nation, not from God. Within four years the king was dead; the idea spread to Haiti, Latin America and 1848. Women were left out, and Olympe de Gouges said so."
+    sources: ["wikipedia:Declaration_of_the_Rights_of_Man_and_of_the_Citizen"]
+  - id: k-nation
+    title: "The nation-state"
+    date: 1871 CE
+    lane: germany
+    image: gov-reich
+    text: "In the palace of the French kings, Germany's princes proclaim one empire for one nation."
+    cause: "Napoleon's conquests had made people who shared a language feel like one people. Bismarck used that feeling, and three quick wars, to unite thirty-nine states under Prussia."
+    consequence: "One people, one state became the rule that borders were measured by. It broke up the old empires of many peoples, and gave a reason to drive out minorities."
+    sources: ["wikipedia:Unification_of_Germany"]
+  - id: k-vote
+    title: "Votes for women"
+    date: 1893 CE
+    lane: maori
+    image: gov-suffragenz
+    text: "A petition signed by almost a quarter of New Zealand's women won them the vote."
+    cause: "Kate Sheppard and the temperance movement argued that women needed the vote to protect their families from drink and poverty, and carried petitions from door to door for years."
+    consequence: "New Zealand, with Māori women included, was the first self-governing country where women voted. Finland followed in 1906, and most of the world between 1918 and 1960."
+    sources: ["wikipedia:Women's_suffrage_in_New_Zealand"]
+  - id: k-decolonise
+    title: "The end of empires"
+    date: 1957 CE
+    lane: ashanti
+    image: gov-nkrumah
+    text: "Ghana is free. Seventeen more African countries follow it in 1960 alone."
+    cause: "Two world wars had left Europe's empires poor and had sent Africans and Asians to fight for a freedom they did not have at home. India's independence in 1947 showed it could be won."
+    consequence: "In thirty years the number of states in the world went from about 70 to about 150. The new ones kept the borders that Europe had drawn, and many fell under one party or the army."
+    sources: ["wikipedia:Decolonisation_of_Africa"]
+
+notes:
+  ghana-independence:
+    ask: happened
+    cause: "Kwame Nkrumah's strikes and boycotts, and three election wins, the first of them from a prison cell, showed London it could no longer govern the Gold Coast."
+    consequence: "It was the signal for the rest of Africa: seventeen countries followed in 1960 alone. Nkrumah became a one-party ruler and the army removed him in 1966. Ghana has had free elections since 1992."
+  apartheid:
+    ask: happened
+    cause: "The National Party won the whites-only election of 1948 by promising Afrikaners that they would never compete with Black workers or be outvoted by the Black majority."
+    consequence: "Every person was classed by race, and millions were moved off their land. Resistance was met with massacre and prison, the world cut South Africa off, and the system ended in the free election of 1994."
+  year-of-africa:
+    ask: happened
+    cause: "Independence for Ghana and the war in Algeria had persuaded France and Britain that holding on would cost more than letting go."
+    consequence: "Africans were soon the largest group in the United Nations. The borders stayed where Europeans had drawn them, through and around peoples, and many of the new states were poor and tied to their old rulers."
+  congo-independence:
+    ask: happened
+    cause: "Belgium had trained almost no Congolese to govern, then left within months of the first riots. The army mutinied against its Belgian officers, and Katanga, where the mines were, broke away with Belgian help."
+    consequence: "Prime Minister Patrice Lumumba was murdered within seven months, with Belgian and Katangese help. Mobutu took power and ruled for 32 years, backed by the West as an ally in the Cold War."
+  lusophone-1975:
+    ask: happened
+    cause: "Thirteen years of colonial war had exhausted Portugal's army, whose officers overthrew their own dictatorship in 1974 and left Africa in a hurry."
+    consequence: "Rival liberation movements fought for power, armed by the Soviet Union, Cuba, South Africa and the United States. The wars lasted until 1992 in Mozambique and 2002 in Angola."
+  zimbabwe-1980:
+    ask: happened
+    cause: "A white minority had declared independence in 1965 to avoid majority rule. Fifteen years of guerrilla war and sanctions made it give way."
+    consequence: "Schools and clinics spread, but Mugabe's army killed thousands of Ndebele in the 1980s. He held on for 37 years, and the seizure of white-owned farms was followed by the collapse of the economy."
+  kenya-independence:
+    ask: happened
+    cause: "The Mau Mau revolt of the 1950s, fought over land taken by settlers, was crushed with mass detention, but it made British rule too costly to keep."
+    consequence: "Kenyatta, jailed by the British for leading Mau Mau, became president and left settlers' property alone. Much of the land went to people close to power, a quarrel that has come back at elections since."
+  bouazizi:
+    ask: happened
+    cause: "Police had taken the cart he lived from, and no official would hear his complaint. He set himself on fire, in a country with high unemployment and a ruling family that took a share of everything."
+    consequence: "Tunisia's president fled within a month, and crowds rose from Egypt to Syria. Some rulers fell, others started wars. Tunisia alone became a democracy, until its president took full power in 2021."
+  constitution:
+    ask: happened
+    cause: "The thirteen states were joined so loosely that Congress could not raise taxes, pay its soldiers or put down a farmers' revolt in Massachusetts."
+    consequence: "Power was split between president, Congress and courts, and between the states and the centre. It let slavery stand and counted enslaved people as three fifths, a bargain that ended in civil war."
+  dream:
+    ask: happened
+    cause: "A hundred years after emancipation, Black Americans were still kept apart by law in the South and kept from voting. A quarter of a million people marched on Washington for jobs and freedom."
+    consequence: "The pressure carried the Civil Rights Act of 1964 and the Voting Rights Act of 1965. They ended legal segregation and brought millions of Black voters onto the rolls. King was shot dead in 1968."
+  united-nations:
+    ask: happened
+    cause: "The League of Nations had failed to stop a second world war, and the Allies agreed while still fighting that they would need something stronger."
+    consequence: "It has fed refugees, helped end smallpox and watched over ceasefires. Its five strongest members can veto any decision, so it has rarely stopped a war that one of them wanted."
+  montgomery:
+    ask: happened
+    cause: "Black passengers had to give their seats to white ones. Parks, an activist for years, refused, and the city's Black community was already organised for a boycott."
+    consequence: "After 381 days of walking and sharing cars the Supreme Court ruled that segregated buses were unlawful. It made a young pastor, Martin Luther King, the voice of a movement built on peaceful protest."
+  haiti-independence:
+    ask: happened
+    cause: "Enslaved people in the richest colony in the world had freed themselves in 1791, and Napoleon sent an army to put them back in chains. They destroyed it."
+    consequence: "It is the only slave revolt that founded a state. Slave owners everywhere were terrified, other countries refused to trade, and France made Haiti pay for its freedom, a debt it carried until 1947."
+  qhapaq-nan:
+    ask: happened
+    cause: "An empire 4,000 kilometres long, with no horses, wheels or writing, could be held together only if armies, food and orders moved quickly through the Andes."
+    consequence: "Runners carried a message 240 kilometres in a day, and storehouses fed armies and villages in bad years. The same roads took Pizarro's few hundred men straight to the heart of the empire."
+  abolition-brazil:
+    ask: happened
+    cause: "Enslaved people were leaving the plantations in thousands, soldiers refused to hunt them, and abolition had become a mass movement in the cities."
+    consequence: "Some 700,000 people were freed, with no land and no help. The planters turned on the crown, and the next year the army removed the emperor and made Brazil a republic."
+  dirty-war:
+    ask: happened
+    cause: "The army took power amid strikes, inflation and attacks by armed groups, and set out to destroy the left for good, with quiet support from other dictatorships and at first from Washington."
+    consequence: "Up to 30,000 people were kidnapped and killed, and their babies given away. Defeat in the Falklands brought the generals down. Argentina put its own rulers on trial, one of the first countries to do so."
+  nunavut:
+    ask: happened
+    cause: "Inuit had never signed away their land by treaty, and after moving into settlements they had little say over schools, hunting or mines. They negotiated for over twenty years."
+    consequence: "A territory of two million square kilometres is governed mostly by Inuit, partly in Inuktitut. It is an example for other Indigenous peoples, though poverty and poor housing remain."
+  emancipation-1838:
+    ask: happened
+    cause: "Revolts such as Jamaica's great rising of 1831, and a mass campaign in Britain, convinced Parliament that slavery could not last. A forced \"apprenticeship\" from 1834 was ended early because it failed."
+    consequence: "About 800,000 people were freed. Parliament paid £20 million in compensation to the owners, and nothing to the enslaved. Planters brought indentured workers from India to replace them."
+  mandate-heaven:
+    ask: happened
+    cause: "The Zhou had overthrown the Shang, their own overlords, and needed to explain why that was right and not a crime."
+    consequence: "Heaven, they said, gives power to a just ruler and takes it from a bad one. It made every dynasty answerable for floods and famines, and gave rebels a reason for the next three thousand years."
+  wu-zetian:
+    ask: happened
+    cause: "Wu had run the government for years behind a sickly husband and two weak sons. Buddhist monks found her a prophecy of a female ruler, and secret police dealt with her enemies."
+    consequence: "She promoted officials by examination rather than birth and held the empire together. Confucian historians painted her as a monster, and no woman ever took the title of emperor in China again."
+  himiko:
+    ask: happened
+    cause: "Chinese records say years of war between small Japanese kingdoms ended when they agreed on a queen, a shaman who was seldom seen."
+    consequence: "Wei China recognised her as ruler of Wa and sent her a hundred bronze mirrors. It is the first clear account of Japanese politics. Where Yamatai was is still argued over."
+  song-exams:
+    ask: happened
+    cause: "The first Song emperor was a general who had seized the throne, and wanted no other general to do the same. Cheap printed books let far more families educate a son."
+    consequence: "Landowning families now rose by study rather than by war, and Confucian learning shaped public life. It gave China able officials, and a suspicion of soldiers that it paid for on its borders."
+  kublai:
+    ask: happened
+    cause: "Kublai had won a civil war against his brother for the title of Great Khan, and needed the support of China, his richest land, to keep it."
+    consequence: "He took a Chinese dynasty's name, finished the conquest of the Song and ruled all China, the first foreigner to do so. The Mongol world split into four, and Beijing has been a capital almost ever since."
+  xinhai:
+    ask: happened
+    cause: "Lost wars, foreign demands and a quarrel over railways had turned even the new army against the Qing. A bomb that went off by accident in Wuchang started the rising early."
+    consequence: "The last emperor, aged six, gave up his throne. Sun Yat-sen's republic was soon in the hands of generals, and China was fought over by warlords, Nationalists, Communists and Japan until 1949."
+  uyghurs-2017:
+    ask: happened
+    cause: "After riots in 2009 and attacks by a few militants, the government decided that Uyghur religion and separate identity were themselves the danger."
+    consequence: "Former detainees describe political lessons, torture and forced labour, and births in the region fell steeply. The UN said there may have been crimes against humanity. Beijing calls the camps vocational schools."
+  bridge-nations:
+    ask: happened
+    cause: "Ryūkyū was small and poor in farmland, but lay between China, Japan, Korea and Southeast Asia, just when the Ming forbade their own merchants to sail."
+    consequence: "Its ships carried the trade for all of them and its kings grew rich. The Satsuma samurai invaded in 1609 for that trade, and Japan annexed the islands in 1879."
+  republic-founded:
+    ask: happened
+    cause: "The noble families drove out King Tarquin, whom tradition makes a tyrant whose son raped Lucretia. They meant to share the king's power among themselves."
+    consequence: "Two consuls, elected for a year, could each block the other. \"King\" became the worst insult in Roman politics, so when one man did take over he had to pretend the Republic still lived."
+  augustus:
+    ask: happened
+    cause: "A century of civil war had shown that the Republic could not control its generals. Octavian had beaten all his rivals and wanted to keep power without dying for it, as Caesar had."
+    consequence: "He kept the Senate and the titles and held the army, the treasury and the veto himself. Rome had two centuries of mostly peaceful rule, and emperors until 1453 in the east."
+  abolition-trade:
+    ask: happened
+    cause: "Quakers, former slaves such as Olaudah Equiano and hundreds of thousands of people who signed petitions had turned the public against it over twenty years."
+    consequence: "The navy that had guarded the trade now chased slave ships. Other countries carried on until the 1860s, and slavery itself stayed legal in British colonies until the 1830s."
+  rights-of-man:
+    ask: happened
+    cause: "The new National Assembly wanted to set down, before it wrote a constitution, why the old order of privilege was wrong. Jefferson, then in Paris, advised on a draft."
+    consequence: "It is still part of French law and the model for declarations since, including the UN's of 1948. It left out women and the enslaved, and both soon claimed it for themselves."
+  mussolini:
+    ask: happened
+    cause: "Italy was poor and angry after the war, and afraid of revolution after strikes and factory takeovers. Landowners paid Fascist squads to beat up the left. The king refused to use the army against them."
+    consequence: "Within four years Italy was a dictatorship with one party. Hitler studied how it was done. Mussolini led Italy into Ethiopia, the alliance with Germany and ruin in the Second World War."
+  german-unification:
+    ask: happened
+    cause: "Germans shared a language and a customs union but lived in thirty-nine states. Bismarck, Prussia's chief minister, meant to unite them without Austria and without a revolution."
+    consequence: "The new empire was at once the strongest power on the Continent. France, which lost Alsace-Lorraine, wanted revenge, and the search for allies on both sides led towards 1914."
+  hitler:
+    ask: happened
+    cause: "Six million were out of work and many still raged at the peace of 1919. The Nazis were the largest party but had no majority; conservatives made Hitler chancellor, sure that they could control him."
+    consequence: "Within six months every other party was banned. Germany rearmed, stripped Jews of their rights and went to war, and the state built on that day murdered six million Jews and millions of others."
+  berlin-wall-built:
+    ask: happened
+    cause: "About three million people had left East Germany, many of them young and trained, and most by simply crossing Berlin. The state was bleeding to death."
+    consequence: "Families were cut in two overnight, and at least 140 people died trying to cross. The flight stopped, and with it the danger of war over Berlin. It stood for 28 years as proof that people had to be walled in."
+  great-purge:
+    ask: happened
+    cause: "Stalin saw rivals everywhere, in the Party, the army and whole nationalities, and the secret police were given numbers of people to arrest and shoot."
+    consequence: "About 700,000 were shot in two years, and many more were sent to the Gulag. Most senior officers were among them, one reason the German invasion of 1941 came so close to winning."
+  rousseau:
+    ask: happened
+    cause: "Rousseau grew up in a small republic and lived among the great houses of Paris. He asked why people who are born free should obey anyone at all."
+    consequence: "His answer was that only laws made by the people as a whole can bind them. His book was burned in Geneva and Paris, and became a handbook of the French Revolution, for the democrats and for the Terror."
+  roger-ii:
+    ask: happened
+    cause: "His family of Norman adventurers had conquered Arab Sicily and Greek southern Italy. When two men both claimed to be pope, Roger backed one of them in return for a crown."
+    consequence: "He ruled through Arab, Greek and Latin officials, each in their own language. Palermo became the richest court in Europe and a place where Arabic science passed into Latin."
+  ceausescu:
+    ask: happened
+    cause: "Ceaușescu had starved and frozen the country to pay off its foreign debt, and had the harshest secret police in the region. Shooting protesters in Timișoara turned the crowds, then the army, against him."
+    consequence: "Over a thousand people died in the only violent revolution of 1989. Former communists kept power for years. Romania joined the European Union in 2007."
+  finnish-women:
+    ask: happened
+    cause: "Finland was part of the Russian Empire. A general strike in 1905 forced the tsar to give way, and women had struck and marched alongside men."
+    consequence: "All adults could vote and stand, and nineteen women were elected the next year, the first women members of parliament in the world. Norway and Denmark soon followed."
+  baltic-way:
+    ask: happened
+    cause: "It was fifty years to the day since the secret Nazi–Soviet pact that had handed the three countries to Stalin. Moscow still denied that the pact existed."
+    consequence: "The chain of hands was more than 600 kilometres long. Moscow admitted the pact four months later, and all three were independent by 1991 after a struggle with few deaths."
+  ukraine-1991:
+    ask: happened
+    cause: "The famine of the 1930s, the Chernobyl disaster and the failed coup in Moscow that August had convinced even Russian speakers that they would be better off on their own."
+    consequence: "Without Ukraine there could be no Soviet Union, and it was dissolved within the month. Ukraine gave up its nuclear weapons in 1994 for promises to respect its borders, which Russia broke in 2014."
+  ur-nammu:
+    ask: happened
+    cause: "Ur-Nammu had put back together the cities of Sumer after the fall of Akkad, and wanted to be seen as a king who protected orphans, widows and the poor."
+    consequence: "Most injuries were to be paid for in silver and not with \"an eye for an eye\". The form, \"if a man does this, he shall pay that\", was used in law codes for over a thousand years."
+  suleiman:
+    ask: happened
+    cause: "He inherited a full treasury, the best army in Europe and the newly won lands of Egypt, Syria and the holy cities, from a father who had killed all his other rivals."
+    consequence: "The empire reached from Hungary to Yemen. His subjects called him the Lawgiver, for bringing the sultan's law and religious law into one system that lasted until the 1800s."
+  ataturk:
+    ask: happened
+    cause: "The Ottoman Empire had lost the World War and was to be carved up. Mustafa Kemal won a war against that plan and blamed the old religious order for the empire's weakness."
+    consequence: "He abolished the sultanate and the caliphate, changed the alphabet in a few months and gave women the vote in 1934. It was one-party rule, and how far religion belongs in public life is still disputed."
+  iran-revolution:
+    ask: happened
+    cause: "The Shah modernised fast and ruled by secret police, and many Iranians had not forgiven the American-backed coup that restored him in 1953. Clerics, students and workers joined to remove him."
+    consequence: "Ayatollah Khomeini soon pushed the others aside and gave clerics the final word in the state. Iran became an enemy of the United States and a rival of Saudi Arabia, and political Islam a world force."
+  cleopatra:
+    ask: happened
+    cause: "Egypt was rich but in debt to Rome, and shared between Cleopatra and a younger brother whose advisers drove her out. She won Julius Caesar to her side to get her throne back."
+    consequence: "She kept Egypt independent for twenty years through Caesar and then Mark Antony. When Octavian beat them both, the last great kingdom of Alexander's heirs became a Roman province."
+  cyrus:
+    ask: happened
+    cause: "Cyrus ruled a small Persian kingdom under the Medes. He rebelled, the Median army changed sides, and he found himself master of an empire."
+    consequence: "He took Lydia and Babylon within eleven years and let conquered peoples keep their gods and customs. That became the Persian way of ruling many peoples, and the Hebrew Bible calls him the Lord's anointed."
+  tamar:
+    ask: happened
+    cause: "Her father had no son and made her co-ruler while he lived, so that the nobles would be used to a woman on the throne. They still tried to limit her, and her first husband rebelled twice."
+    consequence: "She beat them all and was called \"king\". Georgia ruled most of the Caucasus, and its greatest poem was written for her. The Mongols ended the golden age a generation later."
+  arwa:
+    ask: happened
+    cause: "Her husband was paralysed and gave her the rule of the Sulayhid state. After his death the Fatimid caliph in Cairo confirmed her, and even gave her authority in religion."
+    consequence: "She moved the capital to Jibla, built roads, schools and terraces, and had her name read out in the Friday prayer, a right of rulers that very few Muslim women have ever held."
+  uae:
+    ask: happened
+    cause: "Britain, short of money, announced in 1968 that it would leave the Gulf, and the small sheikhdoms it had protected feared bigger neighbours. Abu Dhabi had begun to earn from oil."
+    consequence: "Seven families agreed to share power, with Abu Dhabi's oil paying for the rest. In fifty years fishing towns became world cities, built mostly by foreign workers who cannot become citizens."
+  women-vote:
+    ask: happened
+    cause: "The temperance movement, led by Kate Sheppard, gathered the names of almost a quarter of all the colony's adult women, and two members of the upper house changed sides at the last moment."
+    consequence: "Māori women voted too. Campaigners in Britain and the United States now had a country to point at, though women could not stand for New Zealand's parliament until 1919."
+  salamasina:
+    ask: happened
+    cause: "Samoa's power lay in four great titles held by different families, who had gone to war over them. Salamasina was descended from all of them, and her aunt gathered the titles for her."
+    consequence: "Her reign is remembered as a long peace. Nobody before her had held all four, and Samoan families still trace their rank from her children."
+  samoa-1962:
+    ask: happened
+    cause: "New Zealand had ruled since 1914, badly at first: its carelessness let in the influenza of 1918, which killed a fifth of the people, and its police shot peaceful Mau protesters in 1929."
+    consequence: "Samoa kept its chiefs at the centre of its parliament; until 1990 only they could vote. It led the way for the rest of the Pacific's islands."
+  roi-mata:
+    ask: happened
+    cause: "Oral tradition says he ended a long war on Efate by giving everyone a clan name from nature, so that people of the same name in enemy villages became kin."
+    consequence: "His grave, found by following the stories in 1967, held some fifty people, some of whom may have chosen to be buried with him. It showed how exactly spoken history can be kept for four hundred years."
+  shivaji:
+    ask: happened
+    cause: "He had carved a state out of the hills between the Mughals and the sultans of Bijapur. To be treated as their equal, and by his own nobles as a king, he needed a royal crowning."
+    consequence: "A Hindu king in the heart of Mughal India inspired the Marathas, who within eighty years were the strongest power in the country. He is a hero of Indian politics today."
+  nepal-republic:
+    ask: happened
+    cause: "A ten-year Maoist rising had killed about 17,000 people, the royal family had been shot by the crown prince in 2001, and the new king had taken all power for himself. Mass protests made him give it up."
+    consequence: "A dynasty of 240 years ended with an almost unanimous vote. The Maoists won the first election, and the former kingdom became a federal and secular state."
+  ashoka-edicts:
+    ask: happened
+    cause: "Ashoka says the killing of a hundred thousand people in his conquest of Kalinga filled him with remorse. He turned to Buddhism, and wanted his officials and subjects to hear his own words."
+    consequence: "The edicts ask for kindness, respect for every faith and care for animals. They are the oldest Indian texts that can be dated, and the lions of his pillar at Sarnath are India's emblem."
+  ayutthaya-founded:
+    ask: happened
+    cause: "King U Thong chose an island where three rivers meet, with rice land all around and a way to the sea, as the older powers of Sukhothai and Angkor weakened."
+    consequence: "It took over Sukhothai and sacked Angkor, and was the main power of mainland Southeast Asia and a world port for four centuries, until the Burmese burned it in 1767."
+  merdeka:
+    ask: happened
+    cause: "Britain had fought a communist rising since 1948 and needed the support of Malays, Chinese and Indians together. Their parties formed an alliance and won almost every seat in 1955."
+    consequence: "Malaya became a constitutional monarchy whose kings take turns. Malays were given a special position, which shapes politics still, and the country grew into Malaysia in 1963."
+  singapore-1965:
+    ask: happened
+    cause: "Singapore's Chinese majority upset the balance between the races in Malaysia, and its leaders and those in Kuala Lumpur could not agree. After riots, Malaysia put it out."
+    consequence: "Lee Kuan Yew wept on television. With no land, oil or even enough water, the state built housing, schools and a port, and became one of the richest countries on earth under one ruling party."
+  kolyma:
+    ask: happened
+    cause: "Stalin's industrial plans needed gold to buy foreign machines, and free workers would not go to a place where winter reaches minus fifty."
+    consequence: "Well over 700,000 prisoners were shipped there and more than 100,000 died of cold, hunger and shooting. Varlam Shalamov, who lived through it, wrote its stories."

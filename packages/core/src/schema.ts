@@ -316,12 +316,33 @@ export const LensCard = z.object({
   sources: z.array(Source).min(1),
 });
 export const LensImage = LaneImage.extend({ lane: z.string() });
+/** A form of government: the power lens colours each state by it (decision 66). */
+export const GovernmentForm = z.object({
+  id: z.string().regex(/^[a-z-]+$/),
+  name: z.string().max(34),
+  color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  note: z.string(),
+});
+/** A treaty: a thin line at its year joining the lanes that signed it. */
+export const LensTreaty = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string().max(60),
+  date: DateText,
+  lanes: z.array(z.string()).min(2),
+  prominence: Prominence,
+  ...WhyAndAfter,
+  sources: z.array(Source).min(1),
+});
 export const LensContent = z.object({
   lens: z.string(),
   conflicts: z.array(LensConflict).default([]),
   arrows: z.array(LensArrow).default([]),
   images: z.array(LensImage).default([]),
   cards: z.array(LensCard).default([]),
+  forms: z.array(GovernmentForm).default([]),
+  /** How each state was governed: one form, or `start` and then the date of every change. */
+  governments: z.record(z.string(), z.union([z.string(), z.record(z.string(), z.string())])).default({}),
+  treaties: z.array(LensTreaty).default([]),
   /** Why and what it changed, for events already on the chart (keyed by event id). */
   /** `ask: happened` heads the cause "Why it happened" where nothing was fought (a treaty, a genocide). */
   notes: z.record(z.string(), z.object({ ...WhyAndAfter, ask: z.enum(['fought', 'happened']).optional() })).default({}),
