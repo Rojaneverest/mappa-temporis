@@ -3,6 +3,9 @@
 // wearing. Loading, projecting and drawing the borders happen in a worker (atlas-worker.ts).
 import { formatYear } from '../../../packages/core/src/dates.ts';
 import type { FromAtlas, LensInks, ToAtlas } from './atlas-worker.ts';
+import { RULE, word } from './marks.ts';
+
+const quiet = (text: string, size: string, title: string, more = '') => `<button type="button" class="word quiet${more}" data-size="${size}" title="${title}"><span>${text}${RULE}</span></button>`;
 
 export type MapSize = 'folded' | 'small' | 'large';
 export interface Age { name: string; top: number; bottom: number }
@@ -32,9 +35,9 @@ export class Moment {
     this.indexUrl = indexUrl;
     el.innerHTML = `
       <div class="map"><canvas role="img" aria-label="The world in this year"></canvas><p class="credit">Borders: Cliopatria (Seshat), CC BY 4.0</p></div>
-      <div class="when"><output class="year"></output><button type="button" class="lane-button" data-meanwhile title="Everything happening around this year (Y)">Meanwhile</button>
+      <div class="when"><output class="year"></output>${word('Meanwhile', 'data-meanwhile title="Everything happening around this year (Y)"', true)}
         <p class="where"><span class="age"></span><span class="place"></span></p>
-        <p class="map-tools"><button type="button" class="word" data-size="large">Larger</button><button type="button" class="word" data-size="folded" title="Fold the map away (A)">Fold</button><button type="button" class="word unfold" data-size="small" title="The world in this year (A)">Map</button></p></div>`;
+        <p class="map-tools">${quiet('larger', 'large', '')}${quiet('fold', 'folded', 'Fold the map away (A)')}${quiet('the map', 'small', 'The world in this year (A)', ' unfold')}</p></div>`;
     this.canvas = el.querySelector('canvas')!;
     this.yearEl = el.querySelector('.year')!;
     this.ageEl = el.querySelector('.age')!;
@@ -97,7 +100,7 @@ export class Moment {
     this.size = size;
     this.el.dataset.size = size;
     const larger = this.el.querySelector('[data-size="large"]') as HTMLButtonElement;
-    larger.textContent = size === 'large' ? 'Smaller' : 'Larger';
+    larger.innerHTML = `<span>${size === 'large' ? 'smaller' : 'larger'}${RULE}</span>`;
     larger.title = size === 'large' ? 'Back to the corner' : 'A closer look at the borders';
     if (size === 'folded') this.placeEl.textContent = '';
     this.onSize(size);
@@ -118,7 +121,7 @@ export class Moment {
     if (key === this.sent) return;
     this.sent = key;
     const [n, era] = formatYear(yr).split(' ');
-    this.yearEl.innerHTML = `${Number(n) >= 10000 ? Number(n).toLocaleString('en-US') : n}${era === 'BCE' ? '<small>BCE</small>' : yr <= 999 ? '<small>CE</small>' : ''}`;
+    this.yearEl.innerHTML = `${Number(n) >= 10000 ? Number(n).toLocaleString('en-US') : n}${era === 'BCE' ? '<span class="ce">BCE</span>' : yr <= 999 ? '<span class="ce">CE</span>' : ''}`;
     const age = this.ages.find((a) => y < a.bottom) ?? this.ages[this.ages.length - 1];
     if (age && this.ageEl.textContent !== age.name) this.ageEl.textContent = age.name;
     this.post({ type: 'set', year: yr, y, focus });

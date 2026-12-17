@@ -2,11 +2,13 @@ import { formatYear } from '../../../packages/core/src/dates.ts';
 import { yearToY, type DisplayList } from '../../../packages/render/src/displaylist.ts';
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
 import { DEPTHS, Viewer, type ViewState } from './viewer.ts';
-import { Panel, plainDates } from './panel.ts';
+import { Panel } from './panel.ts';
 import { Moment, type MapSize } from './moment.ts';
 import { Locator } from './locator.ts';
-import { Contents, CROSS, keyOf, type Tab } from './contents.ts';
-import { inkAt, letteringOn, readInks } from './inks.ts';
+import { Contents, keyOf, type Tab } from './contents.ts';
+import { inkAt, inked, readInks } from './inks.ts';
+import { HAND, RULE } from './marks.ts';
+import { amp, inEras, plainDates } from './words.ts';
 import { Meanwhile, roundYear } from './meanwhile.ts';
 import { birthYear, renderLifetime } from './lifetime.ts';
 import type { LensInks } from './atlas-worker.ts';
@@ -25,20 +27,22 @@ const SHEET = new URLSearchParams(location.search).get('sheet') ?? 'world';
 const BASE = import.meta.env.BASE_URL;
 const CHART = `${BASE}chart/${SHEET}`;
 
-// ---- opening: one lane grows across the sheet as the chart arrives, then the sheet is lifted away.
+// ---- the title page: its border is inked in, century by century, as the chart arrives; then it is turned.
 const opening = $('opening');
+const FIRST_LOOK = recall('mt-seen') ? 0 : 2200;
 /** Say what went wrong where the subtitle was, with a way to try again. */
 const failed = (why: string) => {
   if (opening.classList.contains('done')) return;
-  const p = opening.querySelector('p')!, retry = Object.assign(document.createElement('button'), { type: 'button', className: 'lane-button', textContent: 'Try again' });
+  const p = opening.querySelector('.sub')!, retry = Object.assign(document.createElement('button'), { type: 'button', className: 'word', innerHTML: `${HAND}<span>Try again${RULE}</span>` });
   retry.addEventListener('click', () => location.reload());
   p.replaceChildren(`${why} `, retry);
 };
 const progress = (part: number) => {
   opening.style.setProperty('--part', String(Math.max(part, Number(opening.style.getPropertyValue('--part')) || 0)));
   if (part < 1 || opening.classList.contains('done')) return;
-  opening.classList.add('done');
-  setTimeout(() => opening.remove(), 700);
+  // The first time, the page stays long enough to be read.
+  setTimeout(() => { opening.classList.add('done'); setTimeout(() => opening.remove(), 800); }, Math.max(350, FIRST_LOOK - performance.now()));
+  remember('mt-seen', '1');
 };
 
 // Every build rewrites these files, so always revalidate rather than trust a cached copy.
@@ -145,8 +149,8 @@ function renderKey() {
   keyEl.classList.toggle('on', !!l && !contents.open);
   keyEl.inert = !l || contents.open;
   if (!l) return;
-  const folds = !!l.forms?.length;
-  keyEl.innerHTML = `<div class="row held" style="--c:${l.color};--on:${letteringOn(l.color)}">${folds ? `<button type="button" class="name" aria-expanded="${keyOpen}" title="What the colours mean">${l.name}<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5l4 4 4-4"/></svg></button>` : `<span class="name">${l.name}</span>`}<button type="button" class="off" aria-label="Take the lens off">${CROSS}</button></div>${folds && keyOpen ? keyOf(l, held('only')) : ''}`;
+  const folds = !!l.forms?.length, name = `<span>${amp(l.name)}</span>`;
+  keyEl.innerHTML = `<div class="row held" style="${inked(l.color)}">${folds ? `<button type="button" class="name" aria-expanded="${keyOpen}" title="What the colours mean">${name}<small>${keyOpen ? '' : 'the key'}</small></button>` : `<span class="name">${name}</span>`}<button type="button" class="word quiet off"><span>take off${RULE}</span></button></div>${folds && keyOpen ? keyOf(l, held('only')) : ''}`;
 }
 keyEl.addEventListener('click', (e) => {
   const t = (e.target as HTMLElement).closest<HTMLElement>('button');
@@ -198,7 +202,7 @@ contents.onYear = (year) => {
 };
 contents.onToggle = (open) => {
   rose.setAttribute('aria-expanded', String(open));
-  rose.title = open ? 'Close the index (.)' : 'Index: find, lenses, threads (.)';
+  rose.title = open ? 'Close the index (.)' : 'The index: find, lenses, threads, ages (.)';
   remember('mt-tools', open ? 'open' : 'closed');
   // On a small screen one sheet at a time.
   if (open && phone() && panel.current) select(null);
@@ -265,10 +269,7 @@ viewer.onPoint = (ref, x, y, textPx) => {
   const e = ref ? folio.entries[ref] : undefined;
   if (!e || (textPx !== null && textPx >= 10 && e.kind !== 'lane')) { tip.classList.remove('on'); return; }
   const show = () => {
-    const c = (e.kind === 'thread' ? folio.threads.find((t) => `thread:${t.id}` === e.id)?.color : e.color) ?? lensColor({ conflict: 'war', treaty: 'power', spread: 'religion' }[e.kind as string] ?? '') ?? (e.laneId ? inkOf(e.laneId, e.kind === 'lane' ? viewer.yearAt(y) : e.years?.[0]) : '#2B2420');
-    tip.style.setProperty('--c', c);
-    tip.style.setProperty('--on', letteringOn(c));
-    if (tip.dataset.ref !== ref) { tip.replaceChildren(e.title, Object.assign(document.createElement('span'), { textContent: plainDates(e.dates) })); tip.dataset.ref = ref!; }
+    if (tip.dataset.ref !== ref) { tip.innerHTML = `${amp(e.title)}<span>${inEras(plainDates(e.dates))}</span>`; tip.dataset.ref = ref!; }
     const w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.transform = `translate(${Math.round(x + 18 + w > window.innerWidth - 8 ? x - w - 14 : x + 18)}px, ${Math.round(y + 20 + h > window.innerHeight - 8 ? y - h - 14 : y + 20)}px)`;
     tip.classList.add('on');

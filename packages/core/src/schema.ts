@@ -119,6 +119,8 @@ export const Era = z.object({
   turningPoint: z.object({ title: z.string().max(32).optional(), label: z.string(), span: SpanText }).optional(),
   /** "The world as they saw it": a map made in (or about) this era, printed into the left margin. */
   map: LaneImage.optional(),
+  /** The engraving that stands for the age where it has no map of its own. */
+  plate: z.string().optional(),
   /** Paper tint for the era's substrate band (very faint). */
   tint: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
   /** The age's own colour in the index, where its paper tint is too pale or its neighbour's. */
@@ -160,6 +162,8 @@ export const Thread = z.object({
   color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
   /** One line on what the thread follows. */
   note: z.string().optional(),
+  /** The engraving that stands for it in the index (content/atmosphere.yaml). */
+  plate: z.string().optional(),
 });
 export const ClimateEpisode = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -222,9 +226,21 @@ export const Engraving = z.object({
   lift: z.boolean().default(false),
   /** Keep only this part of the scan, as fractions [left, top, right, bottom] (drops plate frames and captions). */
   crop: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
+  /** States whose page opens with it. */
+  lanes: z.array(z.string()).default([]),
 });
 export type Engraving = z.infer<typeof Engraving>;
-export const AtmosphereFile = z.object({ engravings: z.array(Engraving) });
+/** A plate: an engraving for the interface only (a lens, a thread, a page of the index, a state's page). */
+export const Plate = Engraving.omit({ region: true, span: true, size: true });
+export type Plate = z.infer<typeof Plate>;
+export const AtmosphereFile = z.object({
+  engravings: z.array(Engraving),
+  plates: z.array(Plate).default([]),
+  /** Engravings for the title page, one a day: the part of each that fills its wide window, and a voice to go with it. */
+  covers: z.array(z.object({ plate: z.string(), crop: z.tuple([z.number(), z.number(), z.number(), z.number()]), voice: z.string() })).default([]),
+  /** What stands on each page of the index before anything is pointed at. */
+  pages: z.object({ lenses: z.string(), threads: z.string(), time: z.string() }).partial().default({}),
+});
 export type Thread = z.infer<typeof Thread>;
 
 /** A person, drawn beside their lane at the century zoom with a thin bar for their lifetime. */
@@ -259,6 +275,8 @@ export const Voice = z.object({
   translation: z.string().optional(),
   themes: z.array(z.string()).default([]),
   prominence: z.union([z.literal(3), z.literal(4), z.literal(5)]),
+  /** One of the few set large on the open paper near its lane, to be read from afar (decision 71). */
+  large: z.boolean().default(false),
   sources: z.array(Source).min(1),
 });
 export type Voice = z.infer<typeof Voice>;
@@ -283,6 +301,8 @@ export const Lens = z.object({
   color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
   themes: z.array(z.string()).min(1),
   note: z.string(),
+  /** The engraving that stands for it in the index (content/atmosphere.yaml). */
+  plate: z.string().optional(),
 });
 export type Lens = z.infer<typeof Lens>;
 export const LensFile = z.object({ lenses: z.array(Lens) });

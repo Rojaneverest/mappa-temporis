@@ -52,3 +52,12 @@ engravings:
   # ---- World Wars & Cold War
   - { id: atm-mark-i-tank, region: europe, span: 1915 – 1945, size: s, ofItsTime: true, crop: [0, 0.04, 1, 0.84], source: "commons:File:A Mark I tank RMG PU9983.jpg", caption: "A Mark I tank, 1916" }
   - { id: atm-saturn-v, region: americas, span: 1950 – 1991, size: m, ofItsTime: true, invert: true, source: "commons:File:Saturn V cutaway-without-labels.png", caption: "Saturn V cutaway, NASA (1960s)" }
+
+# The title page takes one of these a day: `crop` is the part of the engraving that fills its wide window, and `voice`
+# the quotation under it (the words themselves stand in apps/explorer/index.html, so they are there before the chart is).
+covers:
+  - { plate: atm-meroe, crop: [0, 0.4, 1, 1], voice: v-herodotus }
+  - { plate: atm-chichen-itza, crop: [0, 0.2, 1, 0.98], voice: v-nezahualcoyotl }
+  - { plate: atm-great-wave, crop: [0, 0.08, 1, 0.98], voice: v-du-fu }
+  - { plate: atm-giza-pyramids, crop: [0, 0.36, 1, 1], voice: v-ibn-khaldun }
+  - { plate: atm-taj-mahal, crop: [0, 0.42, 1, 1], voice: v-khayyam }

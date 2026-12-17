@@ -5,24 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#EFE6D2" />
     <title>Mappa Temporis</title>
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ui/plex-600.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ui/plex-400.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ui/cinzel.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ui/serif-i.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ui/serif.woff2" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <!-- The interface hangs on the chart's frame and is drawn in its ink (decision 70). Each corner has one job:
-         top left, what you look through; bottom left, when; bottom right, where on the sheet; right, what you picked. -->
+    <!-- An atlas, not an app (decision 71). Each corner has one job: top left, what you look through; bottom left, when;
+         bottom right, where on the sheet and how deep; right, the page of whatever you picked. -->
     <canvas id="view" aria-label="Mappa Temporis, a map of time"></canvas>
-    <button id="rose" type="button" aria-expanded="false" aria-controls="index" aria-label="Index">
-      <!-- A compass made of lanes. Open, it turns by an eighth and its four arms make a cross. -->
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <g class="minor"><path d="M17 17l-2.6-2.6M31 17l2.6-2.6M17 31l-2.6 2.6M31 31l2.6 2.6"/></g>
-        <g class="major"><path d="M33.2 24H43M24 33.2V43M14.8 24H5"/><path class="north" d="M24 14.8V5"/></g>
-        <g class="cross-fill"><path d="M24 24H33.2M24 24V33.2M24 24H14.8"/><path class="north" d="M24 24V14.8"/></g>
-        <circle class="hub" cx="24" cy="24" r="4"/>
-      </svg>
-    </button>
+    <button id="rose" type="button" aria-expanded="false" aria-controls="index" aria-label="Index"><!-- rose --></button>
     <nav id="index" class="sheet" aria-label="Index"></nav>
     <section id="key" class="sheet" aria-label="The lens that is on"></section>
     <section id="moment" class="sheet" aria-label="The moment under the pointer"></section>
@@ -30,11 +22,34 @@
     <aside id="folio" class="sheet" aria-label="Details"></aside>
     <div id="tip" aria-hidden="true"></div>
     <pre id="status" hidden></pre>
-    <!-- The chart draws itself while it loads: its lanes grow down the sheet as its parts arrive. -->
-    <div id="opening" style="--part: 0.06">
-      <div aria-hidden="true"><i style="--x:3%;--w:14px;--h:30vh;--c:#BC7A48;--d:0ms"></i><i style="--x:8%;--w:34px;--h:44vh;--c:#3A9AB6;--d:120ms"></i><i style="--x:13.5%;--w:9px;--h:24vh;--c:#BB4F6C;--d:240ms"></i><i style="--x:19%;--w:22px;--h:36vh;--c:#BC6147;--d:30ms"></i><i style="--x:24.5%;--w:12px;--h:21vh;--c:#BC6147;--d:150ms"></i><i style="--x:30%;--w:44px;--h:40vh;--c:#6189AC;--d:270ms"></i><i style="--x:36%;--w:16px;--h:27vh;--c:#6189AC;--d:60ms"></i><i style="--x:41%;--w:9px;--h:18vh;--c:#C0715A;--d:180ms"></i><i style="--x:46.5%;--w:52px;--h:33vh;--c:#9068A8;--d:300ms"></i><i style="--x:52.5%;--w:18px;--h:23vh;--c:#4A90D2;--d:90ms"></i><i style="--x:57.5%;--w:30px;--h:38vh;--c:#EAC444;--d:210ms"></i><i style="--x:63%;--w:11px;--h:20vh;--c:#C4A063;--d:0ms"></i><i style="--x:67.5%;--w:40px;--h:31vh;--c:#546EC0;--d:120ms"></i><i style="--x:73%;--w:26px;--h:42vh;--c:#3F9E6D;--d:240ms"></i><i style="--x:78%;--w:13px;--h:25vh;--c:#B4913A;--d:30ms"></i><i style="--x:83%;--w:36px;--h:35vh;--c:#E58A33;--d:150ms"></i><i style="--x:88.5%;--w:18px;--h:47vh;--c:#CF5045;--d:270ms"></i><i style="--x:93%;--w:10px;--h:28vh;--c:#5670A8;--d:60ms"></i><i style="--x:97%;--w:24px;--h:37vh;--c:#5FA587;--d:180ms"></i></div>
-      <h1>Mappa Temporis</h1>
-      <p>Twelve thousand years on one sheet</p>
+    <!-- The title page, while the chart is on its way. Its border is the chart's 120 centuries, and they are inked in as it arrives. -->
+    <div id="opening" style="--part: 0.05">
+      <div class="border" aria-hidden="true"><svg><rect class="centuries" width="100%" height="100%" pathLength="120" /><rect class="veil" width="100%" height="100%" pathLength="120" /><rect class="corner" x="-4.5" y="-4.5" width="9" height="9" /></svg><i></i></div>
+      <!-- rose, large -->
+      <h1><span>Mappa</span> <span>Temporis</span></h1>
+      <!-- rule -->
+      <p class="sub">A map of time, from the first farmers to today</p>
+      <p class="names" aria-hidden="true"><span>𒆠𒂗𒄀</span><span>𓆎𓅓𓏏𓊖</span><span>𐎱𐎠𐎼𐎿</span><span>Ἑλλάς</span><span>漢</span><span>አክሱም</span><span>भारत</span><span>العرب</span></p>
+      <img id="cover" alt="" fetchpriority="high" />
+      <p class="motto"><q></q> <span></span></p>
+      <script>
+        // A different engraving each day, with a line from the chart's own voices.
+        (() => {
+          const covers = [
+            ['atm-meroe', 'So that the deeds of people may not fade with time.', 'Herodotus, c. 430 BCE'],
+            ['atm-chichen-itza', 'Not forever on earth; only a little while here.', 'Nezahualcoyotl, c. 1450'],
+            ['atm-great-wave', 'The country is shattered; only the mountains and rivers remain.', 'Du Fu, 757'],
+            ['atm-giza-pyramids', 'History is the record of human society, which is the civilisation of the world.', 'Ibn Khaldun, 1377'],
+            ['atm-taj-mahal', 'The Moving Finger writes; and, having writ, moves on.', 'Omar Khayyam, c. 1100'],
+          ];
+          const [id, words, who] = covers[Math.floor(Date.now() / 864e5) % covers.length];
+          const cover = document.getElementById('cover'), motto = document.querySelector('#opening .motto');
+          cover.onload = () => cover.classList.add('here');
+          cover.src = `%BASE_URL%img/${id}/cover.webp`;
+          motto.querySelector('q').textContent = words;
+          motto.querySelector('span').innerHTML = who.replace('BCE', '<span class="ce">BCE</span>');
+        })();
+      </script>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

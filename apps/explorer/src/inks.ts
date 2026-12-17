@@ -38,8 +38,19 @@ export function inkAt(ink: LaneInk | undefined, lens: string | null, y = Infinit
   return ink.lenses.has(lens) ? ink.color : ink.faded;
 }
 
-/** Lettering on an ink: pale on the deep ones, dark on the light ones (the chart's own rule). */
-export function letteringOn(color: string): string {
-  const [r, g, b] = hexToRgb(color).map((v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }) as [number, number, number];
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.335 ? '#FFFDF6' : '#2B2420';
+const light = (rgb: readonly number[]) => {
+  const [r, g, b] = rgb.map((v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }) as [number, number, number];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const PAPER_LIGHT = light(hexToRgb('#EFE6D2')), INK = hexToRgb('#2B2420');
+
+/** The same colour as a pen would write it: darkened with ink until words in it can be read on the paper. */
+export function penOf(color: string): string {
+  const rgb = hexToRgb(color);
+  for (let t = 0.12; ; t += 0.06) {
+    const mixed = rgb.map((v, i) => Math.round(v * (1 - t) + INK[i]! * t));
+    if (t > 0.9 || (PAPER_LIGHT + 0.05) / (light(mixed) + 0.05) >= 4.3) return `#${mixed.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+  }
 }
+/** A colour for CSS: the wash (--c) and the pen (--deep). */
+export const inked = (color: string) => `--c:${color};--deep:${penOf(color)}`;
