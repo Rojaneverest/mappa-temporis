@@ -3,7 +3,7 @@
 // people said. Built from the Folio in the browser, so it costs nothing until it is opened. A short version stands towards the end of every page.
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
 import { formatYear } from '../../../packages/core/src/dates.ts';
-import { HAND, LEAF, RULE, word } from './marks.ts';
+import { LEAF, RULE, word } from './marks.ts';
 import { esc, inEras, plainDates } from './words.ts';
 
 
@@ -56,7 +56,7 @@ export class Meanwhile {
     const name = (y: number) => (y >= new Date().getFullYear() ? 'today' : inEras(formatYear(y).replace(/ CE$/, '')));
     const pick = stops.length > 1 ? `<p class="when-pick" role="group" aria-label="Around which year">${stops.map((y) => `<button type="button" class="word${y === year ? '' : ' quiet'}" data-digest="${y}" aria-pressed="${y === year}"><span>${name(y)}${RULE}</span></button>`).join('')}</p>` : '';
     const list = found.length ? `<ul class="list">${found.map((x) => `<li><a href="#" data-go="${esc(x.id)}"><time>${inEras(plainDates(x.dates))}</time><span>${esc(x.title)}<small>${esc(x.region)}</small></span></a></li>`).join('')}</ul>` : '<p class="remark">The chart has nothing from elsewhere so near that year.</p>';
-    return `<h3>Meanwhile, elsewhere</h3>${pick}${list}<p class="all">${word(`Everything around ${name(year)}`, `data-mw="${year}"`, true)}</p>`;
+    return `<h3>Meanwhile, elsewhere</h3>${pick}${list}<p class="all">${word(`Everything around ${name(year)}`, `data-mw="${year}"`)}</p>`;
   }
 
   /** The panel's HTML for a year (astronomical). Links use data-go, so the panel can fly to them. `from` is the page it
@@ -74,9 +74,9 @@ export class Meanwhile {
     const [n, era] = formatYear(year).split(' ');
     const item = (id: string, when: string, what: string) => `<li><a href="#" data-go="${esc(id)}"><time>${inEras(when)}</time><span>${what}</span></a></li>`;
     const parts: string[] = [
-      `<header class="head plain year">${from ? `<p class="return"><button type="button" class="word" data-back="${esc(from.id)}">${HAND.replace('"hand"', '"hand back"')}<span>${esc(from.title)}${RULE}</span></button></p>` : ''}<p class="over">Meanwhile, around</p><h2>${Number(n).toLocaleString('en-US', { useGrouping: Number(n) >= 10000 })}${era || year < 1000 ? `<span class="ce">${era ?? 'CE'}</span>` : ''}</h2>
+      `<header class="head plain year">${from ? `<p class="return"><button type="button" class="word" data-back="${esc(from.id)}"><span>back to ${esc(from.title)}${RULE}</span></button></p>` : ''}<p class="over">Meanwhile, around</p><h2>${Number(n).toLocaleString('en-US', { useGrouping: Number(n) >= 10000 })}${era || year < 1000 ? `<span class="ce">${era ?? 'CE'}</span>` : ''}</h2>
         <p class="dates">${count(states.length, 'state or people', 'states and peoples')}, ${count(people.length, 'person we know', 'people we know')}, and ${count(events.length, 'event', 'events')} within ${w} years</p>
-        <p class="turns"><button type="button" class="word" data-mw="${year - w}">${HAND.replace('"hand"', '"hand back"')}<span>${w} years earlier${RULE}</span></button><button type="button" class="word" data-mw="${year + w}"><span>${w} years later${RULE}</span>${HAND}</button></p></header>`,
+        <p class="turns"><button type="button" class="word" data-mw="${year - w}"><span>${w} years earlier${RULE}</span></button><button type="button" class="word" data-mw="${year + w}"><span>${w} years later${RULE}</span></button></p></header>`,
     ];
     for (const region of this.regions) {
       const inRegion = (e: FolioEntry) => e.region === region;

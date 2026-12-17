@@ -6,7 +6,7 @@ import { Panel } from './panel.ts';
 import { Moment, type MapSize } from './moment.ts';
 import { Contents, keyOf, type Tab } from './contents.ts';
 import { inkAt, inked, readInks } from './inks.ts';
-import { HAND, RULE } from './marks.ts';
+import { RULE } from './marks.ts';
 import { amp, inEras, plainDates } from './words.ts';
 import { Meanwhile, roundYear } from './meanwhile.ts';
 import { birthYear, renderLifetime } from './lifetime.ts';
@@ -26,13 +26,13 @@ const SHEET = new URLSearchParams(location.search).get('sheet') ?? 'world';
 const BASE = import.meta.env.BASE_URL;
 const CHART = `${BASE}chart/${SHEET}`;
 
-// ---- the title page: its border is inked in, century by century, as the chart arrives; then it is turned.
+// ---- the title page: the line under the title is drawn as the chart arrives; then the page is turned.
 const opening = $('opening');
 const FIRST_LOOK = recall('mt-seen') ? 0 : 2200;
 /** Say what went wrong where the subtitle was, with a way to try again. */
 const failed = (why: string) => {
   if (opening.classList.contains('done')) return;
-  const p = opening.querySelector('.sub')!, retry = Object.assign(document.createElement('button'), { type: 'button', className: 'word', innerHTML: `${HAND}<span>Try again${RULE}</span>` });
+  const p = opening.querySelector('.sub')!, retry = Object.assign(document.createElement('button'), { type: 'button', className: 'word', innerHTML: `<span>Try again${RULE}</span>` });
   retry.addEventListener('click', () => location.reload());
   p.replaceChildren(`${why} `, retry);
 };

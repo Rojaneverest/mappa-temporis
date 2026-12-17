@@ -237,7 +237,7 @@ export const AtmosphereFile = z.object({
   engravings: z.array(Engraving),
   plates: z.array(Plate).default([]),
   /** Engravings for the title page, one a day: the part of each that fills its wide window, and a voice to go with it. */
-  covers: z.array(z.object({ plate: z.string(), crop: z.tuple([z.number(), z.number(), z.number(), z.number()]), voice: z.string() })).default([]),
+  covers: z.array(z.object({ plate: z.string(), crop: z.tuple([z.number(), z.number(), z.number(), z.number()]) })).default([]),
   /** What stands on each page of the index before anything is pointed at. */
   pages: z.object({ lenses: z.string(), threads: z.string(), time: z.string() }).partial().default({}),
 });

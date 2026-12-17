@@ -399,7 +399,7 @@ function layerValue(layers: ReadonlySet<string> | undefined, prefix: string): st
 }
 
 /** A colour gone quiet: greyed and lightened, still solid (as the build does for lanes outside a lens). */
-export const stepBack = (color: string) => mix(mix(color, INK_SOFT, 0.35), PAPER, 0.62);
+export const stepBack = (color: string) => mix(mix(color, INK_SOFT, 0.45), PAPER, 0.8);
 
 /**
  * Under a lens (decision 59): matching labels stay full and the rest fade; pictures outside the lens
@@ -407,11 +407,13 @@ export const stepBack = (color: string) => mix(mix(color, INK_SOFT, 0.35), PAPER
  * tint (`alt`) — only their names, which have no tint, fade.
  */
 export function lensDim(item: Item, lens: string | null): number {
-  if (!lens || !item.lk) return 1;
+  if (!lens) return 1;
+  // The field between the lanes (titles of movements, zones, turning points) steps back with the rest.
+  if (!item.lk) return item.layer ? 1 : item.k === 'text' && item.role === 'movement' ? 0.28 : item.k === 'rect' ? 0.45 : 1;
   const mine = !!item.lens?.includes(lens);
-  if (item.lk === 'label') return mine ? 1 : 0.13;
+  if (item.lk === 'label') return mine ? 1 : 0.055;
   if (item.lk === 'image') return mine ? 1 : 0;
-  return mine || item.alt ? 1 : 0.4;
+  return mine || item.alt ? 1 : 0.3;
 }
 
 export function fadeAt(fade: [number, number] | undefined, s: number): number {
