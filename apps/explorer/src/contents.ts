@@ -1,11 +1,11 @@
 // The index: one sheet, hung from the rose, set like an atlas's contents page. Find a name or a year; look through a
-// lens; follow a thread; go to an age. Point at a line and the brush passes over it, and its engraving comes out of the
+// lens; follow a thread; mark an age. Point at a line and the brush passes over it, and its engraving comes out of the
 // paper below.
 import type { DisplayList } from '../../../packages/render/src/displaylist.ts';
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
 import { formatYear } from '../../../packages/core/src/dates.ts';
 import { inked } from './inks.ts';
-import { GLASS, RULE, TICK, word } from './marks.ts';
+import { GLASS, RULE, SHUT, TICK, word } from './marks.ts';
 import { Search, typedYear } from './search.ts';
 import { amp, esc, firstSentences, inEras, plainDates, plateUrl } from './words.ts';
 
@@ -13,7 +13,7 @@ export type Tab = 'lenses' | 'threads' | 'time';
 type Lens = NonNullable<DisplayList['lenses']>[number];
 const TABS: [Tab, string, string][] = [['lenses', 'Lenses', 'K'], ['threads', 'Threads', 'T'], ['time', 'Ages', 'L']];
 
-export interface ContentsState { lens: string | null; threads: ReadonlySet<string>; engravings: boolean; born: number | null; only: string | null }
+export interface ContentsState { lens: string | null; threads: ReadonlySet<string>; engravings: boolean; born: number | null; only: string | null; age: string | null }
 
 export class Contents {
   private el: HTMLElement;
@@ -30,13 +30,16 @@ export class Contents {
   private active = 0;
   private years = { first: 0, last: 0 };
   private marksOf: (e: FolioEntry) => string;
-  state: ContentsState = { lens: null, threads: new Set(), engravings: true, born: null, only: null };
+  state: ContentsState = { lens: null, threads: new Set(), engravings: true, born: null, only: null, age: null };
 
   onLens: (id: string | null) => void = () => {};
   onOnly: (color: string | null) => void = () => {};
   onThread: (id: string) => void = () => {};
   onPick: (id: string) => void = () => {};
   onYear: (year: number) => void = () => {};
+  /** An age is marked on the chart, or taken off; its page is asked for separately. */
+  onAge: (id: string) => void = () => {};
+  onRead: (id: string) => void = () => {};
   onEngravings: (on: boolean) => void = () => {};
   /** A typed year of birth; returns false if it can't be one. */
   onBorn: (text: string) => boolean = () => false;
@@ -54,7 +57,8 @@ export class Contents {
     el.innerHTML = `
       <form class="find" role="search">${GLASS}
         <input type="text" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Find a name, place or year" aria-label="Find a name, a place or a year" role="combobox" aria-expanded="false" aria-controls="found">
-        <button type="button" class="word quiet clear" hidden><span>clear${RULE}</span></button><button type="button" class="word quiet shut" title="Close the index (.)"><span>close${RULE}</span></button></form>
+        <button type="button" class="word quiet clear" hidden><span>clear${RULE}</span></button></form>
+      <button type="button" class="shut" aria-label="Close the index" title="Close the index (Esc)">${SHUT}</button>
       <div id="found" role="listbox" aria-label="Found"></div>
       <div class="contents">
         <div class="tabs" role="tablist">${TABS.map(([id, name, key]) => `<button type="button" role="tab" id="tab-${id}" data-tab="${id}" title="${name} (${key})">${name}${RULE}</button>`).join('')}</div>
@@ -101,16 +105,18 @@ export class Contents {
       el.querySelector<HTMLElement>(`#tab-${this.tab}`)!.focus();
     });
     this.pages.addEventListener('click', (e) => {
-      const t = (e.target as HTMLElement).closest<HTMLElement>('[data-lens], [data-thread], [data-pick], [data-unborn]');
+      const t = (e.target as HTMLElement).closest<HTMLElement>('[data-lens], [data-thread], [data-age], [data-unborn]');
       if (!t) return;
       if (t.dataset.lens) this.onLens(this.state.lens === t.dataset.lens ? null : t.dataset.lens);
       else if (t.dataset.thread) this.onThread(t.dataset.thread);
-      else if (t.dataset.pick) this.onPick(t.dataset.pick);
+      else if (t.dataset.age) this.onAge(t.dataset.age);
       else this.onBorn('');
     });
     el.querySelector('.under')!.addEventListener('click', (e) => {
       const c = (e.target as HTMLElement).closest<HTMLElement>('[data-only]')?.dataset.only;
       if (c) this.onOnly(this.state.only === c ? null : c);
+      const read = (e.target as HTMLElement).closest<HTMLElement>('[data-read]')?.dataset.read;
+      if (read) this.onRead(read);
     });
     this.pages.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -225,10 +231,11 @@ export class Contents {
       t.tabIndex = on ? 0 : -1;
       if (on) this.pages.setAttribute('aria-labelledby', t.id);
     }
+    const age = this.state.age ? this.folio.entries[this.state.age] : undefined;
     this.el.dataset.page = this.tab;
     this.pages.innerHTML = this.tab === 'lenses' ? this.lenses() : this.tab === 'threads' ? this.threads() : this.time();
     const lens = this.dl.lenses?.find((l) => l.id === this.state.lens);
-    this.el.querySelector('.under')!.innerHTML = this.tab === 'lenses' && lens ? keyOf(lens, this.state.only) : '';
+    this.el.querySelector('.under')!.innerHTML = this.tab === 'lenses' && lens ? keyOf(lens, this.state.only) : this.tab === 'time' && age ? `<p class="read">${word(`Read about ${amp(/^(The|Classical|Contemporary|Early Modern|Revolutions|World)/.test(age.title) ? age.title : `the ${age.title}`)}`, `data-read="${age.id}"`, true)}</p>` : '';
     this.el.querySelector('[data-engravings]')!.setAttribute('aria-checked', String(this.state.engravings));
     this.tell();
     this.picture();
@@ -242,14 +249,14 @@ export class Contents {
   }
 
   private tell(text?: string) {
-    const lens = this.dl.lenses?.find((l) => l.id === this.state.lens);
+    const lens = this.dl.lenses?.find((l) => l.id === this.state.lens), age = this.state.age ? this.folio.entries[this.state.age] : undefined;
     this.say.textContent = text ?? (this.tab === 'lenses' ? lens?.note ?? 'A lens lights up one theme and lets the rest of the chart step back.'
-      : this.tab === 'threads' ? 'A thread follows one story from place to place.' : 'Go to an age, or mark your own years.');
+      : this.tab === 'threads' ? 'A thread follows one story from place to place.' : age ? firstSentences(age.note ?? '', 124) : 'Mark an age on the chart, or your own years.');
   }
 
   /** Let an engraving come out of the paper: the one asked for, the chosen lens's, or the page's own. */
   private picture(id?: string) {
-    id ??= (this.tab === 'lenses' ? this.dl.lenses?.find((l) => l.id === this.state.lens)?.plate : undefined) ?? this.folio.pages[this.tab];
+    id ??= (this.tab === 'lenses' ? this.dl.lenses?.find((l) => l.id === this.state.lens)?.plate : this.tab === 'time' && this.state.age ? this.folio.entries[this.state.age]?.plate : undefined) ?? this.folio.pages[this.tab];
     if (this.plate.dataset.id === (id ?? '')) return;
     this.plate.dataset.id = id ?? '';
     for (const old of [...this.plate.children]) { old.classList.remove('here'); setTimeout(() => old.remove(), 600); }
@@ -279,7 +286,7 @@ export class Contents {
   private time(): string {
     const ages = Object.values(this.folio.entries).filter((e) => e.kind === 'era').sort((a, b) => a.box[1] - b.box[1]);
     const born = this.state.born;
-    return ages.map((e) => `<button type="button" class="row age" data-pick="${e.id}" data-say="${esc(firstSentences(e.note ?? '', 124))}" data-plate="${e.plate ?? ''}" style="${inked(e.color ?? '#6B5F55')}"><i class="patch"></i><span>${amp(e.title)}</span><small>${inEras(plainDates(e.dates))}</small></button>`).join('')
+    return ages.map((e) => `<button type="button" class="row age" data-age="${e.id}" aria-pressed="${e.id === this.state.age}" data-say="${esc(firstSentences(e.note ?? '', 124))}" data-plate="${e.plate ?? ''}" style="${inked(e.color ?? '#6B5F55')}"><i class="patch"></i><span>${amp(e.title)}</span>${e.id === this.state.age ? '<em class="off">take off</em>' : `<small>${inEras(plainDates(e.dates))}</small>`}</button>`).join('')
       + `<form class="row life${born ? ' on' : ''}" style="${inked('#B8392D')}" data-say="Your years, marked across the whole chart. They stay in this browser."><i class="patch"></i><label for="born">Your lifetime</label>${born
         ? `<small>${born} – today</small>${word('take off', 'data-unborn')}<input id="born" type="hidden" value="${born}">`
         : `<input id="born" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="year of birth" aria-label="Year of birth"><button type="submit" class="word"><span>mark it${RULE}</span></button>`}</form>`;

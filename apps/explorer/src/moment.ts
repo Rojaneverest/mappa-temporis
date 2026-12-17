@@ -3,7 +3,7 @@
 // wearing. Loading, projecting and drawing the borders happen in a worker (atlas-worker.ts).
 import { formatYear } from '../../../packages/core/src/dates.ts';
 import type { FromAtlas, LensInks, ToAtlas } from './atlas-worker.ts';
-import { RULE, word } from './marks.ts';
+import { RULE } from './marks.ts';
 
 const quiet = (text: string, size: string, title: string, more = '') => `<button type="button" class="word quiet${more}" data-size="${size}" title="${title}"><span>${text}${RULE}</span></button>`;
 
@@ -26,7 +26,6 @@ export class Moment {
   size: MapSize = 'small';
   /** Clicking a state that has a lane picks that lane. */
   onPickLane: (laneId: string) => void = () => {};
-  onMeanwhile: (year: number) => void = () => {};
   onSize: (size: MapSize) => void = () => {};
 
   constructor(el: HTMLElement, ages: Age[], indexUrl: string) {
@@ -35,7 +34,7 @@ export class Moment {
     this.indexUrl = indexUrl;
     el.innerHTML = `
       <div class="map"><canvas role="img" aria-label="The world in this year"></canvas><p class="credit">Borders: Cliopatria (Seshat), CC BY 4.0</p></div>
-      <div class="when"><output class="year"></output>${word('Meanwhile', 'data-meanwhile title="Everything happening around this year (Y)"', true)}
+      <div class="when"><output class="year"></output>
         <p class="where"><span class="age"></span><span class="place"></span></p>
         <p class="map-tools">${quiet('larger', 'large', '')}${quiet('fold', 'folded', 'Fold the map away (A)')}${quiet('the map', 'small', 'The world in this year (A)', ' unfold')}</p></div>`;
     this.canvas = el.querySelector('canvas')!;
@@ -45,7 +44,6 @@ export class Moment {
     el.addEventListener('click', (e) => {
       const t = (e.target as HTMLElement).closest('button');
       if (t?.dataset.size) this.resize(this.size === 'large' && t.dataset.size === 'large' ? 'small' : (t.dataset.size as MapSize));
-      else if (t?.hasAttribute('data-meanwhile')) this.onMeanwhile(this.now.year);
       else if (e.target === this.canvas && this.hoverLane) this.onPickLane(this.hoverLane);
     });
     // Pointer moves arrive far more often than frames: forward at most one per frame.

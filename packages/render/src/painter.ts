@@ -159,14 +159,11 @@ export class Painter {
     // One colour of a lens's key, seen alone: every other form steps back (decision 70).
     const only = lens ? layerValue(view.layers, 'only:') : null;
     const alone = (c: string) => (only && c !== only ? stepBack(c) : c);
-    const overview = view.layers?.has('overview');
     // The stops of a thread that is drawn keep their words, whatever the lens leaves out.
     const lit = lens ? this.threadStops(view.layers!) : null;
     for (const i of indices) {
       const item = this.dl.items[i]!;
       if (item.layer && !view.layers?.has(item.layer)) continue;
-      // Dots keep their size on screen, so a sheet drawn very small would be all dots.
-      if (overview && item.k === 'rect' && item.dot) continue;
       // Under a lens the engravings step out entirely (decision 59).
       if (lens && item.layer === 'atmosphere') continue;
       // Lanes the lens doesn't touch recede into a solid paper tint rather than going see-through.

@@ -3,7 +3,7 @@
 // down the chart, changing where the chart changes, and fine lines lead from it to the dates.
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
 import { inked } from './inks.ts';
-import { HAND, LEAF, RULE, word } from './marks.ts';
+import { HAND, LEAF, RULE, SHUT, word } from './marks.ts';
 import { amp, esc, firstSentences, inEras, plainDates, plateUrl } from './words.ts';
 
 const RELATION: Record<string, string> = {
@@ -50,6 +50,8 @@ export class Panel {
   /** Called with a year when a Meanwhile link is clicked; with a thread id to follow (or null to stop). */
   onMeanwhile: (year: number) => void = () => {};
   onFollow: (threadId: string | null) => void = () => {};
+  /** What was going on elsewhere, for the end of a page (meanwhile.ts). */
+  digest: (e: FolioEntry, year?: number) => string = () => '';
   /** Called when the sheet opens or closes. */
   onToggle: (open: boolean) => void = () => {};
 
@@ -59,14 +61,18 @@ export class Panel {
     this.onSelect = onSelect;
     this.inkOf = inkOf;
     this.lensColor = lensColor;
-    el.innerHTML = `<button type="button" class="word quiet close"><span>close${RULE}</span></button><div class="body" tabindex="-1"></div>`;
+    el.innerHTML = `<button type="button" class="shut" aria-label="Close this page" title="Close (Esc)">${SHUT}</button><div class="body" tabindex="-1"></div>`;
     this.body = el.querySelector('.body')!;
     el.inert = true;
-    el.querySelector('.close')!.addEventListener('click', () => this.onSelect('', false));
+    el.querySelector('.shut')!.addEventListener('click', () => this.onSelect('', false));
     el.addEventListener('click', (e) => {
       const t = e.target as HTMLElement;
       const mw = t.closest<HTMLElement>('[data-mw]');
       if (mw) { e.preventDefault(); this.onMeanwhile(Number(mw.dataset.mw)); return; }
+      const dg = t.closest<HTMLElement>('[data-digest]'), here = this.current ? this.folio.entries[this.current] : undefined;
+      if (dg && here) { dg.closest('section')!.innerHTML = this.digest(here, Number(dg.dataset.digest)); this.body.querySelector<HTMLElement>(`[data-digest="${dg.dataset.digest}"]`)?.focus({ preventScroll: true }); return; }
+      const back = t.closest<HTMLElement>('[data-back]');
+      if (back) { this.onSelect(back.dataset.back!, false); return; }
       const fl = t.closest<HTMLElement>('[data-follow]');
       if (fl) { e.preventDefault(); this.onFollow(fl.dataset.follow || null); return; }
       const a = t.closest<HTMLElement>('[data-go]');
@@ -205,6 +211,8 @@ export class Panel {
     if (e.daily?.length) parts.push(`<section><h3>Daily life</h3><ul class="list">${e.daily.map((d) => `<li><a href="#" data-go="${esc(d.id)}"><time>${inEras(plainDates(d.dates))}</time><span>${esc(d.title)}</span></a></li>`).join('')}</ul></section>`);
     if (e.relations?.length) parts.push(`<section><h3>Before and after</h3><ul class="lanes">${e.relations.map((r) => this.laneLink(r.laneId, r.laneName, undefined, RELATION[r.type] ?? r.type, r.dates)).join('')}</ul></section>`);
     if (told) parts.push(wiki);
+    const elsewhere = this.digest(e);
+    if (elsewhere) parts.push(`<section class="elsewhere">${elsewhere}</section>`);
     if (e.sources.length) parts.push(`<section class="sources"><h3>Sources</h3><ul>${e.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label.replace(/^Wikipedia — /, 'Wikipedia: '))}</a></li>`).join('')}</ul></section>`);
     // The lane runs on to the foot of the sheet if it still runs today.
     parts.push(`<div class="rest${e.kind === 'lane' && !/ – 2026( CE)?$/.test(e.dates) ? ' ends' : ''}">${LEAF}</div>`);

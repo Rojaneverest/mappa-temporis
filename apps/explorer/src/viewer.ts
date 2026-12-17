@@ -18,20 +18,18 @@ const MAX_SCALE = 1.2;
 const MAX_TILES = 260;
 const HEADER_H = 54;
 const LANE_HEADER_H = 26;
-/** The overview is drawn once at this width, for the locator. */
-const MINI_W = 180;
 const RED = '#B8392D';
 /** The frame is lettered like the interface (decision 71): names in carved capitals, everything else in the book face. */
 const SERIF = "'Book UI', Georgia, serif", CAPS = "'Cinzel UI', 'Book UI', Georgia, serif";
-/** Zoom factors of the four depths, as the locator offers them. */
-export const DEPTHS = [{ name: 'the wall', z: 1 }, { name: 'an age', z: 4 }, { name: 'a century', z: 12 }, { name: 'a lifetime', z: 34 }];
-
 interface CachedTile { bitmap: ImageBitmap; used: number }
 type Slot = { w: Worker; busy: boolean; ready: boolean; failed?: boolean };
 
 export interface ViewState { cx: number; cy: number; z: number }
 /** How much of each side of the screen is covered by sheets: the camera keeps to what is left. */
 export interface Insets { l: number; r: number; b: number }
+
+/** An age as the chart marks it: from one height of the sheet to another, in its own colour. */
+export interface Age { top: number; bottom: number; color: string; label: string }
 
 export class Viewer {
   private ctx: CanvasRenderingContext2D;
@@ -70,8 +68,6 @@ export class Viewer {
   private hover: string | null = null;
   private selected: string | null = null;
   private flight: number | null = null;
-  /** Generation of the overview last asked for; it follows the lens. */
-  private miniGen = -1;
   /** Sheets over the chart: where they are heading, and where they are now (they slide). */
   private insetGoal: Insets = { l: 0, r: 0, b: 0 };
   private inset: Insets = { l: 0, r: 0, b: 0 };
@@ -89,6 +85,8 @@ export class Viewer {
   private hudH = 0;
   /** A stretch of years marked across the whole chart (your lifetime). */
   private band: { from: number; to: number; label: string } | null = null;
+  /** The age that is marked: its stretch of the sheet, with everything before and after it stepping back. */
+  private age: Age | null = null;
 
   /** Called when the user picks something on the chart (or empty paper: null). */
   onPick: (ref: string | null) => void = () => {};
@@ -98,12 +96,8 @@ export class Viewer {
   onViewChange: (v: ViewState) => void = () => {};
   /** Called every frame drawn: the year (and height) under the cursor, or at the centre, and what is hovered / selected. */
   onFocus: (year: number, y: number, hover: string | null, selected: string | null) => void = () => {};
-  /** Called every frame drawn with the part of the sheet in view [x, y, w, h] and the zoom factor. */
-  onFrame: (view: [number, number, number, number], z: number) => void = () => {};
   /** Called when the pointer comes to rest on something, or leaves it: what, where, and how large its words are on screen. */
   onPoint: (ref: string | null, x: number, y: number, textPx: number | null) => void = () => {};
-  /** Called with the overview of the whole sheet, again whenever the lens changes. */
-  onMini: (bitmap: ImageBitmap) => void = () => {};
   /** Called as the chart gets ready: 0 to 1, where 1 is the first view drawn. */
   onProgress: (part: number) => void = () => {};
   /** Called when nothing can be drawn at all: the fonts or the drawing engine never arrived. */
@@ -190,13 +184,17 @@ export class Viewer {
   /** Keep the camera on the paper: never smaller than the screen, never past its edges. */
   private clamp() {
     this.s = Math.min(MAX_SCALE, Math.max(this.fitScale, this.s));
+    [this.x0, this.y0] = this.within(this.s, this.x0, this.y0, this.inset);
+  }
+
+  /** The nearest place to a camera's corner where no bare table shows beside the paper. Only a sheet that covers a
+   *  whole side lets the paper be pulled out from under it. */
+  private within(s: number, x0: number, y0: number, inset: Insets): [number, number] {
     const fitAxis = (v: number, lead: number, screen: number, size: number) => {
-      const lo = -lead / this.s, hi = size - screen / this.s;
+      const lo = -lead / s, hi = size - screen / s;
       return hi < lo ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v));
     };
-    // A sheet over one side, or in a corner, lets the paper be pulled out from under it: nothing is ever stuck behind one.
-    this.x0 = fitAxis(this.x0, this.rulerW + Math.max(this.inset.l, this.corners.l), this.cssW - this.inset.r - this.corners.r, this.dl.width);
-    this.y0 = fitAxis(this.y0, HEADER_H, this.cssH - this.inset.b, this.dl.height);
+    return [fitAxis(x0, this.rulerW + inset.l, this.cssW - inset.r, this.dl.width), fitAxis(y0, HEADER_H, this.cssH - inset.b, this.dl.height)];
   }
 
   /** The middle of the chart that isn't covered by a sheet, in screen pixels. */
@@ -214,8 +212,6 @@ export class Viewer {
     return Math.round(yToYear(this.dl, this.y0 + this.middle.y / this.s));
   }
 
-  /** How wide the sheets in the bottom corners are. */
-  corners = { l: 0, r: 0 };
   /** Corners that fill the left side between them: flights land beside them, though the paper still runs under them. */
   aimLeft = 0;
 
@@ -283,21 +279,6 @@ export class Viewer {
     this.glide({ s: this.s, cx: this.x0 + at.x / this.s, cy: this.y0 + at.y / this.s }, target, at, opts.instant);
   }
 
-  /** Fly to a depth (see DEPTHS), keeping what is in the middle of the open chart in the middle. */
-  zoomTo(z: number) {
-    const at = this.middle, cx = this.x0 + at.x / this.s, cy = this.y0 + at.y / this.s;
-    this.glide({ s: this.s, cx, cy }, { s: Math.min(MAX_SCALE, z * this.fitScale), cx, cy }, at);
-  }
-
-  /** Put a point of the sheet in the middle of the open chart (the locator). */
-  jumpTo(wx: number, wy: number) {
-    this.stopFlight();
-    const at = this.middle;
-    this.x0 = wx - at.x / this.s;
-    this.y0 = wy - at.y / this.s;
-    this.moved();
-  }
-
   private stopFlight() {
     if (this.flight) cancelAnimationFrame(this.flight);
     this.flight = null;
@@ -305,6 +286,9 @@ export class Viewer {
 
   /** Travel from one camera to another, both given as the world point under the screen point `at`. */
   private glide(from: { s: number; cx: number; cy: number }, target: { s: number; cx: number; cy: number }, at: { x: number; y: number }, instant = false) {
+    // Aim only for where the camera can stand, or it would jerk back on landing.
+    const [tx, ty] = this.within(target.s, target.cx - at.x / target.s, target.cy - at.y / target.s, this.insetGoal);
+    target = { s: target.s, cx: tx + at.x / target.s, cy: ty + at.y / target.s };
     // Zoom out a little mid-flight when travelling far, like a map.
     const dist = Math.hypot(target.cx - from.cx, target.cy - from.cy);
     const peak = Math.min(from.s, target.s, (Math.min(this.cssW, this.cssH) * 0.9) / Math.max(dist, 1));
@@ -333,6 +317,23 @@ export class Viewer {
   setBand(band: { from: number; to: number; label: string } | null) {
     this.band = band;
     this.dirty = true;
+  }
+
+  setAge(age: Age | null) {
+    this.age = age;
+    this.dirty = true;
+  }
+
+  /** Is a good part of a stretch of the sheet on screen? */
+  shows(top: number, bottom: number): boolean {
+    const a = this.y0 + HEADER_H / this.s, b = this.y0 + (this.cssH - this.insetGoal.b) / this.s;
+    return Math.min(b, bottom) - Math.max(a, top) >= 0.4 * Math.min(b - a, bottom - top);
+  }
+
+  /** Bring a point to the middle of the open chart without zooming. */
+  slideTo(cx: number, cy: number) {
+    const g = this.insetGoal, at = { x: (this.rulerW + g.l + this.cssW - g.r) / 2, y: (HEADER_H + this.cssH - g.b) / 2 };
+    this.glide({ s: this.s, cx: this.x0 + at.x / this.s, cy: this.y0 + at.y / this.s }, { s: this.s, cx, cy }, at);
   }
 
   setLayers(layers: Iterable<string>) {
@@ -513,7 +514,6 @@ export class Viewer {
   private pump() {
     for (const slot of this.workers) {
       if (!slot.ready || slot.busy) continue;
-      if (this.miniGen !== this.gen && !this.queue.length) { this.requestMini(slot); continue; }
       const job = this.queue.shift();
       if (!job) return;
       const sDev = 2 ** job.k * this.dpr;
@@ -523,14 +523,6 @@ export class Viewer {
       this.inflight.add(job.id);
       slot.w.postMessage({ type: 'tile', id: job.id, x0: job.i * tw, y0: job.j * tw, s: sDev, zoom: 2 ** job.k, w: size, h: size, layers: [...this.layers] } satisfies ToWorker);
     }
-  }
-
-  /** The whole sheet in small, for the locator: wearing the lens that is on, after the view itself is drawn. */
-  private requestMini(slot: Slot) {
-    this.miniGen = this.gen;
-    const s = (MINI_W * this.dpr) / this.dl.width;
-    slot.busy = true;
-    slot.w.postMessage({ type: 'tile', id: 'mini', x0: 0, y0: 0, s, zoom: s / this.dpr, w: Math.round(this.dl.width * s), h: Math.round(this.dl.height * s), layers: ['overview', ...[...this.layers].filter((l) => l.startsWith('lens:') || l.startsWith('only:'))] } satisfies ToWorker);
   }
 
   private onWorker(slot: Slot, msg: FromWorker) {
@@ -543,11 +535,6 @@ export class Viewer {
       return;
     }
     slot.busy = false;
-    if (msg.id === 'mini') {
-      this.onMini(msg.bitmap);
-      this.pump();
-      return;
-    }
     this.inflight.delete(msg.id);
     if (!msg.id.startsWith(`${this.gen}/`)) { msg.bitmap.close(); this.pump(); return; }
     this.cache.set(msg.id, { bitmap: msg.bitmap, used: this.frame });
@@ -622,6 +609,7 @@ export class Viewer {
     for (const { i, j } of tiles) this.drawTile(k, i, j);
 
     this.drawPaperTexture();
+    this.drawAge();
     this.drawBand();
     if (this.selected) this.drawPointed(this.selected, RED);
     if (this.hover && this.hover !== this.selected) this.drawPointed(this.hover, INK);
@@ -631,7 +619,6 @@ export class Viewer {
     const wy = this.y0 + focusY / this.s;
     const year = Math.min(this.dl.time.year1, Math.max(this.dl.time.year0, yToYear(this.dl, wy)));
     this.onFocus(year, wy, this.hover, this.selected);
-    this.onFrame([this.x0 + this.rulerW / this.s, this.y0 + this.hudH / this.s, (this.cssW - this.rulerW) / this.s, (this.cssH - this.hudH) / this.s], this.s / this.fitScale);
   }
 
   /** Draw tile (k,i,j), or the best coarser ancestor's matching region while it renders. */
@@ -816,6 +803,48 @@ export class Viewer {
     ctx.stroke();
   }
 
+  /** An age: its years keep their strength on a wash of its colour, and all other years step back. */
+  private drawAge() {
+    if (!this.age) return;
+    const { ctx } = this, { top, bottom, color, label } = this.age, R = this.rulerW, W = this.cssW - R;
+    const a = Math.max(0, (top - this.y0) * this.s), b = Math.min(this.cssH, (bottom - this.y0) * this.s);
+    ctx.fillStyle = 'rgba(239, 230, 210, 0.6)';
+    ctx.fillRect(R, 0, W, Math.max(0, Math.min(a, this.cssH)));
+    if (b < this.cssH) ctx.fillRect(R, Math.max(0, b), W, this.cssH - Math.max(0, b));
+    if (b <= a) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.globalAlpha = 0.16;
+    ctx.fillStyle = color;
+    ctx.fillRect(R, a, W, b - a);
+    ctx.restore();
+    ctx.fillStyle = INK;
+    for (const y of [(top - this.y0) * this.s, (bottom - this.y0) * this.s]) if (y > 0 && y < this.cssH) ctx.fillRect(R, y - 0.6, W, 1.2);
+    // Its name stays at the top of what can be seen of it.
+    const h = 25, y = Math.max(a + 9, this.hudH + 9);
+    if (y + h < b) this.slip(label, y, h, INK);
+  }
+
+  /** A name on a slip of paper, at the side the chart is open. */
+  private slip(label: string, y: number, h: number, ink: string) {
+    const { ctx } = this;
+    ctx.font = `italic 600 14.5px ${SERIF}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const w = ctx.measureText(label).width + 24, x = this.rulerW + Math.max(this.inset.l, 0) + 12;
+    ctx.fillStyle = 'rgba(43, 36, 32, 0.13)';
+    ctx.fillRect(x + 2.5, y + 2.5, w, h);
+    ctx.fillStyle = '#F7F0E1';
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = ink;
+    ctx.globalAlpha = 0.6;
+    ctx.lineWidth = 0.8;
+    ctx.strokeRect(x, y, w, h);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = ink;
+    ctx.fillText(label, x + w / 2, y + h / 2 + 1);
+  }
+
   private drawBand() {
     if (!this.band) return;
     const { ctx } = this, { from, to, label } = this.band;
@@ -825,20 +854,8 @@ export class Viewer {
     ctx.fillRect(this.rulerW, a, this.cssW - this.rulerW, b - a);
     ctx.fillStyle = RED;
     ctx.fillRect(this.rulerW, a, this.cssW - this.rulerW, 1.5);
-    // Its name stands on a slip of paper on the line of birth, at the side the chart is open.
-    ctx.font = `italic 600 14.5px ${SERIF}`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const w = ctx.measureText(label).width + 24, x = this.rulerW + this.inset.l + 12;
-    ctx.fillStyle = 'rgba(43, 36, 32, 0.13)';
-    ctx.fillRect(x + 2.5, a - 9, w, 23);
-    ctx.fillStyle = '#F7F0E1';
-    ctx.fillRect(x, a - 11.5, w, 23);
-    ctx.strokeStyle = 'rgba(184, 57, 45, 0.6)';
-    ctx.lineWidth = 0.8;
-    ctx.strokeRect(x, a - 11.5, w, 23);
-    ctx.fillStyle = RED;
-    ctx.fillText(label, x + w / 2, a + 1);
+    // Its name stands on the line of birth.
+    this.slip(label, a - 11.5, 23, RED);
   }
 
   // ------------------------------------------------------------------ the frame
@@ -917,15 +934,15 @@ export class Viewer {
       }
     }
 
-    // The years, beside a map's scale: black and white by turns, a pair to every stretch between two years. Steps adapt
-    // to the local scale, as each stretch of the time axis has its own.
+    // The years: a short stroke for each, a shorter one for those between. Steps adapt to the local scale, as each
+    // stretch of the time axis has its own.
     const steps = [1, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000];
     const yTop = yToYear(this.dl, this.y0 + headerH / this.s);
     const yBot = yToYear(this.dl, this.y0 + this.cssH / this.s);
     const t = this.dl.time;
     const parts = t.segments ?? [{ year0: t.year0, year1: t.year1, upy: t.unitsPerYear }];
     const tagY = this.cursor && this.cursor.y > headerH ? this.cursor.y : null;
-    const slim = R < 60, size = slim ? 12 : 13.5, strip = slim ? 6 : 8, x1 = R - (slim ? 4.5 : 5.5), x0 = x1 - strip;
+    const slim = R < 60, size = slim ? 12 : 13.5, long = slim ? 6 : 9, short = slim ? 3 : 5, right = R - long - (slim ? 4 : 5);
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, headerH, R, this.cssH - headerH);
@@ -933,55 +950,37 @@ export class Viewer {
     ctx.textAlign = 'right';
     let lastLabel = -Infinity;
     for (const seg of parts) {
-      const a = Math.max(seg.year0, t.year0), b = Math.min(seg.year1, t.year1);
-      if (b < yTop || a > yBot) continue;
+      const a = Math.max(seg.year0, yTop, t.year0), b = Math.min(seg.year1 - 1e-9, yBot, t.year1);
+      if (b < a) continue;
       const pxPerYear = seg.upy * this.s;
       const step = steps.find((st) => st * pxPerYear >= 46) ?? 5000;
       const minor = steps.find((st) => st * pxPerYear >= 9) ?? step;
-      const from = Math.max(a, yTop - step * 1.1), to = Math.min(b, yBot + step * 1.1);
-      const majors = roundYears(Math.ceil(from), Math.floor(to - 1e-9), step);
-      ctx.fillStyle = INK;
-      const edges = [...(majors[0] !== undefined && majors[0] > a && majors[0] - step < a ? [a] : []), ...majors];
-      edges.forEach((yr, i) => {
-        const next = edges[i + 1] ?? Math.min(b, yr + step), y0 = yOf(yr);
-        ctx.fillRect(x0, y0, strip, yOf(yr + (next - yr) / 2) - y0);
-      });
-      ctx.globalAlpha = 0.55;
-      for (const yr of roundYears(Math.ceil(from), Math.floor(to - 1e-9), minor)) ctx.fillRect(x0 - (slim ? 2 : 3), yOf(yr) - 0.4, slim ? 2 : 3, 0.8);
-      ctx.globalAlpha = 1;
-      for (const yr of majors) {
+      const majors = new Set(roundYears(Math.ceil(a), Math.floor(b), step));
+      for (const yr of roundYears(Math.ceil(a), Math.floor(b), minor)) {
         const py = Math.round(yOf(yr)) + 0.5;
-        if (py < headerH + 8 || py - lastLabel < 16) continue;
-        ctx.fillStyle = INK;
-        ctx.fillRect(x0 - (slim ? 3.5 : 5), py - 0.5, slim ? 3.5 : 5, 1);
+        if (py < headerH + 6) continue;
+        const major = majors.has(yr) && py - lastLabel >= 16;
+        ctx.fillStyle = major ? INK : 'rgba(43, 36, 32, 0.38)';
+        ctx.fillRect(R - (major ? long : short), py - 0.5, major ? long : short, 1);
+        if (!major) continue;
         lastLabel = py;
-        // The needle with the year under the pointer takes the place of any year it would cover.
+        // The year under the pointer takes the place of any year it would cover.
         if (tagY !== null && Math.abs(tagY - py) < 17) continue;
-        this.letterYear(yr, x0 - (slim ? 5 : 7.5), py + 0.5, size, INK, INK_SOFT);
+        this.letterYear(yr, right, py + 0.5, size, INK, INK_SOFT);
       }
     }
     if (this.band) {
       const a = yOf(this.band.from), b = yOf(this.band.to);
       ctx.fillStyle = RED;
-      ctx.fillRect(x0, a, strip, Math.max(2, b - a));
+      ctx.fillRect(R - 6, a, 6, Math.max(2, b - a));
     }
-    ctx.fillStyle = INK;
-    ctx.fillRect(x0 - 0.8, headerH, 0.8, this.cssH - headerH);
-    ctx.fillRect(x1, headerH, 0.8, this.cssH - headerH);
-
-    // The year under the pointer: a red needle on the scale, and a hairline across the chart.
+    // The year under the pointer, in red, with a hairline across the chart.
     if (tagY !== null) {
       const yr = Math.round(yToYear(this.dl, this.y0 + tagY / this.s));
       if (yr >= t.year0 && yr <= t.year1) {
-        ctx.fillStyle = PAPER;
-        ctx.fillRect(0, tagY - 12, x0 - 5, 24);
         ctx.fillStyle = RED;
-        ctx.beginPath();
-        ctx.moveTo(x0 - 4, tagY - 5);
-        ctx.quadraticCurveTo(x0 - 1.5, tagY, x0 - 4, tagY + 5);
-        ctx.lineTo(x1 + 1, tagY);
-        ctx.fill();
-        this.letterYear(yr, x0 - (slim ? 5 : 7.5), tagY + 0.5, size + 0.5, RED, RED);
+        ctx.fillRect(R - long, tagY - 0.75, long, 1.5);
+        this.letterYear(yr, right, tagY + 0.5, size + 0.5, RED, RED);
       }
     }
     ctx.restore();

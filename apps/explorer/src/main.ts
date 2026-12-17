@@ -1,10 +1,9 @@
 import { formatYear } from '../../../packages/core/src/dates.ts';
 import { yearToY, type DisplayList } from '../../../packages/render/src/displaylist.ts';
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
-import { DEPTHS, Viewer, type ViewState } from './viewer.ts';
+import { Viewer, type ViewState } from './viewer.ts';
 import { Panel } from './panel.ts';
 import { Moment, type MapSize } from './moment.ts';
-import { Locator } from './locator.ts';
 import { Contents, keyOf, type Tab } from './contents.ts';
 import { inkAt, inked, readInks } from './inks.ts';
 import { HAND, RULE } from './marks.ts';
@@ -73,20 +72,48 @@ viewer.onFail = () => failed("This browser couldn't draw the chart.");
 const panel = new Panel($('folio'), folio, (id, fly) => select(id || null, fly), inkOf, lensColor);
 
 function select(id: string | null, fly: boolean | 'instant' = false) {
-  viewer.select(id);
+  const era = id && folio.entries[id]?.kind === 'era';
+  // An age is marked rather than flown to: ten centuries of every region have no middle worth landing on.
+  if (era) setAge(id);
+  else if (!id && age && panel.current === age) setAge(null);
+  viewer.select(era ? null : id);
   panel.show(id);
-  if (id && fly) {
+  if (era && fly) findAge(id);
+  else if (id && fly) {
     const e = folio.entries[id]!;
     if (e.kind === 'thread' && !on.has(id)) { on.add(id); applyLayers(); } // nothing to see there otherwise
-    // Land with some surroundings in view: about a century around an event, more around a lane. An age runs across
-    // the whole sheet, so there only its years count: they fill the screen wherever you are.
-    const [x, y, w, h] = e.kind === 'era' ? [viewer.view.cx - 500, e.box[1], 1000, e.box[3]] as const : e.box;
-    const pad = e.kind === 'lane' || e.kind === 'thread' || e.kind === 'era' ? [400, 200] : [900, 700];
+    // Land with some surroundings in view: about a century around an event, more around a lane.
+    const [x, y, w, h] = e.box;
+    const pad = e.kind === 'lane' || e.kind === 'thread' ? [400, 200] : [900, 700];
     viewer.flyTo([x - pad[0]!, y - pad[1]!, w + 2 * pad[0]!, h + 2 * pad[1]!], { maxZ: e.kind === 'event' || e.kind === 'image' ? 11 : 5, instant: fly === 'instant' });
   }
   writeHash();
 }
-viewer.onPick = (ref) => select(ref);
+viewer.onPick = (ref) => {
+  // On empty paper, or with Escape, whatever was opened last is put away: a page, then the index, then a marked age.
+  if (ref || panel.current) select(ref);
+  else if (contents.open) contents.toggle(false);
+  else setAge(null);
+};
+
+/** The age marked across the chart, if any (it is not kept between visits). */
+let age: string | null = null;
+function setAge(id: string | null) {
+  if (age === id) return;
+  age = id;
+  const e = id ? folio.entries[id] : undefined;
+  viewer.setAge(e ? { top: e.box[1], bottom: e.box[1] + e.box[3], color: e.color ?? '#A88432', label: `${e.title}, ${plainDates(e.dates)}` } : null);
+  contents.set({ age: id });
+}
+/** The chart stays where it is while a good part of the age can be seen. If not, it slides, without zooming, to the
+ *  nearest great event of that age, so there is always something to see. */
+function findAge(id: string) {
+  const [, top, , h] = folio.entries[id]!.box, { cx } = viewer.view;
+  if (viewer.shows(top, top + h)) return;
+  const near = Object.values(folio.entries).filter((e) => e.kind === 'event' && e.drawn && e.box[1] >= top && e.box[1] <= top + h)
+    .sort((a, b) => Number(a.prominence > 2) - Number(b.prominence > 2) || Math.abs(a.box[0] - cx) - Math.abs(b.box[0] - cx))[0];
+  viewer.slideTo(near ? near.box[0] + near.box[2] / 2 : cx, near ? near.box[1] + near.box[3] / 2 : top + h / 2);
+}
 
 // ---- deep links: #v=<cx>,<cy>,<zoom>&s=<id>&at=<x>,<y>
 // `at` is where the item stood when the link was made. Every build can move things, so a link's view
@@ -115,7 +142,7 @@ function readHash(opened = false) {
   // First the page, then the view: how far the paper can be pulled depends on what lies over it.
   if (s === 'lifetime') { if (born) showLifetime(false); }
   else if (s?.startsWith('meanwhile:') && Number.isFinite(Number(s.slice(10)))) showMeanwhile(Number(s.slice(10)));
-  else { viewer.select(s && folio.entries[s] ? s : null); panel.show(s && folio.entries[s] ? s : null); }
+  else select(s && folio.entries[s] ? s : null);
   view();
 }
 
@@ -172,7 +199,7 @@ function applyLayers() {
   viewer.setLayers(on);
   const lens = held('lens');
   root.style.setProperty('--needle', activeLens()?.color ?? RED);
-  contents.set({ lens, only: held('only'), threads: new Set([...on].filter((l) => l.startsWith('thread:')).map((l) => l.slice(7))), engravings: on.has('atmosphere'), born });
+  contents.set({ lens, only: held('only'), threads: new Set([...on].filter((l) => l.startsWith('thread:')).map((l) => l.slice(7))), engravings: on.has('atmosphere'), born, age });
   renderKey();
   moment.setInks(lensInks());
   layout();
@@ -186,6 +213,14 @@ contents.onLens = setLens;
 contents.onOnly = setOnly;
 contents.onEngravings = (yes) => { if (yes) on.add('atmosphere'); else on.delete('atmosphere'); applyLayers(); };
 contents.onPick = (id) => { if (phone()) contents.toggle(false); select(id, true); };
+contents.onAge = (id) => {
+  if (age === id) { if (panel.current === id) select(null); setAge(null); return; }
+  if (panel.current && folio.entries[panel.current]?.kind === 'era') select(null);
+  if (phone()) contents.toggle(false);
+  setAge(id);
+  findAge(id);
+};
+contents.onRead = (id) => select(id);
 contents.onThread = (id) => {
   const key = `thread:${id}`;
   if (on.has(key)) { on.delete(key); if (panel.following === id) panel.following = null; applyLayers(); if (panel.current === key) select(null); return; }
@@ -221,15 +256,7 @@ const laneOf = (ref: string | null) => {
 let cursorYear: number | null = null;
 viewer.onFocus = (year, y, hover, selected) => { cursorYear = Math.round(year); moment.set(year, y, laneOf(hover) ?? laneOf(selected)); };
 moment.onPickLane = (laneId) => select(laneId, true);
-moment.onMeanwhile = (year) => showMeanwhile(roundYear(year));
 moment.onSize = (size) => { remember('mt-map', size); layout(); };
-
-// ---- bottom right: where on the sheet, and how deep.
-const locator = new Locator($('locator'), { w: dl.width, h: dl.height });
-viewer.onMini = (bitmap) => locator.setMini(bitmap);
-viewer.onFrame = (view, z) => locator.set(view, z);
-locator.onJump = (x, y) => viewer.jumpTo(x, y);
-locator.onDepth = (z) => viewer.zoomTo(z);
 
 // ---- the sheets share the screen: the chart keeps to what they leave open.
 const folioEl = $('folio'), indexEl = $('index'), momentEl = $('moment');
@@ -251,7 +278,6 @@ function layout() {
   const left = momentEl.offsetTop - indexEl.offsetTop;
   if (!phone() && (contents.open ? moment.size === 'large' || contents.height > left : keyH > left)) momentEl.classList.add('aside');
   root.style.setProperty('--moment-h', `${momentEl.offsetHeight}px`);
-  viewer.corners = phone() ? { l: 0, r: 0 } : { l: Math.min(340, momentEl.offsetWidth), r: $('locator').offsetWidth };
   // With the key above and the map below, the left column is as good as shut: fly beside it.
   const corners = keyH + momentEl.offsetHeight, beside = window.innerWidth - momentEl.offsetLeft - momentEl.offsetWidth - (picked ? folioEl.offsetWidth : 0);
   viewer.aimLeft = !phone() && corners > window.innerHeight * 0.42 && beside > 280 ? momentEl.offsetWidth : 0;
@@ -291,12 +317,16 @@ panel.onFollow = follow;
 // ---- meanwhile: everything at one year (Phase 4). Opened from the moment, with Y (the year under the
 // cursor), by typing a year in the index, or by clicking the year ruler.
 const meanwhile = new Meanwhile(folio, dl.regions.map((r) => r.name), inkOf);
+let cameFrom: string | null = null;
 function showMeanwhile(year: number) {
+  // It leads back to the page it was opened from, also after some steps through the years.
+  if (!panel.current?.startsWith('meanwhile:')) cameFrom = panel.current && folio.entries[panel.current] ? panel.current : null;
   viewer.select(null);
-  panel.showHtml(`meanwhile:${year}`, meanwhile.render(year));
+  panel.showHtml(`meanwhile:${year}`, meanwhile.render(year, cameFrom ? folio.entries[cameFrom] : undefined));
   writeHash();
 }
 panel.onMeanwhile = showMeanwhile;
+panel.digest = (e, year) => meanwhile.digest(e, year);
 viewer.onRulerClick = (year) => showMeanwhile(roundYear(year)); // pointed at by hand; a typed year is meant exactly
 
 // ---- your lifetime: a year of birth marks your years across the chart
@@ -357,4 +387,4 @@ readHash(true);
 window.addEventListener('hashchange', () => readHash());
 
 // Handy for debugging from the console.
-Object.assign(window, { viewer, depths: DEPTHS });
+Object.assign(window, { viewer });

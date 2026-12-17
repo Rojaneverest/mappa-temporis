@@ -1,17 +1,18 @@
 # Phase 5 — an atlas, not an app (2026-12-17, decision 71)
 
-What `15-art-plan.md` proposed, built. Rojan: "check the actual chart: when you keep zooming in, you find engravings,
+What `15-art-plan.md` proposed, built. **Decision 72 then simplified it** after Rojan used it: the table below is as it stands now. Rojan: "check the actual chart: when you keep zooming in, you find engravings,
 you find artistic writings … the other elements should at least feel" like that.
 
 ## The interface
 | Control | Drawn as | Where |
 |---|---|---|
 | Rose | A compass rose with split points; its needle takes the lens's colour and lies towards the index while that is open | `marks.ts` |
-| Frame | A map's double border, a black-and-white scale of years, region names in carved capitals | `viewer.ts` (`drawFrame`) |
+| Frame | A map's double border, plain strokes for the years, region names in carved capitals | `viewer.ts` (`drawFrame`) |
 | Index | A contents page: Lenses, Threads, Ages. A pointed row gets a brush of its colour, and its engraving comes out of the paper below | `contents.ts` |
 | Key | Hand-coloured patches in an inked line | `contents.ts` (`keyOf`) |
-| Depth | A scale bar: the wall, an age, a century, a lifetime | `locator.ts` |
-| Meanwhile | The printer's pointing hand, drawn for this chart | `marks.ts` |
+| Meanwhile | A section towards the end of every page, led to by the printer's pointing hand | `meanwhile.ts` (`digest`), `marks.ts` |
+| Close | An inked cross in a ring, the same everywhere | `marks.ts` |
+| An age | A wash over its years on the chart; the rest steps back | `viewer.ts` (`drawAge`) |
 | World map | Coast lines that follow the shore, dotted borders, colour gathered at the edges | `atlas-worker.ts` |
 | Side sheet | A chapter opening: engraving, native name, name in capitals, years, large first letter, one quotation | `panel.ts` |
 | First visit | A title page whose border is 120 centuries, inked in as the chart loads; one of five pictures a day, each with a line from a voice on the chart | `index.html` |
