@@ -68,6 +68,8 @@ export class Viewer {
   private stale = new Map<string, CachedTile>();
   /** Height of the frozen header last drawn (region names, plus lane names when zoomed in). */
   private hudH = 0;
+  /** A stretch of years marked across the whole chart (your lifetime). */
+  private band: { from: number; to: number; label: string } | null = null;
 
   /** Called when the user picks something on the chart (or empty paper: null). */
   onPick: (ref: string | null) => void = () => {};
@@ -235,6 +237,11 @@ export class Viewer {
     };
     if (opts.instant) step(Infinity);
     else this.flight = requestAnimationFrame(step);
+  }
+
+  setBand(band: { from: number; to: number; label: string } | null) {
+    this.band = band;
+    this.dirty = true;
   }
 
   setLayers(layers: Iterable<string>) {
@@ -516,6 +523,7 @@ export class Viewer {
     for (const { i, j } of tiles) this.drawTile(k, i, j);
 
     this.drawPaperTexture();
+    this.drawBand();
     this.drawHighlight(this.hover, 0.45, 1.2);
     this.drawHighlight(this.selected, 0.9, 2);
     this.drawHud(k);
@@ -587,6 +595,26 @@ export class Viewer {
     ctx.roundRect(x, y, w, h, 6);
     ctx.stroke();
     ctx.globalAlpha = 1;
+  }
+
+  private drawBand() {
+    if (!this.band) return;
+    const { ctx } = this, { from, to, label } = this.band;
+    const a = (yearToY(this.dl, from) - this.y0) * this.s, b = Math.max(a + 2, (yearToY(this.dl, to) - this.y0) * this.s);
+    if (b < 0 || a > this.cssH) return;
+    ctx.fillStyle = 'rgba(184, 57, 45, 0.07)';
+    ctx.fillRect(RULER_W, a, this.cssW - RULER_W, b - a);
+    ctx.fillStyle = 'rgba(184, 57, 45, 0.55)';
+    ctx.fillRect(RULER_W, a, this.cssW - RULER_W, 1);
+    // The name sits on the line of birth, at the ruler, on a scrap of paper so that it can be read over anything.
+    ctx.font = '600 11px ui-sans-serif, -apple-system, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const w = ctx.measureText(label).width + 12;
+    ctx.fillStyle = PAPER;
+    ctx.fillRect(RULER_W + 6, a - 8, w, 16);
+    ctx.fillStyle = '#B8392D';
+    ctx.fillText(label, RULER_W + 12, a);
   }
 
   private drawHud(k: number) {
@@ -679,6 +707,11 @@ export class Viewer {
         ctx.fillRect(RULER_W - (major ? 10 : 5), py, major ? 10 : 5, 1);
         if (major) { ctx.fillText(rulerLabel(yr), RULER_W - 13, py); lastLabel = py; }
       }
+    }
+    if (this.band) {
+      const a = Math.max(headerH, yOf(this.band.from)), b = Math.min(this.cssH, yOf(this.band.to));
+      ctx.fillStyle = 'rgba(184, 57, 45, 0.8)';
+      if (b > a) ctx.fillRect(RULER_W - 4, a, 4, Math.max(2, b - a));
     }
     if (this.cursor && this.cursor.y > headerH) {
       const yr = Math.round(yToYear(this.dl, this.y0 + this.cursor.y / this.s));

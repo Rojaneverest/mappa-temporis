@@ -1,10 +1,11 @@
-import type { DisplayList } from '../../../packages/render/src/displaylist.ts';
+import { yearToY, type DisplayList } from '../../../packages/render/src/displaylist.ts';
 import type { Folio } from '../../../packages/render/src/folio.ts';
 import { Viewer, type ViewState } from './viewer.ts';
 import { Panel } from './panel.ts';
 import { Atlas } from './atlas.ts';
 import { Search } from './search.ts';
 import { Meanwhile, roundYear } from './meanwhile.ts';
+import { birthYear, renderLifetime } from './lifetime.ts';
 
 // ?sheet=<id> picks a sheet (default: the whole world poster); see content/sheets/.
 const SHEET = new URLSearchParams(location.search).get('sheet') ?? 'world';
@@ -64,6 +65,7 @@ function readHash(opening = false) {
   if (v && v.length === 3 && v.every(Number.isFinite)) viewer.setView({ cx: v[0]!, cy: v[1]!, z: v[2]! } satisfies ViewState);
   const s = params.get('s');
   if (s && folio.entries[s] && (!v || params.get('at') !== placeOf(s))) { select(s, opening ? 'instant' : true); return; }
+  if (s === 'lifetime') { if (born) showLifetime(false); return; }
   if (s?.startsWith('meanwhile:') && Number.isFinite(Number(s.slice(10)))) { showMeanwhile(Number(s.slice(10))); return; }
   viewer.select(s && folio.entries[s] ? s : null);
   panel.show(s && folio.entries[s] ? s : null);
@@ -74,6 +76,9 @@ function readHash(opening = false) {
 const remember = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* private mode */ } };
 const recall = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
 const on = new Set<string>();
+const THIS_YEAR = new Date().getFullYear();
+/** Your lifetime (decision 69): kept in this browser only, never in a link. */
+let born = birthYear(recall('mt-born') ?? '', THIS_YEAR);
 for (const l of JSON.parse(recall('mt-layers') ?? '[]') as string[]) if (folio.threads.some((t) => `thread:${t.id}` === l)) on.add(l);
 if (recall('mt-atmosphere') !== 'off') on.add('atmosphere');
 const storedLens = recall('mt-lens');
@@ -140,9 +145,43 @@ const hotkey = (keys: string, fn: () => void) => window.addEventListener('keydow
 // Layers: the paper's engravings.
 const layersMenu = menu('layers-btn', 'layers');
 layersMenu.el.innerHTML = `<h4>Paper</h4><label><input type="checkbox" data-layer="atmosphere" ${on.has('atmosphere') ? 'checked' : ''}>Engravings of each age</label>
-  <p>Faint period engravings in the open paper.</p>`;
+  <p>Faint period engravings in the open paper.</p>
+  <h4 class="second">Your lifetime</h4><form id="life"><input id="born" inputmode="numeric" maxlength="4" placeholder="Year of birth" aria-label="Year of birth" value="${born ?? ''}"><button>Show</button><button type="button" class="clear" ${born ? '' : 'hidden'}>Clear</button></form>
+  <p id="life-note">Marks your years across the whole chart. It stays in this browser.</p>`;
+const lifeForm = document.getElementById('life') as HTMLFormElement;
+lifeForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const y = birthYear((document.getElementById('born') as HTMLInputElement).value, THIS_YEAR);
+  document.getElementById('life-note')!.textContent = y ? 'Marks your years across the whole chart. It stays in this browser.' : `Type a year between ${THIS_YEAR - 120} and ${THIS_YEAR - 1}.`;
+  if (!y) return;
+  setBorn(y);
+  layersMenu.toggle(false);
+  showLifetime(true);
+});
+lifeForm.querySelector('.clear')!.addEventListener('click', () => {
+  setBorn(null);
+  (document.getElementById('born') as HTMLInputElement).value = '';
+  if (panel.current === 'lifetime') select(null);
+});
+function setBorn(year: number | null) {
+  born = year;
+  remember('mt-born', year ? String(year) : '');
+  (lifeForm.querySelector('.clear') as HTMLElement).hidden = !year;
+  viewer.setBand(year ? { from: year, to: THIS_YEAR + 1, label: `Your lifetime, from ${year}` } : null);
+}
+function showLifetime(fly: boolean) {
+  viewer.select(null);
+  panel.showHtml('lifetime', renderLifetime(folio, born!, THIS_YEAR));
+  if (fly) {
+    const a = yearToY(dl, born!), b = yearToY(dl, Math.min(THIS_YEAR + 1, dl.time.year1));
+    viewer.flyTo([viewer.view.cx - 1500, a - (b - a) * 0.25, 3000, (b - a) * 1.35], { panel: true });
+  }
+  writeHash();
+}
+setBorn(born);
 layersMenu.el.addEventListener('change', (e) => {
   const box = e.target as HTMLInputElement;
+  if (!box.dataset.layer) return;
   if (box.checked) on.add(box.dataset.layer!); else on.delete(box.dataset.layer!);
   applyLayers();
 });

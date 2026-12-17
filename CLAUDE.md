@@ -8,6 +8,7 @@ A deep-zoom atlas of world history (UsefulCharts-style, much larger, calm by def
 - Dates are written human-style in YAML ("c. 138 BCE", "202 BCE – 220 CE") and stored as astronomical years (1 BCE = 0). Use `packages/core/src/dates.ts`; never do BCE arithmetic by hand.
 - Images are declared on lanes in YAML (`source: met:<id>` or `commons:File:<name>`); `pnpm images` fetches and processes them and regenerates `docs/CREDITS.md`.
 - Our own short texts on landmark lanes and events live in `content/notes.yaml`; the build requires one for every P1 item (events explained by a lens are exempt).
+- Every P1–P2 event needs a cause and a consequence (in a lens's `notes:`, or `content/why.yaml`); the build requires it. Say why it happened and what it changed, never just what it was.
 - Quote a source whose title has a comma: `["wikipedia:Batavia,_Dutch_East_Indies"]`. `pnpm links` checks that every cited Wikipedia page exists; `pnpm dates --since main` checks that each new event's year appears in its article.
 - Lens content lives in `content/lenses/<id>.yaml`. `power.yaml` gives every state lane a form of government and `religion.yaml` a faith (`states:`); a new state lane needs an entry in both, or it recedes under those lenses.
 - Movements, zones (region-period boxes) live in `content/field.yaml`; `basis: people` on a lane draws a people or language family as dots. The layout finds their place.
