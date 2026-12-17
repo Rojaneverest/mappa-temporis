@@ -152,8 +152,8 @@ pages: { lenses: pl-eyeglasses, threads: pl-reeling-silk, time: pl-clockmakers }
 # The title page takes one of these a day: `crop` is the part of the engraving that fills its wide window, and `voice`
 # the quotation under it (the words themselves stand in apps/explorer/index.html, so they are there before the chart is).
 covers:
-  - { plate: atm-meroe, crop: [0, 0.4, 1, 1], voice: v-herodotus }
-  - { plate: atm-chichen-itza, crop: [0, 0.2, 1, 0.98], voice: v-nezahualcoyotl }
-  - { plate: atm-great-wave, crop: [0, 0.08, 1, 0.98], voice: v-du-fu }
-  - { plate: atm-giza-pyramids, crop: [0, 0.36, 1, 1], voice: v-ibn-khaldun }
-  - { plate: atm-taj-mahal, crop: [0, 0.42, 1, 1], voice: v-khayyam }
+  - { plate: atm-meroe, crop: [0, 0.4, 1, 1] }
+  - { plate: atm-chichen-itza, crop: [0, 0.2, 1, 0.98] }
+  - { plate: atm-great-wave, crop: [0, 0.08, 1, 0.98] }
+  - { plate: atm-giza-pyramids, crop: [0, 0.36, 1, 1] }
+  - { plate: atm-taj-mahal, crop: [0, 0.42, 1, 1] }

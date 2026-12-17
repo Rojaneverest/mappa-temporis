@@ -243,7 +243,7 @@ const notes = NotesFile.parse(loadYaml(join(ROOT, 'content/notes.yaml')));
   if (bad.length) { console.error(`✗ content/notes.yaml and why.yaml:\n  ${bad.join('\n  ')}`); process.exit(1); }
 }
 /** The receding tint of a lane colour under a lens it isn't part of: greyed and lightened, still solid. */
-const recede = (color: string) => mix(mix(color, INK_SOFT, 0.35), PAPER, 0.62);
+const recede = (color: string) => mix(mix(color, INK_SOFT, 0.45), PAPER, 0.8);
 /** Movements and zones, the field between the lanes (decisions 52, 60). */
 const field = existsSync(join(ROOT, 'content/field.yaml')) ? FieldFile.parse(loadYaml(join(ROOT, 'content/field.yaml'))) : FieldFile.parse({});
 const lensCount = new Map<string, number>();
@@ -582,12 +582,6 @@ const fitWidth = (spec: Omit<TextSpec, 'w'>) => measure(ck, fonts, { ...spec, w:
   const size = Math.min(1560, (1560 * room) / fitWidth({ role: 'title', text: sheet.title, size: 1560, color: INK, align: 'left' }));
   const w = Math.ceil(fitWidth({ role: 'title', text: sheet.title, size, color: INK, align: 'left' })) + 40, x = MARGIN_L - 60, base = 1560;
   layers.text.push(text({ role: 'title', text: sheet.title, size, color: INK, align: 'left', w, x, y: base - size * 1.02 }));
-  const x2 = x + w + size * 0.5, sub = size * 0.36;
-  layers.text.push(text({ role: 'subtitle', text: sheet.subtitle, size: sub, color: INK_SOFT, align: 'left', w: width, x: x2, y: base - size * 0.74 }));
-  layers.text.push(text({
-    role: 'specimen', size: sub * 0.56, color: INK_SOFT, align: 'left', w: width, x: x2, y: base - size * 0.2,
-    text: 'Names in their own scripts: Sumer 𒆠𒂗𒄀 · Egypt 𓆎𓅓𓏏𓊖 · Persia 𐎱𐎠𐎼𐎿 · Hellas ΕΛΛΑΣ · Han 漢 · Aksum አክሱም',
-  }));
 }
 grid.mark(0, 0, width, yTop - 40);
 
@@ -2199,7 +2193,7 @@ for (const { file } of FONT_FILES) {
 }
 // The interface is set in two of the chart's own faces (decision 71): the book face with every Latin, Greek and
 // Cyrillic letter, because the side panel also shows text from Wikipedia, and the carved capitals. Their old-style
-// figures and small capitals come along. The title page has eight names in eight scripts, each cut to those signs.
+// figures and small capitals come along.
 {
   const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => String.fromCodePoint(a + i)).join('');
   const letters = [[0x20, 0x7e], [0xa0, 0x24f], [0x250, 0x2ff], [0x300, 0x36f], [0x370, 0x3ff], [0x400, 0x4ff], [0x1e00, 0x1fff], [0x2000, 0x206f], [0x2070, 0x209c], [0x20a0, 0x20bf], [0x2100, 0x214f], [0x2150, 0x218f], [0x2190, 0x21ff], [0x2200, 0x22ff]].map(([a, b]) => range(a!, b!)).join('');
@@ -2209,8 +2203,6 @@ for (const { file } of FONT_FILES) {
     ['SourceSerif4.ttf', 'serif', letters, { keepFeatures, variationAxes: { opsz: 17, wght: { min: 400, max: 700 } } }],
     ['SourceSerif4-Italic.ttf', 'serif-i', letters, { keepFeatures, variationAxes: { opsz: 17, wght: { min: 400, max: 600 } } }],
     ['Cinzel.ttf', 'cinzel', latin, { keepFeatures, variationAxes: { wght: { min: 500, max: 700 } } }],
-    ['NotoSansCuneiform.ttf', 'names-cuneiform', '𒆠𒂗𒄀'], ['NotoSansEgyptianHieroglyphs.ttf', 'names-hieroglyphs', '𓆎𓅓𓏏𓊖'], ['NotoSansOldPersian.ttf', 'names-persian', '𐎱𐎠𐎼𐎿'],
-    ['NotoSerifTC.ttf', 'names-han', '漢'], ['NotoSansEthiopic.ttf', 'names-ethiopic', 'አክሱም'], ['NotoSerifDevanagari.ttf', 'names-devanagari', 'भारत'], ['NotoNaskhArabic.ttf', 'names-arabic', 'العرب'],
   ];
   rmSync(join(OUT, 'fonts/ui'), { recursive: true, force: true });
   mkdirSync(join(OUT, 'fonts/ui'), { recursive: true });

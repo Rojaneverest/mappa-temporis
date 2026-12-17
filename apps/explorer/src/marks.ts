@@ -1,5 +1,5 @@
 // The interface's marks, drawn as one set for this chart (decision 71). Each has an ancestor in a printed atlas: the
-// compass rose of a sea chart, a reading glass, the printer's pointing hand, the rule that swells in the middle,
+// compass rose of a sea chart, a reading glass, the rule that swells in the middle,
 // a patch of hand colouring in an inked line. Ink and paper only; colour comes from CSS.
 const INK = 'var(--ink)', PAPER = 'var(--paper)';
 const at = (deg: number, r: number) => { const t = ((deg - 90) * Math.PI) / 180; return [Math.cos(t) * r, Math.sin(t) * r].map((v) => +v.toFixed(2)) as [number, number]; };
@@ -33,9 +33,6 @@ export function rose(size: number, fine = size > 90): string {
   return `<svg class="rose" viewBox="${-v} ${-v} ${2 * v} ${2 * v}" width="${size}" height="${size}" aria-hidden="true">${ring.join('')}<g class="star" stroke-linejoin="round">${star.join('')}<circle r="${fine ? 4.6 : 4.4}" fill="${PAPER}" stroke="${INK}" stroke-width="${fine ? 0.8 : 1.6}"/>${fine ? `<circle r="2" fill="${INK}"/>` : ''}</g></svg>`;
 }
 
-/** The printer's hand: look here, go there. Drawn for this chart, so there is nobody to credit. */
-export const HAND = `<svg class="hand" viewBox="0 0 66 32" aria-hidden="true"><g fill="${PAPER}" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"><path d="M1.200 4.800L7.400 3.600V28.200L1.200 27.200Z" fill="currentColor"/><path d="M7.400 4.600C9.600 3.800 11.600 3.900 13.400 5V26.400C11.600 27.500 9.600 27.800 7.400 27.200"/><path d="M13.400 6.400C17.600 3.200 22 2.200 26.600 2.900C30.400 3.500 33 5.200 36.400 5.700L60.300 5.600C64.300 5.700 64.600 11.300 60.600 11.600L43.200 12.200C45.700 13.300 45.300 17 42.300 17.300C44.500 18.600 43.700 22.100 40.800 22.200C42.400 23.700 41.300 26.800 38.200 26.900L27.600 27.500C21.600 27.600 17.400 26.600 13.400 24.800"/><g fill="none" stroke-width="1.800"><path d="M43.200 12.200C39.600 12 36 12.700 33.600 14.100M42.300 17.300C38.900 17.200 35.800 17.500 33.400 18.500M40.800 22.200C37.900 22.200 35.400 22.400 33.200 23.200M27.200 6.200C30.600 8.700 34.200 9 38.600 8.700C41.600 8.700 41.800 11.800 38.800 12.100C33.600 12.700 28.600 12.400 24.400 10.600"/></g></g></svg>`;
-
 /** A reading glass with a turned handle. */
 export const GLASS = `<svg class="glass" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="${INK}" stroke-linecap="round"><circle cx="13" cy="12.500" r="9.600" stroke-width="1.500"/><circle cx="13" cy="12.500" r="7.700" stroke-width=".7"/><path d="M8.200 11.200A5.300 5.300 0 0 1 12 7.500M9.700 12A3.900 3.900 0 0 1 12.400 9.200" stroke-width=".8"/><path d="M19.800 19.300l1.700 1.700" stroke-width="2"/><path d="M21.300 22.500l1.600-1.600 6.600 6.200c.9.900.8 1.700.2 2.300s-1.500.7-2.300-.2z" fill="${INK}" stroke-width=".8"/><path d="M23.600 23.800l1.500-1.500M25.500 25.700l1.500-1.500M27.300 27.600l1.400-1.400" stroke="${PAPER}" stroke-width=".7"/></g></svg>`;
 
@@ -51,5 +48,5 @@ export const SHUT = `<svg class="cross" viewBox="0 0 40 40" aria-hidden="true"><
 /** A leaf that ends a page, the same one the rose wears. */
 export const LEAF = '<svg class="leaf" viewBox="-9 -13 18 15" aria-hidden="true"><path d="M0 -12C2.600 -8 3.400 -5.400 0 -.6C-3.400 -5.400 -2.600 -8 0 -12Z"/><path d="M-1.200 -1.500C-5.500 -3 -7.500 -6.500 -6 -9.500C-5.200 -6.800 -3.200 -5.600 -1.600 -4.500M1.200 -1.500C5.500 -3 7.500 -6.500 6 -9.500C5.200 -6.800 3.200 -5.600 1.600 -4.500" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>';
 
-/** A word you can press, underlined by a swelled rule; `hand` points at it. */
-export const word = (text: string, attrs = '', hand = false) => `<button type="button" class="word" ${attrs}>${hand ? HAND : ''}<span>${text}${RULE}</span></button>`;
+/** A word you can press, underlined by a swelled rule. */
+export const word = (text: string, attrs = '') => `<button type="button" class="word" ${attrs}><span>${text}${RULE}</span></button>`;

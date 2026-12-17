@@ -3,7 +3,7 @@
 // down the chart, changing where the chart changes, and fine lines lead from it to the dates.
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
 import { inked } from './inks.ts';
-import { HAND, LEAF, RULE, SHUT, word } from './marks.ts';
+import { LEAF, RULE, SHUT, word } from './marks.ts';
 import { amp, esc, firstSentences, inEras, plainDates, plateUrl } from './words.ts';
 
 const RELATION: Record<string, string> = {
@@ -138,9 +138,9 @@ export class Panel {
     if (!th || i < 0) return '';
     const prev = th.events[i - 1], next = th.events[i + 1];
     return `<div class="follow" style="${inked(th.color)}"><p><a href="#" data-go="thread:${esc(th.id)}">${amp(th.name)}</a><small>${i + 1} of ${th.events.length}</small>${word('leave', 'data-follow="" aria-label="Leave the thread"')}</p>
-      <nav aria-label="${esc(th.name)}"><button type="button" class="word" ${prev ? `data-go="${esc(prev)}"` : 'disabled'} aria-label="The stop before">${HAND.replace('"hand"', '"hand back"')}</button>
+      <nav aria-label="${esc(th.name)}"><button type="button" class="word" ${prev ? `data-go="${esc(prev)}"` : 'disabled'} aria-label="The stop before"><span>back${RULE}</span></button>
         <ol>${th.events.map((id, k) => `<li${k === i ? ' class="here"' : ''}><a href="#" data-go="${esc(id)}" title="${esc(this.folio.entries[id]?.title ?? '')}" tabindex="-1"></a></li>`).join('')}</ol>
-        <button type="button" class="word" ${next ? `data-go="${esc(next)}"` : 'disabled'} aria-label="The next stop">${HAND}</button></nav></div>`;
+        <button type="button" class="word" ${next ? `data-go="${esc(next)}"` : 'disabled'} aria-label="The next stop"><span>next${RULE}</span></button></nav></div>`;
   }
 
   private render(e: FolioEntry): string {
@@ -190,7 +190,7 @@ export class Panel {
         `<li style="--c:${g.color}"><b>${esc(g.name)}</b><span class="dates">${inEras(plainDates(g.dates))}</span>${all.findIndex((o) => o.name === g.name) === i ? `<p>${esc(g.note)}</p>` : ''}${g.event ? `<a href="#" data-go="${esc(g.event.id)}">${esc(g.event.label)}</a>` : ''}</li>`).join('')}</ol>${c.remark ? `<p class="remark">${esc(c.remark)}</p>` : ''}</details></section>`);
     }
     if (e.segments && e.segments.length > 1) parts.push(`<section class="steps phases"><h3>Its chapters</h3><ol>${e.segments.map((s) => `<li><b>${esc(s.name)}</b><span class="dates">${inEras(plainDates(s.dates))}</span></li>`).join('')}</ol></section>`);
-    if (e.kind === 'thread' && e.events?.length) parts.push(`<section class="way">${word('Follow it, stop by stop', `data-follow="${esc(e.id.slice('thread:'.length))}"`, true)}</section>`);
+    if (e.kind === 'thread' && e.events?.length) parts.push(`<section class="way">${word('Follow it, stop by stop', `data-follow="${esc(e.id.slice('thread:'.length))}"`)}</section>`);
     if (e.events?.length) {
       const years = (id: string) => this.folio.entries[id]?.years?.[0];
       parts.push(`<section class="stops"><h3>${e.kind === 'thread' ? 'The stops' : 'What happened'}</h3><ol>${e.events.map((ev) => {

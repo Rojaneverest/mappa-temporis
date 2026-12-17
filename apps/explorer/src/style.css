@@ -1,5 +1,5 @@
 /* The interface as a printed atlas (decision 71). Every part has an ancestor there: a compass rose, a map's double
-   border, a contents page, hand-coloured swatches, a scale bar, the printer's pointing hand, a chapter opening, a title
+   border, a contents page, hand-coloured swatches, a chapter opening, a title
    page. Two faces, both the chart's own: Cinzel for names that stand at the head of something, Source Serif for words.
    Ink on paper; colour is a wash, and only where it means something; red is "here" and dates. One ornament to a surface,
    and nothing moves unless you touch it. */
@@ -7,14 +7,6 @@
 @font-face { font-family: 'Book UI'; src: url('/fonts/ui/serif.woff2') format('woff2'); font-weight: 400 700; font-display: block; }
 @font-face { font-family: 'Book UI'; src: url('/fonts/ui/serif-i.woff2') format('woff2'); font-weight: 400 600; font-style: italic; font-display: block; }
 @font-face { font-family: 'Cinzel UI'; src: url('/fonts/ui/cinzel.woff2') format('woff2'); font-weight: 500 700; font-display: block; }
-/* Eight names in their own scripts, for the title page: a few hundred bytes each. */
-@font-face { font-family: 'Names'; src: url('/fonts/ui/names-cuneiform.woff2') format('woff2'); unicode-range: U+12000-1254F; }
-@font-face { font-family: 'Names'; src: url('/fonts/ui/names-hieroglyphs.woff2') format('woff2'); unicode-range: U+13000-1345F; }
-@font-face { font-family: 'Names'; src: url('/fonts/ui/names-persian.woff2') format('woff2'); unicode-range: U+103A0-103DF; }
-@font-face { font-family: 'Names'; src: url('/fonts/ui/names-han.woff2') format('woff2'); unicode-range: U+4E00-9FFF; }
-@font-face { font-family: 'Names'; src: url('/fonts/ui/names-ethiopic.woff2') format('woff2'); unicode-range: U+1200-137F; }
-@font-face { font-family: 'Names'; src: url('/fonts/ui/names-devanagari.woff2') format('woff2'); unicode-range: U+0900-097F; }
-@font-face { font-family: 'Names'; src: url('/fonts/ui/names-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF; }
 
 :root {
   --paper: #EFE6D2; --leaf: #F7F0E1; --ink: #2B2420; --soft: #63574D; --red: #B8392D; --rubric: #A2352B; --hair: rgba(43, 36, 32, .22);
@@ -50,9 +42,8 @@ svg { display: block; } [hidden] { display: none !important; }
 /* A word you can press: italic, with the printer's swelled rule under it, and sometimes his hand before it. */
 .word { display: inline-flex; align-items: center; gap: 8px; font-style: italic; font-weight: 500; font-size: 16px; line-height: 1.2; white-space: nowrap; } .word > span { position: relative; padding: 0 1px 4px; }
 .rule { position: absolute; left: -2px; right: -2px; bottom: 0; width: calc(100% + 4px); height: 2.6px; transition: transform .3s var(--ease); }
-.hand { flex: none; width: 29px; height: 14px; margin-bottom: 1px; transition: transform .25s var(--ease); } .hand.back { transform: scaleX(-1); }
 .quiet > span > .rule { transform: scaleX(0); } .quiet { color: var(--soft); }
-@media (hover: hover) { .word:hover { color: var(--rubric); } .word:hover .rule { transform: none; } .word:hover .hand { transform: translateX(3px); } .word:hover .hand.back { transform: scaleX(-1) translateX(3px); } }
+@media (hover: hover) { .word:hover { color: var(--rubric); } .word:hover .rule { transform: none; } }
 .word:disabled { opacity: .35; cursor: default; }
 /* Hand colouring in an inked line: pale in the middle, gathered at the edge. */
 .patch { flex: none; display: inline-block; width: 24px; height: 14px; border: .9px solid var(--ink); border-radius: .5px 1.5px 1px 2px; background: color-mix(in srgb, var(--c) 34%, transparent); box-shadow: inset 0 0 0 2.6px color-mix(in srgb, var(--c) 82%, transparent); transform: rotate(-.8deg); }
@@ -172,11 +163,11 @@ svg { display: block; } [hidden] { display: none !important; }
 #status { position: fixed; z-index: 9; right: 12px; top: 66px; margin: 0; padding: 8px 12px; font: 12px/1.4 ui-monospace, monospace; background: var(--ink); color: var(--paper); pointer-events: none; }
 
 /* ------------------------------------------------------------------ the title page */
-#opening { position: fixed; z-index: 20; inset: 0; display: flex; flex-direction: column; align-items: center; overflow: hidden; padding: clamp(40px, 7.2vh, 66px) 44px clamp(44px, 6.6vh, 60px); background: var(--paper); text-align: center; transition: opacity .7s ease, visibility 0s .7s; } #opening.done { opacity: 0; visibility: hidden; pointer-events: none; } #opening > * { flex: none; }
-#opening .border { position: absolute; inset: 21px; border: 2.6px solid var(--ink); } #opening .border::before { content: ''; position: absolute; inset: 2.6px; border: .8px solid var(--ink); } #opening .border i { position: absolute; inset: 12.2px; border: .8px solid var(--ink); } #opening .border svg { position: absolute; inset: 7.8px; width: calc(100% - 15.6px); height: calc(100% - 15.6px); overflow: visible; } #opening rect { fill: none; stroke: var(--ink); stroke-width: 9; } #opening .centuries { stroke-dasharray: 1 1; } #opening .corner { fill: var(--ink); stroke: none; } #opening .veil { stroke: var(--paper); stroke-width: 9.6; stroke-dasharray: 120 120; stroke-dashoffset: calc(-120 * var(--part)); transition: stroke-dashoffset 1s var(--ease); }
-#opening .rose { width: clamp(64px, 12.4vh, 112px); height: auto; } #opening h1 { margin-top: clamp(10px, 2.4vh, 22px); font: 600 min(7.2vw, 12.4vh, 112px)/1 var(--caps); letter-spacing: .05em; white-space: nowrap; } #opening > .rule { position: static; width: min(360px, 60vw); height: 6px; margin-top: clamp(8px, 1.7vh, 15px); } #opening .sub { margin-top: 8px; font-style: italic; font-size: clamp(18px, 2.9vh, 27px); line-height: 1.25; }
-#opening .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 34px; margin-top: clamp(10px, 2.2vh, 20px); font: 400 clamp(17px, 2.6vh, 23px)/1.2 'Names', var(--serif); color: #5D5147; } #opening .names span { opacity: clamp(0, calc(var(--part) * 11 - var(--k)), 1); transition: opacity .7s ease; } #opening .names span:nth-child(2) { --k: 1; } #opening .names span:nth-child(3) { --k: 2; } #opening .names span:nth-child(4) { --k: 3; } #opening .names span:nth-child(5) { --k: 4; } #opening .names span:nth-child(6) { --k: 5; } #opening .names span:nth-child(7) { --k: 6; } #opening .names span:nth-child(8) { --k: 7; } #opening .names span:first-child { --k: 0; }
-#opening #cover { flex: 1 1 0; min-height: 0; width: min(1010px, 100%); margin: 2px 0 4px; object-fit: cover; object-position: 50% 55%; mix-blend-mode: multiply; opacity: 0; transition: opacity .9s ease; -webkit-mask: linear-gradient(transparent, #000 24%, #000 90%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 24%, #000 90%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; } #opening #cover.here { opacity: 1; } #opening .motto { font-style: italic; font-size: clamp(16px, 2.3vh, 20px); line-height: 1.3; text-wrap: balance; } #opening .motto q { quotes: '“' '”'; } #opening .motto > span { margin-left: 8px; font-style: normal; font-size: .78em; color: var(--soft); white-space: nowrap; } #opening .word { margin-left: 10px; }
+#opening { position: fixed; z-index: 20; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 6vh 32px 0; background: var(--paper); text-align: center; transition: opacity .7s ease, visibility 0s .7s; } #opening.done { opacity: 0; visibility: hidden; pointer-events: none; } #opening > * { flex: none; }
+#opening .rose { width: clamp(50px, 8.4vh, 76px); height: auto; } #opening h1 { margin-top: clamp(16px, 3.4vh, 32px); font: 600 min(6.4vw, 11vh, 96px)/1 var(--caps); letter-spacing: .06em; white-space: nowrap; }
+/* The line under the title is drawn from its middle as the chart arrives. */
+#opening > .rule { position: static; width: min(420px, 66vw); height: 5px; margin-top: clamp(14px, 2.8vh, 26px); clip-path: inset(0 calc(50% - 50% * var(--part))); transition: clip-path 1s var(--ease); } #opening .sub { margin-top: clamp(12px, 2.2vh, 20px); font-style: italic; font-size: clamp(17px, 2.5vh, 23px); line-height: 1.3; color: var(--soft); } #opening .word { margin-left: 10px; }
+#opening #cover { flex: 0 1 46vh; min-height: 0; width: min(1180px, 100%); margin-top: 3vh; object-fit: cover; object-position: 50% 55%; mix-blend-mode: multiply; opacity: 0; transition: opacity 1.1s ease; -webkit-mask: linear-gradient(transparent, #000 34%, #000 72%, transparent), linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 34%, #000 72%, transparent), linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask-composite: intersect; } #opening #cover.here { opacity: .8; }
 
 /* ------------------------------------------------------------------ a tablet: beside an open page the left column takes what is left */
 @media (min-width: 720px) and (max-width: 1100px) { :root { --folio: min(428px, 52vw); } :root.picked { --col: min(340px, calc(100vw - var(--ruler) - var(--folio))); } }
@@ -187,6 +178,6 @@ svg { display: block; } [hidden] { display: none !important; }
   .contents .row { height: 38px; font-size: 20px; } .tabs { padding-top: 16px; }
   #key { border-right: 0; } #moment { width: auto; right: 0; border-right: 0; } #moment::before { right: 0; } #moment .when { padding: 11px 16px calc(10px + env(safe-area-inset-bottom)) 14px; gap: 2px 12px; } #moment .year { font-size: 33px; } #moment [data-size="large"] { display: none; }
   #folio { top: auto; left: 0; width: 100vw; height: 62dvh; border-left: 0; border-top: 2.6px solid var(--ink); transform: translateY(100%); } #folio::before { left: 0; right: 0; bottom: auto; top: 2.2px; border-left: 0; border-top: .8px solid var(--ink); } #folio .body { padding-bottom: env(safe-area-inset-bottom); } #folio .opening img { max-height: 230px; } #folio h2.xl { font-size: 33px; } #tip { display: none; }
-  #opening { padding: 54px 34px 50px; } #opening .border { inset: 12px; } .row.held { font-size: 18px; } .row.held .name small { display: none; } #opening h1 { font-size: 14.4vw; line-height: 1.02; } #opening h1 span { display: block; } #opening .names { display: grid; grid-template-columns: repeat(4, auto); justify-items: center; gap: 8px 4.6vw; font-size: 4vw; } #opening .motto > span { display: block; margin: 4px 0 0; }
+  #opening { padding: 4vh 24px 0; } .row.held { font-size: 18px; } .row.held .name small { display: none; } #opening h1 { font-size: 13.6vw; line-height: 1.06; } #opening h1 span { display: block; } #opening #cover { flex-basis: 38vh; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; animation: none !important; } }

@@ -10,12 +10,12 @@ you find artistic writings … the other elements should at least feel" like tha
 | Frame | A map's double border, plain strokes for the years, region names in carved capitals | `viewer.ts` (`drawFrame`) |
 | Index | A contents page: Lenses, Threads, Ages. A pointed row gets a brush of its colour, and its engraving comes out of the paper below | `contents.ts` |
 | Key | Hand-coloured patches in an inked line | `contents.ts` (`keyOf`) |
-| Meanwhile | A section towards the end of every page, led to by the printer's pointing hand | `meanwhile.ts` (`digest`), `marks.ts` |
+| Meanwhile | A section towards the end of every page  | `meanwhile.ts` (`digest`), `marks.ts` |
 | Close | An inked cross in a ring, the same everywhere | `marks.ts` |
 | An age | A wash over its years on the chart; the rest steps back | `viewer.ts` (`drawAge`) |
 | World map | Coast lines that follow the shore, dotted borders, colour gathered at the edges | `atlas-worker.ts` |
 | Side sheet | A chapter opening: engraving, native name, name in capitals, years, large first letter, one quotation | `panel.ts` |
-| First visit | A title page whose border is 120 centuries, inked in as the chart loads; one of five pictures a day, each with a line from a voice on the chart | `index.html` |
+| First visit | A title page: rose, title, a line that draws itself as the chart loads, and one of five engravings a day (decision 73) | `index.html` |
 
 Rules: two typefaces, both the chart's own (Cinzel for names, Source Serif for words); ink, with colour only as a wash
 and only where it means something; red is "here" and dates; one ornament to a surface; nothing moves unless touched.

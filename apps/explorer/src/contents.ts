@@ -235,7 +235,7 @@ export class Contents {
     this.el.dataset.page = this.tab;
     this.pages.innerHTML = this.tab === 'lenses' ? this.lenses() : this.tab === 'threads' ? this.threads() : this.time();
     const lens = this.dl.lenses?.find((l) => l.id === this.state.lens);
-    this.el.querySelector('.under')!.innerHTML = this.tab === 'lenses' && lens ? keyOf(lens, this.state.only) : this.tab === 'time' && age ? `<p class="read">${word(`Read about ${amp(/^(The|Classical|Contemporary|Early Modern|Revolutions|World)/.test(age.title) ? age.title : `the ${age.title}`)}`, `data-read="${age.id}"`, true)}</p>` : '';
+    this.el.querySelector('.under')!.innerHTML = this.tab === 'lenses' && lens ? keyOf(lens, this.state.only) : this.tab === 'time' && age ? `<p class="read">${word(`Read about ${amp(/^(The|Classical|Contemporary|Early Modern|Revolutions|World)/.test(age.title) ? age.title : `the ${age.title}`)}`, `data-read="${age.id}"`)}</p>` : '';
     this.el.querySelector('[data-engravings]')!.setAttribute('aria-checked', String(this.state.engravings));
     this.tell();
     this.picture();
