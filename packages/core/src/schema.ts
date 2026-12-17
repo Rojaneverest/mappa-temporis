@@ -342,6 +342,10 @@ export const LensContent = z.object({
   forms: z.array(GovernmentForm).default([]),
   /** How each state was governed: one form, or `start` and then the date of every change. */
   governments: z.record(z.string(), z.union([z.string(), z.record(z.string(), z.string())])).default({}),
+  /** Events that fall in the year of a change of government but did not bring it. */
+  coincidences: z.array(z.string()).default([]),
+  /** What the form's name leaves out: who could not vote in a state shown as a democracy. */
+  remarks: z.record(z.string(), z.string().max(260)).default({}),
   treaties: z.array(LensTreaty).default([]),
   /** Why and what it changed, for events already on the chart (keyed by event id). */
   /** `ask: happened` heads the cause "Why it happened" where nothing was fought (a treaty, a genocide). */

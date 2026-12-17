@@ -1,7 +1,7 @@
 # The Power & government lens (decision 66): drawn only while the lens is on.
 # forms — the kinds of government states are coloured by, and the legend; governments — how each state
 # was governed, from its start and from the date of each change; treaties — lines joining the lanes
-# that signed; images, cards, notes — as in war.yaml.
+# that signed; remarks — who a form left out; images, cards, notes — as in war.yaml.
 # From 1789 on, "democracy" follows V-Dem's yearly classification (electoral or liberal democracy),
 # through Our World in Data; runs of only a few years are left out. Everything earlier is our own judgement.
 # Claude drafts, Rojan reviews (decision 6).
@@ -14,7 +14,7 @@ forms:
   - { id: empire, name: "Empire", color: "#7E3567", note: "One ruler over many peoples and lands, governed from a single centre." }
   - { id: faith, name: "Rule by religious leaders", color: "#4A8A42", note: "The ruler held power as the head of a faith: a caliph, a pope, a lama or a council of clerics." }
   - { id: council, name: "Elected by a few", color: "#5E90C4", note: "A republic or a parliament ruled, but only some could vote: citizens by birth, men, the propertied, or one race." }
-  - { id: democracy, name: "Democracy", color: "#1F4C9A", note: "Most adults can vote, and their votes can change the government. Athens, the first, counted only free men." }
+  - { id: democracy, name: "Democracy", color: "#1F4C9A", note: "Most adults can vote, and their votes can change the government." }
   - { id: abroad, name: "Ruled from abroad", color: "#C0583A", note: "A foreign power held the government: a colony, a province, a mandate or an occupation." }
   - { id: party, name: "One party, army or strongman", color: "#45434C", note: "Power was held by force or by a single party, and could not be voted out." }
   - { id: unfree, name: "Elections, but not free", color: "#85808F", note: "People vote, but the rulers control the courts, the press or the count, so power rarely changes hands." }
@@ -53,7 +53,7 @@ governments:
   algeria: { start: abroad, 1962 CE: party, 1997 CE: unfree }
   oyo: empire
   dahomey: crown
-  merina-madagascar: { start: crown, 1896 CE: abroad, 1960 CE: unfree, 1994 CE: democracy, 2009 CE: party, 2014 CE: unfree }
+  merina-madagascar: { start: crown, 1896 CE: abroad, 1960 CE: unfree, 1994 CE: democracy, 2000 CE: unfree, 2009 CE: party, 2014 CE: unfree }
   oman-zanzibar: crown
   sudan: { start: crown, 1821 CE: abroad, 1885 CE: faith, 1899 CE: abroad, 1956 CE: party }
   hausa: crown
@@ -92,7 +92,7 @@ governments:
   mixtec: city
   tarascan: crown
   central-america: { start: abroad, 1821 CE: council, 1931 CE: party, 1986 CE: unfree, 2000 CE: democracy }
-  jamaica: { start: abroad, 1962 CE: democracy }
+  jamaica: { start: abroad, 1962 CE: democracy, 1977 CE: unfree, 1984 CE: democracy }
   muisca: clans
   colombia: { start: abroad, 1819 CE: council, 1991 CE: democracy }
   venezuela: { start: abroad, 1821 CE: council, 1899 CE: party, 1959 CE: democracy, 2002 CE: unfree }
@@ -291,7 +291,7 @@ governments:
   buyids: crown
   turkmen: crown
   cilicia: crown
-  georgia: { start: crown, 1801 CE: abroad, 1991 CE: unfree }
+  georgia: { start: crown, 1801 CE: abroad, 1991 CE: unfree, 2012 CE: democracy, 2024 CE: unfree }
   kurds: clans
   yemen: { start: faith, 1962 CE: party }
   gulf: crown
@@ -332,7 +332,7 @@ governments:
   maratha: crown
   mysore: { start: crown, 1799 CE: abroad }
   polonnaruwa: crown
-  sri-lanka: { start: abroad, 1948 CE: democracy, 2005 CE: unfree, 2015 CE: democracy }
+  sri-lanka: { start: abroad, 1948 CE: democracy, 1983 CE: unfree, 2015 CE: democracy }
   tibetan-empire: empire
   tibet: { start: clans, 1244 CE: faith }
   licchavi: crown
@@ -425,6 +425,23 @@ governments:
   sogdians: city
   tarim: city
   siberia: { start: clans, 1639 CE: abroad }
+
+# In the year of a change, but not what brought it.
+coincidences: [rwanda-recovery, abolition-brazil, commune, bulgarian-jews, hdb]
+
+remarks:
+  athens: "Only free men with Athenian parents were citizens. Women, foreigners and the enslaved, most of the people of Athens, had no vote."
+  united-states: "In the South, Black Americans were kept from voting by law and violence until the Voting Rights Act of 1965."
+  france: "French women could not vote until 1945."
+  switzerland: "Swiss women could not vote in national elections until 1971."
+  united-kingdom: "In 1918 the vote went to men over 21 and to women over 30. Women had it on equal terms from 1928."
+  flanders-belgium: "Belgian women could not vote in national elections until 1948."
+  colonial-australia: "Women voted nationally from 1902. Aboriginal people were not assured of the vote until 1962."
+  new-france-canada: "First Nations people could not vote without giving up their legal status until 1960."
+  maori: "Women voted from 1893. Māori voted for four seats of their own, set apart in 1867."
+  south-africa: "From 1910 to 1994 almost only white South Africans could vote."
+  sparta: "Two kings, a council of elders and five officials elected each year shared power. Most of the people were helots, who farmed for the citizens and had no rights."
+  zimbabwe: "Until 1980 the vote was kept, through property and race, almost wholly to the white minority."
 
 treaties:
   - id: t-kadesh

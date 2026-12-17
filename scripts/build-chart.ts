@@ -143,6 +143,8 @@ const NO_GOVERNMENT = { id: 'none', name: 'No central government', color: '#CFC6
       if (!eventIds.has(id)) bad.push(`${c.lens}: note for unknown event ${id}`);
       if (lensContents.some((o) => o !== c && o.notes[id])) bad.push(`${c.lens}: event ${id} is explained by two lenses`);
     }
+    for (const id of c.coincidences) if (!eventIds.has(id)) bad.push(`${c.lens}: coincidence with unknown event ${id}`);
+    for (const id of Object.keys(c.remarks)) if (!c.governments[id]) bad.push(`${c.lens}: remark on ${id}, which has no form of government`);
     for (const t of c.treaties) t.lanes.forEach((id) => lane(id, t.id));
     const forms = new Set([...c.forms.map((f) => f.id), NO_GOVERNMENT.id]);
     for (const [id, g] of Object.entries(c.governments)) {
@@ -1969,6 +1971,7 @@ for (const lane of lanes) {
     events: [...lane.events].sort((a, b) => parseDate(a.date).year - parseDate(b.date).year)
       .map((e) => ({ id: e.id, dates: formatDate(parseDate(e.date)), label: e.label, drawn: placedBox.has(e.id) })),
     governed: governed(lane),
+    governedRemark: lensContents.map((c) => c.remarks[lane.id]).find(Boolean),
     images: lane.images.filter((i) => manifest[i.id]).map((i) => i.id),
     people: people.filter((w) => w.lane === lane.id).sort((a, b) => parseSpan(a.life).start.year - parseSpan(b.life).start.year)
       .map((w) => ({ id: w.id, dates: formatSpan(parseSpan(w.life)), name: w.name, role: w.role, drawn: placedBox.has(w.id) })),
@@ -2029,10 +2032,12 @@ function governed(lane: Lane): FolioEntry['governed'] {
   const steps = governedOf(lane.id)[0]?.[1];
   if (!steps) return undefined;
   const sp = parseSpan(lane.span), now = new Date().getFullYear();
-  const events = lane.events.filter((e) => e.prominence <= 4 && (e.themes.some((t) => ['government', 'diplomacy', 'war'].includes(t))));
+  // A battle explains rule from abroad or by force; for anything else only a political event counts as what brought it.
+  const events = lane.events.filter((e) => e.prominence <= 4 && !lensContents.some((c) => c.coincidences.includes(e.id)));
+  const explains = (e: Lane['events'][number], form: string) => e.themes.some((t) => t === 'government' || t === 'diplomacy' || (t === 'war' && ['abroad', 'party', 'none'].includes(form)));
   return steps.map((s, i) => {
     const from = s.from === -Infinity ? sp.start.year : s.from, to = steps[i + 1]?.from ?? sp.end.year;
-    const by = s.from === -Infinity ? undefined : events.map((e) => ({ e, d: Math.abs(parseDate(e.date).year - s.from) })).filter((x) => x.d <= 1).sort((a, b) => a.d - b.d || a.e.prominence - b.e.prominence)[0]?.e;
+    const by = s.from === -Infinity ? undefined : events.filter((e) => explains(e, s.form.id)).map((e) => ({ e, d: Math.abs(parseDate(e.date).year - s.from) })).filter((x) => x.d <= 1).sort((a, b) => a.d - b.d || a.e.prominence - b.e.prominence)[0]?.e;
     return {
       name: s.form.name, color: s.form.color, note: s.form.note,
       dates: to >= now - 1 && i === steps.length - 1 ? `${formatYear(from)} – today` : `${formatYear(from)} – ${formatYear(to)}`,

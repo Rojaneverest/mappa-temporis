@@ -70,15 +70,15 @@
       #seal .badge.on { display: block; }
       #seal:focus-visible { outline: 2px solid #B8392D; outline-offset: 2px; }
       #toolbar { position: fixed; top: 76px; left: 76px; z-index: 4; display: flex; gap: 8px; }
-      #toolbar.collapsed button { display: none; }
-      #toolbar:not(.collapsed) button { animation: tool-in .22s cubic-bezier(.3,.7,.2,1) both; }
+      #toolbar.collapsed > button { display: none; }
+      #toolbar:not(.collapsed) > button { animation: tool-in .22s cubic-bezier(.3,.7,.2,1) both; }
       #toolbar button:nth-child(2) { animation-delay: .02s; } #toolbar button:nth-child(3) { animation-delay: .04s; }
       #toolbar button:nth-child(4) { animation-delay: .06s; } #toolbar button:nth-child(5) { animation-delay: .08s; } #toolbar button:nth-child(6) { animation-delay: .1s; }
       @keyframes tool-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
-      @media (prefers-reduced-motion: reduce) { #toolbar:not(.collapsed) button { animation: none; } #seal svg { transition: none; } }
-      #toolbar button { border: 1px solid rgba(107,95,85,.35); border-radius: 8px; background: rgba(247,241,227,.95); color: #2b2420;
+      @media (prefers-reduced-motion: reduce) { #toolbar:not(.collapsed) > button { animation: none; } #seal svg { transition: none; } }
+      #toolbar > button { border: 1px solid rgba(107,95,85,.35); border-radius: 8px; background: rgba(247,241,227,.95); color: #2b2420;
         font: 600 12px ui-sans-serif, sans-serif; padding: 6px 10px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
-      #toolbar button:hover { border-color: rgba(107,95,85,.6); }
+      #toolbar > button:hover { border-color: rgba(107,95,85,.6); }
       #toolbar #search-btn { color: #6b5f55; font-weight: 400; }
       #toolbar .dot { width: 9px; height: 9px; border-radius: 50%; display: none; }
       #toolbar .dot.on { display: inline-block; }

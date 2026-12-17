@@ -124,8 +124,8 @@ export class Panel {
     if (e.forces?.length) parts.push('<div class="forces">' + e.forces.map((f) => `<span class="force ${esc(f)}">${esc(f)}</span>`).join('') + '</div>');
     if (e.wikipedia) parts.push('<div class="wiki"><p class="loading">Loading summary…</p></div>');
     if (e.governed?.length) {
-      parts.push('<h3>How it was governed</h3><ul class="list governed">' + e.governed.map((g) =>
-        `<li><i style="background:${esc(g.color)}"></i><div><b>${esc(g.name)}</b><span>${esc(g.dates)}</span><p>${esc(g.note)}</p>${g.event ? `<a href="#" data-go="${esc(g.event.id)}">${esc(g.event.label)}</a>` : ''}</div></li>`).join('') + '</ul>');
+      parts.push('<h3>How it was governed</h3><ul class="list governed">' + e.governed.map((g, i, all) =>
+        `<li><i style="background:${esc(g.color)}"></i><div><b>${esc(g.name)}</b><span>${esc(g.dates)}</span>${all.findIndex((o) => o.name === g.name) === i ? `<p>${esc(g.note)}</p>` : ''}${g.event ? `<a href="#" data-go="${esc(g.event.id)}">${esc(g.event.label)}</a>` : ''}</div></li>`).join('') + '</ul>' + (e.governedRemark ? `<p class="note">${esc(e.governedRemark)}</p>` : ''));
     }
     if (e.segments?.length) {
       parts.push('<h3>Phases</h3><ul class="list">' + e.segments.map((s) => `<li><span>${esc(s.dates)}</span>${esc(s.name)}</li>`).join('') + '</ul>');

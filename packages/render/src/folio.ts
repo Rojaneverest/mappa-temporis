@@ -44,6 +44,8 @@ export interface FolioEntry {
   segments?: { name: string; dates: string }[];
   /** Lanes: how the state was governed, form by form, with the event that brought each change. */
   governed?: { name: string; color: string; note: string; dates: string; event?: { id: string; label: string } }[];
+  /** Who the forms above left out. */
+  governedRemark?: string;
   /** Turning points: the lens they belong to. */
   lensName?: string;
   relations?: { type: string; laneId: string; laneName: string; dates: string }[];
