@@ -28,6 +28,8 @@ export class Panel {
   private folio: Folio;
   private onSelect: (id: string, fly: boolean) => void;
   current: string | null = null;
+  /** The lens that is on, if any: its section of a state's panel comes first. */
+  lens: string | null = null;
   /** The thread being followed stop by stop, if any. */
   following: string | null = null;
   /** Called with a year when a Meanwhile link is clicked; with a thread id to follow (or null to stop). */
@@ -92,7 +94,7 @@ export class Panel {
   }
 
   private render(e: FolioEntry): string {
-    const kind = ({ lane: 'Civilization · state · period', event: 'Event', thread: 'Thread', image: 'Object', era: 'Era', climate: 'Climate', population: 'People', person: 'Person', voice: 'Voice', daily: 'Daily life', conflict: 'War', treaty: 'Treaty', 'turning-point': `Turning point${e.lensName ? ` · ${esc(e.lensName)}` : ''}`, movement: 'Movement', zone: 'Regional period' } as const)[e.kind];
+    const kind = ({ lane: 'Civilization · state · period', event: 'Event', thread: 'Thread', image: 'Object', era: 'Era', climate: 'Climate', population: 'People', person: 'Person', voice: 'Voice', daily: 'Daily life', conflict: 'War', treaty: 'Treaty', spread: 'How it spread', 'turning-point': `Turning point${e.lensName ? ` · ${esc(e.lensName)}` : ''}`, movement: 'Movement', zone: 'Regional period' } as const)[e.kind];
     const parts: string[] = [this.followBar(e)];
     const laneLink = e.laneId ? ` · <a href="#" data-go="${esc(e.laneId)}">${esc(e.laneName)}</a>` : '';
     parts.push(`<div class="kicker">${kind} · ${esc(e.region)}${e.kind !== 'lane' ? laneLink : ''}</div>`);
@@ -118,14 +120,16 @@ export class Panel {
     if (e.note) parts.push(...e.note.split(/\n\s*\n/).map((para) => `<p class="note">${esc(para)}</p>`));
     // Lens detail (decision 59): what caused it and what it changed — the two things worth knowing.
     if (e.sides) parts.push(`<p class="sides">${esc(e.sides)}</p>`);
-    if (e.cause) parts.push(`<h3>${e.kind === 'turning-point' ? 'Why it came about' : e.kind === 'treaty' ? 'Why it was made' : e.ask === 'happened' ? 'Why it happened' : 'Why it was fought'}</h3><p class="note">${esc(e.cause)}</p>`);
+    if (e.cause) parts.push(`<h3>${e.kind === 'turning-point' ? 'Why it came about' : e.kind === 'treaty' ? 'Why it was made' : e.kind === 'spread' ? 'Why it travelled' : e.ask === 'happened' ? 'Why it happened' : 'Why it was fought'}</h3><p class="note">${esc(e.cause)}</p>`);
     if (e.consequence) parts.push(`<h3>What it changed</h3><p class="note">${esc(e.consequence)}</p>`);
-    if (e.involved?.length) parts.push(`<h3>${e.kind === 'conflict' ? 'Who was involved' : e.kind === 'treaty' ? 'Who it bound' : 'Where'}</h3><ul class="list">` + e.involved.map((l) => `<li><a href="#" data-go="${esc(l.laneId)}">${esc(l.laneName)}</a></li>`).join('') + '</ul>');
+    if (e.involved?.length) parts.push(`<h3>${e.kind === 'conflict' ? 'Who was involved' : e.kind === 'treaty' ? 'Who it bound' : e.kind === 'spread' ? 'From where, to where' : 'Where'}</h3><ul class="list">` + e.involved.map((l) => `<li><a href="#" data-go="${esc(l.laneId)}">${esc(l.laneName)}</a></li>`).join('') + '</ul>');
     if (e.forces?.length) parts.push('<div class="forces">' + e.forces.map((f) => `<span class="force ${esc(f)}">${esc(f)}</span>`).join('') + '</div>');
     if (e.wikipedia) parts.push('<div class="wiki"><p class="loading">Loading summary…</p></div>');
-    if (e.governed?.length) {
-      parts.push('<h3>How it was governed</h3><ul class="list governed">' + e.governed.map((g, i, all) =>
-        `<li><i style="background:${esc(g.color)}"></i><div><b>${esc(g.name)}</b><span>${esc(g.dates)}</span>${all.findIndex((o) => o.name === g.name) === i ? `<p>${esc(g.note)}</p>` : ''}${g.event ? `<a href="#" data-go="${esc(g.event.id)}">${esc(g.event.label)}</a>` : ''}</div></li>`).join('') + '</ul>' + (e.governedRemark ? `<p class="note">${esc(e.governedRemark)}</p>` : ''));
+    // What the lenses colour this state by: the one that is on comes first and open, the rest fold away.
+    const courses = [...(e.courses ?? [])].sort((a, b) => Number(b.lens === this.lens) - Number(a.lens === this.lens));
+    for (const c of courses) {
+      parts.push(`<details class="course" ${c.lens === this.lens || !courses.some((x) => x.lens === this.lens) ? 'open' : ''}><summary>${esc(c.heading)}</summary><ul class="list governed">` + c.steps.map((g, i, all) =>
+        `<li><i style="background:${esc(g.color)}"></i><div><b>${esc(g.name)}</b><span>${esc(g.dates)}</span>${all.findIndex((o) => o.name === g.name) === i ? `<p>${esc(g.note)}</p>` : ''}${g.event ? `<a href="#" data-go="${esc(g.event.id)}">${esc(g.event.label)}</a>` : ''}</div></li>`).join('') + '</ul>' + (c.remark ? `<p class="note">${esc(c.remark)}</p>` : '') + '</details>');
     }
     if (e.segments?.length) {
       parts.push('<h3>Phases</h3><ul class="list">' + e.segments.map((s) => `<li><span>${esc(s.dates)}</span>${esc(s.name)}</li>`).join('') + '</ul>');

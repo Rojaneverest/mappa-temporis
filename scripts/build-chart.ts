@@ -144,20 +144,21 @@ const NO_GOVERNMENT = { id: 'none', name: 'No central government', color: '#CFC6
       if (lensContents.some((o) => o !== c && o.notes[id])) bad.push(`${c.lens}: event ${id} is explained by two lenses`);
     }
     for (const id of c.coincidences) if (!eventIds.has(id)) bad.push(`${c.lens}: coincidence with unknown event ${id}`);
-    for (const id of Object.keys(c.remarks)) if (!c.governments[id]) bad.push(`${c.lens}: remark on ${id}, which has no form of government`);
+    for (const id of Object.keys(c.remarks)) if (!c.states[id]) bad.push(`${c.lens}: remark on ${id}, which has no colour`);
     for (const t of c.treaties) t.lanes.forEach((id) => lane(id, t.id));
+    for (const s of c.spreads) [...(s.from ? [s.from] : []), ...s.to].forEach((id) => lane(id, s.id));
     const forms = new Set([...c.forms.map((f) => f.id), NO_GOVERNMENT.id]);
-    for (const [id, g] of Object.entries(c.governments)) {
-      lane(id, 'governments');
+    for (const [id, g] of Object.entries(c.states)) {
+      lane(id, 'states');
       const l = laneById.get(id);
       const steps = typeof g === 'string' ? { start: g } : g;
-      if (!('start' in steps)) bad.push(`${c.lens}: ${id} has no form of government at its start`);
+      if (!('start' in steps)) bad.push(`${c.lens}: ${id} has no form at its start`);
       let last = -Infinity;
       for (const [at, form] of Object.entries(steps)) {
         if (!forms.has(form)) bad.push(`${c.lens}: ${id} → unknown form "${form}"`);
         if (at === 'start' || !l) continue;
         const y = parseDate(at).year, sp = parseSpan(l.span);
-        if (y <= sp.start.year || y > sp.end.year) bad.push(`${c.lens}: ${id} changes government in ${at}, outside ${l.span}`);
+        if (y <= sp.start.year || y > sp.end.year) bad.push(`${c.lens}: ${id} changes in ${at}, outside ${l.span}`);
         if (y <= last) bad.push(`${c.lens}: ${id}: ${at} is out of order`);
         last = y;
       }
@@ -173,22 +174,22 @@ for (const c of lensContents) {
   for (const k of c.conflicts) for (const id of k.lanes) addLensLane(id, c.lens);
   for (const a of c.arrows) { addLensLane(a.from, c.lens); addLensLane(a.to, c.lens); }
   // Where a lens says how each state was governed, those states are the lens's lanes, and only those.
-  if (Object.keys(c.governments).length) for (const l of lanes) {
+  if (Object.keys(c.states).length) for (const l of lanes) {
     lensLanes.set(l.id, (lensLanes.get(l.id) ?? []).filter((id) => id !== c.lens));
-    if (c.governments[l.id]) addLensLane(l.id, c.lens);
+    if (c.states[l.id]) addLensLane(l.id, c.lens);
   }
 }
-/** How a state was governed, per lens: each form with the year it began (decision 66). */
-type GovernedStep = { from: number; form: { id: string; name: string; color: string; note: string } };
-const governedOf = (laneId: string): [string, GovernedStep[]][] => lensContents.flatMap((c) => {
-  const g = c.governments[laneId];
+/** What a state is coloured by, per lens: each form with the year it began (decision 66). */
+type CourseStep = { from: number; form: { id: string; name: string; color: string; note: string } };
+const coursesOf = (laneId: string): [string, CourseStep[]][] => lensContents.flatMap((c) => {
+  const g = c.states[laneId];
   if (!g) return [];
   const form = (id: string) => c.forms.find((f) => f.id === id) ?? NO_GOVERNMENT;
   return [[c.lens, Object.entries(typeof g === 'string' ? { start: g } : g).map(([at, id]) => ({ from: at === 'start' ? -Infinity : parseDate(at).year, form: form(id) }))]];
 });
 /** A lane mark's colours under such a lens, from the top down (`shade` adjusts the form's colour). */
 const tintsOf = (laneId: string, shade: (color: string) => string = (x) => x): Item['tints'] => {
-  const all = governedOf(laneId);
+  const all = coursesOf(laneId);
   return all.length ? Object.fromEntries(all.map(([lens, steps]) => [lens, steps.map((s) => [s.from === -Infinity ? -1e6 : Math.round(Y(s.from)), shade(s.form.color)] as [number, string])])) : undefined;
 };
 /** The one colour a mark at world y takes under such a lens. */
@@ -211,6 +212,13 @@ for (const c of lensContents) for (const k of c.conflicts) {
 // The same for an event that is itself a treaty.
 for (const c of lensContents) for (const t of c.treaties) for (const id of t.lanes) for (const e of laneById.get(id)?.events ?? []) {
   if (!eventNotes.has(e.id) && isTreatyEvent(e, t)) eventNotes.set(e.id, { cause: t.cause, consequence: t.consequence, ask: 'happened' });
+}
+// And for an event that is the arrival of a faith: same lane, same moment.
+for (const c of lensContents) for (const s of c.spreads) for (const id of s.to) for (const e of laneById.get(id)?.events ?? []) {
+  if (!eventNotes.has(e.id) && isArrivalEvent(c.lens, e, s)) eventNotes.set(e.id, { cause: s.cause, consequence: s.consequence, ask: 'happened' });
+}
+function isArrivalEvent(lens: string, e: Lane['events'][number], s: LensContent['spreads'][number]): boolean {
+  return e.prominence <= 3 && Math.abs(parseDate(e.date).year - parseDate(s.date).year) <= 2 && lensesOf(e.themes).includes(lens);
 }
 function isTreatyEvent(e: Lane['events'][number], t: LensContent['treaties'][number]): boolean {
   return Math.abs(parseDate(e.date).year - parseDate(t.date).year) <= 1 && e.sources.some((s) => t.sources.includes(s));
@@ -1695,7 +1703,11 @@ for (const c of lensContents) {
   // long way apart are not joined by a rule across the chart: each group carries the treaty's name.
   let unnamed = 0;
   const treatyBlocks = [...placements.filter((p) => p.kind === 'label' && p.lens?.includes(c.lens)).map((p) => p.box), ...fixedTitles, ...movementBoxes.filter((m) => m.lens.includes(c.lens)).map((m) => m.box)];
-  for (const t of [...c.treaties].sort((a, b) => a.prominence - b.prominence)) {
+  const links = [
+    ...c.treaties.map((t) => ({ ...t, kind: 'treaty' as const, from: undefined as string | undefined, tells: (e: Lane['events'][number]) => e.prominence <= 3 && isTreatyEvent(e, t) })),
+    ...c.spreads.map((s) => ({ ...s, kind: 'spread' as const, lanes: s.to, tells: (e: Lane['events'][number]) => isArrivalEvent(c.lens, e, s) })),
+  ];
+  for (const t of links.sort((a, b) => a.prominence - b.prominence)) {
     const d = parseDate(t.date);
     const yy = Y(d.year);
     const ps = t.lanes.map((id) => placed.get(id)).filter((q): q is PlacedLane => !!q && q.top <= yy + 60 && q.bottom >= yy - 60).sort((a, b) => a.cxAt(yy) - b.cxAt(yy));
@@ -1703,17 +1715,25 @@ for (const c of lensContents) {
     const groups: PlacedLane[][] = [];
     for (const q of ps) {
       const last = groups.at(-1)?.at(-1);
-      if (last && q.cxAt(yy) - last.cxAt(yy) <= TREATY_REACH) groups.at(-1)!.push(q); else groups.push([q]);
+      if (t.kind === 'treaty' && last && q.cxAt(yy) - last.cxAt(yy) <= TREATY_REACH) groups.at(-1)!.push(q); else groups.push([q]);
     }
     for (const grp of groups) {
-      const xa = grp[0]!.cxAt(yy), xb = grp.at(-1)!.cxAt(yy);
+      // A faith that came from nearby gets an arrow from where it came.
+      const from = t.from ? placed.get(t.from) : undefined;
+      const near = from && from.top <= yy + 60 && from.bottom >= yy - 600 && Math.abs(from.cxAt(yy) - grp[0]!.cxAt(yy)) <= TREATY_REACH ? from : undefined;
+      const ends = [...(near ? [near.cxAt(yy)] : []), grp[0]!.cxAt(yy), grp.at(-1)!.cxAt(yy)];
+      const xa = Math.min(...ends), xb = Math.max(...ends);
       // The line stops short of any lettering in its way, and waits for the era view: at the wall the colours speak.
-      let runs: [number, number][] = grp.length > 1 ? [[xa, xb]] : [];
+      let runs: [number, number][] = xb > xa ? [[xa, xb]] : [];
       for (const [bx, by, bw, bh] of treatyBlocks) if (by < yy + 10 && by + bh > yy - 10) runs = runs.flatMap(([a, b]): [number, number][] => (bx - 24 >= b || bx + bw + 24 <= a ? [[a, b]] : [[a, bx - 24], [bx + bw + 24, b]])).filter(([a, b]) => b - a > 60);
       if (runs.length) layers.links.push({ k: 'path', d: runs.map(([a, b]) => `M ${r1(a)} ${r1(yy)} L ${r1(b)} ${r1(yy)}`).join(' '), stroke: ink, sw: 1.4, hair: true, alpha: 0.7, fade: [0.025, 0.045], layer, ref: t.id, b: [xa, yy - 30, xb, yy + 30] });
       for (const q of grp) layers.lens.push({ k: 'rect', x: q.cxAt(yy), y: yy, w: 0, h: 0, dot: 5, fill: PAPER, stroke: ink, sw: 2.2, fade: [0.025, 0.045], layer, ref: t.id, b: [q.cxAt(yy) - 400, yy - 400, q.cxAt(yy) + 400, yy + 400] });
+      if (near && runs.length) {
+        const q = grp[0]!, dir: 1 | -1 = q.cxAt(yy) > near.cxAt(yy) ? 1 : -1, tip = q.cxAt(yy) - dir * (q.halfAt(yy) + 6);
+        layers.links.push({ k: 'path', d: ARROW(tip, yy, dir, 60), fill: ink, alpha: 0.85, fade: [0.025, 0.045], layer, ref: t.id, b: [tip - 80, yy - 40, tip + 80, yy + 40] });
+      }
       // An event that is this treaty already names it here.
-      if (grp.some((q) => q.lane.events.some((e) => e.prominence <= 3 && isTreatyEvent(e, t) && placements.some((pl) => pl.id === e.id)))) continue;
+      if (grp.some((q) => q.lane.events.some((e) => t.tells(e) && placements.some((pl) => pl.id === e.id)))) continue;
       let done = false;
       for (const size of t.prominence <= 1 ? [84, 64, 48] : [64, 48, 38]) {
         const pre = `${formatDate(d)}  `;
@@ -1724,7 +1744,7 @@ for (const c of lensContents) {
           const x = side === 1 ? q.cxAt(yy) + q.halfAt(yy) + off : q.cxAt(yy) - q.halfAt(yy) - off - w;
           const y = yy + dy - m.h / 2;
           // Beside its line, not on it.
-          if (y < yy + 12 && y + m.h > yy - 12 && grp.length > 1 && x + w > xa && x < xb) continue;
+          if (y < yy + 12 && y + m.h > yy - 12 && xb > xa && x + w > xa && x < xb) continue;
           const cost = Math.abs(dy) + off * 0.6;
           if ((best && cost >= best.cost) || !g.isFree(x, y, w, m.h)) continue;
           best = { x, y, cost, q, side };
@@ -1732,8 +1752,8 @@ for (const c of lensContents) {
         if (!best) continue;
         const { x, y, q, side } = best;
         g.mark(x, y, w, m.h, 14);
-        const edge = q.cxAt(yy) + side * q.halfAt(yy), tick = edge + side * 18, ly = y + m.lineH / 2, near = side === 1 ? x - 8 : x + w + 8;
-        layers.lens.push({ k: 'path', d: `M ${r1(edge)} ${r1(yy)} L ${r1(tick)} ${r1(yy)} L ${r1(tick)} ${r1(ly)} L ${r1(near)} ${r1(ly)}`, stroke: ink, sw: 1, hair: true, alpha: 0.7, fade: [0.05, 0.09], layer, b: [Math.min(edge, near) - 4, Math.min(yy, ly) - 4, Math.max(edge, near) + 4, Math.max(yy, ly) + 4] });
+        const edge = q.cxAt(yy) + side * q.halfAt(yy), tick = edge + side * 18, ly = y + m.lineH / 2, label = side === 1 ? x - 8 : x + w + 8;
+        layers.lens.push({ k: 'path', d: `M ${r1(edge)} ${r1(yy)} L ${r1(tick)} ${r1(yy)} L ${r1(tick)} ${r1(ly)} L ${r1(label)} ${r1(ly)}`, stroke: ink, sw: 1, hair: true, alpha: 0.7, fade: [0.05, 0.09], layer, b: [Math.min(edge, label) - 4, Math.min(yy, ly) - 4, Math.max(edge, label) + 4, Math.max(yy, ly) + 4] });
         layers.lens.push(lensText({ role: 'label-strong', text: t.name, pre, size, color: ink, align: side === 1 ? 'left' : 'right', w, x, y, ref: t.id }));
         done = true;
         break;
@@ -1742,9 +1762,9 @@ for (const c of lensContents) {
     }
     const box: [number, number, number, number] = [groups[0]![0]!.cxAt(yy) - 1200, yy - 700, 2400, 1400];
     lensEntries.push({
-      id: t.id, kind: 'treaty', title: t.name, dates: formatDate(d), years: [d.year, d.year], region: 'Across the chart', laneId: ps[0]!.lane.id, laneName: ps[0]!.lane.name,
+      id: t.id, kind: t.kind, title: t.name, dates: formatDate(d), years: [d.year, d.year], region: 'Across the chart', laneId: ps[0]!.lane.id, laneName: ps[0]!.lane.name,
       prominence: t.prominence, drawn: true, cause: t.cause, consequence: t.consequence, themes: def.themes,
-      involved: t.lanes.map((id) => ({ laneId: id, laneName: laneById.get(id)!.name })),
+      involved: [...(t.from ? [t.from] : []), ...t.lanes].map((id) => ({ laneId: id, laneName: laneById.get(id)!.name })),
       wikipedia: t.sources.find((x) => x.startsWith('wikipedia:'))?.slice(10), sources: t.sources.map(sourceLink), box,
     });
   }
@@ -1856,7 +1876,7 @@ for (const c of lensContents) {
     });
   }
   const shown = layers.lens.filter((it) => it.layer === layer && it.k === 'image').length;
-  console.log(`  lens ${c.lens}: ${c.conflicts.length} conflicts · ${c.treaties.length} treaties (${unnamed} names without room) · ${Object.keys(c.governments).length} governments · ${shown} pictures and cards · ${Object.keys(c.notes).length} notes`);
+  console.log(`  lens ${c.lens}: ${c.conflicts.length} conflicts · ${c.treaties.length} treaties · ${c.spreads.length} spreads (${unnamed} names without room) · ${Object.keys(c.states).length} states coloured · ${shown} pictures and cards · ${Object.keys(c.notes).length} notes`);
 }
 
 // ---------------------------------------------------------------- atmosphere: engravings in the open paper
@@ -1965,13 +1985,16 @@ for (const lane of lanes) {
   const entry: FolioEntry = {
     id: lane.id, kind: 'lane', title: lane.name, dates: formatSpan(parseSpan(lane.span)), years: spanYears(lane.span), region, laneId: lane.id, laneName: lane.name,
     prominence: lane.prominence, drawn: !!p, basis: lane.basis, endonym: lane.endonym, wikidata: lane.wikidata, wikipedia: wiki, note: notes.lanes[lane.id],
-    sources: [...lane.sources.map(sourceLink), ...(governedOf(lane.id)[0]?.[1].some((s, i, all) => ['democracy', 'unfree'].includes(s.form.id) && (all[i + 1]?.from ?? 9999) > 1789) ? [{ label: 'Form of government since 1789: V-Dem (2026), via Our World in Data', url: 'https://ourworldindata.org/grapher/political-regime' }] : []), ...(lane.wikidata ? [sourceLink(`wikidata:${lane.wikidata}`)] : [])],
+    sources: [...lane.sources.map(sourceLink), ...coursesOf(lane.id).flatMap(([lens, steps]) => {
+      const credit = lensContents.find((c) => c.lens === lens)?.statesCredit;
+      const covered = credit && parseSpan(lane.span).end.year >= credit.from && steps.some((s, i) => (!credit.forms || credit.forms.includes(s.form.id)) && (steps[i + 1]?.from ?? Infinity) > credit.from);
+      return covered ? [{ label: credit.label, url: credit.url }] : [];
+    }), ...(lane.wikidata ? [sourceLink(`wikidata:${lane.wikidata}`)] : [])],
     segments: lane.segments.map((s) => ({ name: s.name, dates: formatSpan(parseSpan(s.span)) })),
     relations: lane.relations.flatMap((r) => (r.lanes ?? (r.lane ? [r.lane] : [])).map((id) => ({ type: r.type, laneId: id, laneName: laneById.get(id)?.name ?? id, dates: formatDate(parseDate(r.at)) }))),
     events: [...lane.events].sort((a, b) => parseDate(a.date).year - parseDate(b.date).year)
       .map((e) => ({ id: e.id, dates: formatDate(parseDate(e.date)), label: e.label, drawn: placedBox.has(e.id) })),
-    governed: governed(lane),
-    governedRemark: lensContents.map((c) => c.remarks[lane.id]).find(Boolean),
+    courses: courses(lane),
     images: lane.images.filter((i) => manifest[i.id]).map((i) => i.id),
     people: people.filter((w) => w.lane === lane.id).sort((a, b) => parseSpan(a.life).start.year - parseSpan(b.life).start.year)
       .map((w) => ({ id: w.id, dates: formatSpan(parseSpan(w.life)), name: w.name, role: w.role, drawn: placedBox.has(w.id) })),
@@ -2027,14 +2050,19 @@ for (const lane of lanes) {
   }
 }
 
-/** How a state was governed, form by form, each change with the event that brought it. */
-function governed(lane: Lane): FolioEntry['governed'] {
-  const steps = governedOf(lane.id)[0]?.[1];
-  if (!steps) return undefined;
+/** A state's government and faith over time, form by form, each change with the event that brought it. */
+function courses(lane: Lane): FolioEntry['courses'] {
+  const all = coursesOf(lane.id).map(([lens, steps]) => {
+    const c = lensContents.find((x) => x.lens === lens)!;
+    return { lens, heading: c.statesHeading, remark: c.remarks[lane.id], steps: courseSteps(lane, lens, steps) };
+  });
+  return all.length ? all : undefined;
+}
+function courseSteps(lane: Lane, lens: string, steps: CourseStep[]) {
   const sp = parseSpan(lane.span), now = new Date().getFullYear();
-  // A battle explains rule from abroad or by force; for anything else only a political event counts as what brought it.
+  // Only an event of the lens's own kind counts as what brought a change; a battle also explains rule from abroad or by force.
   const events = lane.events.filter((e) => e.prominence <= 4 && !lensContents.some((c) => c.coincidences.includes(e.id)));
-  const explains = (e: Lane['events'][number], form: string) => e.themes.some((t) => t === 'government' || t === 'diplomacy' || (t === 'war' && ['abroad', 'party', 'none'].includes(form)));
+  const explains = (e: Lane['events'][number], form: string) => lensesOf(e.themes).includes(lens) || e.themes.some((t) => (lens === 'power' && t === 'war' && ['abroad', 'party', 'none'].includes(form)));
   return steps.map((s, i) => {
     const from = s.from === -Infinity ? sp.start.year : s.from, to = steps[i + 1]?.from ?? sp.end.year;
     const by = s.from === -Infinity ? undefined : events.filter((e) => explains(e, s.form.id)).map((e) => ({ e, d: Math.abs(parseDate(e.date).year - s.from) })).filter((x) => x.d <= 1).sort((a, b) => a.d - b.d || a.e.prominence - b.e.prominence)[0]?.e;

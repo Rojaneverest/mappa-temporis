@@ -81,6 +81,8 @@ if (storedLens && dl.lenses?.some((l) => l.id === storedLens)) on.add(`lens:${st
 const applyLayers = () => {
   viewer.setLayers(on);
   updateSeal();
+  const lens = [...on].find((l) => l.startsWith('lens:'))?.slice(5) ?? null;
+  if (lens !== panel.lens) { panel.lens = lens; if (panel.current && folio.entries[panel.current]?.courses) panel.show(panel.current); }
   remember('mt-layers', JSON.stringify([...on].filter((l) => l.startsWith('thread:'))));
   remember('mt-atmosphere', on.has('atmosphere') ? 'on' : 'off');
   remember('mt-lens', [...on].find((l) => l.startsWith('lens:'))?.slice(5) ?? '');

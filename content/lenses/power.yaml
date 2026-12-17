@@ -1,5 +1,5 @@
 # The Power & government lens (decision 66): drawn only while the lens is on.
-# forms — the kinds of government states are coloured by, and the legend; governments — how each state
+# forms — the kinds of government states are coloured by, and the legend; states — how each state
 # was governed, from its start and from the date of each change; treaties — lines joining the lanes
 # that signed; remarks — who a form left out; images, cards, notes — as in war.yaml.
 # From 1789 on, "democracy" follows V-Dem's yearly classification (electoral or liberal democracy),
@@ -19,7 +19,9 @@ forms:
   - { id: party, name: "One party, army or strongman", color: "#45434C", note: "Power was held by force or by a single party, and could not be voted out." }
   - { id: unfree, name: "Elections, but not free", color: "#85808F", note: "People vote, but the rulers control the courts, the press or the count, so power rarely changes hands." }
 
-governments:
+statesHeading: How it was governed
+statesCredit: { label: "Form of government since 1789: V-Dem (2026), via Our World in Data", url: "https://ourworldindata.org/grapher/political-regime", from: 1789, forms: [democracy, unfree] }
+states:
   bantu-expansion: clans
   ghana-empire: crown
   kush: crown

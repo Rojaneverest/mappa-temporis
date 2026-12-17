@@ -8,7 +8,7 @@ export interface FolioSource {
 
 export interface FolioEntry {
   id: string;
-  kind: 'lane' | 'event' | 'image' | 'thread' | 'era' | 'climate' | 'population' | 'person' | 'voice' | 'daily' | 'conflict' | 'turning-point' | 'treaty' | 'movement' | 'zone';
+  kind: 'lane' | 'event' | 'image' | 'thread' | 'era' | 'climate' | 'population' | 'person' | 'voice' | 'daily' | 'conflict' | 'turning-point' | 'treaty' | 'spread' | 'movement' | 'zone';
   title: string;
   /** Human-readable date or span. */
   dates: string;
@@ -42,10 +42,8 @@ export interface FolioEntry {
   sources: FolioSource[];
   themes?: string[];
   segments?: { name: string; dates: string }[];
-  /** Lanes: how the state was governed, form by form, with the event that brought each change. */
-  governed?: { name: string; color: string; note: string; dates: string; event?: { id: string; label: string } }[];
-  /** Who the forms above left out. */
-  governedRemark?: string;
+  /** Lanes: what each lens colours the state by, form by form, with the event that brought each change. */
+  courses?: { lens: string; heading: string; remark?: string; steps: { name: string; color: string; note: string; dates: string; event?: { id: string; label: string } }[] }[];
   /** Turning points: the lens they belong to. */
   lensName?: string;
   relations?: { type: string; laneId: string; laneName: string; dates: string }[];

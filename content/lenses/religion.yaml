@@ -1,0 +1,1370 @@
+# The Faith & belief lens (decision 67): drawn only while the lens is on.
+# forms — the faiths states are coloured by, and the colour key; states — the faith each state upheld,
+# from its start and from the date of each change. Under colonial rule, and in our own time, it is the
+# faith of most of the people instead. Where rulers and people differed, a remark says so.
+# For today it follows Pew's largest religion per country, through Our World in Data.
+# spreads — how a faith travelled; images, cards, notes — as in war.yaml.
+# Claude drafts, Rojan reviews (decision 6).
+lens: religion
+
+forms:
+  - { id: local, name: "Ancestors and spirits", color: "#9A8862", note: "Ancestors, spirits and gods of a people and its land, without a founder or a holy book." }
+  - { id: temples, name: "Temples of many gods", color: "#B5801F", note: "Many gods, each with temples and priests kept by the state." }
+  - { id: hindu, name: "Hindu, Jain or Sikh", color: "#CF5A1C", note: "The faiths that grew from the Vedas and in argument with them: karma, rebirth, and devotion to a god." }
+  - { id: buddhist, name: "Buddhist", color: "#A8386E", note: "The teaching of the Buddha: suffering comes from wanting, and there is a path out of it." }
+  - { id: chinese, name: "Confucius and the Dao", color: "#A32A2A", note: "China's own teachings: duty and respect for ancestors from Confucius, harmony with nature from the Dao." }
+  - { id: persian, name: "Persian faiths", color: "#6C4AA0", note: "Zoroaster's faith in one wise lord at war with the lie, and Mani's, which grew from it." }
+  - { id: jewish, name: "Jewish", color: "#1F8C98", note: "One God and his law, given to the people of Israel." }
+  - { id: early-christian, name: "Christian, before the split", color: "#71839C", note: "One Church in East and West until 1054, beside the followers of Arius, whom it called heretics." }
+  - { id: catholic, name: "Catholic", color: "#2C4FA3", note: "Christians who accept the pope in Rome as head of the Church." }
+  - { id: eastern, name: "Orthodox and Eastern", color: "#1B2F5C", note: "Christians of the East: the Orthodox churches, and those of Egypt, Ethiopia and Armenia, which parted earlier." }
+  - { id: protestant, name: "Protestant", color: "#5F97CE", note: "Christians who broke with the pope after 1517 and put the Bible first." }
+  - { id: sunni, name: "Islam, mostly Sunni", color: "#3F8C43", note: "One God and his Prophet Muhammad. Sunnis, the great majority, accept the first four caliphs." }
+  - { id: shia, name: "Shia Islam", color: "#1E5B3C", note: "Muslims who hold that Ali, the Prophet's son-in-law, and his descendants were the rightful leaders." }
+  - { id: unbelief, name: "No religion, or religion banned", color: "#55525E", note: "Most people say they have no religion, or the state fought against it." }
+
+statesHeading: What it believed
+statesCredit: { label: "Largest religion today: Pew Research Center (2025), via Our World in Data", url: "https://ourworldindata.org/grapher/most-common-religion", from: 2020 }
+states:
+  bantu-expansion: local
+  ghana-empire: { start: local, 1076 CE: sunni }
+  kush: temples
+  dmt: temples
+  aksum: { start: temples, 330 CE: early-christian, 451 CE: eastern }
+  garamantes: temples
+  carthage: temples
+  numidia: temples
+  vandal-kingdom: early-christian
+  san: local
+  kerma: temples
+  mali: sunni
+  songhai: sunni
+  kanem-bornu: { start: local, 1085 CE: sunni }
+  ife-benin: local
+  ashanti: { start: local, 1957 CE: protestant }
+  nigeria: sunni
+  swahili: sunni
+  great-zimbabwe: local
+  mutapa: local
+  kongo: { start: local, 1491 CE: catholic }
+  zulu: local
+  south-africa: protestant
+  colonial-africa: local
+  rwanda: catholic
+  makuria: { start: temples, 543 CE: eastern }
+  zagwe: eastern
+  ethiopia: eastern
+  almoravids: sunni
+  morocco: sunni
+  algeria: sunni
+  oyo: local
+  dahomey: local
+  merina-madagascar: { start: local, 1869 CE: protestant }
+  oman-zanzibar: sunni
+  sudan: sunni
+  hausa: { start: local, 1350 CE: sunni }
+  senegal: { start: local, 1860 CE: sunni }
+  liberia-sierra-leone: protestant
+  luba-lunda: local
+  congo: { start: local, 1960 CE: catholic }
+  angola-mozambique: { start: local, 1975 CE: catholic }
+  zimbabwe: { start: local, 1980 CE: protestant }
+  buganda: { start: local, 1893 CE: protestant }
+  kenya: { start: local, 1963 CE: protestant }
+  somalia: sunni
+  ifriqiya: { start: sunni, 909 CE: shia, 1048 CE: sunni }
+  maya: temples
+  zapotec: temples
+  mississippian: local
+  ancestral-puebloans: local
+  haudenosaunee: local
+  british-america: protestant
+  united-states: protestant
+  new-france-canada: catholic
+  toltecs: temples
+  aztec: temples
+  new-spain: catholic
+  taino: local
+  haiti: catholic
+  cuba: { start: catholic, 1962 CE: unbelief, 1992 CE: catholic }
+  chimu: temples
+  inca: temples
+  peru: catholic
+  brazil: catholic
+  argentina: catholic
+  arctic-peoples: { start: local, 1900 CE: protestant }
+  northwest-coast: local
+  plains-peoples: local
+  mixtec: temples
+  tarascan: temples
+  central-america: catholic
+  jamaica: { start: catholic, 1655 CE: protestant }
+  muisca: temples
+  colombia: catholic
+  venezuela: catholic
+  chile: { start: local, 1541 CE: catholic }
+  paraguay: catholic
+  xia: local
+  shang: local
+  western-zhou: local
+  yan: local
+  qin-state: local
+  zhou-eastern: local
+  qin: chinese
+  han: chinese
+  cao-wei: chinese
+  western-jin: chinese
+  sui: buddhist
+  tang: buddhist
+  chu: local
+  shu-han: chinese
+  eastern-jin: chinese
+  southern-dynasties: buddhist
+  qi: local
+  eastern-wu: chinese
+  jin-state: local
+  three-jin: local
+  sixteen-kingdoms: buddhist
+  northern-wei: buddhist
+  eastern-wei-qi: buddhist
+  western-wei-zhou: buddhist
+  gojoseon: local
+  goguryeo: { start: local, 372 CE: buddhist }
+  lelang: chinese
+  baekje: { start: local, 384 CE: buddhist }
+  silla: { start: local, 527 CE: buddhist }
+  gaya: local
+  yayoi: local
+  kofun: local
+  asuka: buddhist
+  five-dynasties: chinese
+  song: chinese
+  liao: buddhist
+  western-xia: buddhist
+  jin-jurchen: buddhist
+  yuan: buddhist
+  ming: chinese
+  qing: chinese
+  roc: chinese
+  prc: unbelief
+  balhae: buddhist
+  goryeo: buddhist
+  joseon: chinese
+  korean-empire: chinese
+  south-korea: { start: chinese, 2010 CE: unbelief }
+  north-korea: unbelief
+  nara-heian: buddhist
+  shogunate: buddhist
+  edo: buddhist
+  empire-japan: local
+  japan-postwar: { start: buddhist, 2010 CE: unbelief }
+  nanzhao: { start: local, 800 CE: buddhist }
+  taiwan-early: { start: local, 1683 CE: chinese }
+  hong-kong: { start: chinese, 2010 CE: unbelief }
+  ryukyu: local
+  ainu: local
+  mycenaeans: temples
+  greek-dark-ages: temples
+  hallstatt: local
+  la-tene: local
+  germanic-peoples: local
+  franks: { start: local, 496 CE: early-christian }
+  anglo-saxons: { start: local, 597 CE: early-christian }
+  visigoths: early-christian
+  etruscans: temples
+  roman-kingdom: temples
+  roman-republic: temples
+  roman-empire: { start: temples, 380 CE: early-christian }
+  western-roman: early-christian
+  ostrogoths: early-christian
+  lombards: early-christian
+  greek-poleis: temples
+  athens: temples
+  sparta: temples
+  macedon: temples
+  alexander-empire: temples
+  antigonid: temples
+  eastern-roman: { start: early-christian, 1054 CE: eastern }
+  england: { start: early-christian, 1054 CE: catholic, 1534 CE: protestant, 1553 CE: catholic, 1559 CE: protestant }
+  scotland: { start: early-christian, 1054 CE: catholic, 1560 CE: protestant }
+  united-kingdom: protestant
+  gaelic-ireland: { start: local, 432 CE: early-christian, 1054 CE: catholic }
+  al-andalus: sunni
+  castile: { start: early-christian, 1054 CE: catholic }
+  spain: catholic
+  portugal: catholic
+  carolingians: early-christian
+  france: { start: early-christian, 1054 CE: catholic }
+  vikings: local
+  scandinavia: { start: catholic, 1537 CE: protestant }
+  dutch: { start: protestant, 2010 CE: unbelief }
+  papal-states: { start: early-christian, 1054 CE: catholic }
+  italian-cities: { start: early-christian, 1054 CE: catholic }
+  italy: catholic
+  holy-roman-empire: { start: early-christian, 1054 CE: catholic }
+  germany: protestant
+  habsburg-austria: catholic
+  hungary: { start: local, 1000 CE: early-christian, 1054 CE: catholic }
+  poland: { start: early-christian, 1054 CE: catholic }
+  slavs: local
+  rus: { start: local, 988 CE: early-christian, 1054 CE: eastern }
+  muscovy: { start: eastern, 1922 CE: unbelief, 1991 CE: eastern }
+  lithuania: { start: local, 1387 CE: catholic }
+  bulgaria: { start: local, 864 CE: early-christian, 1054 CE: eastern }
+  serbia: eastern
+  greece-modern: eastern
+  yugoslavia: eastern
+  roman-britain: local
+  iberians: local
+  nuragic: local
+  magna-graecia: temples
+  thracians-dacians: local
+  iceland-country: { start: local, 1000 CE: early-christian, 1054 CE: catholic, 1550 CE: protestant }
+  aragon: { start: early-christian, 1054 CE: catholic }
+  flanders-belgium: { start: early-christian, 1054 CE: catholic }
+  switzerland: { start: catholic, 1523 CE: protestant }
+  bohemia: { start: early-christian, 1054 CE: catholic, 1420 CE: protestant, 1627 CE: catholic, 1991 CE: unbelief }
+  prussia: { start: catholic, 1525 CE: protestant }
+  sicily-naples: catholic
+  croatia-bosnia: { start: early-christian, 1054 CE: catholic }
+  romania: eastern
+  bulgaria-modern: eastern
+  finland-baltics: { start: catholic, 1523 CE: protestant, 1940 CE: unbelief, 1991 CE: protestant }
+  ukraine: { start: eastern, 1922 CE: unbelief, 1991 CE: eastern }
+  egypt-early-dynastic: temples
+  egypt-old-kingdom: temples
+  egypt-first-intermediate: temples
+  egypt-middle-kingdom: temples
+  egypt-second-intermediate: temples
+  egypt-new-kingdom: temples
+  canaan: temples
+  early-israel: jewish
+  hittites: temples
+  uruk: temples
+  sumer: temples
+  akkad: temples
+  ur-iii: temples
+  old-babylon: temples
+  kassite-babylon: temples
+  assyria-early: temples
+  mitanni: temples
+  elam: temples
+  fatimids: shia
+  ayyubids: sunni
+  mamluks: sunni
+  modern-egypt: sunni
+  crusader-states: catholic
+  saudi: sunni
+  israel: jewish
+  rum: sunni
+  ottoman: sunni
+  turkey: sunni
+  abbasid: sunni
+  seljuks: sunni
+  ilkhanate: { start: buddhist, 1295 CE: sunni }
+  safavids: shia
+  iraq: shia
+  syria-lebanon: sunni
+  egypt-third-intermediate: temples
+  egypt-late-period: temples
+  ptolemaic: temples
+  phoenicia: temples
+  israel-kingdom: jewish
+  judah: jewish
+  second-temple-judea: jewish
+  nabataea: temples
+  saba: { start: temples, 380 CE: jewish }
+  palmyra: temples
+  early-islam: sunni
+  rashidun: sunni
+  umayyad: sunni
+  phrygia: temples
+  lydia: temples
+  urartu: temples
+  armenia: { start: temples, 301 CE: early-christian }
+  pergamon: temples
+  neo-assyria: temples
+  neo-babylonian: temples
+  media: persian
+  achaemenid: persian
+  seleucid: temples
+  parthian: persian
+  sasanian: persian
+  troy-city: temples
+  ebla-mari: temples
+  dilmun: temples
+  aram: temples
+  buyids: shia
+  turkmen: sunni
+  cilicia: eastern
+  georgia: { start: early-christian, 1054 CE: eastern, 1922 CE: unbelief, 1991 CE: eastern }
+  kurds: sunni
+  yemen: { start: shia, 1962 CE: sunni }
+  gulf: sunni
+  jordan: sunni
+  colonial-australia: protestant
+  east-polynesia: local
+  tui-tonga: { start: local, 1831 CE: protestant }
+  nan-madol: local
+  hawaii: { start: local, 1819 CE: protestant }
+  rapa-nui: { start: local, 1868 CE: catholic }
+  maori: { start: local, 1840 CE: protestant, 2018 CE: unbelief }
+  fiji: { start: local, 1854 CE: protestant }
+  aboriginal-australia: local
+  lapita: local
+  ancestral-polynesia: local
+  new-guinea: { start: local, 1950 CE: protestant }
+  samoa: { start: local, 1830 CE: protestant }
+  tahiti: { start: local, 1815 CE: protestant }
+  micronesia: { start: local, 1668 CE: catholic }
+  melanesia: { start: local, 1900 CE: protestant }
+  early-vedic: hindu
+  vedic: hindu
+  pratihara: hindu
+  rajputs: hindu
+  pala: buddhist
+  ghurids: sunni
+  delhi-sultanate: sunni
+  mughal: sunni
+  sikh-empire: hindu
+  british-raj: hindu
+  india: hindu
+  pakistan: sunni
+  bangladesh: sunni
+  rashtrakuta: hindu
+  chola: hindu
+  vijayanagara: hindu
+  bahmani: sunni
+  maratha: hindu
+  mysore: hindu
+  polonnaruwa: buddhist
+  sri-lanka: buddhist
+  tibetan-empire: { start: local, 779 CE: buddhist }
+  tibet: buddhist
+  licchavi: hindu
+  malla-nepal: hindu
+  nepal: hindu
+  bhutan: buddhist
+  indo-greek: { start: temples, 150 BCE: buddhist }
+  indo-scythian: buddhist
+  kushan: buddhist
+  magadha: hindu
+  nanda: hindu
+  maurya: { start: hindu, 261 BCE: buddhist }
+  shunga: hindu
+  gupta: hindu
+  harsha: hindu
+  satavahana: hindu
+  vakataka: hindu
+  tamilakam: hindu
+  pallava: hindu
+  anuradhapura: { start: local, 250 BCE: buddhist }
+  bengal-sultanate: sunni
+  odisha: hindu
+  ahom: { start: local, 1648 CE: hindu }
+  hoysala: hindu
+  kashmir: { start: hindu, 1339 CE: sunni }
+  maldives: sunni
+  austronesians: local
+  khmer: { start: hindu, 1181 CE: buddhist }
+  cambodia: { start: buddhist, 1975 CE: unbelief, 1979 CE: buddhist }
+  pagan: { start: local, 1044 CE: buddhist }
+  dai-viet: { start: buddhist, 1428 CE: chinese, 1954 CE: unbelief }
+  siam: buddhist
+  lan-xang: buddhist
+  sailendra-mataram: hindu
+  majapahit: hindu
+  malacca: { start: hindu, 1414 CE: sunni }
+  aceh-mataram: sunni
+  dutch-east-indies: sunni
+  philippines: catholic
+  dong-son: local
+  au-lac: local
+  nanyue: local
+  jiaozhi: { start: chinese, 600 CE: buddhist }
+  funan: hindu
+  chenla: hindu
+  champa: hindu
+  pyu: buddhist
+  tarumanagara: hindu
+  srivijaya: buddhist
+  mon-dvaravati: buddhist
+  lan-na: buddhist
+  arakan: buddhist
+  tondo: local
+  brunei-sulu: sunni
+  malaysia: sunni
+  singapore: buddhist
+  yamnaya: local
+  xiongnu: local
+  xianbei: local
+  rouran: local
+  gokturks: local
+  southern-xiongnu: local
+  hephthalites: local
+  khazars: { start: local, 740 CE: jewish }
+  volga-bulgaria: { start: local, 922 CE: sunni }
+  cumans: local
+  golden-horde: { start: local, 1313 CE: sunni }
+  crimean-khanate: sunni
+  samanids: sunni
+  ghaznavids: sunni
+  kara-khanids: { start: local, 960 CE: sunni }
+  khwarazm: sunni
+  chagatai: { start: local, 1331 CE: sunni }
+  timurids: sunni
+  uzbek-khanates: sunni
+  kazakh-khanate: sunni
+  central-asian-republics: { start: unbelief, 1991 CE: sunni }
+  uyghur-khaganate: { start: local, 762 CE: persian }
+  kara-khitai: buddhist
+  mongol-empire: local
+  mongolia: { start: local, 1578 CE: buddhist, 1924 CE: unbelief, 1990 CE: buddhist }
+  dzungars: buddhist
+  afghanistan: sunni
+  scythians: local
+  sarmatians: local
+  huns: local
+  avars: local
+  greco-bactria: temples
+  yuezhi: local
+  sogdians: persian
+  tarim: { start: local, 100 CE: buddhist }
+  siberia: { start: local, 1700 CE: eastern }
+
+remarks:
+  mughal: "The emperors were Muslims; most of the people they ruled were Hindus."
+  delhi-sultanate: "The sultans were Muslims; most of the people they ruled were Hindus."
+  bahmani: "The sultans were Muslims; most of the people they ruled were Hindus."
+  british-raj: "The rulers were Protestant Christians. The colour shows the faith of most of the people; about a quarter were Muslims."
+  mysore: "Haidar Ali and Tipu Sultan, who ruled from 1761 to 1799, were Muslims in a mostly Hindu land."
+  india: "About one Indian in seven is a Muslim: some 200 million people. There are also Christians, Sikhs, Buddhists and Jains."
+  sikh-empire: "The rulers were Sikhs. Most of the people were Muslims and Hindus, and both served at court."
+  kashmir: "From 1846 Hindu maharajas ruled a mostly Muslim people."
+  rashtrakuta: "Several kings also gave generously to the Jains, whose temples stand beside the Hindu ones at Ellora."
+  kushan: "Kushan coins honour Greek, Persian and Indian gods alike; Buddhism had the kings' favour from Kanishka on."
+  satavahana: "The kings kept Hindu rites; much of the money for the Buddhist stupas came from queens, merchants and monks."
+  umayyad: "The rulers were Muslims; for most of this time the majority of their subjects were still Christians, Zoroastrians and Jews."
+  rashidun: "The rulers were Muslims; nearly all the peoples they conquered still kept their own faiths."
+  fatimids: "The caliphs were Ismaili Shia; most Egyptians were Sunni Muslims or Christians."
+  buyids: "The rulers were Shia; they left the Sunni caliph in his palace in Baghdad."
+  al-andalus: "Large Christian and Jewish communities lived under Muslim rule."
+  ottoman: "In the Balkans most people stayed Christian. Each faith had its own courts and schools, and paid for it with extra tax and lower rank."
+  crusader-states: "The rulers were Catholics; most of the people were Muslims and eastern Christians."
+  iraq: "Most Iraqis are Shia, but Sunnis held power until 2003."
+  syria-lebanon: "Lebanon is divided among Sunni and Shia Muslims, Christians and Druze. Syria was ruled from 1970 to 2024 by a family from the Alawite minority."
+  yemen: "The imams of the highlands were Zaydi Shia; the coast and the south have long been Sunni."
+  israel: "About one Israeli in six is a Muslim. Most Palestinians in the West Bank and Gaza are Muslims."
+  khazars: "The court became Jewish; their subjects included Muslims, Christians and people who kept the old sky god."
+  mongol-empire: "The khans kept their own sky god and shamans, and let every faith pray for them, free of tax."
+  yuan: "The court favoured Tibetan Buddhism; most Chinese kept to their own teachings, and Muslims and Christians served as officials."
+  tang: "The emperors claimed descent from Laozi and also backed Daoism. In 845 one of them closed 4,600 Buddhist monasteries."
+  japan-postwar: "Most Japanese say they have no religion, yet visit Shinto shrines at New Year and have Buddhist funerals."
+  empire-japan: "The government made Shinto, the way of Japan's own gods, a cult of the emperor. Buddhism remained the faith of most homes."
+  edo: "Every family had to register with a Buddhist temple, to prove that it was not Christian. Shinto shrines were honoured as well."
+  nara-heian: "Buddhism and the worship of Japan's own gods, Shinto, went hand in hand."
+  south-korea: "About half say they have no religion. Christians are the largest group among the rest, then Buddhists."
+  prc: "The Party is officially atheist and licenses five religions. Many people who say they have none still honour their ancestors and burn incense."
+  roc: "Most Taiwanese mix Buddhist, Daoist and local gods."
+  dai-viet: "Villages mixed Buddhism, Confucius, the Dao and their own spirits. About one Vietnamese in twelve is a Catholic today."
+  singapore: "No faith has a majority: there are Buddhists, Christians, Muslims, Daoists, Hindus and many with none."
+  vandal-kingdom: "The Vandal kings followed the teaching of Arius, and persecuted the Catholics they ruled."
+  visigoths: "The kings followed the teaching of Arius until 589, when Reccared became a Catholic."
+  ostrogoths: "Theodoric and his Goths followed the teaching of Arius; the Romans they ruled were Catholics."
+  lombards: "The Lombards followed the teaching of Arius, or older gods, until about 650."
+  holy-roman-empire: "After 1517 about half the German lands became Protestant. From 1555 each prince chose the faith of his people."
+  germany: "Protestants were about two thirds before 1945. Today Catholics, Protestants and people with no religion are each a large part."
+  switzerland: "Cantons stayed Catholic or turned Protestant, and fought four small wars over it. Today there are slightly more Catholics."
+  dutch: "A large part of the south was always Catholic."
+  hungary: "Most Hungarians became Protestants in the 1500s, and most were Catholic again by the 1700s."
+  bohemia: "The Hussites broke with Rome a century before Luther. They are shown with the Protestants."
+  gaelic-ireland: "British rule made the Protestant church official from 1536 to 1871; most people stayed Catholic."
+  new-france-canada: "Catholics are the largest single church, strongest in Quebec; the British settlers were mostly Protestants."
+  croatia-bosnia: "Croats are mostly Catholics. Bosnia has been home to Muslims, Orthodox and Catholics since the 1400s."
+  yugoslavia: "Serbs, Macedonians and Montenegrins were mostly Orthodox, Croats and Slovenes Catholic, and Bosniaks and most Kosovars Muslim."
+  finland-baltics: "Lithuania, part of this lane after 1918, is Catholic."
+  ukraine: "The west of the country has a large church that keeps Eastern rites and obeys the pope."
+  poland: "Before 1939 one person in ten was Jewish. The Holocaust killed nearly all of them."
+  nigeria: "The north is mostly Muslim and the south mostly Christian; the two are close in number."
+  ethiopia: "About a third of Ethiopians are Muslims, and many are now Protestants."
+  kenya: "Most Kenyans are Christians. Islam is much older on the coast."
+  liberia-sierra-leone: "Liberia is mostly Christian, Sierra Leone mostly Muslim."
+  colonial-africa: "Missionaries arrived with the colonisers, but most conversion to Christianity and to Islam came after 1900, through African preachers."
+  haiti: "Many Haitians also serve the spirits of Vodou, which grew out of the beliefs of enslaved Africans."
+  brazil: "Many Brazilians also honour gods brought by enslaved Africans. Nearly a third are now Protestants."
+  central-america: "Nearly half the people are now Protestants, a change of the last fifty years."
+  cuba: "The state was officially atheist from 1962 to 1992. Santería, of Yoruba origin, has many followers."
+  chile: "The Mapuche, who kept their independence until the 1880s, kept their own faith."
+  ancestral-puebloans: "The Pueblo peoples drove out the Spanish friars in 1680. Many now follow Catholic and older rites side by side."
+  dutch-east-indies: "Bali is Hindu, and parts of the east are Christian."
+  fiji: "Fijians of Indian descent, about a third of the people, are mostly Hindus and Muslims."
+  malaysia: "Malays are Muslims by law. Four in ten citizens belong to other faiths."
+  sri-lanka: "Tamils in the north and east are mostly Hindus; there are also Muslims and Christians."
+  egypt-new-kingdom: "From about 1346 to 1336 BCE Akhenaten allowed only the sun-disc, the Aten."
+  saba: "From about 380 the kings of Himyar turned to Judaism; some of their towns were Christian."
+  uyghur-khaganate: "From 762 the court followed Mani, a Persian prophet who joined the teachings of Zoroaster, the Buddha and Jesus."
+  parthian: "Parthian kings worshipped Iranian gods and left Greek, Jewish and Babylonian faiths in peace."
+  modern-egypt: "About one Egyptian in ten is a Christian, of a church older than Islam."
+
+spreads:
+  - id: s-lanka
+    name: "Ashoka's son carries Buddhism to Sri Lanka"
+    date: c. 250 BCE
+    from: maurya
+    to: [anuradhapura]
+    prominence: 2
+    cause: "Ashoka, sick of war after Kalinga, sent out monks as other kings sent envoys. His own son Mahinda went to the king of Anuradhapura, who was looking for a powerful friend."
+    consequence: "King and court converted together, and the monks' rules and scriptures were kept on the island and first written down there. When Buddhism faded in India, it was from Sri Lanka that Southeast Asia learned it."
+    sources: ["wikipedia:Mahinda_(Buddhist_monk)"]
+  - id: s-isis
+    name: "Egypt's Isis finds worshippers in Rome"
+    date: c. 80 BCE
+    from: ptolemaic
+    to: [roman-republic]
+    prominence: 3
+    cause: "Sailors, merchants and freed slaves carried the goddess around the Mediterranean. She promised what Rome's state gods did not: personal care, and a better life after death."
+    consequence: "The Senate had her shrines pulled down again and again, and they always came back. By the 1st century CE emperors built her temples, and Romans were used to a faith joined by choice, a path Christianity followed."
+    sources: ["wikipedia:Mysteries_of_Isis"]
+  - id: s-china
+    name: "Buddhism comes to China"
+    date: c. 68 CE
+    from: kushan
+    to: [han]
+    prominence: 1
+    cause: "Monks travelled the Silk Road with the merchants who paid for their monasteries. A tale says Emperor Ming dreamed of a golden man and sent envoys to find him."
+    consequence: "It offered China what Confucius had left out: answers about suffering and what follows death. Translators worked on it for eight hundred years, and it passed from China to Korea, Japan and Vietnam."
+    sources: ["wikipedia:Silk_Road_transmission_of_Buddhism"]
+  - id: s-armenia
+    name: "Armenia turns Christian"
+    date: 301 CE
+    from: roman-empire
+    to: [armenia]
+    prominence: 2
+    cause: "King Tiridates III had thrown the preacher Gregory into a pit for years. Tradition says Gregory cured the king's madness; the king may also have wanted a faith that set Armenia apart from fire-worshipping Persia."
+    consequence: "It was the first kingdom to make Christianity its faith, well before Rome did. An alphabet was made for the Bible a century later, and church and script held Armenians together when they had no state."
+    sources: ["wikipedia:Christianization_of_Armenia"]
+  - id: s-aksum
+    name: "Christianity reaches Ethiopia"
+    date: c. 330 CE
+    from: roman-empire
+    to: [aksum]
+    prominence: 2
+    cause: "Frumentius, a Christian from Tyre taken captive on the Red Sea, rose to be tutor to the young king Ezana. Sharing Rome's faith also suited a kingdom that lived by trade with Rome."
+    consequence: "Ezana changed the crescent on his coins to a cross. Ethiopia's church, linked to Egypt's, is among the oldest in the world and has outlived every empire around it."
+    sources: ["wikipedia:Christianity_in_Ethiopia"]
+  - id: s-korea
+    name: "Buddhism reaches Korea"
+    date: 372 CE
+    from: sixteen-kingdoms
+    to: [goguryeo]
+    prominence: 2
+    cause: "A ruler of northern China sent a monk, statues and scriptures to Goguryeo as a gift between allies. Its king had just lost a war and was rebuilding his state."
+    consequence: "Baekje took it up twelve years later and Silla after 527, following the martyrdom of a courtier. It became the protecting faith of each kingdom, and then of the whole peninsula for a thousand years."
+    sources: ["wikipedia:Korean_Buddhism"]
+  - id: s-funan
+    name: "Hindu gods sail to Southeast Asia"
+    date: c. 400 CE
+    from: pallava
+    to: [funan]
+    prominence: 2
+    cause: "Traders waited months in Southeast Asian ports for the wind to turn, and brahmins came with them. Local chiefs saw that Indian ritual, writing and law could turn a chief into a king."
+    consequence: "There was no conquest. Courts from Cambodia to Java took Sanskrit names and built for Shiva and Vishnu, and mixed them with their own spirits. It led to Angkor and Prambanan, and lives on in Bali."
+    sources: ["wikipedia:Hinduism_in_Southeast_Asia"]
+  - id: s-ireland
+    name: "Christianity reaches Ireland"
+    date: c. 432 CE
+    from: roman-britain
+    to: [gaelic-ireland]
+    prominence: 2
+    cause: "Patrick, a Roman Briton, had been taken to Ireland as a slave and escaped. He says that he dreamed the Irish were calling him back."
+    consequence: "Ireland had no towns, so monasteries became its centres. Their monks copied books while much of Europe forgot how to read, and went out to convert Scotland, northern England and parts of the Continent."
+    sources: ["wikipedia:Saint_Patrick"]
+  - id: s-japan
+    name: "Buddhism reaches Japan"
+    date: 538 CE
+    from: baekje
+    to: [kofun]
+    prominence: 1
+    cause: "The king of Baekje, hard pressed by his neighbours, sent a gilded Buddha and scriptures to win an ally. The court split over it, and the families came to blows."
+    consequence: "The side that welcomed it won. Writing, temple building and Chinese ways of government came with it. The old gods, the kami, were not driven out, and most Japanese still honour both."
+    sources: ["wikipedia:Buddhism_in_Japan"]
+  - id: s-nubia
+    name: "Nubia turns Christian"
+    date: c. 543 CE
+    from: eastern-roman
+    to: [makuria]
+    prominence: 3
+    cause: "Emperor Justinian and Empress Theodora backed rival missions, and tradition says that Theodora's got there first. The old temples of Isis at Philae had just been closed."
+    consequence: "Nubia built cathedrals and painted them for eight hundred years, with its own language in church. Islam replaced Christianity there only after the 14th century."
+    sources: ["wikipedia:Makuria"]
+  - id: s-kent
+    name: "Monks from Rome reach Kent"
+    date: 597 CE
+    from: franks
+    to: [anglo-saxons]
+    prominence: 2
+    cause: "Pope Gregory the Great sent Augustine and about forty monks to the English. King Æthelberht was married to a Frankish Christian, Bertha, who already had her own chapel."
+    consequence: "Within ninety years every English kingdom was Christian. The choice of Rome's customs over Ireland's at Whitby in 664 tied England to the Continent, and monks such as Bede gave it a history."
+    sources: ["wikipedia:Gregorian_mission"]
+  - id: s-persia
+    name: "Islam comes to Persia"
+    date: 651 CE
+    from: rashidun
+    to: [sasanian]
+    prominence: 1
+    cause: "Arab armies had destroyed the Sasanian state, and with it the priests it paid. Zoroastrians could keep their faith for a tax, but not their standing."
+    consequence: "Conversion took three centuries rather than a day. Persians became Muslim without becoming Arab, and their scholars and poets shaped Islamic science, law and literature. Some Zoroastrians left for India, where they are called Parsis."
+    sources: ["wikipedia:Islamization_of_Iran"]
+  - id: s-spain
+    name: "Islam crosses to Spain"
+    date: 711 CE
+    from: umayyad
+    to: [al-andalus]
+    prominence: 2
+    cause: "The Visigoths were at war over their crown when an army of Berbers and Arabs crossed the strait, perhaps invited by one side."
+    consequence: "Jews and Christians could worship under rules and a tax, and over two centuries most people became Muslim. Córdoba's libraries passed Greek and Arab learning to the rest of Europe."
+    sources: ["wikipedia:Al-Andalus"]
+  - id: s-uyghurs
+    name: "The Uyghurs choose the faith of Mani"
+    date: 762 CE
+    from: tang
+    to: [uyghur-khaganate]
+    prominence: 3
+    cause: "The Uyghur ruler had come to help the Tang put down a revolt and met Sogdian priests in Luoyang. Sogdian merchants already ran his trade."
+    consequence: "For about eighty years it was the only state in the world whose faith was Mani's, which joined Zoroaster, Buddha and Jesus. When the khaganate fell in 840 China turned on the Manichaeans, and then on the Buddhists."
+    sources: ["wikipedia:Manichaeism"]
+  - id: s-tibet
+    name: "Tibet makes Buddhism its faith"
+    date: 779 CE
+    from: pala
+    to: [tibetan-empire]
+    prominence: 2
+    cause: "King Trisong Detsen had inherited an empire and wanted a faith as great as his neighbours'. He invited Indian masters, and Padmasambhava is said to have tamed the demons who pulled down the walls at night."
+    consequence: "Samye was Tibet's first monastery. An alphabet made for the purpose carried thousands of Indian books into Tibetan, and many survive only there."
+    sources: ["wikipedia:Samye"]
+  - id: s-slavs
+    name: "Cyril and Methodius give the Slavs a script"
+    date: 863 CE
+    from: eastern-roman
+    to: [slavs]
+    prominence: 2
+    cause: "The prince of Moravia asked Constantinople for teachers who knew his people's language, hoping to keep Frankish priests and Frankish power out."
+    consequence: "The brothers made an alphabet for Slavonic and translated the Gospels. Franks drove their pupils out, but Bulgaria took them in, and the Cyrillic script that grew there is read today by a quarter of a billion people."
+    sources: ["wikipedia:Saints_Cyril_and_Methodius"]
+  - id: s-bulgaria
+    name: "Bulgaria is baptised"
+    date: 864 CE
+    from: eastern-roman
+    to: [bulgaria]
+    prominence: 3
+    cause: "Khan Boris ruled Bulgars and Slavs with different gods, between two Christian empires. A famine and a Byzantine army decided which of them he would turn to."
+    consequence: "He bargained with both Rome and Constantinople until he got a church of his own. Its language was Slavonic, and from Bulgaria that church and its books went on to Serbia and Rus'."
+    sources: ["wikipedia:Christianization_of_Bulgaria"]
+  - id: s-volga
+    name: "A caliph's envoy visits the Volga"
+    date: 922 CE
+    from: abbasid
+    to: [volga-bulgaria]
+    prominence: 3
+    cause: "The Bulgar ruler wanted money for a fort and the caliph's support against the Khazars, to whom he paid tribute."
+    consequence: "He became the first Muslim ruler in what is now Russia, and the Tatars of the Volga are still mostly Muslim. The envoy Ibn Fadlan also left the only eyewitness account of a Viking ship funeral."
+    sources: ["wikipedia:Ahmad_ibn_Fadlan"]
+  - id: s-karakhanid
+    name: "The first Turks to turn Muslim as a people"
+    date: c. 960 CE
+    from: samanids
+    to: [kara-khanids]
+    prominence: 2
+    cause: "Samanid merchants and Sufi preachers had worked on the steppe for generations. A Kara-Khanid prince, Satuq Bughra Khan, converted and won his throne with Muslim help."
+    consequence: "Tens of thousands of tents followed. Turks were now inside the Muslim world, and within a century Turkish dynasties ruled most of it, from India to Anatolia."
+    sources: ["wikipedia:Kara-Khanid_Khanate"]
+  - id: s-poland
+    name: "Poland is baptised"
+    date: 966 CE
+    from: bohemia
+    to: [poland]
+    prominence: 2
+    cause: "Duke Mieszko married the Christian princess Doubravka of Bohemia. By being baptised through the Czechs he took away the Germans' excuse for crusading against him."
+    consequence: "Poland joined Latin Europe as a state in its own right. Its Church outlasted the state when it was partitioned, and stood against Communist rule with a Polish pope."
+    sources: ["wikipedia:Christianization_of_Poland"]
+  - id: s-rus
+    name: "Vladimir baptises the Rus'"
+    date: 988 CE
+    from: eastern-roman
+    to: [rus]
+    prominence: 1
+    cause: "Vladimir wanted to marry the emperor's sister, and the emperor needed his soldiers. A chronicle says his envoys stood in Hagia Sophia and did not know if they were in heaven or on earth."
+    consequence: "The people of Kyiv were driven into the river to be baptised. Ukraine, Belarus and Russia took their church, art and alphabet from Constantinople and not from Rome, which has divided Europe ever since."
+    sources: ["wikipedia:Christianization_of_Kievan_Rus'"]
+  - id: s-norse
+    name: "The north gives up Odin"
+    date: c. 1000 CE
+    from: england
+    to: [vikings]
+    prominence: 2
+    cause: "Vikings had met Christianity in the lands they raided and settled. Kings such as Olaf Tryggvason of Norway, baptised in England, saw that one God and one king went together, and used force."
+    consequence: "Iceland's assembly voted for it in a day, to avoid civil war. The raids died out as the north joined Europe's kingdoms, and Icelanders wrote down the old myths two centuries later."
+    sources: ["wikipedia:Christianization_of_Scandinavia"]
+  - id: s-hungary
+    name: "Hungary takes a crown from Rome"
+    date: 1000 CE
+    from: holy-roman-empire
+    to: [hungary]
+    prominence: 2
+    cause: "The Magyars' raids had been ended at Lechfeld in 955. Stephen, married to a Bavarian princess, fought his own uncle for the throne as a Christian."
+    consequence: "Crowned with the pope's blessing, he made a steppe people into a European kingdom with counties and bishops. Hungary became the frontier of Latin Christianity."
+    sources: ["wikipedia:Stephen_I_of_Hungary"]
+  - id: s-swahili
+    name: "Islam sails down the East African coast"
+    date: c. 1050 CE
+    from: abbasid
+    to: [swahili]
+    prominence: 2
+    cause: "Merchants from Arabia and Persia came each year with the monsoon and married into local families. Sharing a faith meant trust, credit and law from Kilwa to India."
+    consequence: "Towns built mosques of coral stone, and African and Arab words grew into Swahili. It spread by trade and marriage and not by armies, and stayed on the coast until the 19th century."
+    sources: ["wikipedia:Islam_in_Africa"]
+  - id: s-ghana
+    name: "Islam crosses the Sahara"
+    date: 1076 CE
+    from: almoravids
+    to: [ghana-empire]
+    prominence: 2
+    cause: "Muslim merchants had lived in their own quarter of Ghana's capital for a century. Whether the Almoravids conquered the empire or only pressed it is still argued."
+    consequence: "Its rulers became Muslim, and Mali and Songhai after them. Islam brought writing and links as far as Cairo and Mecca, while villages kept their own rites for centuries."
+    sources: ["wikipedia:Ghana_Empire"]
+  - id: s-theravada
+    name: "Theravada spreads from Sri Lanka"
+    date: c. 1290 CE
+    from: polonnaruwa
+    to: [khmer, siam]
+    prominence: 2
+    cause: "Monks from Burma and Siam went to study on the island and came home with stricter rules and a simpler message. Kings liked a faith that villages also shared."
+    consequence: "It replaced the costly cults of god-kings at Angkor. Almost every village in Cambodia, Thailand, Laos and Burma came to have its monastery, where boys learned to read."
+    sources: ["wikipedia:Theravada"]
+  - id: s-horde
+    name: "The Golden Horde becomes Muslim"
+    date: 1313 CE
+    to: [golden-horde]
+    prominence: 3
+    cause: "Mongol khans had let every faith alone. Öz Beg won a fight for the throne with the help of Muslim towns, and killed princes who would not convert."
+    consequence: "The Tatars have been Muslim since, and the Uzbeks may be named after him. It set the Horde apart from the Orthodox princes of Rus' who paid it tribute."
+    sources: ["wikipedia:Özbeg_Khan"]
+  - id: s-lithuania
+    name: "Europe's last pagan state is baptised"
+    date: 1387 CE
+    from: poland
+    to: [lithuania]
+    prominence: 2
+    cause: "The Teutonic Knights had crusaded against Lithuania for a century. Grand Duke Jogaila accepted baptism, and with it the hand of Poland's queen and the Polish crown."
+    consequence: "The knights had lost their excuse, and then the battle of Grunwald. Poland and Lithuania stayed joined for four hundred years. Oaks and snakes were honoured in the countryside long after."
+    sources: ["wikipedia:Christianization_of_Lithuania"]
+  - id: s-malacca
+    name: "Malacca's king turns Muslim"
+    date: 1414 CE
+    from: bengal-sultanate
+    to: [malacca]
+    prominence: 1
+    cause: "The king of a new port wanted the Muslim merchants of India and Arabia to choose it over its rivals, and by tradition he married a Muslim princess of Pasai."
+    consequence: "Ports from Aceh to the Moluccas followed, since the same ships served them all. Malay became the language of Islam in the islands, and Indonesia has more Muslims than any other country today."
+    sources: ["wikipedia:Malacca_Sultanate"]
+  - id: s-java
+    name: "Nine saints and the shadow puppets"
+    date: c. 1480 CE
+    from: malacca
+    to: [majapahit]
+    prominence: 3
+    cause: "Hindu Majapahit was weakening while its ports grew rich with Muslim trade. Tradition says nine holy men preached with music and shadow plays that people already loved."
+    consequence: "Most of Java was Muslim within two centuries, with much of the older culture kept. Nobles who would not convert went to Bali, which is still Hindu."
+    sources: ["wikipedia:Wali_Sanga"]
+  - id: s-kongo
+    name: "Kongo's king is baptised"
+    date: 1491 CE
+    from: portugal
+    to: [kongo]
+    prominence: 2
+    cause: "The Portuguese arrived by sea from where the Kongo placed the land of the dead, with new rites and useful goods. The king hoped for craftsmen, guns and allies."
+    consequence: "His son Afonso made it a state church with schools, and wrote to Portugal begging it to stop the slave trade that was emptying his land. Kongo's people made the faith their own."
+    sources: ["wikipedia:Catholic_Church_in_Kongo"]
+  - id: s-mexico
+    name: "Twelve friars walk to Mexico City"
+    date: 1524 CE
+    from: spain
+    to: [new-spain]
+    prominence: 1
+    cause: "The pope had given Spain its conquests on condition that it converted their people. Cortés knelt to kiss the barefoot friars' robes so that the Aztecs would see it."
+    consequence: "Millions were baptised within a generation, many by force, and temples were pulled down to build churches. Old gods and feasts went on under the names of saints, as on the Day of the Dead."
+    sources: ["wikipedia:Twelve_Apostles_of_Mexico"]
+  - id: s-england
+    name: "England breaks with the pope"
+    date: 1534 CE
+    from: holy-roman-empire
+    to: [england]
+    prominence: 1
+    cause: "Henry VIII wanted a son, and the pope would not end his marriage. Luther's ideas were already being read in England, and the monasteries were rich."
+    consequence: "The king became head of the Church and sold off a quarter of England's land. The country swung between faiths until 1559, and those who found it still too Catholic sailed for America."
+    sources: ["wikipedia:English_Reformation"]
+  - id: s-scandinavia
+    name: "The north turns Lutheran"
+    date: 1537 CE
+    from: holy-roman-empire
+    to: [scandinavia]
+    prominence: 2
+    cause: "Christian III had won a civil war against a side backed by the bishops, and owed his soldiers money. The Church held about a third of the land."
+    consequence: "He put the bishops in prison and took their estates. A state church that taught every child to read the catechism made the Nordic countries among the first where most people could read."
+    sources: ["wikipedia:Reformation_in_Denmark–Norway_and_Holstein"]
+  - id: s-xavier
+    name: "A Jesuit lands in Japan"
+    date: 1549 CE
+    from: portugal
+    to: [shogunate]
+    prominence: 2
+    cause: "Xavier had met a Japanese exile in Malacca who told him his people would listen to reason. Warlords on Kyushu welcomed the priests because Portuguese guns came with them."
+    consequence: "There were perhaps 300,000 Christians by 1600. The shoguns came to see them as a fifth column, and banned the faith in 1614. Some families hid it for 250 years, without a priest."
+    sources: ["wikipedia:Francis_Xavier"]
+  - id: s-scotland
+    name: "Scotland chooses Calvin"
+    date: 1560 CE
+    from: switzerland
+    to: [scotland]
+    prominence: 3
+    cause: "John Knox came home from Calvin's Geneva on fire with what he had seen. Nobles who wanted French soldiers out of Scotland backed him."
+    consequence: "Parliament threw off the pope in a week. Churches run by elders and not bishops, and a school in every parish, shaped Scotland and later Ulster and America."
+    sources: ["wikipedia:Scottish_Reformation"]
+  - id: s-philippines
+    name: "Spain brings the Cross to the Philippines"
+    date: 1565 CE
+    from: spain
+    to: [philippines]
+    prominence: 2
+    cause: "Spain wanted a base for trade with China. Friars went out to villages where there were no soldiers and learned the local languages."
+    consequence: "It became the largest Christian country in Asia. Islam, which had reached the southern islands first, held there, and the conflict between the two has never quite ended."
+    sources: ["wikipedia:Christianity_in_the_Philippines"]
+  - id: s-mongolia
+    name: "A khan names the Dalai Lama"
+    date: 1578 CE
+    from: tibet
+    to: [mongolia]
+    prominence: 2
+    cause: "Altan Khan wanted a blessing that would set him equal to Kublai, who had also had a Tibetan teacher. Sonam Gyatso wanted protection for his school."
+    consequence: "The khan gave him the title Dalai, \"ocean\". Mongols became Buddhists, and their armies put the fifth Dalai Lama in power over all Tibet in 1642."
+    sources: ["wikipedia:3rd_Dalai_Lama"]
+  - id: s-ricci
+    name: "Matteo Ricci enters Beijing"
+    date: 1601 CE
+    from: italian-cities
+    to: [ming]
+    prominence: 3
+    cause: "After eighteen years of learning Chinese and dressing as a scholar, the Jesuit won entry with clocks, maps and mathematics."
+    consequence: "He let converts go on honouring their ancestors. A later pope forbade it, and the emperor banned the mission in reply. But Euclid had been put into Chinese, and Confucius into Latin."
+    sources: ["wikipedia:Matteo_Ricci"]
+  - id: s-pilgrims
+    name: "The Pilgrims leave for America"
+    date: 1620 CE
+    from: england
+    to: [british-america]
+    prominence: 2
+    cause: "They had left the Church of England as beyond repair, which was a crime. They lived in Holland for twelve years, then feared that their children were becoming Dutch."
+    consequence: "Other groups followed, each with its own church, and none could win over the rest. That variety was one reason why the United States had no state church."
+    sources: ["wikipedia:Pilgrims_(Plymouth_Colony)"]
+  - id: s-vodou
+    name: "African gods cross the Atlantic"
+    date: c. 1750 CE
+    from: dahomey
+    to: [haiti]
+    prominence: 2
+    cause: "People taken from Dahomey and Kongo were baptised by law and worked to death on sugar plantations. They kept their spirits, and gave them the faces of Catholic saints."
+    consequence: "Tradition says the revolution of 1791 was sworn at a Vodou ceremony. It was mocked and outlawed for two centuries, and is now recognised as a religion in Haiti."
+    sources: ["wikipedia:Haitian_Vodou"]
+  - id: s-korea-catholic
+    name: "Korean scholars convert themselves"
+    date: 1784 CE
+    from: qing
+    to: [joseon]
+    prominence: 3
+    cause: "Korean scholars had read Jesuit books brought home from Beijing. One of them went there, was baptised, and came back to baptise his friends, with no missionary in the country."
+    consequence: "They refused to burn incense to their ancestors, and some ten thousand died in persecutions up to 1871. Today more than a quarter of South Koreans are Christians."
+    sources: ["wikipedia:Catholic_Church_in_South_Korea"]
+  - id: s-tahiti
+    name: "Pacific chiefs take up the Bible"
+    date: 1815 CE
+    from: united-kingdom
+    to: [tahiti]
+    prominence: 3
+    cause: "Missionaries had failed for eighteen years. Pōmare II, driven from Tahiti, turned to their God, won his battle and the island."
+    consequence: "He burned the old god figures and made laws with the missionaries' help. Islanders themselves took the faith on to Samoa, Tonga and beyond, and with it came writing and the loss of dance and tattoo."
+    sources: ["wikipedia:London_Missionary_Society"]
+  - id: s-candomble
+    name: "Yoruba gods take root in Bahia"
+    date: c. 1830 CE
+    from: oyo
+    to: [brazil]
+    prominence: 3
+    cause: "The fall of Oyo filled the slave ships with Yoruba people, priests among them. In Salvador, freed women opened houses where the orixás could be honoured behind the names of saints."
+    consequence: "Police raided them until the 1970s. Candomblé kept a language, music and medicine alive, and Brazilians of every colour now bring flowers to the sea for Iemanjá."
+    sources: ["wikipedia:Candomblé"]
+  - id: s-vivekananda
+    name: "A Hindu monk speaks in Chicago"
+    date: 1893 CE
+    from: british-raj
+    to: [united-states]
+    prominence: 2
+    cause: "A world's fair held a Parliament of Religions, meant partly to show Christianity as the best. Vivekananda came to raise money for India's poor."
+    consequence: "\"Sisters and brothers of America\" brought the hall to its feet. He was the first to teach yoga widely in the West, and at home he made Hindus proud under colonial rule."
+    sources: ["wikipedia:Swami_Vivekananda"]
+  - id: s-azusa
+    name: "Pentecost in Los Angeles"
+    date: 1906 CE
+    from: united-states
+    to: [brazil, south-africa]
+    prominence: 2
+    cause: "William Seymour, the son of enslaved parents, preached in an old stable that anyone, Black or white, could be filled with the Spirit and speak in tongues."
+    consequence: "Missionaries left within months. It needed no bishops and no seminaries, so it spread fastest among the poor, and Pentecostal and similar churches now count hundreds of millions, most in Africa and Latin America."
+    sources: ["wikipedia:Azusa_Street_Revival"]
+
+images:
+  - { id: bel-gobekli, lane: gobekli-tepe, source: "commons:File:Vulture Stone, Gobekli Tepe, Sanliurfa, South-east Anatolia, Turkey.jpg", date: c. 9500 BCE, prominence: 1, treatment: plate, caption: "The Vulture Stone at Göbekli Tepe, carved by hunters" }
+  - { id: bel-ishtar, lane: old-babylon, source: "commons:File:British Museum Queen of the Night.jpg", date: c. 1780 BCE, prominence: 2, treatment: plate, caption: "The Queen of the Night, perhaps Ishtar, with her lions and owls" }
+  - { id: bel-hunefer, lane: egypt-new-kingdom, source: "commons:File:The judgement of the dead in the presence of Osiris.jpg", date: c. 1275 BCE, prominence: 1, treatment: plate, caption: "Anubis weighs the heart of Hunefer against the feather of truth" }
+  - { id: bel-akhenaten, lane: egypt-new-kingdom, source: "commons:File:Akhenaten, Nefertiti and their children.jpg", date: c. 1340 BCE, prominence: 2, treatment: plate, caption: "The sun-disc Aten blesses Akhenaten, Nefertiti and their daughters" }
+  - { id: bel-delphi, lane: greek-poleis, source: "commons:File:Delphi Temple of Apollo.jpg", date: c. 400 BCE, prominence: 2, treatment: plate, caption: "Delphi, where Apollo's priestess answered kings and cities" }
+  - { id: bel-isaiah, lane: second-temple-judea, source: "commons:File:Great Isaiah Scroll Ch53.jpg", date: c. 125 BCE, prominence: 1, treatment: plate, caption: "The Great Isaiah Scroll, found in a cave by the Dead Sea" }
+  - { id: bel-mithras, lane: roman-empire, source: "commons:File:Mithras tauroctony Louvre Ma3441.jpg", date: c. 200 CE, prominence: 2, treatment: plate, caption: "Mithras kills the bull: a secret faith of Roman soldiers" }
+  - { id: bel-mahavira, lane: magadha, source: "commons:File:Mahavira from 11th century CE.jpg", date: c. 500 BCE, prominence: 3, treatment: plate, caption: "Mahavira, teacher of the Jains, in an 11th-century carving", ofItsTime: false }
+  - { id: bel-buddha, lane: magadha, source: "commons:File:Gandhara Buddha (tnm).jpeg", date: c. 450 BCE, prominence: 1, treatment: plate, caption: "The Buddha, as the sculptors of Gandhara first imagined him", ofItsTime: false }
+  - { id: bel-sarnath, lane: gupta, source: "commons:File:Buddha in Sarnath Museum (Dhammajak Mutra).jpg", date: c. 475 CE, prominence: 2, treatment: plate, caption: "The Buddha gives his first sermon, Sarnath" }
+  - { id: bel-sanchi, lane: satavahana, source: "commons:File:Stupa 1, Sanchi 02.jpg", date: c. 50 BCE, prominence: 2, treatment: plate, caption: "The Great Stupa at Sanchi and one of its carved gateways" }
+  - { id: bel-confucius, lane: han, source: "commons:File:Confucius Tang Dynasty, black print.jpg", date: c. 100 BCE, prominence: 2, treatment: plate, caption: "Confucius, after a portrait of the Tang dynasty", ofItsTime: false }
+  - { id: bel-laozi, lane: ming, source: "commons:File:Zhang Lu-Laozi Riding an Ox.jpg", date: c. 1530 CE, prominence: 2, treatment: plate, caption: "Laozi rides off to the west on his ox" }
+  - { id: bel-papyrus, lane: second-temple-judea, source: "commons:File:P46.jpg", date: c. 50 CE, prominence: 1, treatment: plate, caption: "A page of Paul's letters, copied about 200 CE", ofItsTime: false }
+  - { id: bel-shepherd, lane: roman-empire, source: "commons:File:Good shepherd 01 small.jpg", date: c. 250 CE, prominence: 2, treatment: plate, caption: "Christ as a good shepherd, painted in the catacombs of Rome" }
+  - { id: bel-constantine, lane: roman-empire, source: "commons:File:Rome-Capitole-StatueConstantin.jpg", date: 313 CE, prominence: 1, treatment: plate, caption: "The head of a giant statue of Constantine" }
+  - { id: bel-nicaea, lane: eastern-roman, source: "commons:File:THE FIRST COUNCIL OF NICEA.jpg", date: c. 400 CE, prominence: 3, treatment: plate, caption: "The bishops at Nicaea with their creed, in a later icon", ofItsTime: false }
+  - { id: bel-sinai, lane: eastern-roman, source: "commons:File:Spas vsederzhitel sinay.jpg", date: c. 550 CE, prominence: 2, treatment: plate, caption: "Christ at Mount Sinai: one of the few icons older than iconoclasm" }
+  - { id: bel-etchmiadzin, lane: armenia, source: "commons:File:Etchmiadzin Cathedral 2024.jpg", date: 303 CE, prominence: 2, treatment: plate, caption: "Etchmiadzin, Armenia, founded about 303: the oldest cathedral" }
+  - { id: bel-quran, lane: early-islam, source: "commons:File:Birmingham Quran manuscript.jpg", date: 610 CE, prominence: 1, treatment: plate, caption: "Two leaves of a Quran at Birmingham, among the oldest known" }
+  - { id: bel-karbala, lane: umayyad, source: "commons:File:Brooklyn Museum - Battle of Karbala - Abbas Al-Musavi - overall.jpg", date: 680 CE, prominence: 1, treatment: plate, caption: "The Battle of Karbala, painted for Iran's storytellers about 1900", ofItsTime: false }
+  - { id: bel-kells, lane: gaelic-ireland, source: "commons:File:KellsFol034rChiRhoMonogram.jpg", date: c. 800 CE, prominence: 2, treatment: plate, caption: "The name of Christ fills a page of the Book of Kells" }
+  - { id: bel-lindisfarne, lane: anglo-saxons, source: "commons:File:Meister des Book of Lindisfarne 002.jpg", date: c. 715 CE, prominence: 2, treatment: plate, caption: "A page of the Lindisfarne Gospels, by monks off the English coast" }
+  - { id: bel-manichaeans, lane: uyghur-khaganate, source: "commons:File:Manicheans.jpg", date: c. 800 CE, prominence: 2, treatment: plate, caption: "Manichaean priests at their desks, from a Uyghur book" }
+  - { id: bel-diamond, lane: tang, source: "commons:File:Jingangjing.jpg", date: 868 CE, prominence: 2, treatment: plate, caption: "The Buddha preaches: the Diamond Sutra, the oldest dated printed book" }
+  - { id: bel-todaiji, lane: nara-heian, source: "commons:File:20190121 Tōdai-ji Great Buddha-2.jpg", date: 752 CE, prominence: 2, treatment: plate, caption: "The Great Buddha of Tōdai-ji in Nara" }
+  - { id: bel-samye, lane: tibetan-empire, source: "commons:File:Samye Monastery, Tibet.jpg", date: 779 CE, prominence: 3, treatment: plate, caption: "Samye, Tibet's first monastery" }
+  - { id: bel-padmasambhava, lane: tibet, source: "commons:File:Padmasambhava with Rainbow Body - 19th century Tibetan thangka.jpg", date: c. 1750 CE, prominence: 3, treatment: plate, caption: "Padmasambhava, who tamed Tibet's demons" }
+  - { id: bel-guanyin, lane: song, source: "commons:File:Guanyin 1 EthnM.jpg", date: c. 1100 CE, prominence: 2, treatment: plate, caption: "Guanyin, who hears the cries of the world" }
+  - { id: bel-lintel, lane: maya, source: "commons:File:Yaxchilan (Maya) Lintel 25 Depicting Appearance of Way from Jaws of Vision Serpent (9817557966).jpg", date: 725 CE, prominence: 2, treatment: plate, caption: "A Maya queen's vision: an ancestor rises from a serpent's jaws" }
+  - { id: bel-borgia, lane: mixtec, source: "commons:File:Codex Borgia page 28.jpg", date: c. 1450 CE, prominence: 2, treatment: plate, caption: "Five rain gods water the maize: the Codex Borgia" }
+  - { id: bel-vladimir, lane: rus, source: "commons:File:Virgin of Vladimir.jpg", date: c. 1131 CE, prominence: 2, treatment: plate, caption: "Our Lady of Vladimir, sent from Constantinople to Kyiv" }
+  - { id: bel-borgund, lane: scandinavia, source: "commons:File:Borgund Stave Church in Lærdalen, 2013 June.jpg", date: c. 1200 CE, prominence: 2, treatment: plate, caption: "Borgund, Norway: a church with dragons on its roof" }
+  - { id: bel-chartres, lane: france, source: "commons:File:Chartres - cathédrale - rosace nord.jpg", date: c. 1235 CE, prominence: 2, treatment: plate, caption: "The north rose of Chartres cathedral" }
+  - { id: bel-nataraja, lane: chola, source: "commons:File:Shiva as the Lord of Dance LACMA edit.jpg", date: c. 1000 CE, prominence: 1, treatment: cutout, caption: "Shiva as Lord of the Dance, a Chola bronze" }
+  - { id: bel-churning, lane: khmer, source: "commons:File:Awatoceanofmilk01 - color corrected.JPG", date: c. 1150 CE, prominence: 3, treatment: plate, caption: "Gods and demons churn the sea of milk, Angkor Wat" }
+  - { id: bel-kamakura, lane: shogunate, source: "commons:File:Kamakura-buddha-1.jpg", date: 1252 CE, prominence: 2, treatment: plate, caption: "The Great Buddha of Kamakura" }
+  - { id: bel-torii, lane: shogunate, source: "commons:File:Itsukushima Gate.jpg", date: c. 1500 CE, prominence: 3, treatment: plate, caption: "Itsukushima: the gate of a Shinto shrine stands in the sea" }
+  - { id: bel-guadalupe, lane: new-spain, source: "commons:File:1531 Nuestra Señora de Guadalupe anagoria.jpg", date: 1531 CE, prominence: 2, treatment: plate, caption: "The Virgin of Guadalupe" }
+  - { id: bel-luther, lane: holy-roman-empire, source: "commons:File:Lucas Cranach d.Ä. - Martin Luther, 1528 (Veste Coburg).jpg", date: 1517 CE, prominence: 1, treatment: plate, caption: "Martin Luther, by his friend Lucas Cranach" }
+  - { id: bel-trent, lane: papal-states, source: "commons:File:Council of Trent by Pasquale Cati (cropped).jpg", date: 1563 CE, prominence: 2, treatment: plate, caption: "The Council of Trent: the Catholic Church answers the Reformation" }
+  - { id: bel-nanak, lane: delhi-sultanate, source: "commons:File:Guru Nanak seated on a terrace with Bala & Mardana (day version).jpg", date: c. 1500 CE, prominence: 1, treatment: plate, caption: "Guru Nanak with Bala and Mardana", ofItsTime: false }
+  - { id: bel-ricci, lane: ming, source: "commons:File:Ricci Guangqi 2.jpg", date: 1601 CE, prominence: 2, treatment: plate, caption: "Matteo Ricci and his friend Xu Guangqi" }
+  - { id: bel-pilgrims, lane: british-america, source: "commons:File:Embarkation of the Pilgrims.jpg", date: 1620 CE, prominence: 2, treatment: plate, caption: "The Pilgrims pray before they sail, painted in 1857", ofItsTime: false }
+  - { id: bel-amendment, lane: united-states, source: "commons:File:Bill of Rights - DPLA - a65f6d0b6210c18d17c596908ebcf270 (page 1).jpg", date: 1791 CE, prominence: 1, treatment: plate, caption: "The Bill of Rights" }
+  - { id: bel-vivekananda, lane: british-raj, source: "commons:File:Swami Vivekananda 1893 Scanned Image.jpg", date: 1893 CE, prominence: 2, treatment: plate, caption: "Swami Vivekananda in Chicago" }
+  - { id: bel-cathedral, lane: muscovy, source: "commons:File:Christ saviour explosion.jpg", date: 1931 CE, prominence: 2, treatment: plate, caption: "Moscow blows up its largest church, 1931. It was rebuilt in the 1990s" }
+  - { id: bel-bezbozhnik, lane: central-asian-republics, source: "commons:File:Bezbozhnik 19 -1930.jpg", date: 1930 CE, prominence: 3, treatment: plate, caption: "The Godless, a Soviet magazine against religion" }
+  - { id: bel-golden-temple, lane: sikh-empire, source: "commons:File:Golden Temple, Amritsar.jpg", date: 1830 CE, prominence: 2, treatment: plate, caption: "The Golden Temple at Amritsar, open on all four sides" }
+  - { id: bel-king, lane: united-states, source: "commons:File:Martin Luther King press conference 01269u edit.jpg", date: 1964 CE, prominence: 2, treatment: plate, caption: "Martin Luther King, Baptist minister, led a movement from the pulpit" }
+
+cards:
+  - id: b-temple
+    title: "The first temple"
+    date: c. 9500 BCE
+    lane: gobekli-tepe
+    image: bel-gobekli
+    text: "People who still hunted for a living raised rings of carved pillars on a hilltop."
+    cause: "We can only guess. Foxes, snakes and vultures cover the stones, and the rooms may have been for feasts, for the dead or for the spirits of animals. Building them took many bands working together."
+    consequence: "It turned an old idea on its head. Farming was thought to have made religion and monuments possible. Here people gathered to build first, and wheat was tamed in these same hills soon after."
+    sources: ["wikipedia:Göbekli_Tepe"]
+  - id: b-heart
+    title: "Judged after death"
+    date: c. 1275 BCE
+    lane: egypt-new-kingdom
+    image: bel-hunefer
+    text: "The heart of the dead is weighed against a feather, the sign of truth."
+    cause: "In the age of the pyramids only the king was sure of a life after death. Over a thousand years nobles, and then anyone who could pay for a scroll, claimed the same."
+    consequence: "How you had lived now mattered to the gods, and not only what you had offered them. The idea of a judgement after death returns in Zoroastrian, Christian and Muslim belief."
+    sources: ["wikipedia:Book_of_the_Dead"]
+  - id: b-one-god
+    title: "One God and no other"
+    date: 538 BCE
+    lane: second-temple-judea
+    image: bel-isaiah
+    text: "\"Beside me there is no god.\" The oldest whole book of the Bible still says so."
+    cause: "Judah's temple was in ashes and its people in exile in Babylon. Either their god had lost to Babylon's, or he ruled Babylon too and was the only one there is."
+    consequence: "A god of one people became the God of everyone, worshipped through a book and not only in a temple, so it could be carried anywhere. Christianity and Islam both began from it."
+    sources: ["wikipedia:Monotheism"]
+  - id: b-buddha
+    title: "The middle way"
+    date: c. 450 BCE
+    lane: magadha
+    image: bel-buddha
+    text: "A prince gave up his palace and taught that wanting is what makes us suffer."
+    cause: "Cities were growing along the Ganges, and many people were leaving home to look for something beyond the sacrifices of the brahmins. The Buddha had tried luxury and starvation, and found neither worked."
+    consequence: "His path was open to every caste and to women. It was the first faith to send out missionaries, and spread across Asia without a holy land or a chosen people."
+    sources: ["wikipedia:The_Buddha"]
+  - id: b-paul
+    title: "Good news for everyone"
+    date: c. 50 CE
+    lane: second-temple-judea
+    image: bel-papyrus
+    text: "Paul's letters, copied about 200 CE: \"there is neither Jew nor Greek\"."
+    cause: "Jesus' first followers were Jews who expected him back at any moment. Paul, who had hunted them, came to believe that the message was for all peoples, without circumcision or food laws."
+    consequence: "A small Jewish movement could now travel along Rome's roads to anyone. It split from Judaism within a century, and within three it had reached the emperor."
+    sources: ["wikipedia:Paul_the_Apostle"]
+  - id: b-constantine
+    title: "An emperor's new god"
+    date: 313 CE
+    lane: roman-empire
+    image: bel-constantine
+    text: "Constantine, who said he had won his battle by the sign of the cross."
+    cause: "Ten years earlier emperors were killing Christians for refusing to honour the gods. Constantine credited the Christian God with his victory at the Milvian Bridge, and wanted one faith for one empire."
+    consequence: "Bishops became men of power and the state began to settle what Christians should believe. By 392 the old sacrifices were banned. Persecuted became persecutors within one lifetime."
+    sources: ["wikipedia:Constantine_the_Great_and_Christianity"]
+  - id: b-quran
+    title: "Recite!"
+    date: 610 CE
+    lane: early-islam
+    image: bel-quran
+    text: "Pages of a Quran that may have been written within a lifetime of the Prophet."
+    cause: "Muhammad, a merchant of Mecca, was troubled by the greed of his city and its neglect of orphans and the poor. He heard a voice command him to recite."
+    consequence: "Arabia's feuding tribes became one community under one God, and within a century their rule ran from Spain to the Indus. The Quran fixed the Arabic language and is learned by heart by millions."
+    sources: ["wikipedia:Quran"]
+  - id: b-karbala
+    title: "One faith, two paths"
+    date: 680 CE
+    lane: umayyad
+    image: bel-karbala
+    text: "Husayn, the Prophet's grandson, falls with his family at Karbala."
+    cause: "Muslims had disagreed since Muhammad's death about who should lead: the one the community chose, or one of his own family, beginning with Ali. Husayn would not swear loyalty to the caliph Yazid."
+    consequence: "The party of Ali, the Shia, became a separate path with its own imams and its own mourning every year. Iran took it up in 1501, and the divide still runs through the politics of the Middle East."
+    sources: ["wikipedia:Battle_of_Karbala"]
+  - id: b-dance
+    title: "The dancing god"
+    date: c. 1000 CE
+    lane: chola
+    image: bel-nataraja
+    text: "Shiva dances the world into being and out again, in a ring of fire."
+    cause: "Poets in the Tamil south, some of them women and some from the lowest castes, sang of loving a god as one loves a person. The Chola kings put their hymns and their bronzes at the heart of the temples."
+    consequence: "Devotion, bhakti, moved north over five hundred years in the languages people spoke at home. It gave Hinduism the form most Hindus live by, and weakened the pull of Buddhism."
+    sources: ["wikipedia:Bhakti_movement"]
+  - id: b-luther
+    title: "The printed protest"
+    date: 1517 CE
+    lane: holy-roman-empire
+    image: bel-luther
+    text: "Martin Luther, a monk whose complaint was in every German town within weeks."
+    cause: "The Church was selling pardons to pay for St Peter's in Rome. Luther had decided that God forgave for free. Earlier protesters had been burned, but now there was the printing press, and princes ready to shield him."
+    consequence: "Western Christianity broke up for good. A century of religious war followed, then an unplanned result: since no side could win, states slowly learned to live with more than one faith."
+    sources: ["wikipedia:Reformation"]
+  - id: b-nanak
+    title: "Neither Hindu nor Muslim"
+    date: c. 1500 CE
+    lane: delhi-sultanate
+    image: bel-nanak
+    text: "Guru Nanak with his companions, one Muslim and one Hindu by birth."
+    cause: "Nanak grew up in the Punjab, where Hindus and Muslims lived side by side and priests of both, he thought, cared more for rules than for God."
+    consequence: "He taught one God, honest work and a kitchen where all castes eat together. Under nine more Gurus, and after Mughal persecution, the Sikhs became a community that could also fight."
+    sources: ["wikipedia:Guru_Nanak"]
+  - id: b-separate
+    title: "No state church"
+    date: 1791 CE
+    lane: united-states
+    image: bel-amendment
+    text: "The First Amendment: Congress shall make no law to establish a religion."
+    cause: "The thirteen states had different churches, and none wanted another's imposed. Baptists who had been jailed in Virginia pressed for it, together with Jefferson and Madison, who had read Locke."
+    consequence: "It was the first modern state to be founded with no official faith. Religion did not wither, and churches multiplied. France went further in 1905, and most constitutions now promise freedom of belief."
+    sources: ["wikipedia:Separation_of_church_and_state_in_the_United_States"]
+
+notes:
+  djinguereber:
+    ask: happened
+    cause: "Mansa Musa came back from Mecca with architects and scholars, and wanted Timbuktu to look like a city of Islam."
+    consequence: "The town grew from a trading camp into a place of study with thousands of students. The mosque is made of earth and is plastered again by the whole town every year, as it has been for seven centuries."
+  sokoto:
+    ask: happened
+    cause: "Usman dan Fodio, a scholar, preached that the Hausa kings taxed unjustly and mixed Islam with older rites. The king of Gobir tried to have him killed."
+    consequence: "The caliphate that followed was the largest state in 19th-century Africa, with schools where his daughter Nana Asma'u taught women. It also held millions of slaves. Its emirs still have influence in Nigeria."
+  lalibela:
+    ask: happened
+    cause: "Jerusalem had fallen to Saladin, and pilgrims could no longer travel there safely. Tradition says King Lalibela built a new one at home."
+    consequence: "Eleven churches were cut down into the rock, with a river named Jordan between them. They have been in use ever since, and tens of thousands of pilgrims come at Christmas."
+  uganda-martyrs:
+    ask: happened
+    cause: "Kabaka Mwanga saw that his pages obeyed their missionaries' God before him, and feared what Europeans had done elsewhere. They also refused him."
+    consequence: "Forty-five young men, Anglican and Catholic, were killed. It made converts rather than frightening them, and Christians took over the kingdom within years. The day is a national holiday in Uganda."
+  mani-auto-da-fe:
+    ask: happened
+    cause: "Bishop Diego de Landa had found that baptised Maya still made offerings to their own gods in caves, and had thousands tortured to learn more."
+    consequence: "Only four Maya books are left in the world. Landa then wrote down what he knew of their writing, perhaps in his own defence, and it became the key with which scholars read the script 400 years later."
+  popol-vuh:
+    ask: happened
+    cause: "K'iche' nobles had written the story of creation in Latin letters after the conquest, when their painted books were being burned. A friar, Francisco Ximénez, was shown it and made a copy."
+    consequence: "The original is lost. His copy is the fullest account of Maya belief that we have: the gods make people out of maize, after failing with mud and wood."
+  templo-mayor:
+    ask: happened
+    cause: "The Mexica believed the sun would stop without human blood, and their kings wanted conquered peoples to see what resistance cost."
+    consequence: "Captives were killed over four days; the number is argued over. The hatred it caused gave Cortés tens of thousands of allies thirty years later, and the cathedral of Mexico City was built from its stones."
+  guadalupe:
+    ask: happened
+    cause: "Ten years after the conquest, an Indigenous man said that the Virgin had appeared to him, dark-skinned and speaking Nahuatl, on a hill where a mother goddess had been honoured."
+    consequence: "She gave the conquered a place in the new faith. Her banner led the rising for independence in 1810, and more pilgrims visit her today than almost any other Christian shrine."
+  romero:
+    ask: happened
+    cause: "A quiet, conservative archbishop changed when soldiers killed a priest who was his friend. On the radio he read out the names of the dead and told soldiers to disobey orders to kill."
+    consequence: "He was shot the next day. Civil war followed, with 75,000 dead. Many of the poor took him as their saint at once; the Catholic Church did so in 2018."
+  jesuit-missions:
+    ask: happened
+    cause: "Slave hunters were raiding the Guaraní. The Jesuits offered them armed and walled towns, at the price of a new faith and a life ruled by the bell."
+    consequence: "Over 100,000 people lived in thirty towns, with their own printing press and orchestras. Spain expelled the Jesuits in 1767 and the towns were plundered, but Paraguay still speaks Guaraní."
+  diamond-sutra:
+    ask: happened
+    cause: "Copying the Buddha's words brought merit, and printing allowed any number of copies. Wang Jie had this one made to give away, for the good of his parents."
+    consequence: "It was sealed in a cave at Dunhuang about the year 1000 and found again in 1900. It shows that the world's first printed books were made for religion, almost six hundred years before Gutenberg."
+  xuanzang:
+    ask: happened
+    cause: "Chinese Buddhists were arguing over translations that did not agree. Xuanzang wanted to read the originals, and left without permission when the borders were closed."
+    consequence: "He came home after sixteen years with 657 texts and translated for the rest of his life. His notes are still used to find lost cities in India, and his story became Journey to the West."
+  yungang:
+    ask: happened
+    cause: "An emperor had tried to wipe out Buddhism, and died soon after. His successor had five giant Buddhas carved in the cliff to make amends, each said to have the face of a Wei ruler."
+    consequence: "It joined the power of the throne to the new faith, and made foreign-born rulers into protectors of something their Chinese subjects also believed."
+  tripitaka-koreana:
+    ask: happened
+    cause: "Mongol armies had burned the first set. The court, driven to an island, had the whole Buddhist canon carved again in the hope that the Buddha would drive them out."
+    consequence: "It did not stop the Mongols. But the 81,258 blocks, with hardly a mistake in them, are the most complete set of the Buddhist scriptures in Chinese, and all still usable after 750 years."
+  todaiji:
+    ask: happened
+    cause: "Smallpox had killed up to a third of Japan. Emperor Shōmu asked the whole country to give a twig or a handful of earth towards a Buddha that would protect them all."
+    consequence: "It used up most of Japan's copper. Buddhism was now the faith of the state, with a temple in every province, and the monks of Nara grew so powerful that the court moved away."
+  zen:
+    ask: happened
+    cause: "Warriors had taken power and had little time for the old court's scholarly Buddhism. Monks such as Eisai and Dōgen came back from China with a plainer way: sit, and look for yourself."
+    consequence: "Samurai governments paid for its temples. Its taste for the simple and unfinished shaped the tea ceremony, gardens, ink painting and theatre, and later reached artists in the West."
+  edict-milan:
+    ask: happened
+    cause: "The last and worst persecution had failed to destroy the Christians. Constantine and Licinius, sharing the empire, agreed to let everyone worship as they chose and to give back what was taken."
+    consequence: "Churches could own land and build in the open. Within seventy years Christianity had gone from a crime to the only lawful religion."
+  nicaea:
+    ask: happened
+    cause: "Arius of Alexandria taught that the Son was created by the Father and so was less than him. The quarrel was splitting the Church that Constantine had just taken up."
+    consequence: "Some three hundred bishops agreed on a creed that most Christians still say. It also set the rule that an emperor could call a council to decide belief. Arius's teaching lived on among the Goths for three centuries."
+  christian-state:
+    ask: happened
+    cause: "Theodosius came from the Christian west and had nearly died of an illness. He wanted one faith for an empire under attack, and only the form agreed at Nicaea."
+    consequence: "The oracle at Delphi fell silent and temples were closed or turned into churches. Other Christians were now heretics under the law, and Jews lost rights over the following century."
+  city-of-god:
+    ask: happened
+    cause: "The Goths had sacked Rome in 410, and pagans said it was because the old gods had been abandoned. Augustine took thirteen years to reply."
+    consequence: "No earthly city lasts, he wrote, and God's city is not the empire. It let the Church outlive Rome, and shaped Western thought on sin, history and just war for a thousand years."
+  chalcedon:
+    ask: happened
+    cause: "Christians had argued for a century over how Jesus could be both God and man. The council said: one person in two natures."
+    consequence: "Egypt, Syria, Armenia and Ethiopia did not accept it and kept churches of their own, as they still do. Some historians think their anger at Constantinople made the Arab conquest easier."
+  iconoclasm:
+    ask: happened
+    cause: "Arab armies, who allowed no images, kept winning, and a volcano had erupted in the Aegean. Emperor Leo decided that God was angry at the worship of pictures."
+    consequence: "Icons were smashed and painted over for most of 120 years, and the monks who defended them suffered. They came back for good in 843. The quarrel also pushed the popes away, towards the Franks."
+  clovis-baptism:
+    ask: happened
+    cause: "His wife Clotilde was a Catholic, and he is said to have promised her God his conversion if he won a battle. Other Germanic kings followed Arius, whom his Roman subjects thought a heretic."
+    consequence: "Bishops and people now had reason to prefer him to his rivals. The bond between the Frankish kings and the pope led to Charlemagne."
+  great-schism:
+    ask: happened
+    cause: "Rome and Constantinople had grown apart for centuries, in language, in ritual and over the pope's claim to rule the whole Church. A quarrel over bread and beards ended with each side cutting off the other."
+    consequence: "Few noticed at the time. Crusaders made it final when they sacked Constantinople in 1204. The curses were lifted in 1965, but the churches are still apart."
+  patrick:
+    ask: happened
+    cause: "Patrick had been a slave in Ireland, escaped, and said he heard the voice of the Irish calling him back."
+    consequence: "Without Roman towns, Ireland's Church grew around monasteries. They kept Latin learning alive and sent monks out across Europe."
+  galileo:
+    ask: happened
+    cause: "He had promised not to teach that the Earth moves, then wrote a lively book that did, and put the pope's own argument into the mouth of a character called Simplicio."
+    consequence: "He spent his last eight years under house arrest. Science moved north to Protestant countries, and the trial became the symbol of faith against science. The Church admitted its mistake in 1992."
+  vatican-ii:
+    ask: happened
+    cause: "Pope John XXIII, elected as an old man who would change little, thought that the Church had shut itself off from the modern world and wanted to open the windows."
+    consequence: "Mass was said in people's own languages instead of Latin. The Church accepted freedom of religion and dropped the charge that Jews had killed Christ. Some Catholics have never accepted it."
+  calvin:
+    ask: happened
+    cause: "Geneva had thrown out its bishop and asked Calvin, a French refugee, to help it reform. He believed God had already chosen who would be saved."
+    consequence: "Refugees trained there took his teaching to France, Scotland, the Netherlands and, through the Puritans, America. Churches governed by elected elders gave people practice in governing themselves."
+  zwingli:
+    ask: happened
+    cause: "Zwingli, a priest in Zürich who had seen young Swiss die as hired soldiers of the pope, preached straight from the Bible. He defended eating sausages in Lent."
+    consequence: "Zürich stripped its churches of images and music. He and Luther could not agree about the bread and wine, so Protestants split almost at once. He died in battle against Catholic cantons in 1531."
+  pogroms:
+    ask: happened
+    cause: "Tsar Alexander II had been murdered, and rumour blamed the Jews. Police mostly looked on, and new laws then drove Jews out of villages and schools."
+    consequence: "Over two million left by 1914, most for New York. Others decided that Jews would be safe only in a country of their own, and the first Zionist settlers went to Palestine."
+  return-exile:
+    ask: happened
+    cause: "Cyrus had taken Babylon, and let the peoples it had deported go home and restore their temples. It made friends for him all over his empire."
+    consequence: "Not all went back, so from then on Jews lived both in Judea and abroad. The Temple was rebuilt, and the Torah was put into the form in which it is still read."
+  maccabees:
+    ask: happened
+    cause: "King Antiochus IV had forbidden Jewish law and put an altar to Zeus in the Temple. An old priest named Mattathias killed the first man to obey, and fled to the hills with his sons."
+    consequence: "They won back the Temple, which Hanukkah remembers, and Judea was independent for eighty years. It was one of the first wars fought for the right to keep a faith."
+  dead-sea-scrolls:
+    ask: happened
+    cause: "A strict community had left Jerusalem, whose priests it thought corrupt, to wait in the desert for the end of days. They hid their library in caves, probably as the Roman army came."
+    consequence: "A shepherd found them in 1947. They are a thousand years older than the Hebrew Bibles known before, and show how carefully it had been copied, and how varied Judaism was in the time of Jesus."
+  talmud:
+    ask: happened
+    cause: "With the Temple gone, Judaism had to live in the home, the school and the synagogue. Rabbis in Iraq, under Persian rule, had argued over the law for three hundred years."
+    consequence: "It records the arguments and not only the answers. For fifteen centuries it has held together a people without a country, and taught them to value a good question."
+  first-revelation:
+    ask: happened
+    cause: "Muhammad, a merchant of about forty, used to go to a cave above Mecca to think. He came home shaking, and his wife Khadija was the first to believe him."
+    consequence: "He was told there is one God, who will judge how the rich treat the poor. Mecca's leaders lived from the pilgrims who came to its many gods, and drove him out."
+  mecca-630:
+    ask: happened
+    cause: "The Meccans had broken a truce. Muhammad came back with ten thousand men, eight years after he had fled for his life."
+    consequence: "He forgave almost all his enemies and broke the idols at the Kaaba, which became the centre of the Muslim world. The tribes of Arabia joined him within two years."
+  quran-compiled:
+    ask: happened
+    cause: "Men who knew the Quran by heart were dying in the wars, and soldiers from different regions argued over how to recite it."
+    consequence: "Uthman had one text copied, sent it to the main cities and ordered the others burned. Muslims everywhere have read the same Quran ever since."
+  dome-rock:
+    ask: happened
+    cause: "Caliph Abd al-Malik faced a rival who held Mecca, and ruled cities full of splendid churches. He built on the empty site of the Jewish Temple, where Muslims say Muhammad rose to heaven."
+    consequence: "It is the oldest great Islamic building still standing, and its inscriptions speak directly to Christians about Jesus. Three faiths still claim the hill it stands on."
+  shia-iran:
+    ask: happened
+    cause: "Ismail, fourteen years old and leader of a Sufi order, believed that he was sent by God. He needed something to set his new state apart from the Sunni Ottomans and Uzbeks on each side."
+    consequence: "Iran, until then mostly Sunni, was converted by force, with scholars brought from Lebanon. It has been the centre of the Shia world ever since, and its rivalry with its Sunni neighbours goes on."
+  the-bab:
+    ask: happened
+    cause: "Many Shia expected their hidden imam to return a thousand years after he had vanished. A young merchant of Shiraz declared that he was the gate, the Bab, to him."
+    consequence: "He was shot in 1850 and thousands of his followers were killed. One of them, Bahá'u'lláh, founded the Bahá'í faith, which teaches that all religions are one. It is still persecuted in Iran."
+  muslim-brotherhood:
+    ask: happened
+    cause: "British soldiers were still in Egypt, and the caliphate had just been abolished. Al-Banna, a schoolteacher, believed that Muslims were weak because they copied Europe."
+    consequence: "It built clinics and schools as well as a secret armed wing, and had branches across the Arab world. Egypt's rulers have banned it again and again. It won Egypt's first free election in 2012, and was overthrown a year later."
+  rigveda:
+    ask: happened
+    cause: "Herders who spoke an early form of Sanskrit were moving into the Punjab with horses and chariots. Families of poets made hymns to win the help of gods such as Indra and Agni, the fire."
+    consequence: "Priests learned them by heart, syllable by syllable, for over two thousand years before they were commonly written. Some of the same verses are said at Hindu weddings today."
+  upanishads:
+    ask: happened
+    cause: "Towns and kingdoms were growing on the Ganges, and some had begun to doubt that costly sacrifices were the point. Teachers in the forest asked what lies behind the world and behind the self."
+    consequence: "Their answer, that the two are one, and the idea of rebirth according to one's deeds, became the ground of Hindu thought. The Buddha and Mahavira started from the same questions."
+  mahavira:
+    ask: happened
+    cause: "Like the Buddha, he was born to a ruling family in the Ganges plain, left home at thirty, and rejected the brahmins' animal sacrifices."
+    consequence: "Jains try to harm no living thing, so many became merchants rather than farmers. Vegetarian habits spread through India, and Gandhi, who grew up among Jains, made non-violence a political weapon."
+  gandhara-buddha:
+    ask: happened
+    cause: "For centuries the Buddha had been shown only by a footprint or an empty seat. In Gandhara his followers met Greek sculpture, under kings whose empire reached from India to Central Asia."
+    consequence: "His robe falls like a toga and his face recalls Apollo. The image travelled the Silk Road, and every Buddha from Afghanistan to Japan descends from these first ones."
+  nalanda:
+    ask: happened
+    cause: "Gupta kings, themselves Hindus, gave villages to support a great monastery near where the Buddha had taught."
+    consequence: "Thousands of monks from as far as Korea studied logic, medicine and grammar there for seven centuries. What Tibet and China know of Buddhist philosophy came largely through it."
+  nalanda-burnt:
+    ask: happened
+    cause: "Turkish raiders took its walls for those of a fort, a chronicler says, and killed the monks. Buddhism in India already lived mainly in a few great monasteries, which depended on kings."
+    consequence: "With them gone, it had little left among ordinary people, and almost vanished from the land of its birth. Monks who escaped took books to Nepal and Tibet."
+  khalsa:
+    ask: happened
+    cause: "The Mughals had executed the ninth Guru for refusing to become a Muslim. His son Gobind Singh called the Sikhs together and asked who would give his head."
+    consequence: "Five men of different castes stepped forward and became the first of a community of equals, all named Singh, \"lion\", or Kaur. The Sikhs became a military power that ruled the Punjab a century later."
+  ramanuja:
+    ask: happened
+    cause: "A great thinker, Shankara, had taught that the world we see and the god we love are finally an illusion. Ramanuja, a temple priest, could not accept that love was a mistake."
+    consequence: "He gave devotion a philosophy to stand on, and is said to have shouted a secret prayer from a temple tower so that all castes could hear it. Most Hindus today worship in his way."
+  kabir:
+    ask: happened
+    cause: "Kabir was a weaver in Banaras, raised in a family recently converted to Islam, and mocked priests and mullahs alike."
+    consequence: "His verses are sung by Hindus, quoted by Muslims and printed in the Sikh scriptures. Millions still follow him, and the poor have always claimed him as their own."
+  babri:
+    ask: happened
+    cause: "Hindu nationalists said that the mosque, built in 1528, stood on the birthplace of the god Rama. A political campaign brought 150,000 people to the site."
+    consequence: "About 2,000 people, mostly Muslims, died in the riots that followed. The party that led the campaign has governed India since 2014, and a temple to Rama was opened there in 2024."
+  kailasa:
+    ask: happened
+    cause: "King Krishna I of the Rashtrakutas wanted a temple to Shiva like the god's own mountain, finer than any of his rivals'."
+    consequence: "Masons cut down from the top and took away some 200,000 tonnes of rock, with no chance to correct a mistake. It is the largest building in the world carved out of a single piece of stone."
+  ajanta:
+    ask: happened
+    cause: "Monks needed shelter in the rains, and a trade route passed nearby. A rich court, that of the Vakataka king Harishena, paid for the finest of the caves within about twenty years."
+    consequence: "Then the king died and the work stopped. The forest hid them until 1819, when a British officer hunting a tiger looked up. They hold almost the only Indian painting left from that age."
+  konark:
+    ask: happened
+    cause: "King Narasimhadeva I had beaten the armies of the Bengal sultans when few Hindu kings could, and built a chariot for the Sun god to celebrate."
+    consequence: "Its twelve pairs of stone wheels can be used to tell the time. The tower fell long ago, perhaps under its own weight, and European sailors steered by the ruin as the \"Black Pagoda\"."
+  potala:
+    ask: happened
+    cause: "The Fifth Dalai Lama had been made ruler of Tibet with the help of a Mongol army. He built on the hill where Tibet's first emperor had lived."
+    consequence: "One man now held religious and political power, and did so until 1959, when the fourteenth Dalai Lama fled to India from Chinese rule. The palace is a museum."
+  bagan-temples:
+    ask: happened
+    cause: "Building a temple earned merit for the next life, and kings, queens and villagers all wanted to. Two and a half centuries of it covered the plain in brick."
+    consequence: "So much land had been given to monasteries, tax-free, that the kings could hardly pay their army when the Mongols came. More than two thousand temples still stand."
+  prambanan:
+    ask: happened
+    cause: "A Hindu dynasty had won central Java from the Buddhist builders of Borobudur, and answered with towers for Shiva, Vishnu and Brahma."
+    consequence: "Kings of both faiths gave to each other's temples, as Java's often did. An eruption or a war soon moved the court east, and the temples fell to ruin until the 20th century."
+  zoroaster:
+    ask: happened
+    cause: "He was a priest among the cattle herders of Central Asia, and turned against raiders and the spirits they prayed to. When he lived is uncertain, by as much as a thousand years."
+    consequence: "He taught that each person must choose between truth and the lie, and will be judged for it. Persia's kings took up his faith, and heaven, hell and the devil may owe something to it."
+  khazar-judaism:
+    ask: happened
+    cause: "The Khazars stood between Christian Byzantium and the Muslim caliphate. Choosing either would have meant taking orders from it."
+    consequence: "The rulers, and perhaps few others, became Jews. Letters between their king and a Jewish minister in Córdoba survive. The state was destroyed by the Rus' in the 960s."
+  kumarajiva:
+    ask: happened
+    cause: "Chinese Buddhists had been reading clumsy translations full of Daoist words. A warlord had captured the famous scholar of Kucha, and an emperor went to war to get him."
+    consequence: "With hundreds of assistants he put about 35 works into clear and beautiful Chinese. His Lotus Sutra is still the version chanted across East Asia."
+  khotan-falls:
+    ask: happened
+    cause: "Khotan was an oasis kingdom that had been Buddhist for a thousand years. The Kara-Khanids, newly Muslim, fought it for over thirty years."
+    consequence: "The people of the Tarim basin turned to Islam and to the Turkic language over the following centuries. Monks in Dunhuang may have sealed their library of scrolls because of the news."
+  taliban-1996:
+    ask: happened
+    cause: "Warlords who had beaten the Soviet army were fighting each other and robbing travellers. Religious students, trained in Pakistan's refugee camps, promised order."
+    consequence: "Girls were shut out of school and music was banned, and in 2001 they blew up the Buddhas of Bamiyan. They sheltered al-Qaeda, and lost power after September 11, until 2021."
+  first-hijra:
+    ask: happened
+    cause: "Mecca's leaders were beating and starving the first Muslims. Muhammad sent some of them over the Red Sea to \"a king who does no wrong\"."
+    consequence: "The Christian king of Aksum heard them recite the Quran's verses about Mary and would not give them up. Muslims still remember Ethiopia for it, and it was the first time Islam left Arabia."
+  kebra-nagast:
+    ask: happened
+    cause: "A new dynasty had taken Ethiopia's throne in 1270 and wanted to prove that it was really the oldest one of all."
+    consequence: "It tells how the Queen of Sheba had a son by Solomon, who brought the Ark of the Covenant to Aksum. Ethiopia's kings traced their line to him until 1974, and the Rastafari of Jamaica took hope from it."
+  potlatch-ban:
+    ask: happened
+    cause: "Missionaries and officials thought that giving away everything one owned was madness, and that it kept people from becoming Christian farmers."
+    consequence: "Chiefs went to prison and their masks to museums. Feasts went on in secret until the ban was dropped in 1951, and families have been bringing the masks home ever since."
+  samoa-mission:
+    ask: happened
+    cause: "Samoans had a prophecy, people say, of a new religion that would end their wars. The missionary's ship came just as a tyrant had been killed and a new leader wanted peace."
+    consequence: "Most of Samoa was Christian within a generation, with its own pastors, who took the faith to other islands. Sunday is still kept so strictly that some villages blow a conch at prayer time."
+  moriscos:
+    ask: happened
+    cause: "They were the descendants of Muslims baptised by force a century earlier. Spain suspected them of keeping their old faith and of siding with the Ottomans."
+    consequence: "About 300,000 people were put on ships to North Africa. Valencia lost a third of its people, and its irrigated fields and rice crops took generations to recover."
+  iceland-christian:
+    ask: happened
+    cause: "The king of Norway was holding Icelanders hostage, and the island was about to split between two laws. Both sides left the choice to the law speaker, a pagan."
+    consequence: "He lay under a cloak for a day and a night, and decided that all would be baptised but could still sacrifice in private. It is one of the most peaceful conversions on record."
+  teutonic-prussia:
+    ask: happened
+    cause: "A Polish duke could not stop Prussian raids and asked the knights for help. They had just been thrown out of Hungary and wanted a land of their own."
+    consequence: "The Prussians were conquered over fifty years and their language died out. The knights' state became a duchy and gave its name to the kingdom that later united Germany."
+  riga:
+    ask: happened
+    cause: "Bishop Albert came with crusaders to convert the people at the mouth of the Daugava, and German merchants came with him to control the trade to Russia."
+    consequence: "The peoples of Latvia and Estonia became serfs of German-speaking lords, and remained so until the 19th century. Riga became one of the great ports of the Hanseatic League."
+  dervish:
+    ask: happened
+    cause: "Christian missionaries and British officers were at work in Berbera, and Ethiopia was raiding the herds of the Ogaden. Mohammed Abdullah Hassan, a preacher and poet, called for holy war."
+    consequence: "He held out for twenty years, until Britain bombed his forts from the air in 1920, one of the first times it did so in Africa. War and famine had killed perhaps a third of the people. Somalis still recite his poems."
