@@ -118,7 +118,7 @@ export class Panel {
     if (e.note) parts.push(...e.note.split(/\n\s*\n/).map((para) => `<p class="note">${esc(para)}</p>`));
     // Lens detail (decision 59): what caused it and what it changed — the two things worth knowing.
     if (e.sides) parts.push(`<p class="sides">${esc(e.sides)}</p>`);
-    if (e.cause) parts.push(`<h3>${e.kind === 'turning-point' ? 'Why it came about' : 'Why it was fought'}</h3><p class="note">${esc(e.cause)}</p>`);
+    if (e.cause) parts.push(`<h3>${e.kind === 'turning-point' ? 'Why it came about' : e.ask === 'happened' ? 'Why it happened' : 'Why it was fought'}</h3><p class="note">${esc(e.cause)}</p>`);
     if (e.consequence) parts.push(`<h3>What it changed</h3><p class="note">${esc(e.consequence)}</p>`);
     if (e.involved?.length) parts.push(`<h3>${e.kind === 'conflict' ? 'Who was involved' : 'Where'}</h3><ul class="list">` + e.involved.map((l) => `<li><a href="#" data-go="${esc(l.laneId)}">${esc(l.laneName)}</a></li>`).join('') + '</ul>');
     if (e.forces?.length) parts.push('<div class="forces">' + e.forces.map((f) => `<span class="force ${esc(f)}">${esc(f)}</span>`).join('') + '</div>');

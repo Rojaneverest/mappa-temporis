@@ -150,7 +150,15 @@ for (const c of lensContents) {
   for (const a of c.arrows) { addLensLane(a.from, c.lens); addLensLane(a.to, c.lens); }
 }
 /** Why and what it changed, for events the lenses explain (shown in the Folio whatever the lens). */
-const eventNotes = new Map<string, { cause: string; consequence: string }>(lensContents.flatMap((c) => Object.entries(c.notes)));
+const eventNotes = new Map<string, LensContent['notes'][string]>(lensContents.flatMap((c) => Object.entries(c.notes)));
+// An event that stands for a whole war (same article, inside its years) is explained by that war's text.
+for (const c of lensContents) for (const k of c.conflicts) {
+  const sp = parseSpan(k.span);
+  for (const l of lanes) for (const e of l.events) {
+    const y = parseDate(e.date).year;
+    if (!eventNotes.has(e.id) && y >= sp.start.year && y <= sp.end.year && e.sources.some((s) => k.sources.includes(s))) eventNotes.set(e.id, { cause: k.cause, consequence: k.consequence });
+  }
+}
 /** Our own words on the landmarks: every P1 lane has some, and every P1 event that no lens explains. */
 const notes = NotesFile.parse(loadYaml(join(ROOT, 'content/notes.yaml')));
 {
@@ -1587,9 +1595,13 @@ for (const c of lensContents) {
     let placedName: { x: number; y: number; w: number; size: number } | null = null;
     // Inside the band first; then just around it (short wars are thin bands). A narrow wrap stacks
     // the words so the name can stand between lanes.
-    const areas: [number, number, number, number][] = [[x0 + 60, x1 - 60, ya + 30, Math.max(yb - 20, ya + 30)], [x0 - 1600, x1 + 1600, ya - 700, yb + 400]];
-    search: for (const [ax0, ax1, ay0, ay1] of areas) {
-      for (const size of k.prominence <= 1 ? [240, 190, 150, 120] : [190, 150, 120, 100]) {
+    const areas: [number, number, number, number][] = [[x0 + 60, x1 - 60, ya + 30, Math.max(yb - 20, ya + 30)], [x0 - 1600, x1 + 1600, ya - 700, yb + 400], [x0 - 3200, x1 + 3200, ya - 1100, yb + 900]];
+    // A wide band crosses lanes that took no part, so the name stands beside one that did: the first
+    // listed (where it was fought) if it can, then any. A name that fits nowhere near them is left out; the band still opens.
+    const sideGap = (x: number, w: number, of: PlacedLane[]) => Math.min(...of.map((q) => Math.max(0, q.cxAt(mid) - q.halfAt(mid) - x - w, x - q.cxAt(mid) - q.halfAt(mid))));
+    const tries = ([[500, ps.slice(0, 1)], [500, ps], [800, ps]] as [number, PlacedLane[]][]).flatMap(([gap, of]) => areas.slice(0, of.length < ps.length ? 2 : 3).map((area) => ({ area, gap, of })));
+    search: for (const { area: [ax0, ax1, ay0, ay1], gap, of } of tries) {
+      for (const size of k.prominence <= 1 ? [240, 190, 150, 120, 95, 80] : [190, 150, 120, 100, 80]) {
         const longestWord = Math.max(...name.split(/\s+/).map((word) => fitWidth({ role: 'region', text: word, size, color: ink, align: 'left' })));
         for (const wrap of [Math.max(longestWord + 20, Math.min(x1 - x0 - 120, 2600)), longestWord + 20]) {
           const m = measure(ck, fonts, { role: 'region', text: name, size, color: ink, align: 'left', w: wrap });
@@ -1598,9 +1610,10 @@ for (const c of lensContents) {
           let best: { x: number; y: number; d: number } | null = null;
           for (let y = ay0; y + m.h <= Math.max(ay1, ay0 + m.h); y += 50) {
             for (let x = ax0; x + w <= Math.max(ax1, ax0 + w); x += 70) {
-              if (!g.isFree(x, y, w, m.h)) continue;
-              // Nearest to the band's top-left corner.
-              const d = Math.hypot(Math.max(0, x0 - x, x + w - x1), Math.max(0, ya - y, y + m.h - yb)) + Math.abs(y - ya) * 0.1;
+              const side = sideGap(x, w, of);
+              if (side > gap || !g.isFree(x, y, w, m.h)) continue;
+              // Nearest to the band's start and to a lane that fought.
+              const d = Math.hypot(Math.max(0, x0 - x, x + w - x1), Math.max(0, ya - y, y + m.h - yb)) + Math.abs(y - ya) * 0.1 + side * 0.5;
               if (!best || d < best.d) best = { x, y, d };
             }
           }
@@ -1657,18 +1670,19 @@ for (const c of lensContents) {
   const placeLensPicture = (p: PlacedLane, img: LaneImage, yy: number, card?: { id: string; title: string; text: string }) => {
     const asset = manifest[img.id];
     if (!asset) { console.warn(`  ! lens image ${img.id} not processed yet (run pnpm images)`); return false; }
-    for (const shrink of [1, 0.82, 0.66, 0.52, 0.42, 0.33]) {
+    for (const shrink of [1, 0.82, 0.66, 0.52, 0.42, 0.33, 0.27]) {
       const long = IMAGE_LONG[card ? 2 : img.prominence] * shrink;
       const aspect = asset.width / asset.height;
       const w = aspect >= 1 ? long : long * aspect, h = aspect >= 1 ? long / aspect : long;
       const capSize = card ? 0 : CAPTION_SIZE[img.prominence];
-      const textW = Math.max(w, card ? 900 : 520);
+      // Words narrow with the picture, down to a column that still reads.
+      const textW = Math.max(w, card ? Math.max(shrink < 0.3 ? 500 : 620, 900 * shrink) : Math.max(380, 520 * shrink));
       const title = card ? measure(ck, fonts, { role: 'label-strong', text: card.title, size: LABEL_SIZE[1], color: ink, align: 'left', w: textW }) : null;
       const body = card ? measure(ck, fonts, { role: 'label', text: card.text, size: LABEL_SIZE[3], color: INK, align: 'left', w: textW }) : measure(ck, fonts, { role: 'caption', text: img.caption, size: capSize, color: INK_SOFT, align: 'center', w: textW });
       const boxW = Math.max(w, textW), boxH = h + 40 + (title ? title.h + 16 : 0) + body.h + 30;
       const m = asset.treatment === 'plate' ? Math.max(w, h) * 0.05 : 0;
       const cands: { x: number; y: number; cost: number }[] = [];
-      for (let dy = -900; dy <= 2000; dy += 50) for (let dx = 0; dx <= 2600; dx += 70) {
+      for (let dy = -1400; dy <= 2400; dy += 50) for (let dx = 0; dx <= (card ? 3400 : 2600); dx += 70) {
         const top = yy - boxH / 2 + dy;
         cands.push({ x: p.cxAt(yy) + p.halfAt(yy) + 80 + m + dx, y: top, cost: Math.abs(dy) + dx * 0.6 });
         cands.push({ x: p.cxAt(yy) - p.halfAt(yy) - 80 - m - boxW - dx, y: top, cost: Math.abs(dy) + dx * 0.6 + 100 });

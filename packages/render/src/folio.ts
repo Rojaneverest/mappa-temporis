@@ -30,6 +30,8 @@ export interface FolioEntry {
   note?: string;
   /** Lens detail (decision 59): why it happened, and what it changed. */
   cause?: string;
+  /** Heads the cause "Why it happened" instead of "Why it was fought". */
+  ask?: 'fought' | 'happened';
   consequence?: string;
   /** Conflicts: who fought whom. */
   sides?: string;

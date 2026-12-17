@@ -18,7 +18,7 @@ conflicts:
   - id: c-assyrian-conquests
     name: Assyria's wars of conquest
     span: 911 – 612 BCE
-    lanes: [neo-assyria, judah, phoenicia, neo-babylonian, egypt-third-intermediate, elam]
+    lanes: [neo-assyria, judah, phoenicia, neo-babylonian, egypt-third-intermediate, elam, aram]
     prominence: 2
     sides: The Neo-Assyrian Empire against its neighbours
     cause: Assyrian kings saw conquest as a duty to their god Ashur, and their economy ran on tribute, plunder and deported labour; a professional standing army with iron weapons and siege engines made expansion possible.
@@ -99,7 +99,7 @@ conflicts:
   - id: c-fall-of-west
     name: The fall of the Western Empire
     span: 376 – 476 CE
-    lanes: [western-roman, roman-empire, germanic-peoples, visigoths, huns, vandal-kingdom]
+    lanes: [western-roman, roman-empire, germanic-peoples, visigoths, huns, vandal-kingdom, iberians]
     prominence: 1
     sides: The Western Roman Empire against Goths, Vandals, Huns and others
     cause: The Huns drove the Goths across the Danube into Roman land. Rome failed either to defeat them or to settle them peacefully, and its civil wars, fiscal crisis and dependence on barbarian soldiers let other peoples follow.
@@ -135,7 +135,7 @@ conflicts:
   - id: c-reconquista
     name: The Reconquista
     span: 718 – 1492 CE
-    lanes: [al-andalus, castile, portugal, spain]
+    lanes: [al-andalus, castile, portugal, spain, aragon]
     prominence: 2
     sides: The Christian kingdoms of Iberia against al-Andalus
     cause: Small Christian kingdoms in the northern mountains pushed south over centuries, for land, for the Church and for the glory of their kings, helped whenever al-Andalus split into rival states.
@@ -144,7 +144,7 @@ conflicts:
   - id: c-crusades
     name: The Crusades
     span: 1095 – 1291 CE
-    lanes: [papal-states, crusader-states, eastern-roman, seljuks, fatimids, ayyubids, mamluks]
+    lanes: [crusader-states, papal-states, eastern-roman, seljuks, fatimids, ayyubids, mamluks]
     prominence: 1
     sides: Western Christian armies against the Muslim powers of the Levant
     cause: Byzantium asked the Pope for help against the Seljuk Turks. Urban II called instead for an armed pilgrimage to free Jerusalem, promising forgiveness of sins; land, adventure and Italian trade drew many more.
@@ -153,7 +153,7 @@ conflicts:
   - id: c-mongol
     name: The Mongol conquests
     span: 1206 – 1294 CE
-    lanes: [mongol-empire, khwarazm, jin-jurchen, song, abbasid, rus, golden-horde, ilkhanate, yuan]
+    lanes: [mongol-empire, khwarazm, jin-jurchen, song, abbasid, rus, golden-horde, ilkhanate, yuan, nanzhao, poland]
     prominence: 1
     sides: The Mongol Empire against most of Eurasia
     cause: Genghis Khan united the feuding tribes of the steppe. To hold his followers together he had to keep them winning and rich, and an army of disciplined horse archers made almost any target possible.
@@ -171,7 +171,7 @@ conflicts:
   - id: c-ottoman-rise
     name: The Ottoman conquests
     span: 1354 – 1529 CE
-    lanes: [ottoman, eastern-roman, bulgaria, mamluks, hungary, habsburg-austria]
+    lanes: [ottoman, eastern-roman, bulgaria, mamluks, hungary, habsburg-austria, romania, turkmen]
     prominence: 2
     sides: The Ottoman Empire against Byzantium, the Balkans, Mamluk Egypt and Hungary
     cause: A frontier state of Turkish warriors grew by holy war and by absorbing the lands of its weaker neighbours, with a disciplined slave infantry, the Janissaries, and the best cannon of the age.
@@ -180,7 +180,7 @@ conflicts:
   - id: c-americas-conquest
     name: The Spanish conquest of the Americas
     span: 1519 – 1572 CE
-    lanes: [aztec, inca, new-spain, peru, spain, maya]
+    lanes: [aztec, inca, new-spain, peru, spain, maya, mixtec, central-america, muisca]
     prominence: 1
     sides: Spanish conquistadors and their native allies against the Aztec and Inca empires
     cause: Conquistadors came for gold, land and titles, and in the name of converting souls. Steel, horses and guns mattered, but what decided the wars were native allies who hated their overlords, and epidemics.
@@ -198,7 +198,7 @@ conflicts:
   - id: c-thirty-years
     name: The Thirty Years' War
     span: 1618 – 1648 CE
-    lanes: [holy-roman-empire, france, scandinavia, spain, dutch, habsburg-austria]
+    lanes: [holy-roman-empire, france, scandinavia, spain, dutch, habsburg-austria, bohemia]
     prominence: 1
     sides: Catholic Habsburgs against Protestant princes, Sweden and France
     cause: It began as a revolt of Protestant Bohemia against its Catholic Habsburg king and grew into a struggle between France and the Habsburgs for mastery of Europe.
@@ -216,7 +216,7 @@ conflicts:
   - id: c-seven-years
     name: The Seven Years' War
     span: 1756 – 1763 CE
-    lanes: [united-kingdom, france, habsburg-austria, spain, british-america, muscovy]
+    lanes: [united-kingdom, france, habsburg-austria, spain, british-america, muscovy, prussia]
     prominence: 2
     sides: Britain and Prussia against France, Austria, Russia and Spain
     cause: Britain and France competed for North America, India and the sugar islands, while Austria wanted back the province of Silesia that Prussia had seized.
@@ -234,7 +234,7 @@ conflicts:
   - id: c-napoleonic
     name: The French Revolutionary and Napoleonic Wars
     span: 1792 – 1815 CE
-    lanes: [france, united-kingdom, habsburg-austria, muscovy, spain, holy-roman-empire]
+    lanes: [france, united-kingdom, habsburg-austria, muscovy, spain, holy-roman-empire, prussia]
     prominence: 1
     sides: Revolutionary and Napoleonic France against coalitions of European monarchies
     cause: Europe's kings tried to crush the French Revolution before it spread; France fought back with mass conscript armies and carried the revolution abroad. Napoleon then turned defence into conquest.
@@ -243,7 +243,7 @@ conflicts:
   - id: c-latin-independence
     name: The wars of Spanish American independence
     span: 1808 – 1826 CE
-    lanes: [new-spain, peru, argentina, spain]
+    lanes: [new-spain, peru, argentina, spain, colombia, venezuela, chile]
     prominence: 2
     sides: Patriot armies of Spanish America against the Spanish Crown
     cause: When Napoleon seized Spain in 1808, royal authority in the colonies collapsed. American-born elites, long kept from power by Spaniards, chose to govern themselves.
@@ -279,7 +279,7 @@ conflicts:
   - id: c-scramble
     name: The conquest of Africa
     span: 1881 – 1914 CE
-    lanes: [colonial-africa, ethiopia, zulu, ashanti, dahomey, ife-benin, sudan]
+    lanes: [colonial-africa, ethiopia, zulu, ashanti, dahomey, ife-benin, sudan, congo, zimbabwe, somalia, senegal]
     prominence: 1
     sides: European powers against African states and peoples
     cause: Industrial Europe wanted raw materials, markets and prestige, and rivalry between the powers turned into a race. Quinine, steamships, railways and the machine gun made conquest cheap.
@@ -288,7 +288,7 @@ conflicts:
   - id: c-ww1
     name: The First World War
     span: 1914 – 1918 CE
-    lanes: [habsburg-austria, germany, france, united-kingdom, muscovy, ottoman, italy, united-states, empire-japan]
+    lanes: [habsburg-austria, germany, france, united-kingdom, muscovy, ottoman, italy, united-states, empire-japan, flanders-belgium]
     prominence: 1
     sides: The Allies against the Central Powers
     cause: The murder of an Austrian archduke set off a chain of alliances, mobilisation plans and imperial rivalries that no government was willing to stop.
@@ -297,7 +297,7 @@ conflicts:
   - id: c-ww2
     name: The Second World War
     span: 1939 – 1945 CE
-    lanes: [germany, muscovy, united-kingdom, france, united-states, empire-japan, roc, italy, poland]
+    lanes: [germany, muscovy, united-kingdom, france, united-states, empire-japan, roc, italy, poland, ukraine, finland-baltics, singapore, malaysia, melanesia]
     prominence: 1
     sides: The Allies against Germany, Italy and Japan
     cause: Nazi Germany set out to overturn the post-1918 settlement and conquer living space in the east, and imperial Japan to dominate Asia; the Great Depression had brought both regimes to power or emboldened them.
@@ -330,6 +330,303 @@ conflicts:
     cause: Vietnamese nationalists fought first to end French colonial rule. After the country was divided in 1954, the United States backed the South to stop communism spreading in Asia.
     consequence: Vietnam was reunified under communist rule in 1975. Millions of Vietnamese died, Cambodia fell into the Khmer Rouge terror, and the United States learnt the limits of its power.
     sources: [wikipedia:Vietnam_War]
+  - id: c-rome-britain
+    name: "The Roman conquest of Britain"
+    span: 43 – 84 CE
+    lanes: [roman-britain, roman-empire]
+    prominence: 2
+    sides: "Rome against the peoples of Britain"
+    cause: "Claudius, a new emperor whom the army barely knew, needed a victory. Britain had metals and grain, and had sheltered rebels from Gaul."
+    consequence: "The south became a Roman province with towns, roads and Latin for over 350 years. Rome never held the far north, and Hadrian drew the line with a wall."
+    sources: ["wikipedia:Roman_conquest_of_Britain"]
+  - id: c-dacian
+    name: "Trajan's Dacian Wars"
+    span: 101 – 106 CE
+    lanes: [thracians-dacians, roman-empire]
+    prominence: 2
+    sides: "Rome against the Dacian kingdom of Decebalus"
+    cause: "Decebalus had beaten Roman armies and won a peace that paid him subsidies. Trajan wanted to end the threat on the Danube, and Dacia had gold."
+    consequence: "Dacia became a province and its gold paid for a new forum in Rome, where Trajan's Column still tells the story. The Romanian language descends from the Latin spoken there."
+    sources: ["wikipedia:Trajan's_Dacian_Wars"]
+  - id: c-goguryeo-sui
+    name: "Goguryeo against Sui and Tang"
+    span: 598 – 668 CE
+    lanes: [goguryeo, baekje, silla, sui, tang]
+    prominence: 2
+    sides: "Goguryeo, later with Baekje, against Sui and Tang China and Silla"
+    cause: "A reunited China would not accept a strong, independent kingdom on its northeastern border, and Silla looked for an ally against its Korean rivals."
+    consequence: "The failed invasions helped bring down the Sui. Tang and Silla then destroyed Baekje and Goguryeo, and Silla drove the Tang out again, leaving most of the peninsula under one Korean kingdom."
+    sources: ["wikipedia:Goguryeo–Sui_War", "wikipedia:Goguryeo–Tang_War"]
+  - id: c-hussite
+    name: "The Hussite Wars"
+    span: 1419 – 1434 CE
+    lanes: [bohemia, holy-roman-empire, papal-states]
+    prominence: 2
+    sides: "The followers of Jan Hus against the emperor, the Pope and Catholic crusaders"
+    cause: "Jan Hus, who preached against the wealth of the Church, was burned in 1415 despite a promise of safe conduct. Bohemia rose when the emperor who had let it happen claimed its crown."
+    consequence: "Peasant armies with war wagons and handguns beat crusade after crusade. The moderates then made terms, and Bohemia kept its own form of worship a century before Luther."
+    sources: ["wikipedia:Hussite_Wars"]
+  - id: c-sengoku
+    name: "Japan's age of warring states"
+    span: 1467 – 1600 CE
+    lanes: [shogunate]
+    prominence: 1
+    sides: "Regional warlords against one another"
+    cause: "A quarrel over who would be the next shogun burned down Kyoto in the Ōnin War. With no authority left at the centre, local lords fought for land and survival."
+    consequence: "Nobunaga, Hideyoshi and Ieyasu reunited the country in turn, with castles, massed foot soldiers and muskets. Ieyasu's victory at Sekigahara led to over 250 years of Tokugawa peace."
+    sources: ["wikipedia:Sengoku_period"]
+  - id: c-arauco
+    name: "The Arauco War"
+    span: 1550 – 1662 CE
+    lanes: [chile, spain]
+    prominence: 2
+    sides: "The Mapuche against the Spanish Empire"
+    cause: "Spanish conquistadors moving south from Peru wanted the Mapuche's land and labour. The Mapuche had no king whose capture would end the war, and soon learned to fight on horseback."
+    consequence: "After the disaster of Curalaba, Spain gave up its towns in the south and accepted a frontier on the Biobío. The Mapuche stayed independent until the Chilean state occupied their land in the 1860s to 1880s."
+    sources: ["wikipedia:Arauco_War"]
+  - id: c-burma-siam
+    name: "Burma against Siam"
+    span: 1547 – 1855 CE
+    lanes: [pagan, siam, lan-na]
+    prominence: 2
+    sides: "The kingdoms of Burma against Ayutthaya and later Bangkok"
+    cause: "Two growing kingdoms competed for the ports, people and tributary states between them, including Lan Na. Captured populations were as valuable as land."
+    consequence: "Burma took Ayutthaya in 1569 and destroyed it in 1767. Siam recovered, moved its capital to Bangkok and took Lan Na. Fighting faded only as Britain conquered Burma."
+    sources: ["wikipedia:Burmese–Siamese_wars"]
+  - id: c-ahom-mughal
+    name: "The Ahom–Mughal wars"
+    span: 1615 – 1682 CE
+    lanes: [ahom, mughal]
+    prominence: 2
+    sides: "The Ahom kingdom of Assam against the Mughal Empire"
+    cause: "The Mughals pushed up the Brahmaputra from Bengal, for its trade, timber and elephants and to finish their conquest of the east."
+    consequence: "River fleets, monsoon and knowledge of the ground stopped the empire at Saraighat in 1671. The Ahom kept Assam until the Burmese invasions and British rule in the 1820s."
+    sources: ["wikipedia:Ahom–Mughal_conflicts"]
+  - id: c-khmelnytsky
+    name: "The Cossack wars and the Deluge"
+    span: 1648 – 1667 CE
+    lanes: [ukraine, poland, muscovy, scandinavia]
+    prominence: 2
+    sides: "Ukrainian Cossacks, then Russia and Sweden, against Poland-Lithuania"
+    cause: "Cossacks and peasants in Ukraine rebelled against Polish nobles, serfdom and pressure on the Orthodox Church. Their leader Khmelnytsky sought the protection of the Tsar."
+    consequence: "Ukraine was split along the Dnipro between Poland and Russia. Tens of thousands of Jews were massacred, and Poland-Lithuania, overrun by Sweden as well, never recovered its strength."
+    sources: ["wikipedia:Khmelnytsky_Uprising", "wikipedia:Deluge_(history)"]
+  - id: c-mughal-maratha
+    name: "The Mughal–Maratha wars"
+    span: 1680 – 1707 CE
+    lanes: [mughal, maratha]
+    prominence: 2
+    sides: "Aurangzeb's Mughal Empire against the Marathas"
+    cause: "Shivaji had carved out a Hindu kingdom in the western hills. After his death Aurangzeb moved to the Deccan himself to crush it and take the whole south."
+    consequence: "Twenty-seven years of guerrilla war drained the Mughal treasury and army. When Aurangzeb died, his empire broke up, and the Marathas became the strongest power in India until the British."
+    sources: ["wikipedia:Mughal–Maratha_Wars"]
+  - id: c-great-northern
+    name: "The Great Northern War"
+    span: 1700 – 1721 CE
+    lanes: [scandinavia, muscovy, poland, ukraine, finland-baltics]
+    prominence: 2
+    sides: "Sweden against Russia, Denmark and Poland-Saxony"
+    cause: "Sweden ruled most of the Baltic coast, and its neighbours saw a chance when a boy, Charles XII, became king. Peter the Great wanted a port on the sea."
+    consequence: "Charles won battle after battle, then lost his army at Poltava in 1709. Sweden ceased to be a great power. Russia became one, with a new capital, Saint Petersburg, on land taken from the Swedes."
+    sources: ["wikipedia:Great_Northern_War"]
+  - id: c-haitian
+    name: "The Haitian Revolution"
+    span: 1791 – 1804 CE
+    lanes: [haiti, france]
+    prominence: 1
+    sides: "Enslaved and free Black Haitians against France, Spain and Britain"
+    cause: "Nearly half a million enslaved people worked the sugar and coffee estates of Saint-Domingue under a brutal few. The French Revolution split their masters and proclaimed that all men have rights."
+    consequence: "Toussaint Louverture's and then Dessalines's armies beat three European powers. Haiti became independent in 1804, the only state founded by a successful slave revolt, and France sold Louisiana soon after its defeat became clear."
+    sources: ["wikipedia:Haitian_Revolution"]
+  - id: c-mfecane
+    name: "The Mfecane"
+    span: 1815 – 1840 CE
+    lanes: [zulu, south-africa]
+    prominence: 2
+    sides: "The Zulu, Ndebele, Sotho and many other peoples of southern Africa"
+    cause: "Historians still argue over the mix: drought, competition for cattle and ivory trade, slave raiding, and the rise of Shaka's highly trained Zulu army."
+    consequence: "Whole peoples moved, and new kingdoms formed, among them Lesotho, Eswatini and the Ndebele state. Boer settlers trekking inland used the turmoil to claim that the land was empty."
+    sources: ["wikipedia:Mfecane"]
+  - id: c-plains
+    name: "The wars for the Great Plains"
+    span: 1854 – 1890 CE
+    lanes: [plains-peoples, united-states]
+    prominence: 2
+    sides: "The Lakota, Cheyenne, Arapaho and other nations against the United States"
+    cause: "Settlers, gold seekers and railways crossed land that treaties had promised to the Plains nations. The United States broke the treaties whenever the land proved valuable, as with gold in the Black Hills."
+    consequence: "The victory at the Little Bighorn only brought more troops. With the bison almost wiped out, the nations were forced onto reservations, and the wars ended with the massacre at Wounded Knee."
+    sources: ["wikipedia:Sioux_Wars"]
+  - id: c-crimean
+    name: "The Crimean War"
+    span: 1853 – 1856 CE
+    lanes: [ukraine, muscovy, ottoman, united-kingdom, france]
+    prominence: 2
+    sides: "Russia against the Ottoman Empire, Britain and France"
+    cause: "Russia pressed the weakening Ottoman Empire, in the name of protecting its Orthodox Christians. Britain and France fought to keep Russia away from the Mediterranean."
+    consequence: "Russia lost, and its defeat pushed the Tsar to free the serfs. It was one of the first wars reported by telegraph and photograph, and Florence Nightingale's work in its hospitals changed nursing."
+    sources: ["wikipedia:Crimean_War"]
+  - id: c-unifications
+    name: "The wars that made Italy and Germany"
+    span: 1859 – 1871 CE
+    lanes: [sicily-naples, papal-states, italy, habsburg-austria, prussia, germany, france]
+    prominence: 1
+    sides: "Piedmont and Prussia against Austria, the Italian states and France"
+    cause: "Nationalists wanted one state for each nation. Two ambitious kingdoms, Piedmont under Cavour and Prussia under Bismarck, used that wish, and short planned wars, to take the lead."
+    consequence: "Italy was united by 1870 and Germany in 1871, proclaimed in the palace of Versailles after France's defeat. The new German Empire upset the balance of Europe, and France never forgave the loss of Alsace-Lorraine."
+    sources: ["wikipedia:Unification_of_Italy", "wikipedia:Unification_of_Germany"]
+  - id: c-triple-alliance
+    name: "The War of the Triple Alliance"
+    span: 1864 – 1870 CE
+    lanes: [paraguay, brazil, argentina]
+    prominence: 2
+    sides: "Paraguay against Brazil, Argentina and Uruguay"
+    cause: "Paraguay's ruler Solano López saw Brazil's intervention in Uruguay as a threat to his landlocked country, and attacked both his giant neighbours."
+    consequence: "The deadliest war in South American history. Paraguay lost much of its territory and, by many estimates, more than half its people, among them most of its men."
+    sources: ["wikipedia:Paraguayan_War"]
+  - id: c-cuba
+    name: "Cuba's wars of independence"
+    span: 1868 – 1898 CE
+    lanes: [cuba, spain, united-states, philippines]
+    prominence: 2
+    sides: "Cuban and Filipino rebels, and finally the United States, against Spain"
+    cause: "Cuban planters and the formerly enslaved rose against Spanish taxes, rule from Madrid and slavery. In 1898 the US warship Maine blew up in Havana harbour, and Washington joined in."
+    consequence: "Spain lost its last great colonies. Cuba became independent under American supervision, while the United States kept Puerto Rico, Guam and the Philippines and became an overseas power."
+    sources: ["wikipedia:Cuban_War_of_Independence", "wikipedia:Spanish–American_War"]
+  - id: c-russo-japanese
+    name: "The Russo-Japanese War"
+    span: 1904 – 1905 CE
+    lanes: [muscovy, empire-japan]
+    prominence: 2
+    sides: "Japan against the Russian Empire"
+    cause: "Both empires wanted Manchuria and Korea. Japan struck Port Arthur by night after talks over dividing them failed."
+    consequence: "Japan won, and soon annexed Korea. Defeat set off the Russian revolution of 1905, and people under European rule across Asia saw that a European empire could be beaten."
+    sources: ["wikipedia:Russo-Japanese_War"]
+  - id: c-mexican-revolution
+    name: "The Mexican Revolution"
+    span: 1910 – 1920 CE
+    lanes: [new-spain]
+    prominence: 2
+    sides: "Madero, Zapata, Villa, Carranza and others, against Díaz and then one another"
+    cause: "Porfirio Díaz had ruled for over thirty years while a few families and foreign companies took most of the land. A rigged election in 1910 set off the revolt."
+    consequence: "Perhaps a million people died. The constitution of 1917 promised land reform, labour rights and national ownership of what lies underground, and the party that grew from the revolution governed until 2000."
+    sources: ["wikipedia:Mexican_Revolution"]
+  - id: c-sino-japanese
+    name: "The Second Sino-Japanese War"
+    span: 1937 – 1945 CE
+    lanes: [roc, empire-japan, hong-kong]
+    prominence: 2
+    sides: "China against the Japanese Empire"
+    cause: "Japan had seized Manchuria in 1931 and wanted control of China's resources and markets. A clash at the Marco Polo Bridge near Beijing grew into full invasion."
+    consequence: "At least 14 million Chinese died and up to 100 million fled. China tied down most of the Japanese army, but the war broke the Nationalist government and opened the way for the Communists to win in 1949."
+    sources: ["wikipedia:Second_Sino-Japanese_War"]
+  - id: c-india-pakistan
+    name: "India and Pakistan at war"
+    span: 1947 – 1999 CE
+    lanes: [india, pakistan, kashmir, bangladesh]
+    prominence: 2
+    sides: "India against Pakistan, in 1947, 1965, 1971 and 1999"
+    cause: "Partition left Kashmir, with a Hindu ruler and a Muslim majority, claimed by both new states. In 1971 India also backed East Pakistan's fight for independence."
+    consequence: "Kashmir is still divided along a ceasefire line. Bangladesh was born in 1971, and since both countries tested nuclear weapons in 1998 each new clash has carried a far greater danger."
+    sources: ["wikipedia:Indo-Pakistani_wars_and_conflicts"]
+  - id: c-arab-israeli
+    name: "The Arab–Israeli wars"
+    span: 1948 – 1973 CE
+    lanes: [israel, modern-egypt, jordan, syria-lebanon]
+    prominence: 1
+    sides: "Israel against Egypt, Jordan, Syria and other Arab states"
+    cause: "The UN voted to divide Palestine into a Jewish and an Arab state. Arab states rejected the plan and invaded when Israel declared independence; later wars were fought over borders, refugees and lost land."
+    consequence: "Some 700,000 Palestinians became refugees. In 1967 Israel took the West Bank, Gaza, Sinai and the Golan Heights. Egypt made peace in 1979 and got Sinai back; the Palestinian question remains unresolved."
+    sources: ["wikipedia:Arab–Israeli_conflict"]
+  - id: c-algerian
+    name: "The Algerian War"
+    span: 1954 – 1962 CE
+    lanes: [algeria, france]
+    prominence: 2
+    sides: "The National Liberation Front against France"
+    cause: "France had ruled Algeria since 1830 and counted it as part of France, yet most Muslims had few rights. Settlers blocked reform, and the massacres of 1945 had ended hopes of peaceful change."
+    consequence: "Algeria won its independence after hundreds of thousands of deaths. The war brought down France's Fourth Republic and returned de Gaulle to power, and around 900,000 settlers and Jews left for France."
+    sources: ["wikipedia:Algerian_War"]
+  - id: c-angola-mozambique
+    name: "The wars of Angola and Mozambique"
+    span: 1961 – 2002 CE
+    lanes: [angola-mozambique, portugal, south-africa, cuba]
+    prominence: 2
+    sides: "Liberation movements against Portugal, then one another, with Cuba and South Africa"
+    cause: "Portugal's dictatorship refused to give up its colonies. When it fell and they became free in 1975, rival movements fought for power with Soviet, Cuban, American and South African support."
+    consequence: "Colonial war helped bring down the dictatorship in Lisbon. The civil wars killed well over a million people and left millions of landmines, but the fighting in Angola also helped bring independence to Namibia."
+    sources: ["wikipedia:Portuguese_Colonial_War", "wikipedia:Angolan_Civil_War"]
+  - id: c-colombia
+    name: "Colombia's armed conflict"
+    span: 1964 – 2016 CE
+    lanes: [colombia]
+    prominence: 2
+    sides: "FARC, ELN and other guerrillas against the state and right-wing paramilitaries"
+    cause: "Land was in the hands of a few, and political violence had already killed some 200,000 people. Peasant self-defence groups turned into communist guerrillas, and cocaine later paid for all sides."
+    consequence: "Hundreds of thousands of people were killed, most of them civilians, and millions driven from their homes. FARC laid down its arms after the 2016 peace deal, though other groups fought on."
+    sources: ["wikipedia:Colombian_conflict"]
+  - id: c-iran-iraq
+    name: "The Iran–Iraq War"
+    span: 1980 – 1988 CE
+    lanes: [iraq, safavids]
+    prominence: 2
+    sides: "Iraq under Saddam Hussein against the Islamic Republic of Iran"
+    cause: "Saddam feared that Iran's revolution would spread to Iraq's Shia majority, wanted the Shatt al-Arab waterway, and thought Iran too disordered to resist."
+    consequence: "Hundreds of thousands died in trenches and poison gas, and the border did not move. The war strengthened Iran's new rulers and left Iraq in debt, one reason it invaded Kuwait two years later."
+    sources: ["wikipedia:Iran–Iraq_War"]
+  - id: c-yugoslav
+    name: "The Yugoslav wars"
+    span: 1991 – 1999 CE
+    lanes: [yugoslavia, croatia-bosnia, serbia]
+    prominence: 2
+    sides: "Serbia and Serb forces against Slovenia, Croatia, Bosnia and Kosovo"
+    cause: "As communism collapsed, nationalist leaders, above all Slobodan Milošević, won power by stoking old fears. Republics declared independence, and armies fought to carve out land for one people only."
+    consequence: "About 130,000 people died. \"Ethnic cleansing\" entered the language, the murder of some 8,000 men and boys at Srebrenica was ruled a genocide, and Yugoslavia became six countries, or seven with Kosovo."
+    sources: ["wikipedia:Yugoslav_Wars"]
+  - id: c-congo
+    name: "The Congo wars"
+    span: 1996 – 2003 CE
+    lanes: [congo, rwanda, buganda, angola-mozambique, zimbabwe]
+    prominence: 2
+    sides: "Rwanda, Uganda and their allies against Mobutu, then against Kabila's Congo and its allies"
+    cause: "After the Rwandan genocide its killers fled into Congo's refugee camps and kept fighting from there. Rwanda invaded to stop them, and neighbours joined in for security, and for gold, diamonds and coltan."
+    consequence: "Mobutu fell in 1997. The second war drew in nine countries, and one study put the dead at over five million, mostly from disease and hunger. The fighting in the east never fully stopped."
+    sources: ["wikipedia:First_Congo_War", "wikipedia:Second_Congo_War"]
+  - id: c-afghanistan
+    name: "The war in Afghanistan"
+    span: 2001 – 2021 CE
+    lanes: [afghanistan, united-states, united-kingdom]
+    prominence: 2
+    sides: "The United States and its allies against the Taliban and al-Qaeda"
+    cause: "The Taliban government sheltered al-Qaeda, which had carried out the attacks of 11 September 2001, and refused to hand over Osama bin Laden."
+    consequence: "Twenty years and some 170,000 or more deaths later, the Western forces left and the Taliban returned to Kabul within days. Girls were again shut out of secondary schools."
+    sources: ["wikipedia:War_in_Afghanistan_(2001–2021)"]
+  - id: c-iraq
+    name: "The Iraq War"
+    span: 2003 – 2011 CE
+    lanes: [iraq, united-states, united-kingdom]
+    prominence: 2
+    sides: "A US-led coalition against Saddam Hussein's Iraq, then insurgents and militias"
+    cause: "Washington and London said that Iraq had weapons of mass destruction and links to terrorism. The weapons did not exist."
+    consequence: "Saddam was overthrown in weeks, but the state collapsed into insurgency and war between Sunni and Shia. Well over 100,000 civilians died, Iran gained influence, and the Islamic State grew out of the ruins."
+    sources: ["wikipedia:Iraq_War"]
+  - id: c-syria
+    name: "The Syrian civil war"
+    span: 2011 – 2024 CE
+    lanes: [syria-lebanon, kurds, turkey, muscovy]
+    prominence: 2
+    sides: "Assad's government, with Russia and Iran, against rebels, Kurds and the Islamic State"
+    cause: "Protests of the Arab Spring, over poverty, corruption and torture, were met with gunfire. Soldiers deserted, rebels armed, and outside powers took sides."
+    consequence: "More than half a million people died and over half the population fled their homes. The refugees changed politics in Europe and the Middle East. Assad fell suddenly in December 2024."
+    sources: ["wikipedia:Syrian_civil_war"]
+  - id: c-russia-ukraine
+    name: "Russia's war on Ukraine"
+    span: 2014 – 2026 CE
+    lanes: [ukraine, muscovy]
+    prominence: 1
+    sides: "Russia against Ukraine"
+    cause: "After Ukrainians overthrew a pro-Russian president in 2014, Russia seized Crimea and backed a war in the Donbas. In 2022 Putin, who denied that Ukraine was a real nation, ordered a full invasion."
+    consequence: "The plan to take Kyiv in days failed, and the biggest war in Europe since 1945 followed. Millions fled, drones changed the battlefield, and Finland and Sweden gave up neutrality to join NATO."
+    sources: ["wikipedia:Russo-Ukrainian_war"]
 
 arrows:
   - { from: akkad, to: sumer, at: c. 2334 BCE, label: "Sargon conquers the Sumerian cities" }
@@ -635,3 +932,222 @@ notes:
   berlin-conference:
     cause: European powers wanted rules to divide Africa among themselves without going to war with each other.
     consequence: Africa was partitioned on maps in Berlin, with no African present. Within thirty years almost the whole continent was under European rule.
+  muye:
+    cause: "The Zhou, once vassals in the west, said that the last Shang king was cruel and had lost the favour of Heaven."
+    consequence: "Shang fell in a single day. The Zhou's explanation, the Mandate of Heaven, justified every change of dynasty in China for three thousand years."
+  troy:
+    cause: "In Homer, the abduction of Helen. Behind the legend there may be real raids by Mycenaean Greeks on a rich city that watched over the Dardanelles."
+    consequence: "If there was a war, it came as the Bronze Age world was collapsing, and Mycenae fell soon after Troy. The story became the foundation of Greek literature, and Rome claimed Trojan descent."
+  sea-peoples:
+    cause: "Peoples from the Aegean and Anatolia, probably uprooted by drought, hunger and collapsing states, moved along the coast by ship and ox cart."
+    consequence: "Egypt beat them back but was left weakened. Some settled in Canaan, among them the Philistines, after whom Palestine is named."
+  nineveh-falls:
+    cause: "Assyria was torn by civil war, and the peoples it had ruled by terror joined forces: Babylonians, Medes and others."
+    consequence: "The largest city in the world was burned, and within a few years Assyria was gone. Babylon and the Medes divided its lands, and the library under the ruins kept Gilgamesh for modern readers."
+  first-temple-destroyed:
+    cause: "Judah's king rebelled against Babylon, counting on Egyptian help that failed him. Nebuchadnezzar besieged Jerusalem for the second time in ten years."
+    consequence: "The Temple was burned and the leading families deported. Without a temple or a king, Jewish faith came to rest on scripture, prayer and law, and it survived exile."
+  xerxes-greece:
+    cause: "Xerxes wanted revenge for his father's defeat at Marathon and for Athens' support of the Ionian rebels."
+    consequence: "He burned Athens but lost his fleet at Salamis and his army at Plataea the next year. Persia never invaded mainland Greece again."
+  sicilian-expedition:
+    cause: "In the middle of its war with Sparta, Athens was talked into conquering Syracuse by promises of easy riches, above all from the young Alcibiades."
+    consequence: "Two great fleets and tens of thousands of men were lost. Athens fought on for nine years, but its allies rebelled and Persia began to pay for a Spartan navy."
+  carthage-destroyed:
+    cause: "Carthage had paid off its old debts and begun to prosper. Cato ended speech after speech by saying it must be destroyed. Corinth paid for leading a Greek revolt in the same year."
+    consequence: "The survivors were sold as slaves and both cities left in ruins. Rome now ruled on three continents, and Roman writers later saw this as the moment when fear, and discipline, left the republic."
+  trung-sisters:
+    cause: "Han officials were replacing local lords, raising taxes and forcing Chinese customs on the Red River people. A governor had executed Trưng Trắc's husband."
+    consequence: "The sisters took dozens of towns and ruled for about three years before a Han army crushed them. Vietnam still honours them as its first national heroes."
+  boudica:
+    cause: "When her husband, king of the Iceni, died, Roman officials seized his kingdom, flogged Boudica and raped her daughters."
+    consequence: "Three Roman towns burned and tens of thousands died before the legions won. Rome nearly gave up Britain, then ruled it less harshly."
+  temple-70:
+    cause: "Harsh Roman governors, taxes and insults to the Jewish faith set off a great revolt in 66."
+    consequence: "The Temple was never rebuilt; its western retaining wall is the holiest place where Jews pray. Judaism turned from priests and sacrifice to rabbis and study, and grew further apart from Christianity."
+  trajan-dacia:
+    cause: "Trajan wanted to end a threat on the Danube that had humbled an earlier emperor, and to win Dacia's gold."
+    consequence: "The treasure paid for roads, harbours and a new forum in Rome. It was one of the last great conquests the empire made."
+  hadrians-wall:
+    ask: happened
+    cause: "Hadrian had decided that the empire was big enough. He gave up some of Trajan's conquests and marked its edges."
+    consequence: "The wall controlled trade and movement for nearly three centuries, with forts, towns and soldiers from across the empire. It still shapes the idea of a border between England and Scotland, though it never was one."
+  yellow-turbans:
+    cause: "Floods, plague and landlords had ruined the peasants, while eunuchs and great families fought over the court. A healing sect promised a new age of peace."
+    consequence: "The revolt was crushed by generals who kept their armies. They tore the Han apart, and China entered the age of the Three Kingdoms."
+  valerian:
+    cause: "Rome was in the middle of its third-century crisis. Shapur I had invaded Syria, and Valerian marched east with an army struck by plague."
+    consequence: "The only Roman emperor ever taken alive by a foreign enemy died in captivity. Shapur had him carved on the cliffs of Persia, held by the wrist like a captive."
+  silla-unifies:
+    cause: "Silla, the weakest of the three Korean kingdoms, allied with Tang China to survive its neighbours."
+    consequence: "When the Tang tried to stay, Silla fought them out by 676. For the first time most of the peninsula had one government, and a shared Korean culture took shape."
+  lindisfarne:
+    cause: "A rich monastery stood on an open island with no soldiers, within reach of ships that could land on any beach."
+    consequence: "Christian Europe was horrified. The raid is taken as the start of the Viking Age, and within a century Norse armies had conquered half of England."
+  bach-dang-938:
+    cause: "The Tang had fallen, and a southern Chinese state sent a fleet to take back the Red River, which had been ruled from China for a thousand years."
+    consequence: "Ngô Quyền had iron-tipped stakes planted in the river bed, and the falling tide impaled the fleet. Vietnam was independent, and used the same trick on the Mongols in 1288."
+  first-crusade:
+    cause: "The Byzantine emperor asked for soldiers against the Turks. Urban saw a way to turn Europe's violent knights outwards, heal the split with the Eastern Church and raise the papacy."
+    consequence: "Tens of thousands took the cross. They killed Jews along the Rhine, took Jerusalem in 1099, and began two centuries of crusades."
+  fourth-crusade:
+    cause: "Crusaders who could not pay Venice for their ships agreed to fight for it instead, and then to put a Byzantine prince on his throne. He could not pay them either."
+    consequence: "Christians sacked the greatest Christian city. Byzantium got it back in 1261 but never recovered, and the split between Catholic and Orthodox became a wound."
+  joan-of-arc:
+    cause: "Northern France was in English hands and the French heir had not been crowned. A peasant girl of about seventeen said that saints had sent her to lead his army."
+    consequence: "The siege was lifted in days and Charles VII crowned at Reims. She was captured and burned in 1431, but the war had turned; the Church made her a saint in 1920."
+  ceuta-1415:
+    cause: "Portugal's king wanted glory, crusade and a share of the gold and grain trade that ended in Moroccan ports."
+    consequence: "Prince Henry, who fought there, went on to send ships down the African coast. It was the first step of European overseas empire, and of the Atlantic slave trade that came with it."
+  jan-hus:
+    ask: happened
+    cause: "Hus preached in Czech against the sale of indulgences and the wealth of the Church. He came to the Council of Constance under a promise of safety, and refused to recant."
+    consequence: "Bohemia rose in fury, and five crusades failed to crush it. Luther later said that he and his followers were all Hussites without knowing it."
+  granada-falls:
+    cause: "Ferdinand and Isabella had joined their crowns and wanted to finish the Christian conquest of Spain. Granada, the last Muslim kingdom, was split by a quarrel in its ruling family."
+    consequence: "The treaty promised Muslims their faith, and was soon broken. Jews were expelled the same year, and the money and confidence of victory helped send Columbus west."
+  selim-egypt:
+    cause: "The Mamluks ruled the holy cities and the spice routes, and Selim suspected them of siding with his enemy, Safavid Persia."
+    consequence: "Ottoman guns ended the Mamluk sultanate in two battles. The Ottomans now protected Mecca and Medina and led the Sunni world, and Egypt's grain and taxes fed Istanbul."
+  lapu-lapu:
+    cause: "Magellan had allied himself with the ruler of Cebu and set out to punish a chief on Mactan who would not submit to him or to Spain."
+    consequence: "Magellan was killed in the shallows. One of his ships still completed the first voyage round the world, and Spain did not conquer the Philippines until the 1560s."
+  yermak:
+    cause: "The Stroganov merchants hired Cossacks to protect their lands from the khan of Sibir and to open the way to Siberia's furs."
+    consequence: "Yermak drowned in 1585, but others followed. By 1639 Russians had reached the Pacific, taking tribute in sable from peoples whom disease and violence devastated."
+  curalaba:
+    cause: "Spain had forced the Mapuche to work in mines and fields. A governor camped without posting proper guards, deep in their country."
+    consequence: "He was killed with nearly all his men, and every Spanish town south of the Biobío was destroyed or abandoned. Spain had to accept a frontier in the Americas."
+  ming-falls:
+    cause: "Years of cold and drought had starved the north, the treasury was empty and unpaid soldiers joined the rebels of Li Zicheng."
+    consequence: "A Ming general opened the Great Wall to the Manchus rather than serve the rebels. They took Beijing within weeks and stayed for 268 years."
+  khmelnytsky:
+    cause: "Cossacks had lost their old freedoms, peasants were being turned into serfs, and Orthodox believers resented Catholic lords. Khmelnytsky had a private quarrel with one of them as well."
+    consequence: "A Cossack state was born, then placed itself under the Tsar in 1654. Jews, who often managed the nobles' estates, were killed in their tens of thousands, and the uprising is remembered in opposite ways to this day."
+  shakushain:
+    cause: "The Matsumae lords, who held the monopoly on trade with the Ainu, paid them less and less for their fish and furs, and Japanese gold miners spoiled their rivers."
+    consequence: "Shakushain was murdered at a feast held to make peace. The Ainu had to swear obedience, and lost control of their own trade."
+  saraighat:
+    cause: "Aurangzeb sent a great army to take back Guwahati, which the Ahom had recaptured. Their general Lachit Borphukan refused to fight in the open, and waited for the river."
+    consequence: "The Mughals never conquered Assam. Lachit, who led the last attack while gravely ill, is its greatest hero."
+  frederick-great:
+    cause: "The young king of Prussia inherited a fine army and a full treasury, just as Austria passed to a young woman, Maria Theresa, whose right to rule others disputed."
+    consequence: "Prussia kept the rich province through two wars and became a great power. Its rivalry with Austria over Germany lasted until 1866."
+  prithvi-narayan:
+    cause: "The king of small, poor Gorkha wanted the Kathmandu valley, rich from the trade between India and Tibet and divided between three quarrelling kings."
+    consequence: "He moved his capital to Kathmandu and founded modern Nepal. His warning that it was a yam between two boulders, China and India, still guides its foreign policy."
+  napoleon:
+    ask: happened
+    cause: "He had won France's wars and ended the chaos of the Revolution. A hereditary crown, approved by a plebiscite, was meant to make his power safe from plots."
+    consequence: "He took the crown into his own hands before the Pope. The revolution that had killed a king now had an emperor, and the monarchies of Europe joined against him."
+  moscow-1812:
+    cause: "Tsar Alexander had stopped obeying Napoleon's ban on trade with Britain. Napoleon marched in with over half a million men to bring him back into line."
+    consequence: "Moscow burned, Alexander would not make peace, and hunger, typhus and cold destroyed the army on its way home. Napoleon's allies deserted him, and he fell within two years."
+  boyaca:
+    cause: "Bolívar's republic had been beaten in Venezuela. Instead of fighting there, he led his men across the flooded plains and over the freezing Andes, where the Spanish did not expect him."
+    consequence: "Bogotá fell three days later. With a base and its wealth in his hands, Bolívar went on to free Venezuela, Ecuador and Peru."
+  bolivar:
+    cause: "Spain's last large army in South America held out in the highlands of Peru."
+    consequence: "Sucre won the battle and the viceroy surrendered. Spanish rule on the continent was over, but Bolívar's dream of uniting its republics broke up before his death in 1830."
+  abdelkader:
+    cause: "France had taken Algiers in 1830 and pushed inland. The tribes of the west chose Abdelkader, a young scholar, to lead them."
+    consequence: "He built a state and fought for fifteen years until France burned crops and villages to starve him out. In exile in Damascus in 1860 he saved thousands of Christians from a massacre."
+  perry:
+    ask: happened
+    cause: "The United States wanted coal stations for its ships and trade with a country that had been almost closed for over two hundred years."
+    consequence: "Japan had to sign unequal treaties. The shock brought down the Tokugawa within fifteen years, and the new rulers set out to make Japan as strong as the West."
+  the-thousand:
+    cause: "Garibaldi, a guerrilla leader, sailed with about a thousand volunteers to help a revolt in Sicily and unite Italy from below."
+    consequence: "He took the whole south in a few months, then handed it to the king of Piedmont. Italy was proclaimed in 1861, though many southerners felt conquered rather than freed."
+  little-bighorn:
+    cause: "Gold had been found in the Black Hills, which a treaty had promised to the Lakota forever. The army was sent to force those still living free onto reservations."
+    consequence: "Custer and over 260 of his regiment were killed. The outraged country sent thousands more soldiers, and within a year almost all the Lakota and Cheyenne had been forced to surrender."
+  marti:
+    cause: "Martí had organised a new war for a free Cuba from exile in New York, and insisted on fighting in it himself."
+    consequence: "His death in one of the first battles made him the saint of Cuban independence. He had also warned that the United States might take Spain's place."
+  spain-1898:
+    cause: "Washington joined Cuba's war of independence after the warship Maine exploded in Havana. The cause was never proved."
+    consequence: "Four centuries of empire ended in under four months. Spain turned inwards to ask what had gone wrong, and the United States found itself ruling the Philippines, where it fought a brutal war of its own."
+  armenian-genocide:
+    ask: happened
+    cause: "The Ottoman leaders, losing a war against Russia, called the Armenians a danger. Nationalists wanted a purely Turkish Anatolia."
+    consequence: "About a million Armenians, by most estimates, were murdered or driven into the Syrian desert to die, and survivors were scattered across the world. Turkey still rejects the word genocide, a word coined partly with this crime in mind."
+  easter-rising:
+    cause: "Home rule for Ireland had been passed and then put off by the world war. A small group of republicans decided that England's difficulty was Ireland's chance."
+    consequence: "The rising failed in six days and had little support. The execution of its leaders changed that: by 1922 most of Ireland was self-governing, and the north was split from the rest."
+  versailles-treaty:
+    ask: happened
+    cause: "France wanted safety and repayment, Britain its trade and empire, and Wilson a new order based on self-determination. Germany was not asked."
+    consequence: "Germany lost land, colonies and its army, and had to accept responsibility for the war and pay. Hitler built his rise on hatred of the treaty, though historians disagree on how harsh it really was."
+  spanish-civil-war:
+    cause: "Generals rebelled against an elected left-wing government, in a country torn over land, the Church and the rights of its regions."
+    consequence: "Around half a million people died. Hitler and Mussolini helped Franco and tested their bombers at Guernica, and Franco ruled as dictator until 1975."
+  nanjing-1937:
+    cause: "Japan expected China's capital to fall quickly and end the war. Its army had met hard resistance at Shanghai and was ordered to live off the land."
+    consequence: "Over about six weeks soldiers murdered civilians and prisoners, by most estimates well over 100,000, and raped tens of thousands of women. China did not surrender, and the massacre still divides the two countries."
+  munich:
+    ask: happened
+    cause: "Hitler demanded the German-speaking borderlands of Czechoslovakia. Britain and France, remembering the last war and unready for another, gave them to him without asking the Czechs."
+    consequence: "Chamberlain promised peace for our time. Six months later Hitler took the rest of the Czech lands, and \"Munich\" became a byword for giving in to a bully."
+  pearl-harbor:
+    cause: "The United States had cut off Japan's oil because of its war in China. Japan's leaders gambled on destroying the American fleet and taking the oil of Southeast Asia."
+    consequence: "The carriers were at sea and survived. The attack ended American hesitation overnight, and Germany declared war on the United States four days later."
+  singapore-1942:
+    cause: "Japan needed the oil, rubber and tin of Southeast Asia. Britain had thought its fortress safe and had few modern planes to defend it."
+    consequence: "Churchill called it the worst disaster in British military history. An Asian army had broken the spell of European rule, and after the war the colonies would not simply take it back."
+  guadalcanal:
+    cause: "Japan was building an airfield that could cut the sea route between America and Australia."
+    consequence: "The Americans held on and Japan withdrew after six months. It was Japan's first great defeat on land, and from then on it fought on the defensive."
+  warsaw-ghetto:
+    cause: "The Germans had already sent some 300,000 Jews from the ghetto to be gassed at Treblinka. When they came for the rest, a few hundred young fighters were waiting with pistols and petrol bombs."
+    consequence: "They held out for almost a month until the ghetto was burned down. They knew that they could not win; they chose how to die, and showed others that resistance was possible."
+  warsaw-uprising:
+    cause: "The Polish Home Army wanted to free its capital before the Red Army arrived, so that Poland and not Stalin would decide its future."
+    consequence: "Soviet troops stopped at the river and watched. After 63 days Germany had killed around 150,000 civilians and then blew up the city, and Poland fell under Soviet rule."
+  d-day:
+    cause: "Stalin had pressed for a second front since 1941. The Allies needed to land in France to defeat Germany in the west."
+    consequence: "Nearly 160,000 men crossed the Channel in a day. Paris was free by August, and Germany, attacked from both sides, surrendered eleven months later."
+  israel-founded:
+    ask: happened
+    cause: "Zionists had sought a Jewish state since the 1890s, and the Holocaust made the need seem absolute. Palestinian Arabs, the majority, rejected a UN plan to divide their country."
+    consequence: "Arab armies invaded the next day and lost. Israel survived with more land than the plan had given it; the Palestinians, most of them refugees, were left without a state."
+  kashmir-1947:
+    cause: "The Hindu ruler of mostly Muslim Kashmir hesitated between India and Pakistan. When fighters from Pakistan invaded, he joined India in return for help."
+    consequence: "The UN ceasefire line still divides the land. A promised vote on its future was never held, and the two countries have fought over it again and again."
+  tibet-1950:
+    cause: "Beijing claimed Tibet as part of China since the empires of the past. Tibet had governed itself since 1912 but had few soldiers and no recognised allies."
+    consequence: "Tibet signed an agreement that promised it self-rule. After the rising of 1959 the Dalai Lama fled to India, most monasteries were destroyed, and Tibetan Buddhism spread around the world in exile."
+  dien-bien-phu:
+    cause: "France wanted to draw the Viet Minh into open battle and dropped an army into a remote valley, sure that no one could get artillery there."
+    consequence: "Thousands of porters hauled the guns through the jungle. The garrison surrendered after 56 days, France left Indochina, and rebels from Algeria to Africa took heart."
+  missile-crisis:
+    cause: "Khrushchev placed nuclear missiles in Cuba to protect Castro from invasion and to answer American missiles in Turkey."
+    consequence: "After thirteen days the Soviets withdrew them, in return for a promise not to invade and a secret deal over Turkey. A hotline and the first test-ban treaty followed."
+  prague-spring:
+    cause: "Czechoslovakia's own communists had ended censorship and promised \"socialism with a human face\". Moscow feared that the idea would spread."
+    consequence: "Half a million troops ended the experiment overnight. Many across the world lost their faith in Soviet communism, and the reformers' ideas came back in 1989."
+  khmer-rouge:
+    ask: happened
+    cause: "The Vietnam War and American bombing had wrecked Cambodia. Pol Pot's communists wanted to erase cities, money, religion and educated people, and start again from year zero."
+    consequence: "Between 1.5 and 2 million people died of murder, hunger and overwork in under four years. Vietnam invaded and ended it in 1979; only a few leaders were ever tried."
+  soviet-afghan-war:
+    cause: "Moscow sent troops to save a communist government that was losing control of the country to rebels."
+    consequence: "Over a million Afghans died and millions fled. Fighters armed by the United States, Pakistan and Saudi Arabia wore the Soviets down, and out of that war came both the Taliban and al-Qaeda."
+  maya-genocide:
+    ask: happened
+    cause: "Guatemala's army, fighting left-wing guerrillas, treated the whole Maya population of the highlands as the enemy."
+    consequence: "Hundreds of villages were wiped out. A UN-backed commission counted over 200,000 dead in the whole war, most of them Maya, and called the army's actions genocide."
+  sarajevo-siege:
+    cause: "Bosnia voted for independence. Bosnian Serb forces, backed by Belgrade, surrounded the capital to divide it and the country."
+    consequence: "Snipers and shells killed over 11,000 people in the longest siege of a capital in modern times. NATO bombing and the Dayton agreement ended the war, leaving Bosnia split in two."
+  rwanda-genocide:
+    ask: happened
+    cause: "Colonial rule had hardened Hutu and Tutsi into rival groups. When the president's plane was shot down, extremists set in motion a plan to kill every Tutsi."
+    consequence: "Neighbours killed neighbours while the UN withdrew most of its troops. Tutsi rebels stopped the killing and have ruled since, and the flight of the killers into Congo set off an even deadlier war."
+  nine-eleven:
+    ask: happened
+    cause: "Al-Qaeda wanted to drive the United States out of the Middle East, punish it for backing Israel and Arab rulers, and provoke a wider war with Islam."
+    consequence: "Nearly 3,000 people died. The United States answered with wars in Afghanistan and Iraq, secret prisons and mass surveillance, and the \"war on terror\" shaped two decades."
+  yemen-war:
+    cause: "The Houthis, a Zaydi movement from the north, took advantage of a weak government after the Arab Spring. Saudi Arabia saw the hand of Iran and began bombing in 2015."
+    consequence: "The UN estimated some 377,000 deaths by the end of 2021, most of them from hunger and disease. The Houthis still hold the capital and have fired on ships in the Red Sea."

@@ -323,6 +323,7 @@ export const LensContent = z.object({
   images: z.array(LensImage).default([]),
   cards: z.array(LensCard).default([]),
   /** Why and what it changed, for events already on the chart (keyed by event id). */
-  notes: z.record(z.string(), z.object(WhyAndAfter)).default({}),
+  /** `ask: happened` heads the cause "Why it happened" where nothing was fought (a treaty, a genocide). */
+  notes: z.record(z.string(), z.object({ ...WhyAndAfter, ask: z.enum(['fought', 'happened']).optional() })).default({}),
 });
 export type LensContent = z.infer<typeof LensContent>;
