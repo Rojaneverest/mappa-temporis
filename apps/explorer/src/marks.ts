@@ -1,6 +1,6 @@
 // The interface's marks, drawn as one set for this chart (decision 71). Each has an ancestor in a printed atlas: the
-// compass rose of a sea chart, a reading glass, the printer's pointing hand, the rule that swells in the middle, the
-// black-and-white scale of a map, a patch of hand colouring in an inked line. Ink and paper only; colour comes from CSS.
+// compass rose of a sea chart, a reading glass, the printer's pointing hand, the rule that swells in the middle,
+// a patch of hand colouring in an inked line. Ink and paper only; colour comes from CSS.
 const INK = 'var(--ink)', PAPER = 'var(--paper)';
 const at = (deg: number, r: number) => { const t = ((deg - 90) * Math.PI) / 180; return [Math.cos(t) * r, Math.sin(t) * r].map((v) => +v.toFixed(2)) as [number, number]; };
 const poly = (pts: [number, number][]) => `M${pts.map((p) => p.join(' ')).join('L')}Z`;
@@ -45,16 +45,11 @@ export const RULE = '<svg class="rule" viewBox="0 0 100 4" preserveAspectRatio="
 /** A tick made with the pen, in its little printed box. */
 export const TICK = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path class="box" d="M4.300 4.700L18.900 4.100L19.500 18.700L4.700 19.300Z"/><path class="pen" d="M7.400 11.600C8.900 13 10 14.600 10.900 16.600C12.900 11.300 16.200 6.300 21.700 2.200C17.300 7.500 13.900 13.300 11.700 20C11 20.300 10.600 20.200 10.200 19.600C9.200 16.900 8 14.600 6.400 12.700C6.500 12 6.900 11.700 7.400 11.600Z"/></svg>';
 
+/** Close: two strokes of the pen in an inked ring, the same wherever something can be put away. */
+export const SHUT = `<svg class="cross" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${PAPER}" stroke="${INK}" stroke-width="1.800"/><circle cx="20" cy="20" r="15.300" fill="none" stroke="${INK}" stroke-width=".700"/><path d="M13.200 12.600C16 15.800 23.500 23.600 27.300 27.600M27.200 12.800C23.300 16.800 16.300 24 12.900 27.400" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>`;
+
 /** A leaf that ends a page, the same one the rose wears. */
 export const LEAF = '<svg class="leaf" viewBox="-9 -13 18 15" aria-hidden="true"><path d="M0 -12C2.600 -8 3.400 -5.400 0 -.6C-3.400 -5.400 -2.600 -8 0 -12Z"/><path d="M-1.200 -1.500C-5.500 -3 -7.500 -6.500 -6 -9.500C-5.200 -6.800 -3.200 -5.600 -1.600 -4.500M1.200 -1.500C5.500 -3 7.500 -6.500 6 -9.500C5.200 -6.800 3.200 -5.600 1.600 -4.500" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>';
-
-/** The scale of a sheet: black and white by turns, four to each stretch between two names. */
-export function scaleBar(w: number, parts: number): string {
-  const s = w / parts, out: string[] = [];
-  for (let i = 0; i < parts; i++) for (let k = 0; k < 4; k++) out.push(`<rect x="${(i * s + (k * s) / 4).toFixed(1)}" y="${k % 2 ? 4 : 0}" width="${(s / 4).toFixed(1)}" height="4" fill="${INK}"/>`);
-  for (let i = 0; i <= parts; i++) out.push(`<path d="M${(i * s).toFixed(1)} -3V11" stroke="${INK}"/>`);
-  return `<svg class="bar" viewBox="-1 -4 ${w + 2} 16" width="${w + 2}" height="16" aria-hidden="true"><rect width="${w}" height="8" fill="${PAPER}" stroke="${INK}" stroke-width=".9"/>${out.join('')}</svg>`;
-}
 
 /** A word you can press, underlined by a swelled rule; `hand` points at it. */
 export const word = (text: string, attrs = '', hand = false) => `<button type="button" class="word" ${attrs}>${hand ? HAND : ''}<span>${text}${RULE}</span></button>`;
