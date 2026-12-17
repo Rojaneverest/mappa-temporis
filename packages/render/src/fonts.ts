@@ -61,7 +61,8 @@ export const ROLES: Record<TextRole, RoleStyle> = {
   'lane-major': sans(600, false, 0.01, 1),
   'lane-minor': sans(400, false, 0.01, 1),
   segment: sans(400, true, 0.01, 1),
-  endonym: { families: ['Noto Serif TC', ...FALLBACK], weight: 600, italic: false, tracking: 0, leading: 1.02, wght: 600 },
+  // The book face first, so that a Latin, Greek or Cyrillic name is set whole in one typeface.
+  endonym: { families: ['Source Serif', 'Noto Serif TC', ...FALLBACK], weight: 600, italic: false, tracking: 0, leading: 1.02, wght: 600 },
   'label-strong': sans(600, false, 0, 1.12),
   label: sans(400, false, 0, 1.16),
   whisper: sans(400, true, 0, 1.16),

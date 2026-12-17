@@ -62,7 +62,7 @@ lanes:
 
   - id: greco-bactria
     name: Greco-Bactrian kingdom
-    endonym: { text: "Βακτριανή", script: Grek, translit: "Baktrianḗ" }
+    endonym: { text: "ΒΑΚΤΡΙΑΝΗ", script: Grek, translit: "Baktrianḗ" }
     region: steppe
     group: central-asia
     sphere: hellenic

@@ -566,6 +566,8 @@ const stats = { lanes: visibleLanes.length, events: 0, drawnEvents: 0, images: 0
 function text(spec: TextSpec & { x: number; y: number; rot?: 0 | -90; fade?: Fade; alpha?: number; ref?: string; layer?: string; tints?: Item['tints'] }): TextItem {
   // The label face has no ʻokina and borrows one that stands too wide: the opening quote is the same shape.
   if (spec.role !== 'endonym') spec = { ...spec, text: spec.text.replace(/ʻ/g, '‘') };
+  // The Bactrian letter sho looks exactly like thorn, which our book face does have.
+  else spec = { ...spec, text: spec.text.replace(/Ϸ/g, 'Þ') };
   const m = measure(ck, fonts, spec);
   const t: TextItem = { k: 'text', ...spec, lines: m.lines, lineH: m.lineH, h: m.h };
   t.b = spec.rot === -90 ? [spec.x, spec.y, spec.x + m.h, spec.y + spec.w] : [spec.x, spec.y, spec.x + spec.w, spec.y + m.h];
@@ -584,7 +586,7 @@ const fitWidth = (spec: Omit<TextSpec, 'w'>) => measure(ck, fonts, { ...spec, w:
   layers.text.push(text({ role: 'subtitle', text: sheet.subtitle, size: sub, color: INK_SOFT, align: 'left', w: width, x: x2, y: base - size * 0.74 }));
   layers.text.push(text({
     role: 'specimen', size: sub * 0.56, color: INK_SOFT, align: 'left', w: width, x: x2, y: base - size * 0.2,
-    text: 'Names in their own scripts: Sumer 𒆠𒂗𒄀 · Egypt 𓆎𓅓𓏏𓊖 · Persia 𐎱𐎠𐎼𐎿 · Hellas Ἑλλάς · Han 漢 · Aksum አክሱም',
+    text: 'Names in their own scripts: Sumer 𒆠𒂗𒄀 · Egypt 𓆎𓅓𓏏𓊖 · Persia 𐎱𐎠𐎼𐎿 · Hellas ΕΛΛΑΣ · Han 漢 · Aksum አክሱም',
   }));
 }
 grid.mark(0, 0, width, yTop - 40);
@@ -1439,9 +1441,9 @@ function placeLabel(p: PlacedLane, ev: LabelSpec, yy: number, prom: Prominence, 
     if (!m) { m = measure(ck, fonts, { role: st.role, text: ev.text, pre, size: st.size, color: st.color, align, w: Math.abs(key) }); measured.set(key, m); }
     return { m, w: Math.abs(key) };
   };
-  // Never wrap narrower than the longest word (no mid-word breaks).
+  // Never wrap narrower than the longest word (no mid-word breaks), with room for the rounding in measureAt.
   const longestWord = Math.max(...`${pre ?? ''} ${ev.text}`.split(/\s+/).filter(Boolean).map((word) => fitWidth({ role: st.role, text: word, size: st.size, color: st.color, align: 'left' })));
-  const minWrap = Math.max(Math.min(320, LABEL_MAX_W[prom]), longestWord + 12);
+  const minWrap = Math.max(Math.min(320, LABEL_MAX_W[prom]), longestWord + 22);
   /** A spot beside the lane on one side, `reach` past the usual gap, shifted `shift` from the date. */
   const tryAt = (side: 1 | -1, reach: number, shift: number) => {
     const edge = side === 1 ? p.cxAt(yy) + p.halfAt(yy) : p.cxAt(yy) - p.halfAt(yy);

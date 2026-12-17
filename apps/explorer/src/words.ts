@@ -12,3 +12,15 @@ export const amp = (s: string) => esc(s).replace(/ &amp; /g, ' <i class="amp">&a
 
 /** The flat version of an engraving, to be multiplied onto the paper. */
 export const plateUrl = (id: string, w: 640 | 900) => `${import.meta.env.BASE_URL}img/${id}/plate-${w}.webp`;
+
+/** As many whole sentences as fit in about that many letters (always at least one). */
+export function firstSentences(text: string, letters: number): string {
+  if (text.length <= letters) return text;
+  let end = 0;
+  for (const m of text.matchAll(/(?<![A-Z]|\b(?:c|ca|St|Dr|Mr|r|b|d|fl|lit|AD|BC))[.!?]["”’)]*\s+(?=[A-Z0-9“"])/g)) {
+    const at = m.index + m[0].trimEnd().length;
+    if (end && at > letters) break;
+    end = at;
+  }
+  return end && text.length - end > 60 ? text.slice(0, end) : text;
+}

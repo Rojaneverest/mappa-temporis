@@ -7,7 +7,7 @@ import { formatYear } from '../../../packages/core/src/dates.ts';
 import { inked } from './inks.ts';
 import { GLASS, RULE, TICK, word } from './marks.ts';
 import { Search, typedYear } from './search.ts';
-import { amp, esc, inEras, plainDates, plateUrl } from './words.ts';
+import { amp, esc, firstSentences, inEras, plainDates, plateUrl } from './words.ts';
 
 export type Tab = 'lenses' | 'threads' | 'time';
 type Lens = NonNullable<DisplayList['lenses']>[number];
@@ -162,8 +162,8 @@ export class Contents {
   get height(): number {
     const of = (s: string) => this.el.querySelector<HTMLElement>(s)!.offsetHeight;
     if (this.el.classList.contains('finding')) return of('.find') + 350; // seven finds
-    // On the page of the ages the world as it was drawn then stands in for the world map.
-    return of('.find') + of('.tabs') + this.pages.scrollHeight + of('.say') + 12 + of('.under') + of('footer') + (this.tab === 'time' ? 150 : 0);
+    // The threads and the ages are long lists: there the world map steps aside for their pictures.
+    return of('.find') + of('.tabs') + this.pages.scrollHeight + of('.say') + 12 + of('.under') + of('footer') + (this.tab === 'lenses' ? 0 : 150);
   }
 
   set(state: Partial<ContentsState>) {
@@ -279,7 +279,7 @@ export class Contents {
   private time(): string {
     const ages = Object.values(this.folio.entries).filter((e) => e.kind === 'era').sort((a, b) => a.box[1] - b.box[1]);
     const born = this.state.born;
-    return ages.map((e) => `<button type="button" class="row age" data-pick="${e.id}" data-say="${esc(e.note ?? '')}" data-plate="${e.plate ?? ''}" style="${inked(e.color ?? '#6B5F55')}"><i class="patch"></i><span>${amp(e.title)}</span><small>${inEras(plainDates(e.dates))}</small></button>`).join('')
+    return ages.map((e) => `<button type="button" class="row age" data-pick="${e.id}" data-say="${esc(firstSentences(e.note ?? '', 124))}" data-plate="${e.plate ?? ''}" style="${inked(e.color ?? '#6B5F55')}"><i class="patch"></i><span>${amp(e.title)}</span><small>${inEras(plainDates(e.dates))}</small></button>`).join('')
       + `<form class="row life${born ? ' on' : ''}" style="${inked('#B8392D')}" data-say="Your years, marked across the whole chart. They stay in this browser."><i class="patch"></i><label for="born">Your lifetime</label>${born
         ? `<small>${born} – today</small>${word('take off', 'data-unborn')}<input id="born" type="hidden" value="${born}">`
         : `<input id="born" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="year of birth" aria-label="Year of birth"><button type="submit" class="word"><span>mark it${RULE}</span></button>`}</form>`;

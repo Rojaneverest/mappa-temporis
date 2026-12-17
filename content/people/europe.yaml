@@ -7,7 +7,7 @@ people:
   - { id: p-socrates, name: Socrates, lane: athens, life: "c. 470 – 399 BCE", role: "philosopher, put to death by Athens", themes: [ideas], prominence: 2, sources: [wikipedia:Socrates] }
   - { id: p-plato, name: Plato, lane: athens, life: "c. 428 – 348 BCE", role: "philosopher, founder of the Academy", themes: [ideas, government], prominence: 2, sources: [wikipedia:Plato] }
   - { id: p-aristotle, name: Aristotle, lane: athens, life: "384 – 322 BCE", role: "philosopher, tutor of Alexander", themes: [ideas], prominence: 2, sources: [wikipedia:Aristotle] }
-  - { id: p-alexander, name: Alexander the Great, lane: alexander-empire, life: "356 – 323 BCE", role: "conqueror from Greece to India", themes: [war], prominence: 2, endonym: { text: "Ἀλέξανδρος", script: Grek, translit: Aléxandros }, sources: [wikipedia:Alexander_the_Great] }
+  - { id: p-alexander, name: Alexander the Great, lane: alexander-empire, life: "356 – 323 BCE", role: "conqueror from Greece to India", themes: [war], prominence: 2, endonym: { text: "ΑΛΕΞΑΝΔΡΟΣ", script: Grek, translit: Aléxandros }, sources: [wikipedia:Alexander_the_Great] }
   - { id: p-archimedes, name: Archimedes, lane: roman-republic, life: "c. 287 – 212 BCE", role: "mathematician of Syracuse", themes: [science], prominence: 3, sources: [wikipedia:Archimedes] }
   - { id: p-cicero, name: Cicero, lane: roman-republic, life: "106 – 43 BCE", role: "orator and statesman", themes: [art, government], prominence: 3, sources: [wikipedia:Cicero] }
   - { id: p-julius-caesar, name: Julius Caesar, lane: roman-republic, life: "100 – 44 BCE", role: "general and dictator", themes: [government, war], prominence: 2, sources: [wikipedia:Julius_Caesar] }

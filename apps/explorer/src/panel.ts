@@ -4,7 +4,7 @@
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
 import { inked } from './inks.ts';
 import { HAND, LEAF, RULE, word } from './marks.ts';
-import { amp, esc, inEras, plainDates, plateUrl } from './words.ts';
+import { amp, esc, firstSentences, inEras, plainDates, plateUrl } from './words.ts';
 
 const RELATION: Record<string, string> = {
   succeeds: 'After', becomes: 'Becomes', 'splits-into': 'Splits into', 'merges-into': 'Absorbed by', conquers: 'Conquers', influences: 'Influences',
@@ -32,16 +32,8 @@ function nativeSize(text: string): number {
   return Math.round(Math.max(19, Math.min(60, 330 / em)));
 }
 
-/** As many whole sentences as fit in about that many letters (always at least one). */
-function firstSentences(text: string, letters: number): string {
-  let end = 0;
-  for (const m of text.matchAll(/(?<![A-Z]|\b(?:c|ca|St|Dr|Mr|r|b|d|fl|lit|AD|BC))[.!?]["”’)]*\s+(?=[A-Z0-9“"])/g)) {
-    const at = m.index + m[0].trimEnd().length;
-    if (end && at > letters) break;
-    end = at;
-  }
-  return end && text.length - end > 60 ? text.slice(0, end) : text;
-}
+/** The carved capitals have no Vietnamese letters: those names stand in the small capitals of the book face. */
+const bookFace = (name: string) => (/[\u1e00-\u1effơưƠƯ]/u.test(name) ? ' book' : '');
 
 export class Panel {
   private el: HTMLElement;
@@ -151,14 +143,14 @@ export class Panel {
     // Names stand in carved capitals; a whole sentence would be hard to read in them.
     const said = e.kind === 'event' || e.kind === 'image' || e.kind === 'daily' || e.kind === 'climate';
     const size = said ? 'said' : e.title.length <= 19 ? 'xl' : e.title.length <= 34 ? 'l' : 'm';
-    const latin = !!e.endonym && /^[\p{Script=Latin}\p{M}\s\p{P}]+$/u.test(e.endonym.text), marked = latin && /\p{M}/u.test(e.endonym!.text.normalize('NFC'));
-    const native = e.endonym ? `<p class="native${latin ? ' latin' : ''}${marked ? ' marked' : ''}" style="font-size:${latin ? Math.min(23, Math.round(430 / e.endonym.text.length)) : nativeSize(e.endonym.text)}px">${esc(e.endonym.text)}${e.endonym.translit ? `<small>${esc(e.endonym.translit)}</small>` : ''}</p>` : '';
+    const latin = !!e.endonym && /^[\p{Script=Latin}\p{M}\s\p{P}]+$/u.test(e.endonym.text), marked = latin && /[\p{M}\u0250-\u02af\u1e00-\u1eff]/u.test(e.endonym!.text.normalize('NFC'));
+    const native = e.endonym && e.endonym.text.toLowerCase() !== e.title.toLowerCase() ? `<p class="native${latin ? ' latin' : ''}${marked ? ' marked' : ''}" style="font-size:${latin ? Math.min(23, Math.round(430 / e.endonym.text.length)) : nativeSize(e.endonym.text)}px">${esc(e.endonym.text.replace(/Ϸ/g, 'Þ'))}${e.endonym.translit ? `<small>${esc(e.endonym.translit)}</small>` : ''}</p>` : '';
     const chapter = e.kind === 'lane' || e.kind === 'era' || e.kind === 'thread';
     const picture = chapter ? this.opening(e) : e.image ? this.picture(e) : '';
     const place = e.laneId && !chapter ? `<a href="#" data-go="${esc(e.laneId)}"><i class="patch s" style="--c:${this.inkOf(e.laneId, at)}"></i>${esc(e.laneName)}</a>` : esc(e.region);
     const what = { era: 'An age of the world', thread: 'A thread', conflict: 'A war', treaty: 'A treaty', spread: 'How a faith travelled', 'turning-point': `A turning point${e.lensName ? ` in ${esc(e.lensName.toLowerCase())}` : ''}` }[e.kind as string];
     const title = e.kind === 'voice' ? esc(e.quote!.speaker) : amp(e.title);
-    parts.push(`${picture}<header class="head${picture ? '' : ' plain'}"><p class="over">${what ?? place}</p>${native}<h2 class="${size}">${title}</h2><p class="dates">${inEras(plainDates(e.dates))}${e.kind === 'turning-point' ? `<span class="of">${place}</span>` : ''}</p>${RULE}</header>`);
+    parts.push(`${picture}<header class="head${picture ? '' : ' plain'}"><p class="over${bookFace(what ?? place)}">${what ?? place}</p>${native}<h2 class="${size}${bookFace(title)}">${title}</h2><p class="dates">${inEras(plainDates(e.dates))}${e.kind === 'turning-point' ? `<span class="of">${place}</span>` : ''}</p>${RULE}</header>`);
 
     // First the words that are ours: what it was, why it happened, what it changed.
     const own: string[] = [];
