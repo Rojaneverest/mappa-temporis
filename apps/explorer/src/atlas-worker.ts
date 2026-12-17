@@ -3,7 +3,7 @@
 // (decision 71): lines that follow the coast into the sea, dotted borders, and hand colouring gathered at the edges.
 import { geoEqualEarth, geoPath, geoContains } from 'd3-geo';
 import { feature } from 'topojson-client';
-import type { Feature, FeatureCollection, Geometry } from 'geojson';
+import type { Feature, FeatureCollection, Geometry, Position } from 'geojson';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import { ask } from './ask.ts';
 
@@ -119,9 +119,19 @@ function load(c: (typeof chunks)[number]) {
     c.polities = (feature(topo, topo.objects.polities) as FeatureCollection<Geometry, PolityProps>).features
       // Smaller shapes last, so vassals and city-states sit on top of the empires around them.
       .map((p) => ({ p, a: areaPath.area(p) ?? 0 })).sort((a, b) => b.a - a.a).map(({ p }) => p);
-    if (!land) { land = feature(topo, topo.objects.land) as FeatureCollection; base = null; }
+    if (!land) { land = lived(feature(topo, topo.objects.land) as FeatureCollection); base = null; }
   }).catch((err) => { c.loading = undefined; throw err; }); // asked for again the next time it is needed
   return c.loading;
+}
+
+/** The land without Antarctica, which nobody here ever held: its coast would only fringe the foot of the map. */
+function lived(all: FeatureCollection): FeatureCollection {
+  const north = (rings: Position[][]) => rings[0]!.some(([, lat]) => lat! > -58);
+  return { ...all, features: all.features.flatMap((f) => {
+    const g = f.geometry;
+    if (g.type === 'Polygon') return north(g.coordinates) ? [f] : [];
+    return g.type === 'MultiPolygon' ? [{ ...f, geometry: { ...g, coordinates: g.coordinates.filter(north) } }] : [f];
+  }) };
 }
 
 const alive = () => polities.filter((p) => p.properties.f <= year && p.properties.t >= year);

@@ -1917,40 +1917,55 @@ for (const c of lensContents) {
 }
 
 // ---------------------------------------------------------------- atmosphere: engravings in the open paper
-// Placed last, into whatever room the content left: each one takes the emptiest spot inside its
-// region and span, shrinking if it must, and is skipped (with a note) if there is no room at all.
+// Placed last, into whatever room the content left: each one takes an empty spot inside its region and span, beside
+// its own state if it can, shrinking if it must, and is skipped (with a note) if there is no room at all. Those with
+// the fewest places to go choose first.
 const { engravings: atmosphere, plates: plateDefs, pages: indexPages } = AtmosphereFile.parse(loadYaml(join(ROOT, 'content/atmosphere.yaml')));
 const occupied = grid.occupancy(4);
 const engravingBoxes: [number, number, number, number][] = [];
-const overlapsEngraving = (x: number, y: number, w: number, h: number) =>
-  engravingBoxes.some(([bx, by, bw, bh]) => x < bx + bw + 400 && bx < x + w + 400 && y < by + bh + 400 && by < y + h + 400);
-for (const e of atmosphere) {
-  const region = regionById.get(e.region);
-  const asset = manifest[e.id];
-  const sp = parseSpan(e.span);
-  if (!region || !asset || sp.end.year < year0 || sp.start.year > year1) continue;
-  const ya = Y(Math.max(year0, sp.start.year)), yb = Y(Math.min(year1, sp.end.year + 1));
-  const ext = regionExtent(region, ya, yb);
-  if (!ext) { console.log(`  · no room for engraving ${e.id} in ${e.region}`); stats.engravingsSkipped++; continue; }
-  const [rx0, rx1] = ext;
-  const long = ENGRAVING_SIZE[e.size];
-  let best: { x: number; y: number; w: number; h: number; score: number } | null = null;
-  // A strict pass first; crowded columns get a second, more lenient one (smaller, a little overlap).
-  const passes: [number, number][] = [[1, 1], [0.85, 1], [0.7, 1], [0.55, 1], [0.55, 2], [0.45, 2]];
-  for (const [f, slack] of passes) {
-    const maxOcc = ENGRAVING_MAX_OCCUPIED * slack;
-    const k = (long * f) / Math.max(asset.width, asset.height);
-    const w = asset.width * k, h = asset.height * k;
-    if (h > yb - ya || w > rx1 - rx0) continue;
-    const step = Math.max(150, Math.min(w, h) / 8);
-    for (let y = ya; y + h <= yb; y += step) {
-      for (let x = rx0; x + w <= rx1; x += step) {
-        const occ = occupied(x, y, w, h);
-        if (occ > maxOcc || overlapsEngraving(x, y, w, h)) continue;
-        // Prefer the emptiest spot, then the middle of the span.
-        const score = occ + Math.abs(y + h / 2 - (ya + yb) / 2) / (yb - ya) * 0.02;
-        if (!best || score < best.score) best = { x, y, w, h, score };
-      }
+const overlapsEngraving = (x: number, y: number, w: number, h: number, gap: number) =>
+  engravingBoxes.some(([bx, by, bw, bh]) => x < bx + bw + gap && bx < x + w + gap && y < by + bh + gap && by < y + h + gap);
+interface Spot { x: number; y: number; w: number; h: number; occ: number }
+/** Every place an engraving could take at a size (1 = as large as it wants), with how much is already written there. */
+function spotsFor(e: (typeof atmosphere)[number], f: number, slack: number, ya: number, yb: number, rx0: number, rx1: number): Spot[] {
+  const asset = manifest[e.id]!, out: Spot[] = [];
+  const k = (ENGRAVING_SIZE[e.size] * f) / Math.max(asset.width, asset.height), w = asset.width * k, h = asset.height * k;
+  if (h > yb - ya || w > rx1 - rx0) return out;
+  const step = Math.max(150, Math.min(w, h) / 8);
+  for (let y = ya; y + h <= yb; y += step) {
+    for (let x = rx0; x + w <= rx1; x += step) {
+      const occ = occupied(x, y, w, h);
+      if (occ <= ENGRAVING_MAX_OCCUPIED * slack) out.push({ x, y, w, h, occ });
+    }
+  }
+  return out;
+}
+const waiting = atmosphere.flatMap((e) => {
+  const region = regionById.get(e.region), sp = parseSpan(e.span);
+  if (!region || !manifest[e.id] || sp.end.year < year0 || sp.start.year > year1) return [];
+  const ya = Y(Math.max(year0, sp.start.year)), yb = Y(Math.min(year1, sp.end.year + 1)), ext = regionExtent(region, ya, yb);
+  return [{ e, ya, yb, ext, room: ext ? spotsFor(e, 0.7, 1, ya, yb, ...ext).length : 0 }];
+}).sort((a, b) => a.room - b.room);
+for (const { e, ya, yb, ext } of waiting) {
+  const asset = manifest[e.id]!;
+  const homes = e.lanes.map((id) => placed.get(id)).filter((p) => !!p);
+  /** How far a spot is from its own state, as that state stands at the spot's date. */
+  const away = (s: Spot) => {
+    const mid = s.y + s.h / 2;
+    return homes.length ? Math.min(...homes.map((p) => { const x = p.cxAt(Math.min(Math.max(mid, p.top), p.bottom)); return Math.max(0, s.x - x, x - s.x - s.w) + Math.max(0, p.top - mid, mid - p.bottom); })) : 0;
+  };
+  // Prefer the emptiest spot, then the nearest to home, then the middle of the span.
+  const score = (s: Spot) => s.occ + Math.abs(s.y + s.h / 2 - (ya + yb) / 2) / (yb - ya) * 0.02 + Math.min(away(s) / 40000, 0.2);
+  let best: Spot | undefined;
+  // Strict passes first; crowded columns get more lenient ones (a little overlap, then small vignettes set closer).
+  // Those with a home try beside it before they try anywhere else, though the largest don't shrink much for it.
+  const passes: [size: number, slack: number, gap: number][] = [[1, 1, 400], [0.85, 1, 400], [0.7, 1, 400], [0.55, 1, 400], [0.55, 2, 400], [0.45, 2, 300], [0.36, 1.6, 200], [0.28, 1.6, 200]];
+  for (const reach of homes.length ? [2200, Infinity] : [Infinity]) {
+    for (const [f, slack, gap] of ext ? passes : []) {
+      if (reach < Infinity && f < (e.size === 'l' ? 0.7 : 0.45)) break;
+      best = spotsFor(e, f, slack, ya, yb, ...ext!).filter((s) => away(s) <= reach && !overlapsEngraving(s.x, s.y, s.w, s.h, gap))
+        .reduce<Spot | undefined>((a, b) => (a && score(a) <= score(b) ? a : b), undefined);
+      if (best) break;
     }
     if (best) break;
   }
