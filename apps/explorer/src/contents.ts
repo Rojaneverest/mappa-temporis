@@ -1,5 +1,5 @@
 // The index: one sheet, hung from the rose, set like an atlas's contents page. Find a name or a year; look through a
-// lens; follow a thread; mark an age. Point at a line and the brush passes over it, and its engraving comes out of the
+// lens; follow a thread; mark an age. Point at a line and its engraving comes out of the
 // paper below.
 import type { DisplayList } from '../../../packages/render/src/displaylist.ts';
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
@@ -13,7 +13,7 @@ export type Tab = 'lenses' | 'threads' | 'time';
 type Lens = NonNullable<DisplayList['lenses']>[number];
 const TABS: [Tab, string, string][] = [['lenses', 'Lenses', 'K'], ['threads', 'Threads', 'T'], ['time', 'Ages', 'L']];
 
-export interface ContentsState { lens: string | null; threads: ReadonlySet<string>; engravings: boolean; born: number | null; only: string | null; age: string | null }
+export interface ContentsState { lens: string | null; threads: ReadonlySet<string>; engravings: boolean; born: number | null; age: string | null }
 
 export class Contents {
   private el: HTMLElement;
@@ -30,13 +30,14 @@ export class Contents {
   private active = 0;
   private years = { first: 0, last: 0 };
   private marksOf: (e: FolioEntry) => string;
-  state: ContentsState = { lens: null, threads: new Set(), engravings: true, born: null, only: null, age: null };
+  state: ContentsState = { lens: null, threads: new Set(), engravings: true, born: null, age: null };
 
   onLens: (id: string | null) => void = () => {};
-  onOnly: (color: string | null) => void = () => {};
+  onKey: () => void = () => {};
   onThread: (id: string) => void = () => {};
   onPick: (id: string) => void = () => {};
-  onYear: (year: number) => void = () => {};
+  onYear: (year: number, fromSearch: boolean) => void = () => {};
+  onExample: (id: string) => void = () => {};
   /** An age is marked on the chart, or taken off; its page is asked for separately. */
   onAge: (id: string) => void = () => {};
   onRead: (id: string) => void = () => {};
@@ -55,6 +56,8 @@ export class Contents {
     this.years = years;
     this.search = new Search(folio);
     this.marksOf = (e) => mark(e, colorOf(e));
+    const silk = folio.entries['thread:silk-road'];
+    const exampleYear = typedYear('70 BCE')!;
     el.innerHTML = `
       <form class="find" role="search">${GLASS}
         <input type="text" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Find a name, place or year" aria-label="Find a name, a place or a year" role="combobox" aria-expanded="false" aria-controls="found">
@@ -68,6 +71,17 @@ export class Contents {
         <div class="under"></div>
         <figure class="plate" aria-hidden="true"></figure>
         <footer><button type="button" class="switch" role="switch" data-engravings>Engravings in the paper${TICK}</button><p>Every picture names its source. <button type="button" class="credit-link" data-credits>Credits</button></p></footer>
+        <details class="guide">
+          <summary>How to read the atlas</summary>
+          <div>
+            <p>Time runs down the page. Drag left to travel east, or drag right to travel west. Recent centuries have more space per year.</p>
+            <p>Pinch, use the wheel or double-click to zoom in. Select a colored line to read its history. Select a year on the ruler to see what happened elsewhere.</p>
+            <p>Lenses highlight a theme. Threads follow a story across places. Ages mark a period on the chart.</p>
+            <p class="keys">Use the arrow keys to move, + and − to zoom, 0 to reset, and / to search.</p>
+            ${silk?.events?.length ? word('Follow the Silk Road', 'data-example') : ''}
+            ${years.first <= exampleYear && years.last >= exampleYear ? word('Explore 70 BCE', 'data-example-year') : ''}
+          </div>
+        </details>
       </div>`;
     this.input = el.querySelector('input')!;
     this.found = el.querySelector('#found')!;
@@ -75,6 +89,13 @@ export class Contents {
     this.say = el.querySelector('.say')!;
     this.plate = el.querySelector('.plate')!;
     const clear = el.querySelector<HTMLButtonElement>('.clear')!;
+    const guide = el.querySelector('details')!;
+    guide.addEventListener('toggle', () => this.onPage());
+    guide.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (silk && target.closest('[data-example]')) this.onExample(silk.id.slice('thread:'.length));
+      if (target.closest('[data-example-year]')) this.onYear(exampleYear, false);
+    });
     this.input.addEventListener('input', () => this.run());
     this.input.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') { e.preventDefault(); this.move(1); }
@@ -85,13 +106,14 @@ export class Contents {
     el.querySelector('.shut')!.addEventListener('click', () => this.toggle(false));
     this.found.addEventListener('click', (e) => {
       const i = (e.target as HTMLElement).closest<HTMLElement>('[data-hit]')?.dataset.hit;
-      if (i !== undefined) this.take(this.hits[Number(i)]);
+      if (i !== undefined) {
+        this.highlight(Number(i));
+        this.take(this.hits[this.active]);
+      }
     });
     this.found.addEventListener('pointermove', (e) => {
       const i = Number((e.target as HTMLElement).closest<HTMLElement>('[data-hit]')?.dataset.hit ?? NaN);
-      if (Number.isNaN(i) || i === this.active) return;
-      this.active = i;
-      this.found.querySelectorAll('[data-hit]').forEach((h, k) => h.setAttribute('aria-selected', String(k === i)));
+      if (!Number.isNaN(i)) this.highlight(i);
     });
     const tabs = el.querySelector<HTMLElement>('.tabs')!;
     tabs.addEventListener('click', (e) => {
@@ -114,8 +136,9 @@ export class Contents {
       else this.onBorn('');
     });
     el.querySelector('.under')!.addEventListener('click', (e) => {
-      const c = (e.target as HTMLElement).closest<HTMLElement>('[data-only]')?.dataset.only;
-      if (c) this.onOnly(this.state.only === c ? null : c);
+      const target = e.target as HTMLElement;
+      if (target.closest('[data-key]')) this.onKey();
+      if (target.closest('[data-clear-lens]')) this.onLens(null);
       const read = (e.target as HTMLElement).closest<HTMLElement>('[data-read]')?.dataset.read;
       if (read) this.onRead(read);
     });
@@ -146,7 +169,8 @@ export class Contents {
   get open(): boolean { return this.el.classList.contains('open'); }
 
   toggle(open = !this.open, tab?: Tab) {
-    if (tab) this.tab = tab;
+    if (!open || tab) this.el.querySelector('details')!.open = false;
+    if (tab) { this.clear(); this.tab = tab; }
     this.el.classList.toggle('open', open);
     this.el.inert = !open;
     if (open) this.render();
@@ -170,8 +194,9 @@ export class Contents {
   get height(): number {
     const of = (s: string) => this.el.querySelector<HTMLElement>(s)!.offsetHeight;
     if (this.el.classList.contains('finding')) return of('.find') + 350; // seven finds
+    if (this.el.querySelector('details')!.open) return of('.find') + 460;
     // The threads and the ages are long lists: there the world map steps aside for their pictures.
-    return of('.find') + of('.tabs') + this.pages.scrollHeight + of('.say') + 12 + of('.under') + of('footer') + (this.tab === 'lenses' ? 0 : 150);
+    return of('.find') + of('.tabs') + this.pages.scrollHeight + of('.say') + 12 + of('.under') + of('footer') + of('.guide') + (this.tab === 'lenses' ? 0 : 150);
   }
 
   set(state: Partial<ContentsState>) {
@@ -202,26 +227,34 @@ export class Contents {
     if (this.input.value) this.clear(); else this.toggle(false);
   }
 
+  private highlight(i: number) {
+    if (i === this.active) return;
+    this.active = i;
+    this.input.setAttribute('aria-activedescendant', 'hit-' + i);
+    this.found.querySelectorAll('[data-hit]').forEach((h, k) => h.setAttribute('aria-selected', String(k === i)));
+  }
+
   private move(d: number) {
     if (!this.hits.length) return;
-    this.active = (this.active + d + this.hits.length) % this.hits.length;
-    this.renderFound();
+    this.highlight((this.active + d + this.hits.length) % this.hits.length);
     this.found.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
   }
 
   private take(hit: FolioEntry | number | undefined) {
     if (hit === undefined) return;
     this.input.blur();
-    if (typeof hit === 'number') this.onYear(hit); else this.onPick(hit.id);
+    if (typeof hit === 'number') this.onYear(hit, true); else this.onPick(hit.id);
   }
 
   private renderFound() {
     const typing = !!this.input.value.trim();
+    if (typing && this.hits.length) this.input.setAttribute('aria-activedescendant', 'hit-' + this.active);
+    else this.input.removeAttribute('aria-activedescendant');
     this.found.innerHTML = !typing ? '' : this.hits.map((h, i) => {
       const [m, title, sub] = typeof h === 'number'
         ? ['<i class="mark year"></i>', inEras(formatYear(h)), 'Everything happening around this year']
         : [this.marksOf(h), esc(h.title), inEras(about(h))];
-      return `<button type="button" class="hit" role="option" data-hit="${i}" aria-selected="${i === this.active}" tabindex="-1">${m}<span><b>${title}</b>${sub}</span></button>`;
+      return `<button type="button" class="hit" id="hit-${i}" role="option" data-hit="${i}" aria-selected="${i === this.active}" tabindex="-1">${m}<span><b>${title}</b>${sub}</span></button>`;
     }).join('') || '<p class="none">Of that the chart is silent. Try part of the name, or a year.</p>';
   }
 
@@ -235,9 +268,12 @@ export class Contents {
     }
     const age = this.state.age ? this.folio.entries[this.state.age] : undefined;
     this.el.dataset.page = this.tab;
+    const focused = this.pages.querySelector<HTMLElement>(':focus');
+    const focusIndex = focused ? [...this.pages.children].indexOf(focused) : -1;
     this.pages.innerHTML = this.tab === 'lenses' ? this.lenses() : this.tab === 'threads' ? this.threads() : this.time();
     const lens = this.dl.lenses?.find((l) => l.id === this.state.lens);
-    this.el.querySelector('.under')!.innerHTML = this.tab === 'lenses' && lens ? keyOf(lens, this.state.only) : this.tab === 'time' && age ? `<p class="read">${word(`Read about ${amp(/^(The|Classical|Contemporary|Early Modern|Revolutions|World)/.test(age.title) ? age.title : `the ${age.title}`)}`, `data-read="${age.id}"`)}</p>` : '';
+    this.el.querySelector('.under')!.innerHTML = this.tab === 'lenses' && lens ? `<div class="lens-actions">${lens.forms?.length ? word('View key', 'data-key') : ''}${word('Clear lens', 'data-clear-lens')}</div>` : this.tab === 'time' && age ? `<p class="read">${word(`Read about ${amp(/^(The|Classical|Contemporary|Early Modern|Revolutions|World)/.test(age.title) ? age.title : `the ${age.title}`)}`, `data-read="${age.id}"`)}</p>` : '';
+    if (focusIndex >= 0) (this.pages.children[focusIndex] as HTMLElement | undefined)?.focus({ preventScroll: true });
     this.el.querySelector('[data-engravings]')!.setAttribute('aria-checked', String(this.state.engravings));
     this.tell();
     this.picture();
@@ -252,7 +288,7 @@ export class Contents {
 
   private tell(text?: string) {
     const lens = this.dl.lenses?.find((l) => l.id === this.state.lens), age = this.state.age ? this.folio.entries[this.state.age] : undefined;
-    this.say.textContent = text ?? (this.tab === 'lenses' ? lens?.note ?? 'A lens lights up one theme and lets the rest of the chart step back.'
+    this.say.textContent = text ?? (this.tab === 'lenses' ? lens?.note ?? 'Choose a theme to highlight it across the chart.'
       : this.tab === 'threads' ? 'A thread follows one story from place to place.' : age ? firstSentences(age.note ?? '', 124) : 'Mark an age on the chart, or your own years.');
   }
 
@@ -275,22 +311,22 @@ export class Contents {
 
   private lenses(): string {
     const on = this.state.lens;
-    return (this.dl.lenses ?? []).map((l) => `<button type="button" class="row" data-lens="${l.id}" aria-pressed="${l.id === on}" data-say="${esc(l.note)}" data-plate="${l.plate ?? ''}" style="${inked(l.color)}"><i class="patch"></i><span>${amp(l.name)}</span>${l.id === on ? '<em class="off">take off</em>' : ''}</button>`).join('');
+    return (this.dl.lenses ?? []).map((l) => `<button type="button" class="row" data-lens="${l.id}" aria-pressed="${l.id === on}" data-say="${esc(l.note)}" data-plate="${l.plate ?? ''}" style="${inked(l.color)}"><i class="patch"></i><span>${amp(l.name)}</span>${l.id === on ? '<em class="off">On</em>' : ''}</button>`).join('');
   }
 
   private threads(): string {
     return this.folio.threads.map((t) => {
       const on = this.state.threads.has(t.id);
-      return `<button type="button" class="row" data-thread="${t.id}" aria-pressed="${on}" data-say="${esc(t.note ?? '')}" data-plate="${t.plate ?? ''}" style="${inked(t.color)}"><i class="dots"></i><span>${amp(t.name)}</span>${on ? '<em class="off">take off</em>' : ''}</button>`;
+      return `<button type="button" class="row" data-thread="${t.id}" aria-pressed="${on}" data-say="${esc(t.note ?? '')}" data-plate="${t.plate ?? ''}" style="${inked(t.color)}"><i class="dots"></i><span>${amp(t.name)}</span>${on ? '<em class="off">On</em>' : ''}</button>`;
     }).join('');
   }
 
   private time(): string {
     const ages = Object.values(this.folio.entries).filter((e) => e.kind === 'era').sort((a, b) => a.box[1] - b.box[1]);
     const born = this.state.born;
-    return ages.map((e) => `<button type="button" class="row age" data-age="${e.id}" aria-pressed="${e.id === this.state.age}" data-say="${esc(firstSentences(e.note ?? '', 124))}" data-plate="${e.plate ?? ''}" style="${inked(e.color ?? '#6B5F55')}"><i class="patch"></i><span>${amp(e.title)}</span>${e.id === this.state.age ? '<em class="off">take off</em>' : `<small>${inEras(plainDates(e.dates))}</small>`}</button>`).join('')
+    return ages.map((e) => `<button type="button" class="row age" data-age="${e.id}" aria-pressed="${e.id === this.state.age}" data-say="${esc(firstSentences(e.note ?? '', 124))}" data-plate="${e.plate ?? ''}" style="${inked(e.color ?? '#6B5F55')}"><i class="patch"></i><span>${amp(e.title)}</span>${e.id === this.state.age ? '<em class="off">On</em>' : `<small>${inEras(plainDates(e.dates))}</small>`}</button>`).join('')
       + `<form class="row life${born ? ' on' : ''}" style="${inked('#B8392D')}" data-say="Your years, marked across the whole chart. They stay in this browser."><i class="patch"></i><label for="born">Your lifetime</label>${born
-        ? `<small>${born} – today</small>${word('take off', 'data-unborn')}<input id="born" type="hidden" value="${born}">`
+        ? `<small>${born} – today</small>${word('Clear', 'data-unborn')}<input id="born" type="hidden" value="${born}">`
         : `<input id="born" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="year of birth" aria-label="Year of birth"><button type="submit" class="word"><span>mark it${RULE}</span></button>`}</form>`;
   }
 }

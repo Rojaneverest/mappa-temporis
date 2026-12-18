@@ -1,7 +1,8 @@
-// The side sheet: the page of what you picked, opened like a chapter. A picture, the name in its own script, the name,
-// the years; then the words, with a large first letter and a quotation. The lane's colour runs down the margin as it runs
+// The side sheet: the page of what you picked, opened like a chapter. The name in its own script, the name,
+// the years, then the engraving and the words. The lane's colour runs down the margin as it runs
 // down the chart, changing where the chart changes, and fine lines lead from it to the dates.
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
+import { illustrated } from './collection.ts';
 import { inked } from './inks.ts';
 import { LEAF, RULE, SHUT, word } from './marks.ts';
 import { amp, esc, firstSentences, inEras, plainDates, plateUrl } from './words.ts';
@@ -29,7 +30,7 @@ function wikiSummary(title: string) {
 function nativeSize(text: string): number {
   let em = 0;
   for (const ch of text) em += /[ᄀ-ᇿ　-鿿가-힯\u{12000}-\u{1254f}\u{13000}-\u{1342f}]/u.test(ch) ? 1.04 : /\p{M}/u.test(ch) ? 0 : 0.6;
-  return Math.round(Math.max(19, Math.min(60, 330 / em)));
+  return Math.round(Math.max(19, Math.min(36, 315 / em)));
 }
 
 /** The carved capitals have no Vietnamese letters: those names stand in the small capitals of the book face. */
@@ -49,6 +50,7 @@ export class Panel {
   following: string | null = null;
   /** Called with a year when a Meanwhile link is clicked; with a thread id to follow (or null to stop). */
   onMeanwhile: (year: number) => void = () => {};
+  onResults: () => void = () => {};
   onFollow: (threadId: string | null) => void = () => {};
   /** What was going on elsewhere, for the end of a page (meanwhile.ts). */
   digest: (e: FolioEntry, year?: number) => string = () => '';
@@ -61,9 +63,10 @@ export class Panel {
     this.onSelect = onSelect;
     this.inkOf = inkOf;
     this.lensColor = lensColor;
-    el.innerHTML = `<button type="button" class="shut" aria-label="Close this page" title="Close (Esc)">${SHUT}</button><div class="body" tabindex="-1"></div>`;
+    el.innerHTML = `<div class="page-tools"><button type="button" class="results" hidden>Back to results</button><button type="button" class="shut" aria-label="Close this page" title="Close (Esc)">${SHUT}</button></div><div class="body" tabindex="-1"></div>`;
     this.body = el.querySelector('.body')!;
     el.inert = true;
+    el.querySelector('.results')!.addEventListener('click', () => this.onResults());
     el.querySelector('.shut')!.addEventListener('click', () => this.onSelect('', false));
     el.addEventListener('click', (e) => {
       const t = e.target as HTMLElement;
@@ -80,7 +83,14 @@ export class Panel {
     });
   }
 
+  offerResults() {
+    const results = this.el.querySelector<HTMLButtonElement>('.results')!;
+    results.hidden = false;
+    results.focus({ preventScroll: true });
+  }
+
   private reveal(open: boolean) {
+    if (!open) this.el.querySelector<HTMLElement>('.results')!.hidden = true;
     this.el.classList.toggle('open', open);
     this.el.inert = !open;
     this.onToggle(open);
@@ -99,7 +109,7 @@ export class Panel {
         if (!w) { slot.closest('section')?.remove(); return; }
         // A first few sentences; the rest for whoever wants it. Where it is all we have, it opens the page.
         const lead = slot.classList.contains('lead'), start = firstSentences(w.extract, lead ? 400 : 240), more = start.length < w.extract.length;
-        const set = (text: string) => `<p class="${lead ? `lead${text.length > 150 ? ' first' : ''}` : ''}">${esc(text)}</p>`, from = `<p class="from">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0</p>`;
+        const set = (text: string) => `<p class="${lead ? 'lead' : ''}">${esc(text)}</p>`, from = `<p class="from">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0</p>`;
         slot.innerHTML = set(start) + (more ? word('read on', 'data-more') : from);
         slot.querySelector('[data-more]')?.addEventListener('click', () => { slot.innerHTML = set(w.extract) + from; });
       });
@@ -119,7 +129,7 @@ export class Panel {
     this.el.style.cssText = inked(color);
     this.body.innerHTML = html;
     this.body.scrollTop = keep ? at : 0;
-    this.reveal(true);
+    if (!keep) this.reveal(true);
   }
 
   /** The ink of a thing: its lane's at that date, or its lens's, or its own. */
@@ -137,10 +147,10 @@ export class Panel {
     const i = th ? th.events.indexOf(e.id) : -1;
     if (!th || i < 0) return '';
     const prev = th.events[i - 1], next = th.events[i + 1];
-    return `<div class="follow" style="${inked(th.color)}"><p><a href="#" data-go="thread:${esc(th.id)}">${amp(th.name)}</a><small>${i + 1} of ${th.events.length}</small>${word('leave', 'data-follow="" aria-label="Leave the thread"')}</p>
-      <nav aria-label="${esc(th.name)}"><button type="button" class="word" ${prev ? `data-go="${esc(prev)}"` : 'disabled'} aria-label="The stop before"><span>back${RULE}</span></button>
-        <ol>${th.events.map((id, k) => `<li${k === i ? ' class="here"' : ''}><a href="#" data-go="${esc(id)}" title="${esc(this.folio.entries[id]?.title ?? '')}" tabindex="-1"></a></li>`).join('')}</ol>
-        <button type="button" class="word" ${next ? `data-go="${esc(next)}"` : 'disabled'} aria-label="The next stop"><span>next${RULE}</span></button></nav></div>`;
+    return `<div class="follow" style="${inked(th.color)}"><p><a href="#" data-go="thread:${esc(th.id)}">${amp(th.name)}</a><small>${i + 1} of ${th.events.length}</small>${word('Stop following', 'data-follow=""')}</p>
+      <nav aria-label="${esc(th.name)}"><button type="button" class="word" ${prev ? `data-go="${esc(prev)}"` : 'disabled'} aria-label="The stop before"><span>Previous${RULE}</span></button>
+        <button class="stops-link" type="button" data-go="thread:${esc(th.id)}">All stops</button>
+        <button type="button" class="word" ${next ? `data-go="${esc(next)}"` : 'disabled'} aria-label="The next stop"><span>Next${RULE}</span></button></nav></div>`;
   }
 
   private render(e: FolioEntry): string {
@@ -150,13 +160,18 @@ export class Panel {
     const said = e.kind === 'event' || e.kind === 'image' || e.kind === 'daily' || e.kind === 'climate';
     const size = said ? 'said' : e.title.length <= 19 ? 'xl' : e.title.length <= 34 ? 'l' : 'm';
     const latin = !!e.endonym && /^[\p{Script=Latin}\p{M}\s\p{P}]+$/u.test(e.endonym.text), marked = latin && /[\p{M}\u0250-\u02af\u1e00-\u1eff]/u.test(e.endonym!.text.normalize('NFC'));
-    const native = e.endonym && e.endonym.text.toLowerCase() !== e.title.toLowerCase() ? `<p class="native${latin ? ' latin' : ''}${marked ? ' marked' : ''}" style="font-size:${latin ? Math.min(23, Math.round(430 / e.endonym.text.length)) : nativeSize(e.endonym.text)}px">${esc(e.endonym.text.replace(/Ϸ/g, 'Þ'))}${e.endonym.translit ? `<small>${esc(e.endonym.translit)}</small>` : ''}</p>` : '';
+    const native = e.endonym && e.endonym.text.toLowerCase() !== e.title.toLowerCase() ? `<p class="native${latin ? ' latin' : ''}${marked ? ' marked' : ''}" style="font-size:${latin ? Math.max(14, Math.min(17, Math.round(430 / e.endonym.text.length))) : nativeSize(e.endonym.text)}px">${esc(e.endonym.text.replace(/Ϸ/g, 'Þ'))}${e.endonym.translit ? `<small>${esc(e.endonym.translit)}</small>` : ''}</p>` : '';
     const chapter = e.kind === 'lane' || e.kind === 'era' || e.kind === 'thread';
     const picture = chapter ? this.opening(e) : e.image ? this.picture(e) : '';
     const place = e.laneId && !chapter ? `<a href="#" data-go="${esc(e.laneId)}"><i class="patch s" style="--c:${this.inkOf(e.laneId, at)}"></i>${esc(e.laneName)}</a>` : esc(e.region);
     const what = { era: 'An age of the world', thread: 'A thread', conflict: 'A war', treaty: 'A treaty', spread: 'How a faith travelled', 'turning-point': `A turning point${e.lensName ? ` in ${esc(e.lensName.toLowerCase())}` : ''}` }[e.kind as string];
     const title = e.kind === 'voice' ? esc(e.quote!.speaker) : amp(e.title);
-    parts.push(`${picture}<header class="head${picture ? '' : ' plain'}"><p class="over${bookFace(what ?? place)}">${what ?? place}</p>${native}<h2 class="${size}${bookFace(title)}">${title}</h2><p class="dates">${inEras(plainDates(e.dates))}${e.kind === 'turning-point' ? `<span class="of">${place}</span>` : ''}</p>${RULE}</header>`);
+    parts.push(`<header class="head entry"><p class="over${bookFace(what ?? place)}">${what ?? place}</p>${native}<h2 class="${size}${bookFace(title)}">${title}</h2><p class="dates">${inEras(plainDates(e.dates))}${e.kind === 'turning-point' ? `<span class="of">${place}</span>` : ''}</p></header>`);
+    if (picture) parts.push(picture);
+    if (!document.body.classList.contains('sheet-only')) {
+      if (illustrated(e)) parts.push(`<a class="full-page" href="#chapter=${esc(e.id)}">Open illustrated chapter ↗</a>`);
+      if (e.kind === 'image' && e.image) parts.push(`<a class="full-page" href="#object=${esc(e.id)}">Inspect object ↗</a>`);
+    }
 
     // First the words that are ours: what it was, why it happened, what it changed.
     const own: string[] = [];
@@ -164,7 +179,7 @@ export class Panel {
     const quote = (text: string, cite: string, id = '') => `<blockquote>${id ? `<a href="#" data-go="${esc(id)}">` : ''}“${esc(text)}”${id ? '</a>' : ''}<cite>${cite}</cite></blockquote>`;
     if (e.quote) own.push(quote(e.quote.text, `${esc(e.quote.speaker)}, <i>${esc(e.quote.work)}</i>${e.quote.translation ? `, translated by ${esc(e.quote.translation)}` : ''}`));
     if (e.sides) own.push(`<p class="sides">${esc(e.sides)}</p>`);
-    if (e.note) own.push(...e.note.split(/\n\s*\n/).map((para, i) => `<p class="lead${chapter && i === 0 && para.length > 150 ? ' first' : ''}">${inEras(para)}</p>`));
+    if (e.note) own.push(...e.note.split(/\n\s*\n/).map((para) => `<p class="lead">${inEras(para)}</p>`));
     const remarks = [
       e.confidence === 'legendary' || e.basis === 'legend' ? 'Known from legend.' : e.confidence === 'disputed' ? 'Historians disagree about this.' : e.confidence === 'probable' ? 'Probable, not certain.' : '',
       e.basis === 'archaeology' ? 'Known from archaeology.' : e.basis === 'people' ? 'A people, not a state.' : '',
@@ -172,7 +187,7 @@ export class Panel {
     ].filter(Boolean);
     if (remarks.length) own.push(`<p class="remark">${remarks.join(' ')}</p>`);
     if (e.forces?.length) own.push(`<p class="remark">Driven by ${esc(e.forces.length > 1 ? `${e.forces.slice(0, -1).join(', ')} and ${e.forces.at(-1)}` : e.forces[0]!)}.</p>`);
-    if (own.length) parts.push(`<section>${own.join('')}</section>`);
+    if (own.length) parts.push(`<section class="intro">${own.join('')}</section>`);
     // One voice early on the page; the others wait further down.
     const [first, ...others] = e.voices ?? [];
     if (first && chapter) parts.push(`<section>${quote(first.text, `${esc(first.speaker)}, ${inEras(plainDates(first.dates))}`, first.id)}</section>`);
@@ -235,7 +250,9 @@ export class Panel {
     const img = e.image!;
     // Some Commons works are titled only by their file name ("HouMuWuDingFullView"): leave that out.
     const title = /\s/.test(img.title) && img.title !== img.caption ? img.title : '';
-    return `<figure class="mount${onPaper(img.treatment) ? ' thing' : ''}"><img src="${imageUrl(e.picture ?? e.id, img.sizes, 900)}" alt="${esc(img.caption)}" width="${img.width}" height="${img.height}"><figcaption>${title ? `${esc(title)}. ` : ''}${esc(img.credit)}, ${esc(img.license)}</figcaption></figure>`;
+    const photo = `<img src="${imageUrl(e.picture ?? e.id, img.sizes, 900)}" alt="${esc(img.caption)}" width="${img.width}" height="${img.height}">`;
+    const inspect = e.kind === 'image' && !document.body.classList.contains('sheet-only');
+    return `<figure class="mount${onPaper(img.treatment) ? ' thing' : ''}">${inspect ? `<a href="#object=${esc(e.id)}">${photo}</a>` : photo}<figcaption>${title ? `${esc(title)}. ` : ''}${esc(img.credit)}, ${esc(img.license)}</figcaption></figure>`;
   }
 }
 

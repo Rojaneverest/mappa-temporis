@@ -9,34 +9,76 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ui/serif-i.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ui/serif.woff2" />
     <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/museum.css" />
+    <link rel="stylesheet" href="/src/frame.css" />
   </head>
   <body>
-    <!-- An atlas, not an app (decision 71). Each corner has one job: top left, what you look through; bottom left, when;
-         right, the page of whatever you picked. -->
-    <canvas id="view" aria-label="Mappa Temporis, a map of time"></canvas>
-    <button id="rose" type="button" aria-expanded="false" aria-controls="index" aria-label="Index"><!-- rose --></button>
-    <nav id="index" class="sheet" aria-label="Index"></nav>
-    <section id="key" class="sheet" aria-label="The lens that is on"></section>
-    <section id="moment" class="sheet" aria-label="The moment under the pointer"></section>
-    <aside id="folio" class="sheet" aria-label="Details"></aside>
-    <div id="tip" aria-hidden="true"></div>
-    <pre id="status" hidden></pre>
-    <!-- The title page, while the chart is on its way. -->
-    <div id="opening" style="--part: 0.05">
-      <!-- rose, large -->
-      <h1><span>Mappa</span> <span>Temporis</span></h1>
-      <!-- rule -->
-      <p class="sub">A map of time, from the first farmers to today</p>
-      <img id="cover" alt="" fetchpriority="high" />
-      <script>
-        // A different engraving each day.
-        (() => {
-          const covers = ['atm-meroe', 'atm-chichen-itza', 'atm-great-wave', 'atm-giza-pyramids', 'atm-taj-mahal'];
-          const cover = document.getElementById('cover');
-          cover.onload = () => cover.classList.add('here');
-          cover.src = `%BASE_URL%img/${covers[Math.floor(Date.now() / 864e5) % covers.length]}/cover.webp`;
-        })();
-      </script>
+    <header id="mast">
+      <a href="#home" class="signature" aria-label="Mappa Temporis home">
+        <!-- rose -->
+        <span>Mappa <i>Temporis</i></span>
+      </a>
+      <div id="period" hidden>
+        <button id="earlier" aria-label="Previous age">‹</button>
+        <button id="period-name" title="Read about this age"></button>
+        <button id="later" aria-label="Next age">›</button>
+      </div>
+      <nav aria-label="Main" id="sections">
+        <a href="#timeline">Timeline</a><a href="#collection">Collection</a><a href="#chapters">Chapters</a>
+        <a href="#compare=117">Compare</a>
+      </nav>
+      <div class="utilities">
+        <div id="scale-tools" hidden>
+          <button data-scale="0.5" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="2" aria-label="Zoom in">+</button>
+        </div>
+        <button id="search-all" aria-label="Search the atlas" title="Search the atlas (/)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span>Search</span>
+        </button>
+        <button id="menu" aria-controls="sections" aria-expanded="false" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+        </button>
+      </div>
+    </header>
+    <main id="museum" tabindex="-1" hidden></main>
+    <div id="atlas">
+      <canvas id="view" aria-label="Mappa Temporis, a map of time"></canvas>
+      <button id="rose" type="button" aria-expanded="false" aria-controls="index" aria-label="Index"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg><span>Index</span></button>
+      <p id="guide" hidden><span>Drag to explore &nbsp; · &nbsp; Double-click to zoom</span><span>Drag to explore &nbsp; · &nbsp; Pinch to zoom</span></p>
+      <aside id="overview" aria-label="Timeline overview" hidden>
+        <span>10,000 <small>BCE</small></span>
+        <div id="chronology" tabindex="0" role="slider" aria-label="Move through history" aria-orientation="vertical" title="Drag to move through history">
+          <svg viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="age-mark"></div>
+          <div id="chron-years" aria-hidden="true"></div>
+          <div id="chron-hover" aria-hidden="true"><span></span></div>
+          <div id="window-mark"></div>
+        </div>
+        <span>Today</span>
+      </aside>
+      <nav id="index" class="sheet" aria-label="Index"></nav>
+      <section id="key" class="sheet" aria-label="The lens that is on"></section>
+      <section id="moment" class="sheet" aria-label="The moment under the pointer"></section>
+      <aside id="folio" class="sheet" aria-label="Details"></aside>
+      <div id="tip" aria-hidden="true"></div>
+      <pre id="status" hidden></pre>
+      <!-- The title page, while the chart is on its way. -->
+      <div id="opening" style="--part: 0.05">
+        <!-- rose, large -->
+        <h1><span>Mappa</span> <span>Temporis</span></h1>
+        <!-- rule -->
+        <p class="sub">A map of time, from the first farmers to today</p>
+        <img id="cover" alt="" fetchpriority="low" />
+        <script>
+          // The alternate sheets retain their daily engraving.
+          (() => {
+            if ((new URLSearchParams(location.search).get('sheet') ?? 'world') === 'world') return;
+            const covers = ['atm-meroe', 'atm-chichen-itza', 'atm-great-wave', 'atm-giza-pyramids', 'atm-taj-mahal'];
+            const cover = document.getElementById('cover');
+            cover.onload = () => cover.classList.add('here');
+            cover.src = `%BASE_URL%img/${covers[Math.floor(Date.now() / 864e5) % covers.length]}/cover.webp`;
+          })();
+        </script>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

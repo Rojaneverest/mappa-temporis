@@ -1,0 +1,307 @@
+/* The gallery and the chart share a binding. The chart still owns its entire viewport below it. */
+:root { --mast: clamp(66px,9.4dvh,86px); --porcelain:#f7f5ef; --wine:#932c38; --label: Arial, sans-serif; }
+.sheet-only { --mast:0px }
+.sheet-only #mast, #menu { display:none }
+#atlas { position:fixed; inset:var(--mast) 0 0; transform:translateZ(0) }
+#atlas[inert] { visibility:hidden; pointer-events:none }
+#atlas[inert] * { visibility:hidden !important }
+#folio a.full-page { display:block; width:fit-content; margin:12px auto 20px; font-style:italic; color:var(--rubric) }
+#mast,#museum { background:var(--ground); color:var(--type); font-variant-numeric:lining-nums; }
+body { --ground:var(--porcelain); --type:#251f1c; --accent:var(--wine); --line:#c8c4ba; }
+body[data-section=timeline]:not(.sheet-only) { --mast:60px }
+/* The camera keeps the same size while a gallery page is open. */
+body:not(.sheet-only) #atlas { top:60px }
+body:not([data-section]) { background:var(--porcelain) }
+body[data-section=object] { --ground:#101317; --type:#f8f5ed; --accent:#ff9566; --line:#ffffff38 }
+body[data-section=chapter] { --ground:#163d35; --type:#f3e5c1; --accent:#edcf92; --line:#d4bd8a56 }
+#mast,#mast nav,#mast .signature,.utilities,#search-all,#scale-tools,#museum .actions,.turn,.turn button,.more-paths,.filters,.spread nav,.interpretation nav,.inspect-tools,.comparison header,.comparison label { display:flex; align-items:center }
+#mast { height:var(--mast); position:relative; z-index:10; padding:0 4.6vw; justify-content:space-between; border-bottom:1px solid var(--line); font: 500 15px/1.2 var(--label) }
+#mast a,#museum a { text-decoration:none }
+#mast .signature { font:600 clamp(21px,1.85vw,28px)/1 var(--serif); letter-spacing:-.045em; gap:13px }
+.signature svg { color:var(--accent); width:1.28em }
+#mast nav { gap:clamp(24px,3vw,50px); position:absolute; left:50%; transform:translateX(-50%) }
+#mast nav a { padding:13px 0 10px; border-bottom:2px solid transparent }
+#mast a[aria-current] { border-color:var(--accent) }
+.utilities { gap:24px }
+#search-all { gap:11px; height:44px }
+#scale-tools { border:1px solid var(--line) }
+#scale-tools button { font-size:19px; width:36px; height:32px }
+#scale-tools button:nth-child(2) { font-size:13px; border-inline:1px solid var(--line) }
+#museum { position:fixed; inset:var(--mast) 0 0; overflow:auto; overscroll-behavior:contain; outline:none; }
+#museum h1,#museum h2 { font:500 clamp(46px,5.3vw,86px)/1.06 var(--serif); letter-spacing:-.047em; text-wrap:balance }
+#museum img { display:block; object-fit:contain }
+#museum svg { flex:none }
+#museum .rubric { color:var(--accent); font:600 clamp(11px,.9vw,14px)/1.45 var(--label); text-transform:uppercase; letter-spacing:.15em }
+#museum .text-link,#museum .primary,.panorama span,.more-paths a,.front-plate h2,.spread nav a,.specimen,.context,.interpretation footer a { display:inline-flex; align-items:center; gap:14px }
+#museum .text-link { text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px }
+@media (hover:hover) {
+  #mast :is(a,button):hover,#museum :is(a,button):hover {color:var(--accent)}
+  #museum .primary:hover { background:#76202a; color:white }
+  #museum .showpiece a:hover img { transform:translate(-50%,-50%) scale(1.035) }
+  .paths a:hover img,.objects a:hover img { transform:scale(1.045) }
+  #museum .panorama:hover { color:#fff }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .showpiece img,.paths img,.objects img { transition:transform .55s var(--ease) }
+  @keyframes reveal { from { opacity:0; transform:translateY(5px) } }
+  .left-leaf figure,.stage,.front-plate img { animation:reveal .45s var(--ease) }
+}
+
+/* Title leaf, portrait dial and three entries into the chart. */
+.frontispiece { display:flex; flex-direction:column; width:min(90.8%,1750px); margin:auto; min-height:calc(100dvh - var(--mast)) }
+.introduction { flex:1; display:grid; grid-template-columns:52% 48%; min-height:clamp(475px,40vw,690px); padding-block:24px 12px }
+.title-leaf { align-self:center; padding:28px 0 32px 2.5vw; position:relative; z-index:1 }
+#museum .title-leaf h1 { font-size:clamp(84px,min(10.05vw,16.2dvh),186px); line-height:.87; letter-spacing:-.067em; margin:.17em 0 .21em -.05em }
+.title-leaf h1 i { font-weight:400; letter-spacing:-.07em }
+.title-leaf p { font-size:clamp(19px,1.68vw,29px); line-height:1.34; max-width:22.8em; letter-spacing:-.018em; text-wrap:pretty }
+.actions { margin-top:clamp(24px,3.6vh,42px); gap:clamp(16px,2.1vw,35px); font:500 clamp(14px,1.12vw,18px)/1.2 var(--label) }
+#museum .primary { color:white; background:var(--accent); padding:18px 1.8vw; gap:clamp(20px,3.2vw,64px); white-space:nowrap }
+.showpiece { position:relative; min-height:100%; isolation:isolate }
+.showpiece a { position:absolute; inset:0; container-type:size }
+.medallion,.showpiece img { position:absolute; left:48%; top:46%; transform:translate(-50%,-50%) }
+.medallion { width: min(89%,89cqh); aspect-ratio:1; color:var(--disk) }
+.medallion svg { width:100%; height:100% }
+.medallion::before { content:""; position:absolute; inset:4.7%; background:var(--disk); border-radius:50% }
+.showpiece img { width:79%; height:90%; filter:drop-shadow(14px 18px 11px #421a0b36) }
+.showpiece .portrait-label { position:absolute; right:0; bottom:3px; display:flex; align-items:center; gap:9px; font-size:clamp(14px,1.08vw,20px); font-style:italic }
+.object-date { white-space:nowrap }
+.turn { position:absolute; left:4%; bottom:-3px; gap:6px }
+.turn button,.interpretation nav a[aria-label] { width:38px; height:38px; justify-content:center; border-radius:50%; border:1px solid var(--line) }
+.turn button:first-child,.interpretation nav a[aria-label="Previous object"] { transform:rotate(180deg) }
+.turn svg { width:18px }
+.portals { border-top:1px solid var(--line); padding:clamp(24px,3.8vh,44px) 0 clamp(28px,4.5vh,56px); display:grid; grid-template-columns:repeat(3,1fr) }
+.portals a { padding:0 2.5vw }
+.portals a+a { border-left:1px solid var(--line) }
+.portals a>span,.paths h2 { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.portals a>span { font-size:clamp(21px,1.95vw,36px); font-weight:500; letter-spacing:-.038em; margin-top:6px }
+.panorama { background:#193c34; color:#faeecf; display:grid; grid-template-columns:56% 44%; align-items:center; padding:5vw; --accent:#eacc90; gap:3vw }
+#museum .panorama img { width:100%; opacity:.89; filter:invert(1) sepia(.55); mix-blend-mode:screen; mask-image:linear-gradient(90deg,transparent,black 14%,black 84%,transparent) }
+#museum .panorama h2 { font-size:clamp(32px,4.8vw,92px); margin:24px 0 34px }
+
+/* Collection */
+.collection { width:min(89%,1540px); margin:auto; padding:clamp(38px,7vh,108px) 0 }
+.collection h1,.chapter-list h1 { margin:11px 0 32px }
+.paths,.objects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.1vw }
+.paths figure,.objects figure { background:#e8dcc4; overflow:hidden; aspect-ratio:1.29; display:grid; place-items:center; margin-bottom:22px }
+.paths a:nth-child(2) figure { background:#c4c5b8 }
+.paths a:nth-child(3) figure { background:#d6bdac }
+.paths img,.objects img { width:100%; height:100%; min-height:0; padding:10% }
+.artifact { filter:drop-shadow(7px 9px 6px #23170d38) }
+.engraving { mix-blend-mode:multiply }
+.paths .engraving { padding:4% }
+#museum .paths h2 { font-size:clamp(22px,2.6vw,48px); margin:10px 0; justify-content:flex-start; letter-spacing:-.04em }
+.paths h2 svg { margin-left:auto }
+.paths p { font-size:clamp(16px,1.35vw,22px) }
+.more-paths { border-block:1px solid var(--line); margin:48px 0 68px; padding:24px 0; justify-content:space-between; flex-wrap:wrap; gap:20px }
+.more-paths a { font-size:clamp(16px,1.45vw,24px) }
+.filters { margin:10px 0 22px; gap:20px; flex-wrap:wrap }
+#museum .filters h2 { margin-right:auto; font-size:clamp(34px,4vw,60px) }
+.filters input,.filters select { width:min(260px,100%); color:inherit; background:none; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:10px 0; font:16px var(--label) }
+.catalogue p { font-style:italic; margin-bottom:12px }
+.objects { grid-template-columns:repeat(4,minmax(0,1fr)); gap:40px 2vw }
+.objects figure { background:#e8e4dc; aspect-ratio:1; margin-bottom:12px }
+.objects img { padding:6% }
+.objects i { color:var(--accent); font-size:15px }
+.objects h3 { font-size:clamp(18px,1.6vw,26px); line-height:1.19; font-weight:500; letter-spacing:-.023em; margin-top:4px }
+
+
+/* The contents and the opening spread */
+.directory { display:grid; grid-template-columns:1fr 1fr; max-width:1750px; margin:auto }
+.front-plate { position:sticky; top:0; height:calc(100dvh - var(--mast)); background:#eae0c6; text-align:center; padding:4vw; display:flex; flex-direction:column; justify-content:center; align-items:center }
+.front-plate img { margin:4vh auto; width:95%; height:48vh }
+#museum .front-plate h2 { font:600 clamp(25px,2.8vw,48px)/1.2 var(--caps); letter-spacing:0 }
+.front-plate>i { margin-top:10px }
+.chapter-list { padding:5vw 4.2vw 7vw }
+.chapter-list a { display:flex; align-items:baseline; gap:16px; padding:17px 0; border-top:1px solid var(--line); font:500 clamp(20px,1.75vw,30px)/1.15 var(--serif); letter-spacing:-.03em }
+.chapter-list small { color:var(--accent); font:12px var(--label); letter-spacing:1px }
+.chapter-list i { margin-left:auto; font:italic 16px var(--serif); letter-spacing:0; text-align:right }
+body[data-section=chapter] #mast { border:0 }
+.spread { --accent:#923a2d; --line:#b99f76; position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:min(92%,1630px); margin:0 auto 4vh; min-height:calc(96dvh - var(--mast)); color:#29372c; background:linear-gradient(90deg,#f3e8cc,#fbf4e1 44%,#f2e8cf 48%,#d9caa7 49.93%,#a18c64 50%,#e4d6b4 50.1%,#f8efd9 53%,#f9f0d8 95%,#f7eccf); box-shadow:0 3px #b2a17d,0 6px #e4d7b6,0 23px 46px #04191260 }
+.spread::before { content:""; position:absolute; inset:13px; border:1px solid #bca578; outline:1px solid #bca578ad; outline-offset:4px; pointer-events:none }
+.book-leaf { padding:clamp(52px,5vw,96px) clamp(36px,4.8vw,94px); display:flex; flex-direction:column; justify-content:center }
+.left-leaf { text-align:center; align-items:center }
+.inscription { font:500 clamp(17px,1.4vw,23px)/1.3 var(--native); color:var(--accent); letter-spacing:.11em }
+#museum .left-leaf h1 { font:600 clamp(32px,3.65vw,66px)/1.05 var(--caps); letter-spacing:-.025em; margin:18px 0 }
+.left-leaf>i { font-size:clamp(17px,1.42vw,24px); font-weight:500 }
+.left-leaf figure { width:100%; margin-top:3vh }
+.left-leaf img { width:100%; height:clamp(195px,36dvh,540px) }
+.left-leaf figcaption { font-style:italic; margin-top:24px }
+#museum .right-leaf>.rubric { font:600 clamp(14px,1.12vw,19px)/1.4 var(--caps) }
+.right-leaf>p { font-size:clamp(19px,1.58vw,29px); line-height:1.39; letter-spacing:-.012em; margin:24px 0 30px }
+.right-leaf>p::first-letter { float:left; color:var(--accent); font-size:3.5em; line-height:.85; padding:.05em .08em 0 0 }
+.right-leaf li a { display:grid; grid-template-columns:27% 1fr; gap:10px; font-size:clamp(16px,1.26vw,22px); line-height:1.3; padding:12px 0; border-top:1px solid #ae956d99 }
+.right-leaf li b { color:var(--accent); font-weight:600 }
+.specimen { margin-top:15px; font-style:italic; line-height:1.2 }
+.specimen img { width:40px; height:44px }
+.spread nav { margin-top:clamp(26px,4vh,56px); justify-content:space-between; font-size:clamp(16px,1.28vw,22px); gap:16px }
+.spread nav .text-link { font-style:italic }
+.spread nav a+a { text-align:right }
+
+/* Object study. Leave the image's full bounding rectangle available for inspection. */
+.exhibition { min-height:100%; display:grid; grid-template-columns:55% 45% }
+.studio { position:sticky; top:0; height:calc(100dvh - var(--mast)); background:radial-gradient(ellipse at 50% 47%,#44382c 0%,#262423 44%,#15171a 78%); overflow:hidden }
+#museum:has(.studio.expanded) { overflow:hidden }
+.studio.expanded { position:fixed; inset:var(--mast) 0 0; height:auto; z-index:3 }
+.stage { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; touch-action:none; user-select:none; outline-offset:-5px }
+.stage img { max-width:90%; max-height:82%; pointer-events:none }
+.inspect-tools { position:absolute; bottom:24px; left:50%; transform:translateX(-50%); background:#141415ed; border:1px solid #ffffff46; font:14px var(--label) }
+.inspect-tools button { display:grid; place-items:center; width:48px; height:44px; font-size:21px }
+.inspect-tools [data-mag="0"] { width:62px; font-size:14px }
+#expand { border-left:1px solid var(--line) }
+.interpretation { display:flex; flex-direction:column; justify-content:space-between; padding:3.1vw 4.4vw; gap:44px; min-width:0; overflow-wrap:anywhere }
+.interpretation nav { gap:9px }
+.interpretation nav a[aria-label] { display:grid; place-items:center; flex:none }
+.interpretation nav .rubric { margin-right:auto }
+#museum .interpretation h1 { font-size:clamp(37px,4vw,72px); margin:18px 0 22px; text-wrap:pretty }
+.interpretation p { font-size:clamp(17px,1.33vw,23px); color:#dedad2; line-height:1.45 }
+.interpretation .text-link { margin-top:32px; font:500 16px var(--label) }
+.interpretation .context { font-size:21px; font-style:italic; margin-bottom:16px; color:var(--accent) }
+.interpretation footer { border-top:1px solid var(--line); padding-top:18px; font:14px/1.6 var(--label); color:#b9b7b5 }
+.interpretation footer a { color:var(--type); gap:5px }
+
+/* Two sections of the chart share one year scale. */
+.comparison { margin:auto; width:min(93%,1660px); padding-bottom:24px }
+.comparison header { justify-content:space-between; padding:clamp(22px,3.5dvh,52px) 0; border-bottom:1px solid var(--line); font:15px var(--label) }
+.comparison header a { width:24% }
+.comparison .elsewhere { text-align:right }
+#museum .comparison h1 { font-size:clamp(29px,3vw,57px) }
+.comparison i,.milestone b { color:var(--wine) }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+#museum .pair h2 { display:flex; align-items:center; gap:18px; font-size:clamp(22px,2vw,38px); letter-spacing:-.032em; padding:20px }
+.strip { position:relative; height:clamp(290px,calc(100dvh - var(--mast) - 335px),780px); background:var(--paper); overflow:hidden }
+.strip canvas { width:100%; display:block }
+.strip:has(canvas:not(.printed))::before { content:'Drawing the timeline…'; position:absolute; width:100%; top:35%; font:italic 16px var(--serif); text-align:center }
+.strip:has(canvas.unavailable)::before { content:'Chart unavailable' }
+.strip::after { content:""; position:absolute; inset:50% 0 auto; border-top:2px solid var(--wine) }
+.strip span { position:absolute; top:50%; left:0; transform:translateY(-50%); background:var(--wine); color:white; padding:4px 9px; z-index:1; font-size:15px }
+.pair>div+div .strip { border-left:1px solid var(--edge) }
+.milestone { display:block; padding:22px; font-size:clamp(18px,1.45vw,28px); letter-spacing:-.02em; line-height:1.3 }
+.milestone b { margin-right:7px; font-weight:600 }
+.comparison label { gap:20px; max-width:730px; margin:10px auto; white-space:nowrap; font-style:italic }
+.comparison input { min-width:0; flex:1; accent-color:var(--wine); height:32px; cursor:ew-resize }
+
+
+.left-leaf figure:has(.engraving) { mix-blend-mode:multiply }
+@media (min-width:900px) {
+  .showpiece img { height:94%; top:44% }
+  .title-leaf p { max-width:21.8em }
+}
+@media (max-width:1180px) {
+  #mast { padding:0 3vw }
+  #mast nav { gap:24px }
+  .utilities { gap:14px }
+  #search-all span { display:none }
+  .spread { width:95% }
+  .actions { gap:18px }
+  .turn { left:0 }
+  .chapter-list i { max-width:39% }
+  .chapter-list a { flex-wrap:wrap }
+}
+@media (min-width:721px) and (max-width:940px) {
+  #mast nav { left:53%; font-size:14px; gap:17px }
+  #mast .signature { font-size:19px; gap:8px }
+  body[data-section=timeline] .signature span { display:none }
+  body[data-section=timeline] #mast nav { left:40% }
+  .title-leaf { padding-left:0 }
+  .title-leaf p { max-width:95% }
+  #museum .title-leaf h1 { font-size:10.7vw }
+  .actions { align-items:flex-start !important; flex-direction:column }
+  #museum .primary { padding:15px 20px }
+  .turn { bottom:40px; left:50%; transform:translateX(-50%) }
+  .showpiece .portrait-label { width:100%; justify-content:center }
+  .portals a { padding:0 1.6vw }
+  #museum .portals .rubric { font-size:10px; letter-spacing:.08em }
+  .portals a>span { font-size:18px }
+  .directory { grid-template-columns:43% 57% }
+  .objects { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .exhibition { grid-template-columns:49% 51% }
+  #museum .pair h2 { flex-direction:column; align-items:flex-start; gap:4px }
+  .spread nav { flex-wrap:wrap }
+  .right-leaf li a { grid-template-columns:33% 1fr }
+}
+@media (max-width:720px) {
+  :root { --mast:62px }
+  #mast { padding:0 5vw }
+  #mast .signature { gap:9px; font-size:21px }
+  #menu { display:grid; place-items:center; height:44px }
+  .utilities { gap:18px }
+  #mast nav { display:none; position:absolute; inset:100% 0 auto; transform:none; background:var(--ground); box-shadow:0 16px 22px #1f1f1b1a; padding:6px 5vw 18px; border-block:1px solid var(--line) }
+  #mast.expanded nav { display:grid; gap:0 }
+  #mast nav a { font:500 26px/1.2 var(--serif); letter-spacing:-.03em }
+  body[data-section=timeline] .signature span { display:none }
+  .frontispiece { width:100%; min-height:0 }
+  .introduction { display:flex; flex-direction:column-reverse; padding:0; min-height:0 }
+  .showpiece { height:clamp(258px,37dvh,420px); background:#eae5da }
+  .medallion { top:44%; left:50%; width:min(79%,83cqh) }
+  .showpiece img { height:86%; top:42.5%; left:50%; filter:drop-shadow(9px 10px 8px #421a0b2b) }
+  .turn { left:4vw; bottom:6px; gap:6px }
+  .turn button { height:34px; width:34px; border-color:#35211955 }
+  .showpiece .portrait-label { right:4vw; bottom:13px; gap:5px; font-size:13px }
+  .title-leaf { width:100%; padding:28px 6vw 32px }
+  #museum .title-leaf h1 { font-size:clamp(68px,min(20vw,9.6dvh),108px); margin:.2em 0 .23em -.045em; line-height:.91 }
+  .title-leaf p { font-size:clamp(18px,4.8vw,22px); max-width:22em }
+  .actions { gap:4vw; margin-top:21px; font-size:clamp(13px,3.5vw,16px) }
+  #museum .primary { gap:5vw; padding:14px 4vw }
+  .portals { grid-template-columns:1fr; padding:0; margin:0 6vw }
+  .portals a { padding:20px 0 }
+  .portals a+a { border-left:0; border-top:1px solid var(--line) }
+  .portals a>span { font-size:24px }
+  .panorama { grid-template-columns:1fr; padding:7vw 6vw 12vw }
+  #museum .panorama h2 { font-size:10vw }
+  .collection { padding:32px 0 }
+  .paths { grid-template-columns:1fr; gap:36px }
+  .paths figure { aspect-ratio:1.6; margin-bottom:15px }
+  #museum .paths h2 { font-size:28px; margin:6px 0 }
+  .more-paths { margin:30px 0 44px; flex-direction:column; align-items:stretch; gap:15px }
+  .more-paths a { justify-content:space-between; font-size:20px }
+  .filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px }
+  .filters h2 { grid-column:span 2 }
+  .objects { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 4vw }
+  .objects h3 { font-size:17px; overflow-wrap:anywhere }
+  .directory,.spread,.exhibition { display:block }
+  .front-plate { height:auto; position:static; padding:30px 6vw }
+  .front-plate img { margin:14px auto; height:24dvh }
+  .chapter-list { padding:34px 5vw }
+  .chapter-list h1 { margin-bottom:24px }
+  .chapter-list a { gap:8px; font-size:18px }
+  .chapter-list i { font-size:14px; max-width:40% }
+  .chapter-list span { flex:1; min-width:35% }
+  .spread { background:linear-gradient(90deg,#e8dbbc,#fbf4e1 10%,#f8efd9 95%,#f7eccf); width:94%; margin-bottom:22px; min-height:0 }
+  .spread::before { inset:10px }
+  .book-leaf { padding:36px 8vw 26px }
+  .inscription { font-size:15px }
+  #museum .left-leaf h1 { font-size:clamp(30px,8vw,45px); margin:10px 0 }
+  .left-leaf figure { margin:18px 0 0 }
+  .left-leaf img { height:min(28dvh,52vw) }
+  .left-leaf figcaption { margin-top:10px; font-size:14px }
+  .right-leaf { padding-top:0; padding-bottom:40px }
+  .right-leaf>p { font-size:18px; margin:14px 0 22px }
+  .right-leaf li a { grid-template-columns:30% 1fr; font-size:15px }
+  .spread nav { flex-wrap:wrap; gap:22px }
+  .spread nav a { gap:7px }
+  .studio { position:relative; height:clamp(310px,47dvh,580px) }
+  .stage img { max-height:75%; margin-bottom:44px }
+  .inspect-tools { bottom:12px }
+  .interpretation { gap:26px; padding:5vw 6vw 9vw }
+  #museum .interpretation h1 { margin:10px 0 15px; font-size:clamp(32px,8vw,46px) }
+  .interpretation .context { font-size:19px }
+  .comparison { width:100%; display:flex; flex-direction:column }
+  .comparison header { padding:16px 4vw; flex-wrap:wrap; font-size:14px }
+  #museum .comparison h1 { order:3; width:100%; text-align:center; margin-top:22px }
+  .comparison header a { width:auto }
+  #museum .pair h2 { padding:12px 3vw; font-size:clamp(17px,4.8vw,24px); display:block }
+  .pair h2 span { display:block; margin-bottom:4px }
+  .strip { height:40dvh; min-height:210px }
+  .strip span { font-size:12px; padding:3px }
+  .milestone { padding:12px 3vw; font-size:16px; line-height:1.26 }
+  .milestone b { display:block; margin-bottom:6px }
+  .comparison label { order:2; width:92%; gap:12px; font-size:15px }
+  .pair { order:3 }
+}
+@media(max-width:375px) {
+  .showpiece .portrait-label { font-size:12px }
+  .showpiece .portrait-label svg { display:none }
+  #museum .primary { gap:8px; padding:12px }
+  .actions { gap:13px }
+}
+
