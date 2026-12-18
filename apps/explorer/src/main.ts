@@ -1,5 +1,5 @@
 import { formatYear } from '../../../packages/core/src/dates.ts';
-import { regionExtentAt, yearToY, type DisplayList } from '../../../packages/render/src/displaylist.ts';
+import { regionExtentAt, yearToY, yToYear, type DisplayList } from '../../../packages/render/src/displaylist.ts';
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
 import { Viewer, type ViewState } from './viewer.ts';
 import { Panel } from './panel.ts';
@@ -17,6 +17,7 @@ import { Plate } from './plate.ts';
 import { Beside } from './beside.ts';
 import { initialPage, createMuseum } from './museum.ts';
 import { renderCredits } from './credits.ts';
+import { Saved } from './saved.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const remember = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* private mode */ } };
@@ -172,6 +173,7 @@ function writeHash() {
     if (world) remember('mt-view', hash);
     const c = panel.current, name = !c ? '' : folio.entries[c]?.title ?? (c === 'credits' ? 'Credits' : c.startsWith('meanwhile:') ? `Around ${formatYear(Number(c.slice(10)))}` : 'Your lifetime');
     document.title = name ? `${name} – Mappa Temporis` : 'Mappa Temporis';
+    saved.visited(c);
   }, 250);
 }
 viewer.onViewChange = writeHash;
@@ -295,6 +297,30 @@ function toYear(id: string, year: number) {
 }
 // A lens or a region found by name: the index steps aside so the chart can show it.
 contents.near = () => viewer.centerYear;
+
+// ---- the reader's own page (saved.ts, decision 88): views saved by name, notes, the pages opened lately, and
+// the way back to where the last visit ended. Kept in this browser only; a view is only ever an address.
+const saved = new Saved(folio);
+/** What an address shows, in words: its page, or the region and year at its middle. */
+function describe(hash: string): string {
+  const p = new URLSearchParams(hash), s = p.get('s'), v = p.get('v')?.split(',').map(Number);
+  const e = s ? folio.entries[s] : undefined;
+  if (e) return e.title;
+  if (s?.startsWith('meanwhile:') && Number.isFinite(Number(s.slice(10)))) return `Around ${formatYear(Number(s.slice(10)))}`;
+  if (!v || v.length !== 3 || !v.every(Number.isFinite)) return 'The chart';
+  const region = dl.regions.find((r) => { const [a, b] = regionExtentAt(r, v[1]!) ?? [r.x0, r.x1]; return v[0]! >= a && v[0]! <= b; });
+  return `${region?.name ?? 'The chart'}, ${formatYear(roundYear(yToYear(dl, v[1]!)))}`;
+}
+saved.now = () => { const hash = hashNow(); return { hash, name: describe(hash), year: Math.round(viewer.centerYear) }; };
+saved.nameOf = describe;
+saved.yearOf = (hash) => {
+  const v = new URLSearchParams(hash).get('v')?.split(',').map(Number);
+  return v && v.length === 3 && v.every(Number.isFinite) ? formatYear(roundYear(yToYear(dl, v[1]!))) : '';
+};
+saved.onGo = (hash) => { step(); if (phone()) contents.toggle(false); readHash(false, hash, true); };
+saved.onOpen = (id) => { if (phone()) contents.toggle(false); select(id, true); };
+saved.onForgotten = () => { setBorn(null); contents.forgetRecent(); };
+contents.setOwn(saved);
 contents.onFoundLens = (id) => { setLens(id); contents.toggle(false); };
 contents.onRegion = (i, year) => {
   step();
@@ -542,7 +568,7 @@ window.addEventListener('keydown', (e) => {
   if (atlas.inert || typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
   const act: Record<string, () => void> = {
     '.': () => contents.toggle(), '0': step,
-    k: () => page('lenses'), t: () => page('threads'), l: () => page('time'),
+    k: () => page('lenses'), t: () => page('threads'), l: () => page('time'), s: () => page('saved'),
     a: foldMap, y: () => showMeanwhile(roundYear(cursorYear ?? viewer.centerYear)),
   };
   act[e.key.toLowerCase()]?.();

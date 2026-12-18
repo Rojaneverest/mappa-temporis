@@ -52,6 +52,11 @@ export function save(key: Key, value: unknown): boolean {
   }
 }
 
+/** A value kept as plain text (the last view and the year of birth are kept so). */
+export function text(key: Key): string | null {
+  try { return box()?.getItem(key) ?? fallback.get(key) ?? null; } catch { return fallback.get(key) ?? null; }
+}
+
 export function forget(key: Key) {
   fallback.delete(key);
   try { box()?.removeItem(key); } catch { /* nothing kept */ }

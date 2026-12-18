@@ -11,13 +11,15 @@ import { forget, isStrings, load, save } from './store.ts';
 import './finding.css';
 import { amp, esc, firstSentences, inEras, plainDates, plateUrl } from './words.ts';
 
-export type Tab = 'lenses' | 'threads' | 'time';
+export type Tab = 'lenses' | 'threads' | 'time' | 'saved';
+/** The reader's own page (saved.ts), drawn into the index like the others. */
+export interface OwnPage { render(): string; attach(page: HTMLElement, rerender: () => void): void; readonly say: string }
 /** A line in the list of finds: a find, or the rest of a shelf. */
 type Item = Hit | { kind: 'more'; shelf: Shelf };
 /** How many recent searches are kept. */
 const RECENT = 6;
 type Lens = NonNullable<DisplayList['lenses']>[number];
-const TABS: [Tab, string, string][] = [['lenses', 'Lenses', 'K'], ['threads', 'Threads', 'T'], ['time', 'Ages', 'L']];
+const TABS: [Tab, string, string][] = [['lenses', 'Lenses', 'K'], ['threads', 'Threads', 'T'], ['time', 'Ages', 'L'], ['saved', 'Saved', 'S']];
 
 export interface ContentsState { lens: string | null; threads: ReadonlySet<string>; engravings: boolean; born: number | null; age: string | null }
 
@@ -100,8 +102,8 @@ export class Contents {
             <p>Pinch, use the wheel or double-click to zoom in. Select a colored line to read its history. Select a year on the ruler to see what happened elsewhere.</p>
             <p>The scale in the right margin is the whole of time. Click it, or drag its red mark, to travel through it.</p>
             <p>Search finds names, places, regions, themes, years and centuries.</p>
-            <p>Lenses highlight a theme. Threads follow a story across places. Ages mark a period on the chart.</p>
-            <p class="keys">Use the arrow keys to move, + and − to zoom, 0 for the whole of time and / to search. The browser's Back returns to where you were.</p>
+            <p>Lenses highlight a theme. Threads follow a story across places. Ages mark a period on the chart. Saved keeps views of the chart and your notes, in this browser only.</p>
+            <p class="keys">Use the arrow keys to move, + and − to zoom, 0 for the whole of time, / to search and S for the views you have saved. The browser's Back returns to where you were.</p>
             ${silk?.events?.length ? word('Follow the Silk Road', 'data-example') : ''}
             ${years.first <= exampleYear && years.last >= exampleYear ? word('Explore 70 BCE', 'data-example-year') : ''}
           </div>
@@ -157,7 +159,7 @@ export class Contents {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0, all = TABS.map(([id]) => id);
       if (!d) return;
       e.stopPropagation();
-      this.show(all[(all.indexOf(this.tab) + d + 3) % 3]!);
+      this.show(all[(all.indexOf(this.tab) + d + all.length) % all.length]!);
       el.querySelector<HTMLElement>(`#tab-${this.tab}`)!.focus();
     });
     this.pages.addEventListener('click', (e) => {
@@ -176,6 +178,7 @@ export class Contents {
       if (read) this.onRead(read);
     });
     this.pages.addEventListener('submit', (e) => {
+      if (!(e.target as HTMLElement).closest('.life')) return;
       e.preventDefault();
       const field = this.pages.querySelector<HTMLInputElement>('#born')!;
       const ok = this.onBorn(field.value);
@@ -200,6 +203,13 @@ export class Contents {
   }
 
   get open(): boolean { return this.el.classList.contains('open'); }
+
+  private own: OwnPage | null = null;
+  /** The reader's own page: saved views, notes and the pages opened lately. */
+  setOwn(page: OwnPage) {
+    this.own = page;
+    page.attach(this.pages, () => { if (this.open && this.tab === 'saved') this.render(); });
+  }
 
   toggle(open = !this.open, tab?: Tab) {
     if (!open || tab) this.el.querySelector('details')!.open = false;
@@ -229,7 +239,7 @@ export class Contents {
     if (this.el.classList.contains('finding')) return of('.find') + 350; // seven finds
     if (this.el.querySelector('details')!.open) return of('.find') + of('.recent') + 460;
     // The threads and the ages are long lists: there the world map steps aside for their pictures.
-    return of('.find') + of('.recent') + of('.tabs') + this.pages.scrollHeight + of('.say') + 12 + of('.under') + of('footer') + of('.guide') + (this.tab === 'lenses' ? 0 : 150);
+    return of('.find') + of('.recent') + of('.tabs') + this.pages.scrollHeight + of('.say') + 12 + of('.under') + of('footer') + of('.guide') + (this.tab === 'lenses' || this.tab === 'saved' ? 0 : 150);
   }
 
   set(state: Partial<ContentsState>) {
@@ -388,7 +398,7 @@ export class Contents {
     this.el.dataset.page = this.tab;
     const focused = this.pages.querySelector<HTMLElement>(':focus');
     const focusIndex = focused ? [...this.pages.children].indexOf(focused) : -1;
-    this.pages.innerHTML = this.tab === 'lenses' ? this.lenses() : this.tab === 'threads' ? this.threads() : this.time();
+    this.pages.innerHTML = this.tab === 'lenses' ? this.lenses() : this.tab === 'threads' ? this.threads() : this.tab === 'saved' ? this.own?.render() ?? '' : this.time();
     const lens = this.dl.lenses?.find((l) => l.id === this.state.lens);
     this.el.querySelector('.under')!.innerHTML = this.tab === 'lenses' && lens ? `<div class="lens-actions">${lens.forms?.length ? word('View key', 'data-key') : ''}${word('Clear lens', 'data-clear-lens')}</div>` : this.tab === 'time' && age ? `<p class="read">${word(`Read about ${amp(/^(The|Classical|Contemporary|Early Modern|Revolutions|World)/.test(age.title) ? age.title : `the ${age.title}`)}`, `data-read="${age.id}"`)}</p>` : '';
     if (focusIndex >= 0) (this.pages.children[focusIndex] as HTMLElement | undefined)?.focus({ preventScroll: true });
@@ -407,12 +417,12 @@ export class Contents {
   private tell(text?: string) {
     const lens = this.dl.lenses?.find((l) => l.id === this.state.lens), age = this.state.age ? this.folio.entries[this.state.age] : undefined;
     this.say.textContent = text ?? (this.tab === 'lenses' ? lens?.note ?? 'Choose a theme to highlight it across the chart.'
-      : this.tab === 'threads' ? 'A thread follows one story from place to place.' : age ? firstSentences(age.note ?? '', 124) : 'Mark an age on the chart, or your own years.');
+      : this.tab === 'threads' ? 'A thread follows one story from place to place.' : this.tab === 'saved' ? this.own?.say ?? '' : age ? firstSentences(age.note ?? '', 124) : 'Mark an age on the chart, or your own years.');
   }
 
   /** Let an engraving come out of the paper: the one asked for, the chosen lens's, or the page's own. */
   private picture(id?: string) {
-    id ??= (this.tab === 'lenses' ? this.dl.lenses?.find((l) => l.id === this.state.lens)?.plate : this.tab === 'time' && this.state.age ? this.folio.entries[this.state.age]?.plate : undefined) ?? this.folio.pages[this.tab];
+    id ??= (this.tab === 'lenses' ? this.dl.lenses?.find((l) => l.id === this.state.lens)?.plate : this.tab === 'time' && this.state.age ? this.folio.entries[this.state.age]?.plate : undefined) ?? (this.tab === 'saved' ? undefined : this.folio.pages[this.tab]);
     if (this.plate.dataset.id === (id ?? '')) return;
     this.plate.dataset.id = id ?? '';
     for (const old of [...this.plate.children]) { old.classList.remove('here'); setTimeout(() => old.remove(), 600); }
