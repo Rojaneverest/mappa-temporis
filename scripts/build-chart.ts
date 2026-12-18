@@ -1989,6 +1989,9 @@ function usePlate(id?: string): string | undefined {
   return id;
 }
 
+// Every engraving is named in the folio, so the credits can call it by its caption rather than an archive's file name.
+for (const e of atmosphere) usePlate(e.id);
+
 // ---------------------------------------------------------------- threads (optional layers)
 const threadDefs = ThreadFile.parse(loadYaml(join(ROOT, 'content/threads.yaml'))).threads;
 const threadsOut: Folio['threads'] = [];

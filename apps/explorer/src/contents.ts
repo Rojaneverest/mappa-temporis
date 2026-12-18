@@ -40,6 +40,7 @@ export class Contents {
   /** An age is marked on the chart, or taken off; its page is asked for separately. */
   onAge: (id: string) => void = () => {};
   onRead: (id: string) => void = () => {};
+  onCredits: () => void = () => {};
   onEngravings: (on: boolean) => void = () => {};
   /** A typed year of birth; returns false if it can't be one. */
   onBorn: (text: string) => boolean = () => false;
@@ -66,7 +67,7 @@ export class Contents {
         <p class="say" aria-live="polite"></p>
         <div class="under"></div>
         <figure class="plate" aria-hidden="true"></figure>
-        <footer><button type="button" class="switch" role="switch" data-engravings>Engravings in the paper${TICK}</button><p>Borders on the map by Cliopatria (Seshat), CC BY 4.0. Every picture names its source.</p></footer>
+        <footer><button type="button" class="switch" role="switch" data-engravings>Engravings in the paper${TICK}</button><p>Every picture names its source. <button type="button" class="credit-link" data-credits>Credits</button></p></footer>
       </div>`;
     this.input = el.querySelector('input')!;
     this.found = el.querySelector('#found')!;
@@ -137,6 +138,7 @@ export class Contents {
     this.pages.addEventListener('focusin', point);
     this.pages.addEventListener('pointerleave', () => { clearTimeout(wait); this.tell(); this.picture(); });
     this.pages.addEventListener('scroll', () => this.edge());
+    el.querySelector('[data-credits]')!.addEventListener('click', () => this.onCredits());
     el.querySelector('[data-engravings]')!.addEventListener('click', () => this.onEngravings(!this.state.engravings));
     this.toggle(false);
   }
