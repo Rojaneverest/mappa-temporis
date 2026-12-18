@@ -58,6 +58,10 @@ Done: the world map opens above the year strip instead of replacing it; a "meanw
 
 Done: Back and Forward retrace steps (pages, flights, jumps) while panning and zooming stay out of history; 0 flies out to the whole of time from where you are; home travels; a picked thing stays in sight beside its page; reduced motion makes every change immediate. Unverified: Safari's swipe-back and real trackpad gestures.
 
+## Reading, 18 December (decision 85)
+
+Done: names in pages and in the found list mark their item on the chart (or point to it with an arrowhead on the frame); pictures open larger over the chart beside their page with their credits; a state can be kept beside the chart as a strip held at the same years; following a thread is the guided journey, retraced by Back. The old #compare, #object and #chapter routes are now superseded in the chart; they remain in the code, unlinked. Not yet: engravings (plates) do not enlarge; the strip shows only the atmosphere layer, not lenses or threads.
+
 ## Longer-term sequence
 
 1. **Permanent frame.** Settle the minimum always-visible instruments, universal search and reference index.

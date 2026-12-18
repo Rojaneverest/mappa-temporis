@@ -120,3 +120,23 @@ body:not(.sheet-only) #opening .sub { font-size:18px; pointer-events:auto }
   #guide { bottom:0; z-index:4; background:none; padding:0; border:0; font:italic 14px/36px var(--serif); color:var(--soft) }
   .picked #guide, #atlas:has(#moment:not([data-size=folded])) #guide { display:none }
 }
+
+/* Reading (decision 85). A state kept beside the chart: a strip of its column at the chart's own years, on the right
+   of the open chart, its name on a slip at the top. */
+#beside { z-index: 4; top: var(--hud-h); bottom: 36px; right: var(--taken); width: 248px; border-left: 1px solid var(--edge); display: flex; flex-direction: column; background: var(--paper); }
+#beside header { position: absolute; z-index: 1; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 12px; background: var(--reading); border-bottom: 1px solid var(--hair); font: 600 14px/1.2 var(--serif); }
+#beside .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#beside .shut { flex: none; display: grid; place-items: center; width: 26px; height: 26px; color: var(--soft); }
+#beside .strip { position: relative; flex: 1; overflow: hidden; }
+#beside canvas { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 50% 0; }
+/* A picture enlarged: a sheet laid on the open chart, its page still beside it. */
+#plate { z-index: 7; top: calc(var(--hud-h) + 16px); bottom: 52px; left: calc(var(--ruler) + 16px); right: calc(var(--taken) + 16px); display: flex; flex-direction: column; background: var(--reading); border: 1px solid var(--edge); }
+#plate .shut { position: absolute; z-index: 1; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; background: var(--reading); color: var(--ink); }
+#plate .stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; margin: 14px 14px 0; touch-action: none; user-select: none; }
+#plate img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; }
+#plate .caption { flex: none; margin: 10px 18px 14px; font-style: italic; font-size: 15px; line-height: 1.35; color: var(--soft); text-wrap: balance; }
+#plate .caption b { font-style: normal; font-weight: 600; color: var(--ink); }
+#plate .caption a { color: inherit; }
+/* In a page: the picture says it can be opened larger; a state says it can be kept beside. */
+#folio .enlarge { display: block; width: 100%; cursor: zoom-in; }
+#folio .keep { margin: -8px 28px 14px 40px; } #folio .keep .kept { font-style: italic; font-size: 15px; color: var(--soft); }
