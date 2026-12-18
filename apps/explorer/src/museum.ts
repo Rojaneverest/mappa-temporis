@@ -80,7 +80,6 @@ function show(section: string, title: string) {
   atlas.inert = !chart;
   page.hidden = chart;
   document.body.dataset.section = section;
-  document.getElementById('scale-tools')!.hidden = !chart;
   for (const link of mast.querySelectorAll('nav a')) {
     const tab = ({object:'collection',chapter:'chapters'} as Record<string,string>)[section] ?? section;
     if (link.getAttribute('href')!.slice(1).split('=')[0] === tab) link.setAttribute('aria-current','page');

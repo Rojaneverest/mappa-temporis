@@ -306,7 +306,7 @@ const laneOf = (ref: string | null) => {
   const e = ref ? folio.entries[ref] : undefined;
   return e ? (e.kind === 'lane' ? e.id : e.laneId || null) : null;
 };
-const frame = world ? bindFrame(viewer, dl, folio, ages, inkOf, id => select(id, true)) : null;
+const frame = world ? bindFrame(viewer, dl, folio, ages, id => select(id, true)) : null;
 let cursorYear: number | null = null;
 viewer.onFocus = (year, y, hover, selected, pointing) => {
   cursorYear = Math.round(year);
@@ -473,9 +473,8 @@ function searchAtlas() {
   contents.focus();
 }
 $('search-all').addEventListener('click', searchAtlas);
-$('scale-tools').querySelectorAll<HTMLButtonElement>('button').forEach(b => {
-  b.onclick = () => viewer.zoomBy(Number(b.dataset.scale));
-});
+// The frame's words are pressed like every other word in the atlas: the swelled rule comes under them on the way in.
+for (const id of ['search-all', 'rose']) $(id).querySelector('span')!.insertAdjacentHTML('beforeend', RULE);
 
 function navigate(first = false) {
   clearTimeout(hashTimer);

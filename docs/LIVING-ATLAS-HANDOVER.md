@@ -42,6 +42,8 @@ Done: lane-name row only when a name is set; the age at every width and on phone
 
 Second pass (decision 78, desktop only): the opening is slightly closer so its labels read; the rose, the index and the year's red mark share the ruler's axis; the zoom tools sit over the navigator; region names keep clear of the right edge.
 
+Third pass (decisions 79–81, desktop): thinner margins; then one printed sheet: every margin on the chart's paper and grain, the only lines a closed double neatline round the chart, the right margin a plain engraved scale of years (no coloured strands), no zoom tools, every frame word in the book face on a shared grid of axes and edges.
+
 Still open: the phone crop clips "Christianity spreads" at the left edge; Safari and physical touch devices remain unverified.
 
 ## Longer-term sequence

@@ -17,6 +17,8 @@ const TILE = 256;
 const MAX_SCALE = 1.2;
 const MAX_TILES = 260;
 const HEADER_H = 42;
+/** The frame's double line, from the chart's edge to the outside of its fine line. */
+const FRAME_OUT = 4.9;
 const LANE_HEADER_H = 26;
 const RED = '#B8392D';
 /** The frame is lettered like the interface (decision 71): names in carved capitals, everything else in the book face. */
@@ -168,7 +170,7 @@ export class Viewer {
     this.canvas.width = Math.round(this.cssW * this.dpr);
     this.canvas.height = Math.round(this.cssH * this.dpr);
     // Narrow, in the compact lettering: the years need no more, and the chart gets the rest.
-    this.rulerW = this.cssW < 720 ? 56 : 60;
+    this.rulerW = this.cssW < 720 ? 56 : 64;
     document.documentElement.style.setProperty('--ruler', `${this.rulerW}px`);
     this.fitScale = Math.max(1e-4, Math.max((this.cssW - this.rulerW) / this.dl.width, (this.cssH - HEADER_H) / this.dl.height));
   }
@@ -655,10 +657,15 @@ export class Viewer {
       c.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(data), size, size), 0, 0);
       return c;
     };
+    const grain = toCanvas(px.grain);
     this.patterns = {
       mottle: this.ctx.createPattern(toCanvas(px.mottle), 'repeat')!,
-      grain: this.ctx.createPattern(toCanvas(px.grain), 'repeat')!,
+      grain: this.ctx.createPattern(grain, 'repeat')!,
     };
+    // The margins around the canvas (masthead, overview, year strip) wear the same grain, one texel to a device pixel.
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--grain', `url(${grain.toDataURL()})`);
+    rootStyle.setProperty('--grain-size', `${px.grain.size / this.dpr}px`);
   }
 
   private tick() {
@@ -1034,10 +1041,12 @@ export class Viewer {
     const t = this.dl.time;
     const parts = t.segments ?? [{ year0: t.year0, year1: t.year1, upy: t.unitsPerYear }];
     const tagY = this.cursor && this.cursor.y > headerH ? this.cursor.y : null;
-    const slim = R < 64, size = slim ? 12 : 13.5, long = slim ? 6 : 9, short = slim ? 3 : 5, right = R - long - (slim ? 4 : 5);
+    // The ticks hang from the outer line of the frame; the years stand beside them.
+    const slim = R < 68, size = slim ? 12 : 13.5, long = slim ? 6 : 9, short = slim ? 3 : 5;
+    const edge = R - FRAME_OUT, right = edge - long - 3, bottom = this.cssH - this.inset.b;
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, headerH, R, this.cssH - headerH);
+    ctx.rect(0, headerH, R, bottom - headerH);
     ctx.clip();
     ctx.textAlign = 'right';
     let lastLabel = -Infinity;
@@ -1053,7 +1062,7 @@ export class Viewer {
         if (py < headerH + 6) continue;
         const major = majors.has(yr) && py - lastLabel >= 16;
         ctx.fillStyle = major ? INK : 'rgba(43, 36, 32, 0.38)';
-        ctx.fillRect(R - (major ? long : short), py - 0.5, major ? long : short, 1);
+        ctx.fillRect(edge - (major ? long : short), py - 0.5, major ? long : short, 1);
         if (!major) continue;
         lastLabel = py;
         // The year under the pointer takes the place of any year it would cover.
@@ -1064,27 +1073,48 @@ export class Viewer {
     if (this.band) {
       const a = yOf(this.band.from), b = yOf(this.band.to);
       ctx.fillStyle = RED;
-      ctx.fillRect(R - 6, a, 6, Math.max(2, b - a));
+      ctx.fillRect(edge - 4, a, 4, Math.max(2, b - a));
     }
     // The year under the pointer, in red, with a hairline across the chart.
     if (tagY !== null) {
       const yr = Math.round(yToYear(this.dl, this.y0 + tagY / this.s));
       if (yr >= t.year0 && yr <= t.year1) {
         ctx.fillStyle = RED;
-        ctx.fillRect(R - long, tagY - 0.75, long, 1.5);
+        ctx.fillRect(edge - long, tagY - 0.75, long, 1.5);
         this.letterYear(yr, right, tagY + 0.5, size + 0.5, RED, RED);
       }
     }
     ctx.restore();
-    if (tagY !== null) {
+    if (tagY !== null && tagY < bottom - FRAME_OUT) {
       ctx.fillStyle = 'rgba(184, 57, 45, 0.55)';
-      ctx.fillRect(R, tagY, this.cssW - R, 0.75);
+      ctx.fillRect(R, tagY, this.cssW - FRAME_OUT - R, 0.75);
     }
-    // The frame closes with a map's double line: one fine, one firm.
+    this.drawNeatline(R, headerH, this.cssW, bottom);
+  }
+
+  /**
+   * The map's border, closed on all four sides: a firm line against the chart and a fine one outside it. Nothing else
+   * divides the sheet; the margins beyond it are the same paper. At the left and top the lines lie in the margin; at
+   * the right and bottom, where the canvas ends, on the chart's own edge.
+   */
+  private drawNeatline(left: number, top: number, right: number, bottom: number) {
+    const { ctx } = this, OUT = FRAME_OUT, FIRM = 2.6, FINE = 0.8;
+    const edges: [number, number, number, number][] = [[right - OUT, top - OUT, OUT, bottom - top + OUT], [left - OUT, bottom - OUT, right - left + OUT, OUT]];
+    ctx.fillStyle = PAPER;
+    for (const r of edges) ctx.fillRect(...r);
+    if (this.patterns) {
+      ctx.fillStyle = this.patterns.grain;
+      for (const r of edges) ctx.fillRect(...r);
+    }
     ctx.fillStyle = INK;
-    ctx.fillRect(0, headerH - 2.6, this.cssW, 2.6);
-    ctx.fillRect(0, headerH - 4.9, this.cssW, 0.8);
-    ctx.fillRect(R - (slim ? 2 : 2.6), headerH - 2.6, slim ? 2 : 2.6, this.cssH);
+    const ring = (x0: number, y0: number, x1: number, y1: number, w: number) => {
+      ctx.fillRect(x0, y0, x1 - x0, w);
+      ctx.fillRect(x0, y1 - w, x1 - x0, w);
+      ctx.fillRect(x0, y0, w, y1 - y0);
+      ctx.fillRect(x1 - w, y0, w, y1 - y0);
+    };
+    ring(left - OUT, top - OUT, right, bottom, FINE);
+    ring(left - FIRM, top - FIRM, right - (OUT - FIRM), bottom - (OUT - FIRM), FIRM);
   }
 
   /** A name in carved capitals, drawn from its left end; its ampersand in the book face's italic. */
