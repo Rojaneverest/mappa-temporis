@@ -1,43 +1,46 @@
 /* The world sheet opens on its paper. Instruments sit in the margins. */
-body[data-section=timeline]:not(.sheet-only) { --mast:68px; --accent:var(--rubric); --ground:var(--reading); --line:#ad9e87 }
-body:not(.sheet-only) #atlas { top:68px; right:var(--rail,0px) }
-body[data-section=timeline] #mast { padding:0 22px 0 16px; border-bottom:1px solid #ad9e87 }
-body[data-section=timeline] #mast .signature { font:600 27px/1 var(--serif); letter-spacing:-.045em; gap:16px }
+body[data-section=timeline]:not(.sheet-only) { --mast:48px; --accent:var(--rubric); --ground:var(--reading); --line:#ad9e87 }
+body:not(.sheet-only) #atlas { top:48px; right:var(--rail,0px) }
+body[data-section=timeline] #mast { padding:0 22px 0 calc(var(--ruler) / 2 - 15px); border-bottom:1px solid #ad9e87 }
+body[data-section=timeline] #mast .signature { font:600 22px/1 var(--serif); letter-spacing:-.04em; gap:calc(var(--ruler) / 2 - 15px) }
 #mast .signature i { font-weight:400 }
-body[data-section=timeline] #mast .signature svg { width:46px; height:46px }
+body[data-section=timeline] #mast .signature svg { width:30px; height:30px }
 body[data-section=timeline] #mast .signature span { display:block }
 body[data-section=timeline] #mast :is(#sections,#menu),body:not([data-section=timeline]) #period { display:none }
 #period { position:absolute; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:10px }
-#period button { font:400 27px/1 var(--serif); min-width:36px; height:46px; color:var(--soft) }
+#period button { font:400 22px/1 var(--serif); min-width:30px; height:40px; color:var(--soft) }
 #period button:disabled { opacity:.2; cursor:default }
-#period #period-name { min-width:174px; font:500 19px/1.15 var(--serif); letter-spacing:-.025em; color:var(--ink) }
+#period #period-name { height:auto; display:flex; align-items:baseline; gap:10px; min-width:0; font:500 17px/1 var(--serif); letter-spacing:-.02em; color:var(--ink); white-space:nowrap }
 #period #period-name:hover { color:var(--rubric) }
-#period small { display:block; font:400 13px/1.2 var(--serif); font-variant-numeric:lining-nums; font-variant-caps:all-small-caps; letter-spacing:.03em; color:var(--soft); margin-top:3px }
+#period small { font:400 14px/1 var(--serif); font-variant-numeric:lining-nums; font-variant-caps:all-small-caps; letter-spacing:.03em; color:var(--soft) }
 #mast #scale-tools { border-width:0 1px; border-color:var(--hair); padding-inline:8px }
 #mast #scale-tools button { height:32px; width:40px; border:none }
 #mast #scale-tools button:nth-child(2) { font-size:14px }
 #mast #search-all { order:-1; font:14px var(--label); gap:9px }
-#rose { gap:3px; font:12px var(--label); color:var(--ink); top:2px }
-#rose svg { width:20px; height:20px }
-#overview { position:fixed; right:calc(-1 * var(--rail)); width:var(--rail); top:0; bottom:0; z-index:8; background:var(--reading); display:flex; flex-direction:column; border-left:1px solid var(--edge); text-align:left; padding:0 6px 0 10px; user-select:none }
-#overview>span { font:600 12px/1 var(--serif); letter-spacing:.025em; padding:19px 0; font-variant-numeric:lining-nums }
+#rose { gap:2px; font:11px var(--label); color:var(--ink); top:1px }
+#rose svg { width:18px; height:18px }
+#overview { position:fixed; right:calc(-1 * var(--rail)); width:var(--rail); top:0; bottom:0; z-index:8; background:var(--reading); display:flex; flex-direction:column; border-left:1px solid var(--edge); text-align:left; padding:0 5px 0 8px; user-select:none }
+#overview>span { font:600 11.5px/1 var(--serif); letter-spacing:.02em; padding:15px 0; font-variant-numeric:lining-nums; white-space:nowrap }
+#overview>span:last-child { padding:12px 0 }
 #overview small { font-size:10px }
-#chronology { position:relative; flex:1; margin-right:40px; cursor:ns-resize; touch-action:none; border-block:1px solid var(--edge); background:repeating-linear-gradient(0deg,#68543230 0 1px,transparent 1px 9px) left/4px 100% no-repeat,linear-gradient(#eee4cf,#efe6d5) }
+#chronology { position:relative; flex:1; margin-right:31px; cursor:ns-resize; touch-action:none; border-block:1px solid var(--edge); background:repeating-linear-gradient(0deg,#68543230 0 1px,transparent 1px 9px) left/4px 100% no-repeat,linear-gradient(#eee4cf,#efe6d5) }
 #chronology svg { position:absolute; inset:0; width:100%; height:100%; opacity:.9; filter:saturate(.75) }
 /* The age the chart is in: a graphite wash, the same age the masthead names. */
 #age-mark { position:absolute; left:0; right:0; background:#46332122; border-block:1px solid #46332190; pointer-events:none }
 /* Years beside the strip, set like the ruler's; and, under a mouse, the year a click would bring to the middle. */
-#chron-years span, #chron-hover span { position:absolute; left:calc(100% + 6px); transform:translateY(-50%); font:500 10.5px/1 var(--serif); font-variant-numeric:lining-nums tabular-nums; color:var(--soft); white-space:nowrap }
+#chron-years span, #chron-hover span { position:absolute; left:calc(100% + 5px); transform:translateY(-5px); font:500 10px/1 var(--serif); font-variant-numeric:lining-nums tabular-nums; color:var(--soft); white-space:nowrap }
 #chron-years span::before { content:""; position:absolute; right:calc(100% + 2px); top:50%; width:4px; border-top:1px solid #46332180 }
 #chron-years small, #chron-hover small { font-size:8px; letter-spacing:.02em; margin-left:1.5px }
+/* Before the common era the era stands under the year, so the column stays narrow. */
+#chron-years small.under, #chron-hover small.under { display:block; margin:1px 0 0 }
 #chron-hover { position:absolute; left:0; right:0; height:0; border-top:1px solid var(--ink); opacity:0; pointer-events:none; z-index:2 }
 #chron-hover.on { opacity:1 }
 #chron-years .near { visibility:hidden }
-#chron-hover span { color:var(--ink); background:var(--reading); padding:2px 4px 2px 0; top:0 }
+#chron-hover span { color:var(--ink); background:var(--reading); padding:2px 3px 2px 0; top:0 }
 #chronology:focus-visible { outline:none } #chronology:focus-visible #window-mark { outline:1.5px solid var(--red); outline-offset:2px }
 #window-mark { position:absolute; left:-4px; right:-4px; background:#bb352111; border:1px solid var(--red); min-height:4px; cursor:grab }
 #window-mark:active { cursor:grabbing }
-#window-mark::before { content:""; position:absolute; inset:0 3px; background:linear-gradient(to right,transparent var(--x),#ac301e77 var(--x) calc(var(--x) + var(--w)),transparent 0) }
+#window-mark::before { content:""; position:absolute; inset:0 3px; background:linear-gradient(to right,transparent var(--x),#ac301e2a var(--x) calc(var(--x) + var(--w)),transparent 0) }
 #window-mark::after { content:""; position:absolute; left:-7px; top:calc(50% - 5px); border-block:5px solid transparent; border-left:7px solid var(--red) }
 #guide { inset:auto auto 16px 50%; transform:translateX(-50%); width:max-content; padding:7px 15px; background:var(--reading); border:1px solid var(--edge); font:italic 16px/1.4 var(--serif); text-align:center }
 #moment .era { display:none }
@@ -51,12 +54,12 @@ body:not(.sheet-only) #opening { pointer-events:none; padding:0; background:var(
 body:not(.sheet-only) #opening :is(h1,.rose,#cover) { display:none }
 body:not(.sheet-only) #opening .sub { font-size:18px; pointer-events:auto }
 @media(min-width:1024px) and (min-height:550px) {
-  body:not(.sheet-only) { --rail:100px }
+  body:not(.sheet-only) { --rail:76px }
   /* The scale sits over the navigator, one column from the masthead to the foot of the page. */
   body[data-section=timeline]:not(.sheet-only) #mast { padding-right:0 }
   body[data-section=timeline]:not(.sheet-only) #mast #scale-tools { align-self:stretch; width:var(--rail); justify-content:center; padding:0; border-width:0 0 0 1px; border-color:var(--edge) }
-  body[data-section=timeline]:not(.sheet-only) #mast #scale-tools button { width:30px; height:100% }
-  body[data-section=timeline]:not(.sheet-only) #mast #scale-tools button:nth-child(2) { width:32px }
+  body[data-section=timeline]:not(.sheet-only) #mast #scale-tools button { width:22px; height:100% }
+  body[data-section=timeline]:not(.sheet-only) #mast #scale-tools button:nth-child(2) { width:30px }
 }
 @media(max-width:1023px), (max-height:549px) {
   #overview { display:none }
@@ -69,17 +72,6 @@ body:not(.sheet-only) #opening .sub { font-size:18px; pointer-events:auto }
 }
 @media(max-width:719px) {
   #period { display:none }
-}
-/* A short screen gives its height to the chart: a lower masthead. */
-@media(min-width:720px) and (max-height:760px) {
-  body[data-section=timeline]:not(.sheet-only) { --mast:56px }
-  body:not(.sheet-only) #atlas { top:56px }
-  body[data-section=timeline] #mast { padding-left:20px }
-  body[data-section=timeline] #mast .signature { font-size:23px; gap:20px }
-  body[data-section=timeline] #mast .signature svg { width:38px; height:38px }
-  #period button { height:40px }
-  #period #period-name { font-size:17.5px }
-  #period small { margin-top:2px }
 }
 @media(max-width:719px) {
   body[data-section=timeline]:not(.sheet-only) { --mast:57px }
@@ -108,13 +100,13 @@ body:not(.sheet-only) #opening .sub { font-size:18px; pointer-events:auto }
 /* A single margin for the year, gesture hint and map. */
 @media(min-width:720px) {
   :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] { width:100%; left:0; border-right:0 }
-  :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] .when { display:flex; height:48px; padding:0 22px 0 calc(var(--ruler) / 2 - 3.5px); gap:20px }
+  :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] .when { display:flex; height:36px; padding:0 22px 0 calc(var(--ruler) / 2 - 3.5px); gap:20px }
   /* The red mark stands on the ruler's axis, under the rose and the index; the words start on the ruler's line. */
   :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] .date { display:flex; align-items:center; gap:12px; margin-right:auto }
   :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] .date::before { margin-right:calc(var(--ruler) / 2 - 15.5px) }
   :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] .date::before { content:""; width:7px; height:7px; background:var(--red); transform:rotate(45deg) }
-  :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] .year { font-size:22px }
-  #guide { bottom:0; z-index:4; background:none; padding:0; border:0; font-size:15px; line-height:48px; color:var(--soft) }
+  :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] .year { font-size:19px }
+  #guide { bottom:0; z-index:4; background:none; padding:0; border:0; font-size:14px; line-height:36px; color:var(--soft) }
   .picked #guide, #atlas:has(#moment:not([data-size=folded])) #guide { display:none }
 }
 

@@ -7,7 +7,7 @@
 :root {
   --paper: #EFE6D2; --leaf: #F7F0E1; --ink: #2B2420; --soft: #63574D; --red: #B8392D; --rubric: #A2352B; --hair: rgba(43, 36, 32, .22);
   --needle: var(--red);
-  --col: 340px; --folio: 428px; --taken: 0px; --key-h: 0px; --ruler: 78px; --moment-h: 84px; --hud-h: 54px;
+  --col: 340px; --folio: 428px; --taken: 0px; --key-h: 0px; --ruler: 60px; --moment-h: 84px; --hud-h: 42px;
   --ease: cubic-bezier(.22, .8, .24, 1);
   --serif: 'Book UI', Georgia, serif; --caps: 'Cinzel UI', 'Book UI', Georgia, serif;
   --native: 'Book UI', 'Noto Serif TC', 'Noto Serif KR', 'Noto Cuneiform', 'Noto Hieroglyphs', 'Noto Old Persian', 'Noto Ethiopic', 'Noto Phoenician', 'Noto Armenian', 'Noto Naskh Arabic', 'Noto Brahmi', 'Noto Devanagari', 'Noto Thai', 'Noto Khmer', 'Noto Myanmar', 'Noto Tibetan', 'Noto Gurmukhi', 'Noto Bengali', 'Noto Tamil', 'Noto Sinhala', 'Noto Sans';
@@ -45,7 +45,7 @@ svg { display: block; } [hidden] { display: none !important; }
 .tick { width: 22px; height: 22px; overflow: visible; } .tick .box { fill: none; stroke: var(--ink); stroke-width: 1.1; } .tick .pen { fill: var(--red); clip-path: inset(0 100% 0 0); transition: clip-path .25s var(--ease); } [aria-checked="true"] .tick .pen { clip-path: inset(0 -10% 0 0); }
 
 /* ------------------------------------------------------------------ the rose, in the middle of the frame's corner: the way into the index */
-#rose { position: fixed; z-index: 9; inset: 0 auto auto 0; width: var(--ruler); height: 49px; display: grid; place-content: center; justify-items: center; font-size: 15px; font-weight: 600; line-height: 17px; }
+#rose { position: fixed; z-index: 9; inset: 0 auto auto 0; width: var(--ruler); height: 40px; display: grid; place-content: center; justify-items: center; font-size: 15px; font-weight: 600; line-height: 17px; }
 #rose svg { width: 30px; height: 30px; overflow: visible; }
 #rose:focus-visible { outline-offset: -2px; }
 #rose:hover span, #rose[aria-expanded=true] span { color: var(--rubric); }

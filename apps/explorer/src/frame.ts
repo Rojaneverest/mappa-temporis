@@ -24,7 +24,7 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
     `<path d="M${100*l.cx/dl.width} ${1000*l.top/dl.height}V${1000*Math.min(l.bottom,dl.height)/dl.height}" stroke="${ink(l.id)}" stroke-width="${l.prominence === 1 ? 2.2 : 1}"${l.prominence === 1 ? '' : ' opacity=".6"'} vector-effect="non-scaling-stroke"/>`
   ).join('') + ages.slice(1).map(a => `<path d="M0 ${1000*a.top/dl.height}h100" stroke="#463321" stroke-width=".6" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>`).join('');
   // A few years, as on the ruler: they also show how the scale opens out towards today.
-  const yearLabel = (year: number) => { const [n, era] = formatYear(year).split(' '); return `${n}${era === 'BCE' ? '<small>BCE</small>' : year === 1 ? '<small>CE</small>' : ''}`; };
+  const yearLabel = (year: number) => { const [n, era] = formatYear(year).split(' '); return `${n}${era === 'BCE' ? '<small class="under">BCE</small>' : year === 1 ? '<small>CE</small>' : ''}`; };
   const marks = [-2999, -999, 1, 1000, 1500, 1800].map(year => yearToY(dl,year));
   const years = document.getElementById('chron-years')!;
   years.innerHTML = marks.map(y => `<span style="top:${pct(y)}">${yearLabel(Math.round(yToYear(dl,y)))}</span>`).join('');
@@ -87,7 +87,7 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
     hover.classList.add('on');
     // The marks it would touch step aside.
     const px = track.getBoundingClientRect().height / dl.height;
-    marks.forEach((m, i) => (years.children[i] as HTMLElement).classList.toggle('near', Math.abs(m - y) * px < 13));
+    marks.forEach((m, i) => (years.children[i] as HTMLElement).classList.toggle('near', Math.abs(m - y) * px < 16));
   };
   track.onpointerleave = () => { hover.classList.remove('on'); for (const m of years.children) m.classList.remove('near'); };
   track.onkeydown = e => {
@@ -103,8 +103,10 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
     // Keep the portrait, Rome and its neighbours together on the page as the window narrows.
     const canvas = document.getElementById('view')!;
     const rome = folio.lanes.find(l => l.id === 'roman-empire')!;
-    const width = canvas.clientWidth - (canvas.clientWidth < 720 ? 56 : 78);
-    const room = canvas.clientHeight - 80 - document.getElementById('moment')!.offsetHeight;
+    const ruler = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ruler')) || 60;
+    const width = canvas.clientWidth - ruler;
+    // The frame's region names and lane names take 68 px at the top; the folded year strip the bottom.
+    const room = canvas.clientHeight - 68 - document.getElementById('moment')!.offsetHeight;
     // About 1,000 years tall: from the Axial Age's temples to the Migration Period, with most labels large enough to
     // read before the first zoom (at 1,100 years half of them were 5–8 px).
     const scale = Math.max(.052, Math.min(.104, room/10100, width/16700));
