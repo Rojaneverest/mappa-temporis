@@ -77,7 +77,7 @@ for (const sp of sheet.eras.map((e) => parseSpan(e.span))) {
   const c = { from: Math.max(win.start.year, sp.start.year), to: Math.min(win.end.year, sp.end.year) };
   if (c.to >= c.from) split(c);
 }
-const index: { chunks: { from: number; to: number; url: string }[] } = { chunks: [] };
+const index: { newest?: number; chunks: { from: number; to: number; url: string }[] } = { chunks: [] };
 mkdirSync(join(OUT, SHEET_ID), { recursive: true });
 let total = 0;
 for (const [i, c] of chunks.entries()) {
@@ -95,6 +95,7 @@ for (const [i, c] of chunks.entries()) {
   const size = statSync(join(OUT, file)).size;
   total += size;
   // Relative to the index, so the site works under any base path.
+  if (i === chunks.length - 1) index.newest = Math.min(c.to, Math.max(...part.map(f => f.properties.t as number)));
   index.chunks.push({ from: c.from, to: c.to, url: file.slice(SHEET_ID.length + 1) });
   if (process.env.VERBOSE) console.log(`  ${file}: ${part.length} shapes, ${(size / 1024).toFixed(0)} KB`);
 }

@@ -18,9 +18,23 @@ export type ToAtlas =
   | { type: 'set'; year: number; y: number; focus: string | null }
   | { type: 'lens'; inks: LensInks | null }
   | { type: 'hover'; x: number; y: number }
-  | { type: 'leave' };
+  | { type: 'leave' }
+  /** The map's own view (decision 90): moved by a drag, zoomed at a point, put back to the whole world, fitted to a state. */
+  | { type: 'pan'; dx: number; dy: number }
+  | { type: 'zoom'; x: number; y: number; f: number }
+  | { type: 'view'; view: MapView | null }
+  | { type: 'fit'; lane: string | null }
+  /** A press or a tap: which state is there. */
+  | { type: 'pick'; x: number; y: number }
+  /** Another year's borders, drawn over this year's in red (null: none). */
+  | { type: 'compare'; year: number | null };
 
-export type FromAtlas = { type: 'state'; year: number; name: string | null; hoverLane: string | null };
+/** Where the map looks: the longitude and latitude at its middle, and how far it is zoomed (1: the whole world). */
+export interface MapView { lon: number; lat: number; z: number }
+
+export type FromAtlas =
+  | { type: 'state'; year: number; name: string | null; focused: string | null; newest: number | null; hoverLane: string | null; view: MapView | null; states: number; compared: number | null }
+  | { type: 'picked'; lane: string | null; name: string | null };
 
 const INK = '#2B2420', RED = '#B8392D';
 /** The land is a shade lighter than the sheet; a state without a lane wears a plain brown. */
@@ -46,6 +60,13 @@ let inks: LensInks | null = null;
 let hoverPolity: Polity | null = null;
 let drawn = '';
 let scheduled = false;
+/** The map's own view; null while it shows the whole world. */
+let view: MapView | null = null;
+/** The whole world's projection at this size, which the view scales and moves. */
+let whole = { scale: 1, translate: [0, 0] as [number, number] };
+/** Another year whose borders are drawn over this one's, and those borders. */
+let other: number | null = null;
+let others: Polity[] = [];
 
 const chunks: { from: number; to: number; url: string; polities?: Polity[]; loading?: Promise<void> }[] = [];
 let current: (typeof chunks)[number] | null = null;
@@ -67,7 +88,74 @@ self.onmessage = (e: MessageEvent<ToAtlas>) => {
     const hit = ll ? alive().reverse().find((p) => geoContains(p, ll)) ?? null : null;
     if (hit !== hoverPolity) { hoverPolity = hit; schedule(); }
   } else if (m.type === 'leave' && hoverPolity) { hoverPolity = null; schedule(); }
+  else if (m.type === 'pan') { if (ctx) look(moved(m.dx, m.dy)); }
+  else if (m.type === 'zoom') { if (ctx) look(zoomed(m.x, m.y, m.f)); }
+  else if (m.type === 'view') { if (ctx) look(m.view); else view = m.view; }
+  else if (m.type === 'fit') { if (ctx) look(m.lane ? fitted(m.lane) : null); }
+  else if (m.type === 'pick') {
+    const ll = projection.invert?.([m.x, m.y]);
+    const hit = ll ? alive().reverse().find((p) => geoContains(p, ll)) ?? null : null;
+    post({ type: 'picked', lane: hit?.properties.l ?? null, name: hit?.properties.n ?? null });
+  } else if (m.type === 'compare') { other = m.year === null ? null : Math.round(m.year); void compare(); }
 };
+
+const clampView = (v: MapView): MapView | null => v.z <= 1.001 ? null : { lon: ((v.lon + 540) % 360) - 180, lat: Math.max(-70, Math.min(80, v.lat)), z: Math.min(12, v.z) };
+/** The view after a drag of so many pixels. */
+function moved(dx: number, dy: number): MapView | null {
+  const ll = projection.invert?.([W / 2 - dx, H / 2 - dy]);
+  return ll ? clampView({ lon: ll[0], lat: ll[1], z: view?.z ?? 1 }) : view;
+}
+/** The view after zooming by f, keeping the place under (x, y) where it is. */
+function zoomed(x: number, y: number, f: number): MapView | null {
+  const at = projection.invert?.([x, y]), z = Math.min(12, Math.max(1, (view?.z ?? 1) * f));
+  if (!at || z <= 1.001) return null;
+  const centre = projection.invert?.([W / 2, H / 2])!;
+  aim({ lon: centre[0], lat: centre[1], z });
+  const [px, py] = projection(at)!, c = projection.invert?.([W / 2 + px - x, H / 2 + py - y]);
+  return c ? clampView({ lon: c[0], lat: c[1], z }) : null;
+}
+/** The view that frames a state of this year, with a margin; the whole world if it has none. */
+function fitted(lane: string): MapView | null {
+  const p = alive().filter((q) => q.properties.l === lane);
+  if (!p.length) return null;
+  aim(null);
+  const g = { type: 'FeatureCollection', features: p } as FeatureCollection;
+  const [[x0, y0], [x1, y1]] = geoPath(projection).bounds(g), c = projection.invert?.([(x0 + x1) / 2, (y0 + y1) / 2]);
+  const z = Math.min(8, 0.8 / Math.max((x1 - x0) / W, (y1 - y0) / H, 1e-3));
+  return c ? clampView({ lon: c[0], lat: c[1], z }) : null;
+}
+/** Point the projection at a view (null: the whole world). */
+function aim(v: MapView | null) {
+  projection.scale(whole.scale * (v?.z ?? 1)).translate(whole.translate);
+  if (v) {
+    const [x, y] = projection([v.lon, v.lat])!, [tx, ty] = projection.translate();
+    projection.translate([tx + W / 2 - x, ty + H / 2 - y]);
+  }
+}
+/** Look somewhere else: project everything again. */
+function look(v: MapView | null) {
+  view = v;
+  aim(v);
+  path = geoPath(projection).digits(1);
+  shapes = new Map();
+  base = null;
+  drawn = '';
+  schedule();
+}
+/** Load the borders of the other year, if one is asked for. */
+async function compare() {
+  drawn = '';
+  if (other === null) { others = []; schedule(); return; }
+  others = [];
+  schedule();
+  const requested = other, y = Math.min(requested, newest), c = chunks.find((x) => y >= x.from && y <= x.to);
+  if (!c) { others = []; schedule(); return; }
+  try { await load(c); } catch { return; }
+  if (other !== requested) return;
+  others = c.polities!.filter((p) => p.properties.f <= y && p.properties.t >= y);
+  drawn = '';
+  schedule();
+}
 
 /** Fill the sheet with the inhabited world: the empty poles and the far Pacific may run off its edges. */
 function resize(w: number, h: number) {
@@ -79,6 +167,8 @@ function resize(w: number, h: number) {
   const [, top] = projection([0, 79])!, [, bottom] = projection([0, -56])!;
   const [tx, ty] = projection.translate();
   projection.translate([tx, ty + (H - (bottom - top)) / 2 - top]);
+  whole = { scale: projection.scale(), translate: projection.translate() as [number, number] };
+  aim(view);
   path = geoPath(projection).digits(1);
   shapes = new Map();
   k = Math.min(1.5, Math.max(0.62, W / 560));
@@ -96,9 +186,12 @@ async function init(m: Extract<ToAtlas, { type: 'init' }>) {
   ctx = m.canvas.getContext('2d')!;
   resize(m.w, m.h);
   const folder = new URL(m.indexUrl.replace(/\.atlas\.json$/, '/'));
-  const index = await ask(m.indexUrl, { cache: 'no-cache' }).then((r) => r.json()) as { chunks: { from: number; to: number; url: string }[] };
+  const index = await ask(m.indexUrl, { cache: 'no-cache' }).then((r) => r.json()) as { newest?: number; chunks: { from: number; to: number; url: string }[] };
+  // Use the dataset cutoff even before its final chunk has loaded.
+  newest = index.newest ?? Math.min(2024, index.chunks.at(-1)!.to);
   chunks.push(...index.chunks.map((c) => ({ ...c, url: new URL(c.url, folder).href })));
   await ensure(year);
+  if (other !== null) void compare();
 }
 
 /** Load (once) the era file covering a year and make it current; then warm its neighbours. */
@@ -134,7 +227,9 @@ function lived(all: FeatureCollection): FeatureCollection {
   }) };
 }
 
-const alive = () => polities.filter((p) => p.properties.f <= year && p.properties.t >= year);
+/** The last year Cliopatria maps; after it the map keeps its borders (and says so). */
+let newest = -Infinity;
+const alive = () => { const y = Math.min(year, newest); return polities.filter((p) => p.properties.f <= y && p.properties.t >= y); };
 
 /** A state wears the colour of its lane on the chart at this height, lens and all. */
 function colorOf(p: Polity): string {
@@ -195,7 +290,7 @@ function drawBase() {
 
 function draw() {
   if (!ctx) return;
-  const key = `${year}|${focus}|${hoverPolity?.properties.n}|${polities.length}|${inks ? Math.round(height / 40) : ''}`;
+  const key = `${year}|${focus}|${hoverPolity?.properties.n}|${polities.length}|${inks ? Math.round(height / 40) : ''}|${other}|${others.length}`;
   if (key === drawn) return;
   drawn = key;
   if (!base) drawBase();
@@ -227,6 +322,16 @@ function draw() {
     states.globalAlpha = 1;
   }
   states.setLineDash([]);
+  // Another year's borders, in red over this year's: what was gained and lost between them.
+  if (other !== null && other !== year) {
+    states.strokeStyle = RED;
+    states.globalAlpha = 0.85;
+    states.lineWidth = 0.9 * k;
+    states.setLineDash([3.2 * k, 2.2 * k]);
+    for (const p of others) states.stroke(shapeOf(p));
+    states.setLineDash([]);
+    states.globalAlpha = 1;
+  }
   if (hoverPolity) { states.strokeStyle = RED; states.lineWidth = 1.5 * k; states.stroke(shapeOf(hoverPolity)); }
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -234,6 +339,7 @@ function draw() {
   ctx.drawImage(base!, 0, 0);
   ctx.drawImage(states.canvas, 0, 0);
   ctx.restore();
-  const name = hoverPolity?.properties.n ?? (focusOn ? now.find((p) => p.properties.l === focus)?.properties.n ?? null : null);
-  post({ type: 'state', year, name, hoverLane: hoverPolity?.properties.l ?? null });
+  const focused = focusOn ? now.find((p) => p.properties.l === focus)?.properties.n ?? null : null;
+  const name = hoverPolity?.properties.n ?? focused;
+  post({ type: 'state', year, name, focused, newest: Number.isFinite(newest) ? newest : null, hoverLane: hoverPolity?.properties.l ?? null, view, states: now.length, compared: other !== null && other !== year ? others.length : null });
 }

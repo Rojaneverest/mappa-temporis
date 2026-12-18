@@ -1,0 +1,44 @@
+/* The reader's own page of the index (saved.ts): set like the other pages, in ink on the index's paper. */
+#index[data-page="saved"] .page { padding-bottom: 6px; }
+.keep-view { display: grid; gap: 2px; margin: 4px 24px 10px; }
+.keep-view label { font-style: italic; font-size: 15px; color: var(--soft); }
+.keep-view .as { display: flex; align-items: baseline; gap: 12px; }
+.keep-view input { flex: 1; min-width: 0; padding: 3px 0 4px; border: 0; border-bottom: 1px solid var(--hair); border-radius: 0; outline: 0; background: none; font: 500 17px/1.3 var(--serif); color: var(--ink); }
+.keep-view input:focus { border-bottom: 1.3px solid var(--red); }
+.keep-view input::placeholder { font-style: italic; font-weight: 400; color: var(--soft); opacity: 1; }
+.keep-view .word { font-size: 16px; }
+
+.kept-told, .last { margin: 0 24px 10px; font-style: italic; font-size: 15px; line-height: 1.4; color: var(--soft); }
+.last .word, .kept-told .word { font-size: 15px; color: var(--ink); white-space: normal; }
+
+.kept { margin-bottom: 8px; }
+.kept h3 { margin: 6px 24px 2px; font: 500 13.5px/1.2 var(--serif); font-variant-caps: all-small-caps; letter-spacing: .14em; color: var(--soft); }
+.kept h4 { margin: 8px 24px 0; font: italic 500 15.5px/1.3 var(--serif); color: var(--ink); }
+.row.view, .row.visit { min-height: 34px; font-size: 17px; }
+.row.view .go { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; padding: 5px 0; text-align: left; font: inherit; color: var(--ink); }
+.row.view .go span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row.view .noted { flex: none; font-style: normal; font-size: 15px; color: var(--soft); }
+.row.view small, .row.visit small { font-size: 13.5px; white-space: nowrap; }
+.row.view .edit { flex: none; font: italic 400 14px/1 var(--serif); color: var(--soft); text-decoration: underline; text-decoration-color: #8B796388; text-underline-offset: 4px; padding: 8px 0; }
+.row.visit > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) { .row.view:hover, .row.visit:hover { background: #2B24200B; } .row.view .go:hover span, .row.view .edit:hover { color: var(--rubric); } }
+
+.row.editing { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 24px 10px; background: #2B242008; font-size: 15px; }
+.row.editing label { display: grid; gap: 1px; font-style: italic; color: var(--soft); }
+.row.editing input, .row.editing textarea { width: 100%; padding: 3px 0; border: 0; border-bottom: 1px solid var(--hair); border-radius: 0; outline: 0; background: none; font: 500 16px/1.35 var(--serif); font-style: normal; color: var(--ink); resize: vertical; }
+.row.editing textarea { font-weight: 400; border: 1px solid var(--hair); padding: 4px 6px; }
+.row.editing :is(input, textarea):focus { border-color: var(--red); }
+.row.editing .acts { display: flex; gap: 18px; padding-top: 2px; }
+.row.editing .acts .word { font-size: 15px; }
+.row.editing .acts [data-remove] { margin-left: auto; color: var(--rubric); }
+
+.kept-foot { margin: 4px 24px 0; padding-top: 6px; border-top: 1px solid var(--hair); font-style: italic; font-size: 14.5px; line-height: 1.4; color: var(--soft); }
+.kept-foot p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 0; }
+.kept-foot .word { font-size: 14.5px; }
+.kept-foot label.word { cursor: pointer; }
+.kept-foot label.word input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.kept-foot label.word:focus-within { outline: 2px solid var(--red); outline-offset: 2px; }
+.kept-foot [data-forget-yes] { color: var(--rubric); }
+.share { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: -4px 24px 10px; }
+.share .word { font-size: 15px; }
+.kept-told .link { width: 100%; margin: 2px 0 4px; padding: 3px 4px; border: 1px solid var(--hair); background: none; font: 400 14px/1.3 var(--serif); font-style: normal; color: var(--ink); }

@@ -1,0 +1,21 @@
+/* Finding (contents.ts): finds sorted onto shelves like the sections of an atlas's index, a line when the words were
+   read otherwise, other things to try when nothing is found, and the last few searches under the field. */
+#found .shelf + .shelf, #found .hit + .shelf { margin-top: 6px; }
+#found .shelf-name { margin: 10px 24px 2px; font: 500 13.5px/1.2 var(--serif); font-variant-caps: all-small-caps; letter-spacing: .14em; color: var(--soft); }
+#found .hit.more { min-height: 34px; padding-left: 71px; font-size: 15px; }
+#found .hit.more > span { font-style: italic; text-decoration: underline; text-decoration-color: #8B7963; text-underline-offset: 4px; }
+#found .told { margin: 4px 24px 6px; font-style: italic; font-size: 15px; line-height: 1.35; color: var(--soft); }
+#found .told i { font-style: normal; font-weight: 600; color: var(--ink); }
+#found .none { padding-bottom: 6px; }
+#found .tip { margin: 0 24px; font-style: italic; font-size: 15px; line-height: 1.4; color: var(--soft); }
+#found [data-retype] { font: inherit; font-style: normal; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: #8B7963; text-underline-offset: 4px; }
+
+.recent { flex: none; display: flex; align-items: baseline; gap: 8px; margin: 7px 24px 2px; font-size: 14.5px; line-height: 1.5; font-style: italic; color: var(--soft); }
+.recent[hidden] { display: none; }
+.recent .said { flex: none; }
+.recent .was { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.recent .was button { font: inherit; font-style: normal; color: var(--ink); }
+.recent .dot { font-style: normal; }
+.recent .word { flex: none; font-size: 14px; }
+#index.finding .recent { display: none; }
+@media (hover: hover) { #found [data-retype]:hover, .recent .was button:hover, #found .hit.more:hover > span { color: var(--rubric); } }
