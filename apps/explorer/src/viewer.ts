@@ -16,7 +16,7 @@ import { ask } from './ask.ts';
 const TILE = 256;
 const MAX_SCALE = 1.2;
 const MAX_TILES = 260;
-const HEADER_H = 54;
+const HEADER_H = 42;
 const LANE_HEADER_H = 26;
 const RED = '#B8392D';
 /** The frame is lettered like the interface (decision 71): names in carved capitals, everything else in the book face. */
@@ -167,7 +167,8 @@ export class Viewer {
     this.cssH = Math.max(1, this.canvas.clientHeight);
     this.canvas.width = Math.round(this.cssW * this.dpr);
     this.canvas.height = Math.round(this.cssH * this.dpr);
-    this.rulerW = this.cssW < 720 ? 56 : 78;
+    // Narrow, in the compact lettering: the years need no more, and the chart gets the rest.
+    this.rulerW = this.cssW < 720 ? 56 : 60;
     document.documentElement.style.setProperty('--ruler', `${this.rulerW}px`);
     this.fitScale = Math.max(1e-4, Math.max((this.cssW - this.rulerW) / this.dl.width, (this.cssH - HEADER_H) / this.dl.height));
   }
@@ -1033,7 +1034,7 @@ export class Viewer {
     const t = this.dl.time;
     const parts = t.segments ?? [{ year0: t.year0, year1: t.year1, upy: t.unitsPerYear }];
     const tagY = this.cursor && this.cursor.y > headerH ? this.cursor.y : null;
-    const slim = R < 60, size = slim ? 12 : 13.5, long = slim ? 6 : 9, short = slim ? 3 : 5, right = R - long - (slim ? 4 : 5);
+    const slim = R < 64, size = slim ? 12 : 13.5, long = slim ? 6 : 9, short = slim ? 3 : 5, right = R - long - (slim ? 4 : 5);
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, headerH, R, this.cssH - headerH);
