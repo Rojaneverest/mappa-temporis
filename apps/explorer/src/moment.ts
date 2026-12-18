@@ -26,6 +26,8 @@ export class Moment {
   private now = { year: 0, y: 0, focus: null as string | null };
   private hoverLane: string | null = null;
   size: MapSize = 'small';
+  /** The map's own view, once it has been moved (decision 90); null while the year alone places it. */
+  view: { lon: number; lat: number; z: number } | null = null;
   /** Clicking a state that has a lane picks that lane. */
   onPickLane: (laneId: string) => void = () => {};
   onExplore: (year: number) => void = () => {};
@@ -117,6 +119,11 @@ export class Moment {
     unfold.title = size === 'folded' ? 'The world in this year (A)' : 'Fold the map away (A)';
     this.onSize(size);
     this.fit();
+  }
+
+  /** Look at a place on the map (from a link). */
+  look(w: { lon: number; lat: number; z: number }) {
+    this.view = w;
   }
 
   /** The colours the chart is wearing (null: its own). */

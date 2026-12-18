@@ -68,6 +68,11 @@ export class Saved {
   onOpen: (id: string) => void = () => {};
   /** Everything kept has been forgotten: what the page holds in memory should go too. */
   onForgotten: () => void = () => {};
+  /** The link to the view as it is now; copying it, printing it, keeping a picture of it (print.ts). */
+  link: () => string = () => location.href;
+  onCopy: (url: string) => Promise<boolean> = async () => false;
+  onPrint: () => void = () => {};
+  onPicture: () => void = () => {};
   /** A name for the view an address shows. */
   nameOf: (hash: string) => string = () => 'The chart';
   yearOf: (hash: string) => string = () => '';
@@ -116,6 +121,9 @@ export class Saved {
       else if ((v = at('data-edit'))) { this.editing = v; this.focusNext = '[data-edit-form] input'; this.rerender(); }
       else if ((v = at('data-remove'))) this.remove(v);
       else if (t.closest('[data-undo]')) this.undo();
+      else if (t.closest('[data-copy]')) void this.copy();
+      else if (t.closest('[data-print]')) this.onPrint();
+      else if (t.closest('[data-picture]')) this.onPicture();
       else if (t.closest('[data-export]')) this.export();
       else if (t.closest('[data-forget-all]')) { this.asking = true; this.focusNext = '[data-forget-no]'; this.rerender(); }
       else if (t.closest('[data-forget-no]')) { this.asking = false; this.focusNext = '[data-forget-all]'; this.rerender(); }
@@ -143,6 +151,7 @@ export class Saved {
         <label for="view-name">Save this view</label>
         <span class="as"><input id="view-name" name="name" maxlength="${NAME}" autocomplete="off" placeholder="${esc(now.name)}" aria-label="A name for this view (${esc(now.name)} if left empty)"><button type="submit" class="word"><span>save${RULE}</span></button></span>
       </form>`;
+    html += `<p class="share">${word('Copy a link', 'data-copy title="A link to this view, with its page, lens, threads and comparison; nothing of yours"')}${word('Print', 'data-print title="Print the chart as it is now, with its sources"')}${word('Save a picture', 'data-picture title="The chart as it is now as a picture, with its sources"')}</p>`;
     if (this.told) html += `<p class="kept-told" role="status">${this.told}</p>`;
     if (this.removed) html += `<p class="kept-told" role="status">“${esc(this.removed.name)}” is removed. ${word('Put it back', 'data-undo')}</p>`;
     // Where the last visit ended, unless that is where the reader is now.
@@ -187,6 +196,18 @@ export class Saved {
     this.told = this.write() ? `Saved as “${esc(view.name)}”.` : `Saved for this visit only: this browser is not keeping anything.`;
     this.focusNext = '#view-name';
     this.rerender();
+  }
+
+  /** Copy the link; where the browser will not, show it, chosen, to copy by hand. */
+  private async copy() {
+    const url = this.link();
+    const ok = await this.onCopy(url);
+    this.removed = null;
+    this.told = ok ? 'A link to this view is copied. It holds what is on the chart, nothing of yours.'
+      : `<input class="link" readonly value="${esc(url)}" aria-label="The link to this view"> Copy it with ${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘C' : 'Ctrl+C'}.`;
+    this.focusNext = ok ? '[data-copy]' : '.link';
+    this.rerender();
+    if (!ok) this.page?.querySelector<HTMLInputElement>('.link')?.select();
   }
 
   private change(id: string, form: HTMLFormElement) {

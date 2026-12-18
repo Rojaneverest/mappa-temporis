@@ -1,0 +1,14 @@
+/* The printed sheet (print.ts): only the chart as drawn, its title and years, and its sources. */
+#print-sheet { display: none; }
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #fff !important; }
+  body > :not(#print-sheet) { display: none !important; }
+  #print-sheet { display: block; color: #2B2420; font: 400 10.5pt/1.35 'Book UI', Georgia, serif; }
+  #print-sheet .over { margin: 0; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: #6B5F55; }
+  #print-sheet h1 { margin: 2pt 0 0; font: 600 20pt/1.1 'Cinzel UI', Georgia, serif; }
+  #print-sheet .years { margin: 2pt 0 8pt; font-size: 12pt; color: #B8392D; }
+  #print-sheet img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: contain; object-position: left top; border: .5pt solid #2B2420; }
+  #print-sheet footer { margin-top: 8pt; font-style: italic; font-size: 8.5pt; color: #6B5F55; }
+  #print-sheet footer p { margin: 0 0 3pt; overflow-wrap: anywhere; }
+}

@@ -18,6 +18,8 @@ import { Beside } from './beside.ts';
 import { initialPage, createMuseum } from './museum.ts';
 import { renderCredits } from './credits.ts';
 import { Saved } from './saved.ts';
+import { readPlace, writePlace, type Known, type Place } from './share.ts';
+import { copyText, cut, download, lay, picture, unlay, type Sheet } from './print.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const remember = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* private mode */ } };
@@ -119,6 +121,7 @@ function setAge(id: string | null) {
   const e = id ? folio.entries[id] : undefined;
   viewer.setAge(e ? { top: e.box[1], bottom: e.box[1] + e.box[3], color: e.color ?? '#A88432', label: `${e.title}, ${plainDates(e.dates)}` } : null);
   contents.set({ age: id });
+  writeHash();
 }
 /** The chart stays where it is while a good part of the age can be seen. If not, it slides, without zooming, to the
  *  nearest great event of that age, so there is always something to see. */
@@ -141,12 +144,26 @@ function pinnedYear(): number | null {
   return c?.startsWith('meanwhile:') && Number.isFinite(Number(c.slice(10))) ? Number(c.slice(10)) : null;
 }
 function syncPin() { viewer.setPinned(pinnedYear()); }
+/** What the chart holds, to check an address against (share.ts): anything else in a link is left out. */
+const known: Known = {
+  page: (id) => !!folio.entries[id] || id === 'credits' || id === 'lifetime'
+    || (/^meanwhile:-?\d+$/.test(id) && Number(id.slice(10)) >= dl.time.year0 && Number(id.slice(10)) <= dl.time.year1),
+  lens: (id) => !!dl.lenses?.some((l) => l.id === id),
+  colours: (id) => dl.lenses?.find((l) => l.id === id)?.forms?.map((f) => f.color) ?? [],
+  thread: (id) => folio.threads.some((t) => t.id === id),
+  lane: (id) => folio.lanes.some((l) => l.id === id),
+  age: (id) => folio.entries[id]?.kind === 'era',
+  width: dl.width,
+  height: dl.height,
+};
+/** The address of the chart as it is now (decision 89): its view, page, lens, threads, comparison, map and age. */
 function hashNow(): string {
-  const v = viewer.view;
-  const parts = [`v=${Math.round(v.cx)},${Math.round(v.cy)},${v.z.toFixed(2)}`];
-  if (panel.current) parts.push(`s=${encodeURIComponent(panel.current)}`);
-  if (panel.current && folio.entries[panel.current]) parts.push(`at=${placeOf(panel.current)}`);
-  return parts.join('&');
+  const c = panel.current;
+  return writePlace({
+    view: viewer.view, page: c ?? undefined, at: c && folio.entries[c] ? placeOf(c) : undefined,
+    lens: held('lens'), only: held('only'), threads: [...on].filter((l) => l.startsWith('thread:')).map((l) => l.slice(7)),
+    follow: panel.following, beside: panel.beside, map: moment.size, age, world: moment.size === 'folded' ? null : mapView(),
+  });
 }
 /**
  * Retracing (decision 84): a deliberate step (another page, a flight, a jump to a region, an age or the whole of time)
@@ -178,21 +195,48 @@ function writeHash() {
 }
 viewer.onViewChange = writeHash;
 
-function readHash(opened = false, hash = location.hash.slice(1), travel = false) {
-  const params = new URLSearchParams(hash);
-  const v = params.get('v')?.split(',').map(Number), s = params.get('s');
-  const view = () => {
-    if (!v || v.length !== 3 || !v.every(Number.isFinite)) return;
-    const to = { cx: v[0]!, cy: v[1]!, z: v[2]! } satisfies ViewState;
-    if (travel) viewer.glideTo(to); else viewer.setView(to);
+/**
+ * Go to an address. `whole`: the address is the whole state (going back or forward, a saved view), so what it leaves
+ * out is off. Otherwise (a link opened in a new tab, an old link) what it leaves out stays as this browser had it.
+ */
+function readHash(opened = false, hash = location.hash.slice(1), travel = false, whole = false) {
+  const p = readPlace(hash, known), s = p.page, v = p.view;
+  const view = () => { if (v) { if (travel) viewer.glideTo(v); else viewer.setView(v); } };
+  drawPlace(p, whole);
+  // The state kept beside comes last: its page says it is kept.
+  const besides = () => {
+    if (!whole && p.beside === undefined) return;
+    const b = p.beside ?? null;
+    if ((panel.beside ?? null) !== b) { if (b) keepBeside(b); else beside.hide(); }
   };
-  if (s && folio.entries[s] && (!v || params.get('at') !== placeOf(s))) { view(); select(s, opened ? 'instant' : true); return; }
+  if (s && folio.entries[s] && (!v || p.at !== placeOf(s))) { view(); select(s, opened ? 'instant' : true); besides(); return; }
   // First the page, then the view: how far the paper can be pulled depends on what lies over it.
   if (s === 'credits') void showCredits();
   else if (s === 'lifetime') { if (born) showLifetime(false); }
-  else if (s?.startsWith('meanwhile:') && Number.isFinite(Number(s.slice(10)))) showMeanwhile(Number(s.slice(10)));
+  else if (s?.startsWith('meanwhile:')) showMeanwhile(Number(s.slice(10)));
   else select(s && folio.entries[s] ? s : null);
+  besides();
   view();
+}
+/** The map's own view, when it has been moved from where the year puts it (moment.ts). */
+function mapView(): Place['world'] { return moment.view; }
+function setMapView(w: NonNullable<Place['world']>) { moment.look(w); }
+/** What an address draws: the lens, the threads, the thread followed, the map and the age marked. */
+function drawPlace(p: Place, whole: boolean) {
+  const layers = [...on].sort().join();
+  if (whole || p.lens !== undefined) {
+    for (const l of [...on]) if (l.startsWith('lens:') || l.startsWith('only:')) on.delete(l);
+    if (p.lens) { on.add(`lens:${p.lens}`); if (p.only) on.add(`only:${p.only}`); }
+  }
+  if (whole || p.threads !== undefined) {
+    for (const l of [...on]) if (l.startsWith('thread:')) on.delete(l);
+    for (const t of p.threads ?? []) on.add(`thread:${t}`);
+  }
+  if ([...on].sort().join() !== layers) applyLayers();
+  if (whole || p.follow !== undefined) panel.following = p.follow ?? null;
+  if (whole || p.map !== undefined) { const m = p.map ?? 'folded'; if (moment.size !== m) moment.resize(m); }
+  if (p.world) setMapView(p.world);
+  if (whole || p.age !== undefined) setAge(p.age ?? null);
 }
 
 const THIS_YEAR = new Date().getFullYear();
@@ -274,6 +318,7 @@ function applyLayers() {
   remember('mt-layers', JSON.stringify([...on].filter((l) => l.startsWith('thread:'))));
   remember('mt-atmosphere', on.has('atmosphere') ? 'on' : 'off');
   remember('mt-lens', lens ?? '');
+  writeHash();
 }
 
 contents.onLens = (id) => {
@@ -317,10 +362,65 @@ saved.yearOf = (hash) => {
   const v = new URLSearchParams(hash).get('v')?.split(',').map(Number);
   return v && v.length === 3 && v.every(Number.isFinite) ? formatYear(roundYear(yToYear(dl, v[1]!))) : '';
 };
-saved.onGo = (hash) => { step(); if (phone()) contents.toggle(false); readHash(false, hash, true); };
+saved.onGo = (hash) => { step(); if (phone()) contents.toggle(false); readHash(false, hash, true, true); };
 saved.onOpen = (id) => { if (phone()) contents.toggle(false); select(id, true); };
 saved.onForgotten = () => { setBorn(null); contents.forgetRecent(); };
 contents.setOwn(saved);
+
+// ---- taking the chart away (print.ts, decision 89): a link, a printed sheet, a picture; each with its sources.
+const linkNow = () => `${location.origin}${location.pathname}${location.search}#${hashNow()}`;
+type Credit = { title: string; credit: string; license: string };
+let manifest: Record<string, Credit> | null = null;
+/** Where the pictures come from, read the first time a sheet may need it. */
+const sources = () => manifest ? Promise.resolve(manifest)
+  : fetch(`${BASE}img/manifest.json`).then((r) => r.json() as Promise<Record<string, Credit>>).then((m) => (manifest = m)).catch(() => ({} as Record<string, Credit>));
+/** The chart as drawn now, cut to its frame, with what to print around it. */
+function sheetNow(): { chart: HTMLCanvasElement; sheet: Sheet } {
+  const canvas = $<HTMLCanvasElement>('view'), b = viewer.bounds, v = viewer.view, k = viewer.scale;
+  const W = canvas.clientWidth, H = canvas.clientHeight, x0 = v.cx - W / 2 / k, y0 = v.cy - H / 2 / k;
+  // The ruler, then the chart in sight (not what lies under the index), then a state kept beside it, as on screen.
+  const ruler = parseFloat(getComputedStyle(root).getPropertyValue('--ruler')) || 64;
+  const strip = beside.lane ? $('beside').querySelector<HTMLElement>('.strip') : null, at = canvas.getBoundingClientRect();
+  const side = strip?.getBoundingClientRect(), from = (b.left - x0) * k, to = side ? side.right - at.left : (b.right - x0) * k + 6;
+  const chart = cut(canvas, [[0, ruler], [from, Math.min(W, to)]], Math.min(H, (b.bottom - y0) * k + 6));
+  if (strip && side) {
+    // The strip is its own canvas: printed where it stands, shifted left by what was cut out under the index.
+    const ctx = chart.getContext('2d')!, d = canvas.width / Math.max(1, W), shift = from - ruler;
+    const sx = (side.left - at.left - shift) * d, sy = (side.top - at.top) * d;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(sx, sy, side.width * d, side.height * d);
+    ctx.clip();
+    for (const c of strip.querySelectorAll('canvas')) {
+      const r = c.getBoundingClientRect();
+      if (getComputedStyle(c).visibility !== 'hidden' && c.width) ctx.drawImage(c, (r.left - at.left - shift) * d, (r.top - at.top) * d, r.width * d, r.height * d);
+    }
+    ctx.restore();
+    ctx.fillStyle = '#2B2420';
+    ctx.font = `600 ${Math.round(13 * d)}px 'Book UI', Georgia, serif`;
+    ctx.fillText(beside.lane!.name, sx + 8 * d, sy - 8 * d);
+  }
+  const credits = [...new Set(dl.items.flatMap((it) => {
+    if (it.k !== 'image' || !it.b || (it.layer && !on.has(it.layer))) return [];
+    if (it.b[0] > b.right || it.b[2] < b.left || it.b[1] > b.bottom || it.b[3] < b.top) return [];
+    const m = manifest?.[it.id], e = folio.entries[it.ref ?? '']?.image, plate = folio.plates[it.id];
+    const name = plate?.caption ?? e?.caption ?? m?.title ?? it.id, by = m ?? e;
+    return [by ? `${name} (${by.credit}, ${by.license})` : `${name} (see Credits)`];
+  }))];
+  return { chart, sheet: { title: describe(hashNow()), years: `${formatYear(roundYear(yToYear(dl, b.top)))} – ${formatYear(roundYear(yToYear(dl, b.bottom)))}`, url: linkNow(), credits } };
+}
+saved.link = linkNow;
+saved.onCopy = copyText;
+saved.onPrint = () => { void sources().then(() => window.print()); };
+saved.onPicture = () => {
+  void sources().then(() => {
+    const { chart, sheet } = sheetNow();
+    download(picture(chart, sheet), `mappa-temporis-${sheet.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.png`);
+  });
+};
+// The browser's own printing (⌘P) prints the same sheet.
+window.addEventListener('beforeprint', () => { const { chart, sheet } = sheetNow(); lay(chart, sheet); });
+window.addEventListener('afterprint', unlay);
 contents.onFoundLens = (id) => { setLens(id); contents.toggle(false); };
 contents.onRegion = (i, year) => {
   step();
@@ -405,6 +505,7 @@ moment.onExplore = (year) => showMeanwhile(year);
 moment.onPickLane = (laneId) => select(laneId, true);
 moment.onSize = (size) => {
   remember('mt-map', size);
+  writeHash();
   viewer.refreshFocus();
   if (size !== 'folded' && contents.open) contents.toggle(false);
   layout();
@@ -443,6 +544,7 @@ function keepBeside(id: string | null) {
   panel.beside = e ? e.id : null;
   if (panel.current && folio.entries[panel.current]) panel.show(panel.current, true);
   layout();
+  writeHash();
 }
 panel.onBeside = keepBeside;
 beside.onClose = () => keepBeside(null);
@@ -609,9 +711,9 @@ function navigate(first = false) {
     clearTimeout(hashTimer);
     offerGuide();
   } else if (thread && folio.threads.some(t=>t.id === thread)) follow(thread);
-  else if (hash === 'resume') readHash(true, lastView() ?? '');
+  else if (hash === 'resume') readHash(true, lastView() ?? '', false, true);
   else if (hash === 'timeline') { offerGuide(); writeHash(); }
-  else readHash(first, location.hash.slice(1), !first);
+  else readHash(first, location.hash.slice(1), !first, !first);
   layout();
 }
 // Arriving is not a step either: the address you came by is where you are.

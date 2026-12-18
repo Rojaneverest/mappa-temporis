@@ -102,7 +102,7 @@ export class Contents {
             <p>Pinch, use the wheel or double-click to zoom in. Select a colored line to read its history. Select a year on the ruler to see what happened elsewhere.</p>
             <p>The scale in the right margin is the whole of time. Click it, or drag its red mark, to travel through it.</p>
             <p>Search finds names, places, regions, themes, years and centuries.</p>
-            <p>Lenses highlight a theme. Threads follow a story across places. Ages mark a period on the chart. Saved keeps views of the chart and your notes, in this browser only.</p>
+            <p>Lenses highlight a theme. Threads follow a story across places. Ages mark a period on the chart. Saved keeps views of the chart and your notes, in this browser only; from there you can copy a link to what you see, print it, or keep it as a picture.</p>
             <p class="keys">Use the arrow keys to move, + and − to zoom, 0 for the whole of time, / to search and S for the views you have saved. The browser's Back returns to where you were.</p>
             ${silk?.events?.length ? word('Follow the Silk Road', 'data-example') : ''}
             ${years.first <= exampleYear && years.last >= exampleYear ? word('Explore 70 BCE', 'data-example-year') : ''}
