@@ -19,16 +19,17 @@ body[data-section=timeline] #mast :is(#sections,#menu),body:not([data-section=ti
 #mast #search-all { order:-1; font:14px var(--label); gap:9px }
 #rose { gap:2px; font:11px var(--label); color:var(--ink); top:1px }
 #rose svg { width:18px; height:18px }
-#overview { position:fixed; right:calc(-1 * var(--rail)); width:var(--rail); top:0; bottom:0; z-index:8; background:var(--reading); display:flex; flex-direction:column; border-left:1px solid var(--edge); text-align:left; padding:0 5px 0 8px; user-select:none }
-#overview>span { font:600 11.5px/1 var(--serif); letter-spacing:.02em; padding:15px 0; font-variant-numeric:lining-nums; white-space:nowrap }
-#overview>span:last-child { padding:12px 0 }
+#overview { position:fixed; right:calc(-1 * var(--rail)); width:var(--rail); top:0; bottom:0; z-index:8; background:var(--paper); display:flex; flex-direction:column; border-left:1px solid var(--edge); text-align:left; padding:0 4px 0 7px; user-select:none }
+#overview>span { font:600 11px/1 var(--serif); letter-spacing:.01em; padding:12px 0 8px; font-variant-numeric:lining-nums; white-space:nowrap }
+#overview>span:last-child { padding:8px 0 12px }
 #overview small { font-size:10px }
-#chronology { position:relative; flex:1; margin-right:31px; cursor:ns-resize; touch-action:none; border-block:1px solid var(--edge); background:repeating-linear-gradient(0deg,#68543230 0 1px,transparent 1px 9px) left/4px 100% no-repeat,linear-gradient(#eee4cf,#efe6d5) }
+/* The lanes are printed straight on the margin's paper: no box of their own. */
+#chronology { position:relative; flex:1; margin-right:27px; cursor:ns-resize; touch-action:none }
 #chronology svg { position:absolute; inset:0; width:100%; height:100%; opacity:.9; filter:saturate(.75) }
 /* The age the chart is in: a graphite wash, the same age the masthead names. */
 #age-mark { position:absolute; left:0; right:0; background:#46332122; border-block:1px solid #46332190; pointer-events:none }
 /* Years beside the strip, set like the ruler's; and, under a mouse, the year a click would bring to the middle. */
-#chron-years span, #chron-hover span { position:absolute; left:calc(100% + 5px); transform:translateY(-5px); font:500 10px/1 var(--serif); font-variant-numeric:lining-nums tabular-nums; color:var(--soft); white-space:nowrap }
+#chron-years span, #chron-hover span { position:absolute; left:calc(100% + 4px); transform:translateY(-5px); font:500 9.5px/1 var(--serif); font-variant-numeric:lining-nums tabular-nums; color:var(--soft); white-space:nowrap }
 #chron-years span::before { content:""; position:absolute; right:calc(100% + 2px); top:50%; width:4px; border-top:1px solid #46332180 }
 #chron-years small, #chron-hover small { font-size:8px; letter-spacing:.02em; margin-left:1.5px }
 /* Before the common era the era stands under the year, so the column stays narrow. */
@@ -54,12 +55,12 @@ body:not(.sheet-only) #opening { pointer-events:none; padding:0; background:var(
 body:not(.sheet-only) #opening :is(h1,.rose,#cover) { display:none }
 body:not(.sheet-only) #opening .sub { font-size:18px; pointer-events:auto }
 @media(min-width:1024px) and (min-height:550px) {
-  body:not(.sheet-only) { --rail:76px }
+  body:not(.sheet-only) { --rail:64px }
   /* The scale sits over the navigator, one column from the masthead to the foot of the page. */
   body[data-section=timeline]:not(.sheet-only) #mast { padding-right:0 }
   body[data-section=timeline]:not(.sheet-only) #mast #scale-tools { align-self:stretch; width:var(--rail); justify-content:center; padding:0; border-width:0 0 0 1px; border-color:var(--edge) }
-  body[data-section=timeline]:not(.sheet-only) #mast #scale-tools button { width:22px; height:100% }
-  body[data-section=timeline]:not(.sheet-only) #mast #scale-tools button:nth-child(2) { width:30px }
+  body[data-section=timeline]:not(.sheet-only) #mast #scale-tools button { width:18px; height:100% }
+  body[data-section=timeline]:not(.sheet-only) #mast #scale-tools button:nth-child(2) { width:26px; font-size:13px }
 }
 @media(max-width:1023px), (max-height:549px) {
   #overview { display:none }
