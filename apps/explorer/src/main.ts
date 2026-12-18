@@ -13,6 +13,8 @@ import { birthYear, renderLifetime } from './lifetime.ts';
 import type { LensInks } from './atlas-worker.ts';
 import { ask } from './ask.ts';
 import { bindFrame } from './frame.ts';
+import { Plate } from './plate.ts';
+import { Beside } from './beside.ts';
 import { initialPage, createMuseum } from './museum.ts';
 import { renderCredits } from './credits.ts';
 
@@ -81,6 +83,8 @@ const panel = new Panel($('folio'), folio, (id, fly) => select(id || null, fly),
 
 function select(id: string | null, fly: boolean | 'instant' = false) {
   if (id && id !== panel.current) step();
+  if (id !== plate.current) plate.close();
+  viewer.indicate(null);
   const era = id && folio.entries[id]?.kind === 'era';
   // An age is marked rather than flown to: ten centuries of every region have no middle worth landing on.
   if (era) setAge(id);
@@ -99,7 +103,8 @@ function select(id: string | null, fly: boolean | 'instant' = false) {
   writeHash();
 }
 viewer.onPick = (ref) => {
-  // On empty paper, or with Escape, whatever was opened last is put away: a page, then the index, then a marked age.
+  // On empty paper, or with Escape, whatever was opened last is put away: a picture, a page, the index, a marked age.
+  if (plate.open) { plate.close(); return; }
   if (ref || panel.current) select(ref);
   else if (contents.open) contents.toggle(false);
   else setAge(null);
@@ -351,6 +356,7 @@ let cursorYear: number | null = null;
 viewer.onFocus = (year, y, hover, selected, pointing) => {
   cursorYear = Math.round(year);
   frame?.update();
+  beside.update();
   // A held year (a "meanwhile" page is open) is the moment everywhere: the line, the strip and the map agree on it.
   const held = pinnedYear();
   if (held !== null) moment.set(held, yearToY(dl, held), laneOf(selected), 'held');
@@ -381,6 +387,32 @@ panel.onToggle = (open) => {
   layout();
 };
 const mapEl = momentEl.querySelector<HTMLElement>('.map')!;
+
+// ---- reading (decision 85): a name in a page or in the found list is marked on the chart while the pointer rests on
+// it; a picture opens larger over the chart beside its page; a state can be kept beside the chart.
+const named = (t: EventTarget | null) => {
+  const a = (t as HTMLElement | null)?.closest?.<HTMLElement>('[data-go], [data-ref]');
+  const id = a?.dataset.go ?? a?.dataset.ref;
+  return id && folio.entries[id]?.box ? id : null;
+};
+for (const el of [folioEl, indexEl]) {
+  el.addEventListener('pointerover', (e) => viewer.indicate(named(e.target)));
+  el.addEventListener('pointerleave', () => viewer.indicate(null));
+  el.addEventListener('focusin', (e) => viewer.indicate(named(e.target)));
+  el.addEventListener('focusout', () => viewer.indicate(null));
+}
+const plate = new Plate($('plate'));
+panel.onEnlarge = (id) => { const e = folio.entries[id]; if (e?.image) plate.show(e); };
+const beside = new Beside($('beside'), viewer);
+function keepBeside(id: string | null) {
+  const e = id ? folio.entries[id] : undefined, l = id ? folio.lanes.find((x) => x.id === id) : undefined;
+  if (e) beside.show({ id: e.id, name: e.title, cx: l ? l.cx : e.box[0] + e.box[2] / 2 });
+  panel.beside = e ? e.id : null;
+  if (panel.current && folio.entries[panel.current]) panel.show(panel.current, true);
+  layout();
+}
+panel.onBeside = keepBeside;
+beside.onClose = () => keepBeside(null);
 function layout() {
   const picked = folioEl.classList.contains('open');
   momentEl.inert = phone() && (picked || contents.open);
@@ -390,7 +422,7 @@ function layout() {
   const strip = world && !phone();
   viewer.setInsets(phone()
     ? { l: 0, r: 0, b: picked ? folioEl.offsetHeight : momentEl.offsetHeight }
-    : { l: contents.open ? indexEl.offsetWidth : 0, r: picked ? folioEl.offsetWidth : 0, b: strip ? momentEl.offsetHeight : 0 });
+    : { l: contents.open ? indexEl.offsetWidth : 0, r: (picked ? folioEl.offsetWidth : 0) + beside.width, b: strip ? momentEl.offsetHeight : 0 });
   // The index, or the key, reaches down to the moment. When it needs the room, the map (never the year) steps aside.
   const keyH = keyEl.classList.contains('on') ? keyEl.scrollHeight : 0;
   root.style.setProperty('--key-h', `${keyH}px`);
@@ -400,8 +432,8 @@ function layout() {
   if (!phone() && moment.size !== 'folded' && (contents.open ? moment.size === 'large' || contents.height > left : keyH > left)) momentEl.classList.add('aside');
   root.style.setProperty('--moment-h', `${momentEl.offsetHeight + (strip ? mapEl.offsetHeight : 0)}px`);
   // With the key above and the map below, the left column is as good as shut: fly beside it.
-  const corners = keyH + sheetH(), beside = window.innerWidth - sheet.getBoundingClientRect().right - (picked ? folioEl.offsetWidth : 0);
-  viewer.aimLeft = !phone() && sheetH() > 0 && corners > atlas.clientHeight * 0.42 && beside > 280 ? sheet.offsetWidth : 0;
+  const corners = keyH + sheetH(), room = window.innerWidth - sheet.getBoundingClientRect().right - (picked ? folioEl.offsetWidth : 0);
+  viewer.aimLeft = !phone() && sheetH() > 0 && corners > atlas.clientHeight * 0.42 && room > 280 ? sheet.offsetWidth : 0;
 }
 contents.onPage = () => layout();
 window.addEventListener('resize', () => {

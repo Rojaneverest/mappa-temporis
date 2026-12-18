@@ -267,7 +267,7 @@ export class Contents {
         : h.kind === 'lens' ? [`<i class="mark" style="--c:${h.lens.color}"><i class="patch"></i></i>`, amp(h.lens.name), `A lens: ${esc(h.lens.note)}`]
         : h.kind === 'region' ? ['<i class="mark region"></i>', amp(h.name), 'A region: the chart moves there, at the same year']
         : [this.marksOf(h.e), esc(h.e.title), inEras(about(h.e))];
-      return `<button type="button" class="hit" id="hit-${i}" role="option" data-hit="${i}" aria-selected="${i === this.active}" tabindex="-1">${m}<span><b>${title}</b>${sub}</span></button>`;
+      return `<button type="button" class="hit" id="hit-${i}" role="option" data-hit="${i}"${h.kind === 'entry' ? ` data-ref="${esc(h.e.id)}"` : ''} aria-selected="${i === this.active}" tabindex="-1">${m}<span><b>${title}</b>${sub}</span></button>`;
     }).join('') || '<p class="none">Of that the chart is silent. Try part of the name, or a year.</p>';
   }
 

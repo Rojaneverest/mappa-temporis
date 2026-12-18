@@ -381,6 +381,17 @@ export class Viewer {
     } else this.flight = requestAnimationFrame(step);
   }
 
+  /** The scale in CSS pixels per chart unit. */
+  get scale(): number { return this.s; }
+
+  /** Something named in a page or a list, marked on the chart while the pointer rests on its name. */
+  private indicated: string | null = null;
+  indicate(ref: string | null) {
+    if (ref === this.indicated) return;
+    this.indicated = ref;
+    this.dirty = true;
+  }
+
   /** Whether the strip gives the middle's year: then the middle is marked on the ruler. */
   private center = true;
   markCenter(on: boolean) {
@@ -614,7 +625,7 @@ export class Viewer {
   // The comparison borrows idle tile workers. Its two strips have no camera, cache or picking state.
   private excerpts = new Map<HTMLCanvasElement, () => void>();
   private latestExcerpt = new WeakMap<HTMLCanvasElement, () => void>();
-  excerpt(canvas: HTMLCanvasElement, x: number, y: number, zoom: number) {
+  excerpt(canvas: HTMLCanvasElement, x: number, y: number, zoom: number, done?: () => void) {
     const w = Math.round(canvas.clientWidth * this.dpr), h = Math.round(canvas.clientHeight * this.dpr);
     const s = zoom * this.dpr;
     const submit = () => {
@@ -631,6 +642,7 @@ export class Viewer {
           canvas.height = h;
           canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
           canvas.classList.add('printed');
+          done?.();
         }
         bitmap.close();
       };
@@ -752,7 +764,9 @@ export class Viewer {
     this.drawBand();
     if (this.selected) this.drawPointed(this.selected, RED);
     if (this.hover && this.hover !== this.selected) this.drawPointed(this.hover, INK);
+    if (this.indicated && this.indicated !== this.selected && this.indicated !== this.hover) this.drawPointed(this.indicated, INK);
     this.drawFrame();
+    if (this.indicated) this.drawBeyond(this.indicated);
     if (this.showStats) this.drawStats(k);
     const pointerY = this.held ?? (this.cursor && this.cursor.y > this.hudH ? this.cursor.y : null);
     const focusY = pointerY ?? this.middle.y;
@@ -996,6 +1010,34 @@ export class Viewer {
     ctx.fillRect(this.rulerW, a, this.cssW - this.rulerW, 1.5);
     // Its name stands on the line of birth.
     this.slip(label, a - 11.5, 23, RED);
+  }
+
+  /**
+   * Something named in a page but out of sight: a small ink arrowhead on the inside of the frame, on the line from the
+   * middle of the open chart towards it, says which way to go.
+   */
+  private drawBeyond(ref: string) {
+    const box = this.folio.entries[ref]?.box;
+    if (!box) return;
+    const g = this.inset, L = this.rulerW + g.l + 14, R = this.cssW - g.r - FRAME_OUT - 14, T = this.hudH + 14, B = this.cssH - g.b - FRAME_OUT - 14;
+    const cx = (box[0] + box[2] / 2 - this.x0) * this.s, cy = (box[1] + box[3] / 2 - this.y0) * this.s;
+    const seen = (box[0] - this.x0) * this.s < R && (box[0] + box[2] - this.x0) * this.s > L && (box[1] - this.y0) * this.s < B && (box[1] + box[3] - this.y0) * this.s > T;
+    if (seen || R - L < 40 || B - T < 40) return;
+    const mx = (L + R) / 2, my = (T + B) / 2, dx = cx - mx, dy = cy - my;
+    const k = Math.min(dx ? (dx > 0 ? R - mx : L - mx) / dx : Infinity, dy ? (dy > 0 ? B - my : T - my) / dy : Infinity);
+    const { ctx } = this;
+    ctx.save();
+    ctx.translate(mx + dx * k, my + dy * k);
+    ctx.rotate(Math.atan2(dy, dx));
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(-13, -7);
+    ctx.lineTo(-9, 0);
+    ctx.lineTo(-13, 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
   }
 
   // ------------------------------------------------------------------ the frame

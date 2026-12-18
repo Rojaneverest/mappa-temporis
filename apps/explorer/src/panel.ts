@@ -51,6 +51,11 @@ export class Panel {
   onMeanwhile: (year: number) => void = () => {};
   onResults: () => void = () => {};
   onFollow: (threadId: string | null) => void = () => {};
+  /** A picture to enlarge over the chart; a state to keep beside the chart. */
+  onEnlarge: (id: string) => void = () => {};
+  onBeside: (laneId: string) => void = () => {};
+  /** The state kept beside the chart, if any: its page says so. */
+  beside: string | null = null;
   /** What was going on elsewhere, for the end of a page (meanwhile.ts). */
   digest: (e: FolioEntry, year?: number) => string = () => '';
   /** Called when the sheet opens or closes. */
@@ -77,6 +82,10 @@ export class Panel {
       if (back) { this.onSelect(back.dataset.back!, false); return; }
       const fl = t.closest<HTMLElement>('[data-follow]');
       if (fl) { e.preventDefault(); this.onFollow(fl.dataset.follow || null); return; }
+      const en = t.closest<HTMLElement>('[data-enlarge]');
+      if (en) { e.preventDefault(); this.onEnlarge(en.dataset.enlarge!); return; }
+      const bs = t.closest<HTMLElement>('[data-beside]');
+      if (bs) { e.preventDefault(); this.onBeside(bs.dataset.beside!); return; }
       const a = t.closest<HTMLElement>('[data-go]');
       if (a) { e.preventDefault(); this.onSelect(a.dataset.go!, true); }
     });
@@ -166,6 +175,8 @@ export class Panel {
     const what = { era: 'An age of the world', thread: 'A thread', conflict: 'A war', treaty: 'A treaty', spread: 'How a faith travelled', 'turning-point': `A turning point${e.lensName ? ` in ${esc(e.lensName.toLowerCase())}` : ''}` }[e.kind as string];
     const title = e.kind === 'voice' ? esc(e.quote!.speaker) : amp(e.title);
     parts.push(`<header class="head entry"><p class="over${bookFace(what ?? place)}">${what ?? place}</p>${native}<h2 class="${size}${bookFace(title)}">${title}</h2><p class="dates">${inEras(plainDates(e.dates))}${e.kind === 'turning-point' ? `<span class="of">${place}</span>` : ''}</p></header>`);
+    // A state can be kept beside the chart, to read it at the same years as wherever you go next.
+    if (e.kind === 'lane') parts.push(`<p class="keep">${this.beside === e.id ? '<span class="kept">Kept beside the chart</span>' : word('Keep beside the chart', `data-beside="${esc(e.id)}"`)}</p>`);
     if (picture) parts.push(picture);
 
     // First the words that are ours: what it was, why it happened, what it changed.
@@ -246,7 +257,8 @@ export class Panel {
     // Some Commons works are titled only by their file name ("HouMuWuDingFullView"): leave that out.
     const title = /\s/.test(img.title) && img.title !== img.caption ? img.title : '';
     const photo = `<img src="${imageUrl(e.picture ?? e.id, img.sizes, 900)}" alt="${esc(img.caption)}" width="${img.width}" height="${img.height}">`;
-    return `<figure class="mount${onPaper(img.treatment) ? ' thing' : ''}">${photo}<figcaption>${title ? `${esc(title)}. ` : ''}${esc(img.credit)}, ${esc(img.license)}</figcaption></figure>`;
+    // The picture opens larger over the chart, its page still beside it.
+    return `<figure class="mount${onPaper(img.treatment) ? ' thing' : ''}"><button type="button" class="enlarge" data-enlarge="${esc(e.id)}" aria-label="Enlarge the picture" title="Enlarge">${photo}</button><figcaption>${title ? `${esc(title)}. ` : ''}${esc(img.credit)}, ${esc(img.license)}</figcaption></figure>`;
   }
 }
 
