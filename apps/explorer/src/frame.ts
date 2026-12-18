@@ -105,7 +105,9 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
     const rome = folio.lanes.find(l => l.id === 'roman-empire')!;
     const width = canvas.clientWidth - (canvas.clientWidth < 720 ? 56 : 78);
     const room = canvas.clientHeight - 80 - document.getElementById('moment')!.offsetHeight;
-    const scale = Math.max(.052, Math.min(.104, room/11200, width/16700));
+    // About 1,000 years tall: from the Axial Age's temples to the Migration Period, with most labels large enough to
+    // read before the first zoom (at 1,100 years half of them were 5–8 px).
+    const scale = Math.max(.052, Math.min(.104, room/10100, width/16700));
     // Leave room west of Rome for the Pax Romana inscription. On a phone frame the coins and portrait.
     const west = Math.min(7750, width/scale * .60);
     viewer.openAt(rome.cx - west + width/(2*scale), yearToY(dl,-43), scale);
