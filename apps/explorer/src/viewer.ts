@@ -957,7 +957,8 @@ export class Viewer {
     const viewBottom = this.y0 + this.cssH / this.s;
     const laneHeads = z < 2.2 ? [] : this.folio.lanes.filter((l) =>
       l.top < viewTop && l.bottom > viewTop + 40 / this.s && l.bottom < Infinity && l.top < viewBottom && l.prominence <= (z < 6 ? 2 : z < 15 ? 3 : 4));
-    const leftEdge = R + this.inset.l + 8, rightEdge = this.cssW - this.inset.r - 8;
+    // Names keep a clear margin from the frame's right edge, as they do from the ruler.
+    const leftEdge = R + this.inset.l + 8, rightEdge = this.cssW - this.inset.r - 18;
     // The weightier lanes choose first; a name that would touch one already there is left out. The row is only
     // drawn, and only takes its room, when at least one name is set in it.
     ctx.font = `600 14px ${SERIF}`;
@@ -986,7 +987,8 @@ export class Viewer {
     const columns = this.dl.regions.flatMap((r) => {
       const ext = regionExtentAt(r, midY);
       if (!ext) return [];
-      const a = Math.max(leftEdge, (ext[0] - this.x0) * this.s), b = Math.min(rightEdge, (ext[1] - this.x0) * this.s);
+      // How much of the column shows is measured to the frame; the name itself keeps the wider margin.
+      const a = Math.max(leftEdge, (ext[0] - this.x0) * this.s), b = Math.min(rightEdge + 10, (ext[1] - this.x0) * this.s);
       return b - a < 44 ? [] : [{ r, a, b }];
     });
     // All in one size, the largest at which every column keeps its own; a name may lean a little over its edges.

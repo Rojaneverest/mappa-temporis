@@ -40,7 +40,9 @@ This is a working design study inside the app. The older experimental routes and
 
 Done: lane-name row only when a name is set; the age at every width and on phones beside the year; graphite age dates; age arrows that work at full zoom-out; a lower masthead on short screens; a calmer navigator with year marks, an age wash and a hover year. Checked at 1440×900, 1280×640, 1024×768, 768×1024 and 375×812 in Chromium, plus pasted links, reload, wheel zoom, the world map, the 1 BCE / 1 CE crossing and the return home.
 
-Still open: the phone crop clips "Christianity spreads" at the left edge; at 1024 px the rail and the Near East share a tight edge; whether one zoom step from the opening reveals enough; Safari and physical touch devices remain unverified.
+Second pass (decision 78, desktop only): the opening is slightly closer so its labels read; the rose, the index and the year's red mark share the ruler's axis; the zoom tools sit over the navigator; region names keep clear of the right edge.
+
+Still open: the phone crop clips "Christianity spreads" at the left edge; Safari and physical touch devices remain unverified.
 
 ## Longer-term sequence
 
