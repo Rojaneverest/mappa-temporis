@@ -22,7 +22,7 @@ const RED = '#B8392D';
 /** The frame is lettered like the interface (decision 71): names in carved capitals, everything else in the book face. */
 const SERIF = "'Book UI', Georgia, serif", CAPS = "'Cinzel UI', 'Book UI', Georgia, serif";
 interface CachedTile { bitmap: ImageBitmap; used: number }
-type Slot = { w: Worker; busy: boolean; ready: boolean; failed?: boolean };
+type Slot = { w: Worker; busy: boolean; ready: boolean; failed?: boolean; excerpt?: (bitmap?: ImageBitmap) => void };
 
 export interface ViewState { cx: number; cy: number; z: number }
 /** How much of each side of the screen is covered by sheets: the camera keeps to what is left. */
@@ -95,7 +95,7 @@ export class Viewer {
   /** Called (debounced by the caller) whenever the camera settles somewhere new. */
   onViewChange: (v: ViewState) => void = () => {};
   /** Called every frame drawn: the year (and height) under the cursor, or at the centre, and what is hovered / selected. */
-  onFocus: (year: number, y: number, hover: string | null, selected: string | null) => void = () => {};
+  onFocus: (year: number, y: number, hover: string | null, selected: string | null, pointing: boolean) => void = () => {};
   /** Called when the pointer comes to rest on something, or leaves it: what, where, and how large its words are on screen. */
   onPoint: (ref: string | null, x: number, y: number, textPx: number | null) => void = () => {};
   /** Called as the chart gets ready: 0 to 1, where 1 is the first view drawn. */
@@ -163,8 +163,8 @@ export class Viewer {
    * Fit means *cover*: the paper fills the screen and is the furthest you can zoom out (decision 28).
    */
   private resize() {
-    this.cssW = Math.max(1, window.innerWidth);
-    this.cssH = Math.max(1, window.innerHeight);
+    this.cssW = Math.max(1, this.canvas.clientWidth);
+    this.cssH = Math.max(1, this.canvas.clientHeight);
     this.canvas.width = Math.round(this.cssW * this.dpr);
     this.canvas.height = Math.round(this.cssH * this.dpr);
     this.rulerW = this.cssW < 720 ? 56 : 78;
@@ -179,6 +179,39 @@ export class Viewer {
     this.y0 = -HEADER_H / this.s;
     this.clamp();
     this.dirty = true;
+  }
+
+  zoomBy(factor: number) {
+    if (!factor) { this.stopFlight(); this.velocity = { x: 0, y: 0 }; this.fit(); this.userMoved = false; this.onViewChange(this.view); return; }
+    const { x, y } = this.middle;
+    this.animateZoom(x, y, factor);
+  }
+
+  /** Bounds of the exposed paper, in chart coordinates. */
+  get bounds() {
+    return {
+      left: this.x0 + (this.rulerW + this.inset.l) / this.s,
+      right: this.x0 + (this.cssW - this.inset.r) / this.s,
+      top: this.y0 + this.hudH / this.s,
+      bottom: this.y0 + (this.cssH - this.inset.b) / this.s,
+    };
+  }
+
+  /** Compose the first view relative to the actual lanes and scale of this sheet. */
+  openAt(x: number, y: number, scale: number) {
+    this.setView({
+      cx: x - this.rulerW / (2 * scale),
+      cy: y - (HEADER_H - this.insetGoal.b) / (2 * scale),
+      z: scale / this.fitScale,
+    });
+  }
+
+  /** Scrub vertically without changing longitude or magnification. */
+  seek(y: number) {
+    this.stopFlight();
+    this.velocity = { x: 0, y: 0 };
+    this.y0 = y - this.middle.y / this.s;
+    this.moved();
   }
 
   /** Keep the camera on the paper: never smaller than the screen, never past its edges. */
@@ -207,9 +240,11 @@ export class Viewer {
     return yToYear(this.dl, this.y0 + py / this.s);
   }
 
+  refreshFocus() { this.dirty = true; }
+
   /** The year at the middle of the screen. */
   get centerYear(): number {
-    return Math.round(yToYear(this.dl, this.y0 + this.middle.y / this.s));
+    return Math.max(this.dl.time.year0, Math.min(this.dl.time.year1, Math.round(this.yearAt(this.middle.y))));
   }
 
   /** Corners that fill the left side between them: flights land beside them, though the paper still runs under them. */
@@ -235,6 +270,7 @@ export class Viewer {
 
   setView(v: ViewState) {
     this.stopFlight();
+    this.velocity = { x: 0, y: 0 };
     this.settle();
     this.s = Math.min(MAX_SCALE, Math.max(this.fitScale, v.z * this.fitScale));
     this.x0 = v.cx - this.cssW / 2 / this.s;
@@ -383,10 +419,14 @@ export class Viewer {
     }, { passive: false });
 
     let drag: { x: number; y: number; t: number; sx: number; sy: number } | null = null;
+    // Touchscreens send two pointer streams for a pinch. Route them through the same
+    // point-anchored zoom as the trackpad and suppress the tap when either finger lifts.
+    const fingers = new Map<number, PointerEvent>();
     c.addEventListener('pointerdown', (e) => {
       this.stopFlight();
       this.point(null);
       c.setPointerCapture(e.pointerId);
+      if (e.pointerType === 'touch') fingers.set(e.pointerId, e);
       drag = { x: e.clientX, y: e.clientY, t: performance.now(), sx: e.clientX, sy: e.clientY };
       this.velocity = { x: 0, y: 0 };
       c.classList.add('dragging');
@@ -394,6 +434,16 @@ export class Viewer {
     c.addEventListener('pointermove', (e) => {
       const r = c.getBoundingClientRect();
       const px = e.clientX - r.left, py = e.clientY - r.top;
+      if (fingers.has(e.pointerId)) {
+        const last = fingers.get(e.pointerId)!;
+        fingers.set(e.pointerId, e);
+        if (fingers.size > 1) {
+          const other = [...fingers.values()].find(p => p.pointerId !== e.pointerId)!;
+          const span = (p: PointerEvent) => Math.hypot(other.clientX - p.clientX, other.clientY - p.clientY);
+          if (span(last) > 0 && span(e) > 0) this.zoomAt(other.clientX - r.left, other.clientY - r.top, span(e) / span(last));
+          return;
+        }
+      }
       // A finger has no hover: it would leave its line and highlight behind.
       this.cursor = e.pointerType === 'touch' ? null : { x: px, y: py };
       this.dirty = true;
@@ -415,6 +465,8 @@ export class Viewer {
       drag = { ...drag, x: e.clientX, y: e.clientY, t: now };
     });
     const end = (e: PointerEvent) => {
+      if (fingers.size > 1) drag = null;
+      fingers.delete(e.pointerId);
       if (drag) {
         const still = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4;
         if (performance.now() - drag.t > 80 || still) this.velocity = { x: 0, y: 0 };
@@ -447,12 +499,11 @@ export class Viewer {
       this.animateZoom(e.clientX - r.left, e.clientY - r.top, e.shiftKey ? 0.5 : 2);
     });
     window.addEventListener('keydown', (e) => {
-      if ((e.target as HTMLElement)?.closest?.('input, textarea')) return;
+      if (e.defaultPrevented || c.closest('[inert]') || (e.target as HTMLElement)?.closest?.('input, textarea')) return;
       const step = 120;
-      const { x: cx, y: cy } = this.middle;
-      if (e.key === '0') { this.fit(); this.userMoved = false; this.onViewChange(this.view); }
-      else if (e.key === '+' || e.key === '=') this.animateZoom(cx, cy, 2);
-      else if (e.key === '-') this.animateZoom(cx, cy, 0.5);
+      if (e.key === '0') this.zoomBy(0);
+      else if (e.key === '+' || e.key === '=') this.zoomBy(2);
+      else if (e.key === '-') this.zoomBy(0.5);
       else if (e.key === 'ArrowLeft') this.panBy(step, 0);
       else if (e.key === 'ArrowRight') this.panBy(-step, 0);
       else if (e.key === 'ArrowUp') this.panBy(0, step);
@@ -511,7 +562,38 @@ export class Viewer {
     this.pump();
   }
 
+  // The comparison borrows idle tile workers. Its two strips have no camera, cache or picking state.
+  private excerpts = new Map<HTMLCanvasElement, () => void>();
+  private latestExcerpt = new WeakMap<HTMLCanvasElement, () => void>();
+  excerpt(canvas: HTMLCanvasElement, x: number, y: number, zoom: number) {
+    const w = Math.round(canvas.clientWidth * this.dpr), h = Math.round(canvas.clientHeight * this.dpr);
+    const s = zoom * this.dpr;
+    const submit = () => {
+      const slot = this.workers.find((worker) => worker.ready && !worker.busy);
+      if (!slot) return;
+      this.excerpts.delete(canvas);
+      if (!canvas.isConnected || !w || !h) return;
+      slot.busy = true;
+      slot.excerpt = (bitmap) => {
+        if (this.latestExcerpt.get(canvas) !== submit) { bitmap?.close(); return; }
+        if (!bitmap) { canvas.classList.add('unavailable'); canvas.setAttribute('aria-label', 'Chart unavailable'); return; }
+        if (canvas.isConnected) {
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
+          canvas.classList.add('printed');
+        }
+        bitmap.close();
+      };
+      slot.w.postMessage({ type: 'tile', id: 'excerpt', x0: x - w / s / 2, y0: y, s, zoom, w, h, layers: ['atmosphere'] } satisfies ToWorker);
+    };
+    this.latestExcerpt.set(canvas, submit);
+    this.excerpts.set(canvas, submit);
+    this.pump();
+  }
+
   private pump() {
+    for (const submit of this.excerpts.values()) submit();
     for (const slot of this.workers) {
       if (!slot.ready || slot.busy) continue;
       const job = this.queue.shift();
@@ -527,6 +609,13 @@ export class Viewer {
 
   private onWorker(slot: Slot, msg: FromWorker) {
     if (msg.type === 'ready') { slot.ready = true; this.onProgress(0.75); this.dirty = true; this.pump(); return; }
+    if (slot.excerpt) {
+      slot.excerpt(msg.type === 'tile' ? msg.bitmap : undefined);
+      slot.excerpt = undefined;
+      slot.busy = false;
+      this.pump();
+      return;
+    }
     if (msg.type === 'error') {
       console.error('tile worker:', msg.message);
       slot.busy = false;
@@ -569,10 +658,6 @@ export class Viewer {
       mottle: this.ctx.createPattern(toCanvas(px.mottle), 'repeat')!,
       grain: this.ctx.createPattern(toCanvas(px.grain), 'repeat')!,
     };
-    // The sheets are cut from the same paper as the frame.
-    const root = document.documentElement.style;
-    root.setProperty('--grain', `url(${toCanvas(px.grain).toDataURL()})`);
-    root.setProperty('--grain-size', `${px.grain.size / this.dpr}px`);
   }
 
   private tick() {
@@ -615,10 +700,11 @@ export class Viewer {
     if (this.hover && this.hover !== this.selected) this.drawPointed(this.hover, INK);
     this.drawFrame();
     if (this.showStats) this.drawStats(k);
-    const focusY = this.held ?? (this.cursor && this.cursor.y > this.hudH ? this.cursor.y : this.middle.y);
+    const pointerY = this.held ?? (this.cursor && this.cursor.y > this.hudH ? this.cursor.y : null);
+    const focusY = pointerY ?? this.middle.y;
     const wy = this.y0 + focusY / this.s;
     const year = Math.min(this.dl.time.year1, Math.max(this.dl.time.year0, yToYear(this.dl, wy)));
-    this.onFocus(year, wy, this.hover, this.selected);
+    this.onFocus(year, wy, this.hover, this.selected, pointerY !== null);
   }
 
   /** Draw tile (k,i,j), or the best coarser ancestor's matching region while it renders. */

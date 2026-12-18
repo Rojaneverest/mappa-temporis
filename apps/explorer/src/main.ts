@@ -12,6 +12,8 @@ import { Meanwhile, roundYear } from './meanwhile.ts';
 import { birthYear, renderLifetime } from './lifetime.ts';
 import type { LensInks } from './atlas-worker.ts';
 import { ask } from './ask.ts';
+import { bindFrame } from './frame.ts';
+import { initialPage, createMuseum } from './museum.ts';
 import { renderCredits } from './credits.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -20,6 +22,8 @@ const recall = (key: string) => { try { return localStorage.getItem(key); } catc
 const root = document.documentElement;
 const RED = '#B8392D';
 const phone = () => window.innerWidth < 720;
+// A second, explicitly requested sheet needs room for both margins and a readable chart.
+const roomForBoth = () => window.innerWidth >= 1200;
 
 // ?sheet=<id> picks a sheet (default: the whole world poster); see content/sheets/.
 const SHEET = new URLSearchParams(location.search).get('sheet') ?? 'world';
@@ -29,10 +33,14 @@ const CHART = `${BASE}chart/${SHEET}`;
 
 // ---- the title page: the line under the title is drawn as the chart arrives; then the page is turned.
 const opening = $('opening');
-const FIRST_LOOK = recall('mt-seen') ? 0 : 2200;
+const atlas = $('atlas');
+const world = SHEET === 'world';
+const lastView = () => world ? recall('mt-view') : null;
+initialPage(world);
 /** Say what went wrong where the subtitle was, with a way to try again. */
 const failed = (why: string) => {
   if (opening.classList.contains('done')) return;
+  if (atlas.inert) initialPage(world);
   const p = opening.querySelector('.sub')!, retry = Object.assign(document.createElement('button'), { type: 'button', className: 'word', innerHTML: `<span>Try again${RULE}</span>` });
   retry.addEventListener('click', () => location.reload());
   p.replaceChildren(`${why} `, retry);
@@ -40,9 +48,8 @@ const failed = (why: string) => {
 const progress = (part: number) => {
   opening.style.setProperty('--part', String(Math.max(part, Number(opening.style.getPropertyValue('--part')) || 0)));
   if (part < 1 || opening.classList.contains('done')) return;
-  // The first time, the page stays long enough to be read.
-  setTimeout(() => { opening.classList.add('done'); setTimeout(() => opening.remove(), 800); }, Math.max(350, FIRST_LOOK - performance.now()));
-  remember('mt-seen', '1');
+  opening.classList.add('done');
+  setTimeout(() => opening.remove(), 800);
 };
 
 // Every build rewrites these files, so always revalidate rather than trust a cached copy.
@@ -123,20 +130,23 @@ const placeOf = (id: string) => folio.entries[id]!.box.slice(0, 2).map(Math.roun
 let hashTimer = 0;
 function writeHash() {
   clearTimeout(hashTimer);
+  if (atlas.inert) return;
   hashTimer = window.setTimeout(() => {
+    if (atlas.inert) return;
     const v = viewer.view;
     const parts = [`v=${Math.round(v.cx)},${Math.round(v.cy)},${v.z.toFixed(2)}`];
     if (panel.current) parts.push(`s=${encodeURIComponent(panel.current)}`);
     if (panel.current && folio.entries[panel.current]) parts.push(`at=${placeOf(panel.current)}`);
     history.replaceState(null, '', `#${parts.join('&')}`);
+    if (world) remember('mt-view', parts.join('&'));
     const c = panel.current, name = !c ? '' : folio.entries[c]?.title ?? (c === 'credits' ? 'Credits' : c.startsWith('meanwhile:') ? `Around ${formatYear(Number(c.slice(10)))}` : 'Your lifetime');
     document.title = name ? `${name} – Mappa Temporis` : 'Mappa Temporis';
   }, 250);
 }
 viewer.onViewChange = writeHash;
 
-function readHash(opened = false) {
-  const params = new URLSearchParams(location.hash.slice(1));
+function readHash(opened = false, hash = location.hash.slice(1)) {
+  const params = new URLSearchParams(hash);
   const v = params.get('v')?.split(',').map(Number), s = params.get('s');
   const view = () => { if (v && v.length === 3 && v.every(Number.isFinite)) viewer.setView({ cx: v[0]!, cy: v[1]!, z: v[2]! } satisfies ViewState); };
   if (s && folio.entries[s] && (!v || params.get('at') !== placeOf(s))) { view(); select(s, opened ? 'instant' : true); return; }
@@ -157,9 +167,23 @@ const storedLens = recall('mt-lens');
 if (storedLens && dl.lenses?.some((l) => l.id === storedLens)) on.add(`lens:${storedLens}`);
 
 // ---- top left: the index, behind the rose; and, while it is shut, the lens that is on with its key.
+const guide = $('guide');
+function dismissGuide() {
+  if (guide.hidden) return;
+  guide.hidden = true;
+  remember('mt-guided', '1');
+}
+function offerGuide() {
+  if (!world || recall('mt-guided') || storedLens || !guide.hidden) return;
+  guide.hidden = false;
+  for (const event of ['pointerdown', 'wheel', 'keydown', 'hashchange']) {
+    window.addEventListener(event, dismissGuide, { once: true, passive: true });
+  }
+}
+
 const rose = $<HTMLButtonElement>('rose');
 const keyEl = $('key');
-let keyOpen = recall('mt-key') ? recall('mt-key') === 'open' : !phone() && window.innerHeight > 560;
+let keyOpen = recall('mt-key') === 'open';
 const contents = new Contents($('index'), dl, folio, (e: FolioEntry) => (e.kind === 'thread' ? folio.threads.find((t) => `thread:${t.id}` === e.id)?.color : e.color) ?? lensColor({ conflict: 'war', treaty: 'power', spread: 'religion' }[e.kind as string] ?? '') ?? (e.laneId ? inkOf(e.laneId, e.kind === 'lane' ? undefined : e.years?.[0]) : '#6B5F55'),
   { first: dl.time.year0, last: dl.time.year1 });
 
@@ -178,15 +202,19 @@ function renderKey() {
   keyEl.classList.toggle('on', !!l && !contents.open);
   keyEl.inert = !l || contents.open;
   if (!l) return;
-  const folds = !!l.forms?.length, name = `<span>${amp(l.name)}</span>`;
-  keyEl.innerHTML = `<div class="row held" style="${inked(l.color)}">${folds ? `<button type="button" class="name" aria-expanded="${keyOpen}" title="What the colours mean">${name}<small>${keyOpen ? '' : 'the key'}</small></button>` : `<span class="name">${name}</span>`}<button type="button" class="word quiet off"><span>take off${RULE}</span></button></div>${folds && keyOpen ? keyOf(l, held('only')) : ''}`;
+  const folds = !!l.forms?.length;
+  keyEl.innerHTML = `<div class="row held" style="${inked(l.color)}"><i class="patch"></i><span class="name">${amp(l.name)}</span>
+    ${folds ? `<button type="button" class="toggle-key" aria-expanded="${keyOpen}">${keyOpen ? 'Hide key' : 'Key'}</button>` : ''}
+    <button type="button" class="off" aria-label="Clear lens">Clear</button></div>${folds && keyOpen ? keyOf(l, held('only')) : ''}`;
 }
 keyEl.addEventListener('click', (e) => {
   const t = (e.target as HTMLElement).closest<HTMLElement>('button');
   if (!t) return;
-  if (t.classList.contains('off')) setLens(null);
+  if (t.classList.contains('off')) { setLens(null); rose.focus(); return; }
   else if (t.dataset.only) setOnly(held('only') === t.dataset.only ? null : t.dataset.only);
   else { keyOpen = !keyOpen; remember('mt-key', keyOpen ? 'open' : 'closed'); renderKey(); layout(); }
+  const controls = keyEl.querySelectorAll('button');
+  [...controls].find((button) => button.dataset.only === t.dataset.only)?.focus({ preventScroll: true });
 });
 
 /** What every lane wears under the lens that is on, for the map: its form, its own colour, or the faded tint. */
@@ -201,7 +229,7 @@ function applyLayers() {
   viewer.setLayers(on);
   const lens = held('lens');
   root.style.setProperty('--needle', activeLens()?.color ?? RED);
-  contents.set({ lens, only: held('only'), threads: new Set([...on].filter((l) => l.startsWith('thread:')).map((l) => l.slice(7))), engravings: on.has('atmosphere'), born, age });
+  contents.set({ lens, threads: new Set([...on].filter((l) => l.startsWith('thread:')).map((l) => l.slice(7))), engravings: on.has('atmosphere'), born, age });
   renderKey();
   moment.setInks(lensInks());
   layout();
@@ -211,10 +239,22 @@ function applyLayers() {
   remember('mt-lens', lens ?? '');
 }
 
-contents.onLens = setLens;
-contents.onOnly = setOnly;
+contents.onLens = (id) => {
+  if (phone() && id) keyOpen = false;
+  setLens(id);
+  if (phone() && id) { contents.toggle(false); rose.focus(); }
+};
+contents.onKey = () => {
+  keyOpen = true;
+  contents.toggle(false);
+  keyEl.querySelector<HTMLButtonElement>('.toggle-key')?.focus();
+};
 contents.onEngravings = (yes) => { if (yes) on.add('atmosphere'); else on.delete('atmosphere'); applyLayers(); };
-contents.onPick = (id) => { if (phone()) contents.toggle(false); select(id, true); };
+contents.onPick = (id) => { select(id, true); panel.offerResults(); };
+panel.onResults = () => {
+  select(null);
+  contents.focus();
+};
 contents.onAge = (id) => {
   if (age === id) { if (panel.current === id) select(null); setAge(null); return; }
   if (panel.current && folio.entries[panel.current]?.kind === 'era') select(null);
@@ -240,9 +280,10 @@ contents.onThread = (id) => {
   applyLayers();
   select(key, true);
 };
-contents.onYear = (year) => {
-  if (phone()) contents.toggle(false);
+contents.onExample = (id) => follow(id);
+contents.onYear = (year, fromSearch) => {
   showMeanwhile(year);
+  if (fromSearch) panel.offerResults();
   const y = yearToY(dl, year), v = viewer.view;
   viewer.flyTo([v.cx - 5000, y - 1500, 10000, 3000], { maxZ: 8 });
 };
@@ -251,50 +292,71 @@ contents.onToggle = (open) => {
   rose.title = open ? 'Close the index (.)' : 'The index: find, lenses, threads, ages (.)';
   remember('mt-tools', open ? 'open' : 'closed');
   // On a small screen one sheet at a time.
-  if (open && phone() && panel.current) select(null);
+  if (open && !roomForBoth() && panel.current) select(null);
+  if (open) dismissGuide();
   renderKey();
   layout();
 };
 rose.addEventListener('click', () => contents.toggle());
 
 // ---- bottom left: the moment. The year and age under the pointer, and the world as it was.
-const ages = Object.values(folio.entries).filter((e) => e.kind === 'era').map((e) => ({ name: e.title, top: e.box[1], bottom: e.box[1] + e.box[3] })).sort((a, b) => a.top - b.top);
+const ages = Object.values(folio.entries).filter((e) => e.kind === 'era').map((e) => ({ id:e.id, name: e.title, top: e.box[1], bottom: e.box[1] + e.box[3] })).sort((a, b) => a.top - b.top);
 const moment = new Moment($('moment'), ages, `${BASE}atlas/${SHEET}.atlas.json`);
 const laneOf = (ref: string | null) => {
   const e = ref ? folio.entries[ref] : undefined;
   return e ? (e.kind === 'lane' ? e.id : e.laneId || null) : null;
 };
+const frame = world ? bindFrame(viewer, dl, folio, ages, inkOf, id => select(id, true)) : null;
 let cursorYear: number | null = null;
-viewer.onFocus = (year, y, hover, selected) => { cursorYear = Math.round(year); moment.set(year, y, laneOf(hover) ?? laneOf(selected)); };
+viewer.onFocus = (year, y, hover, selected, pointing) => {
+  cursorYear = Math.round(year);
+  frame?.update();
+  // The folded year's link stays put while the pointer travels to it.
+  if (moment.size === 'folded') {
+    const center = viewer.centerYear;
+    moment.set(center, yearToY(dl, center), laneOf(selected));
+  } else moment.set(year, y, laneOf(hover) ?? laneOf(selected), pointing);
+};
+moment.onExplore = (year) => showMeanwhile(year);
 moment.onPickLane = (laneId) => select(laneId, true);
-moment.onSize = (size) => { remember('mt-map', size); layout(); };
+moment.onSize = (size) => {
+  remember('mt-map', size);
+  viewer.refreshFocus();
+  if (size !== 'folded' && contents.open) contents.toggle(false);
+  layout();
+};
 
 // ---- the sheets share the screen: the chart keeps to what they leave open.
 const folioEl = $('folio'), indexEl = $('index'), momentEl = $('moment');
 panel.onToggle = (open) => {
-  // Where there isn't room for both, the sheet you asked for last stays.
-  if (open && contents.open && window.innerWidth < 1400) contents.toggle(false);
+  // A new page completes the selection. The index can still be reopened explicitly.
+  if (open && phone() && keyOpen) { keyOpen = false; renderKey(); }
+  if (open && contents.open) contents.toggle(false);
   layout();
 };
 function layout() {
   const picked = folioEl.classList.contains('open');
+  momentEl.inert = phone() && (picked || contents.open);
   root.classList.toggle('picked', picked);
   viewer.setInsets(phone()
     ? { l: 0, r: 0, b: picked ? folioEl.offsetHeight : momentEl.offsetHeight }
-    : { l: contents.open ? indexEl.offsetWidth : 0, r: picked ? folioEl.offsetWidth : 0, b: 0 });
+    : { l: contents.open ? indexEl.offsetWidth : 0, r: picked ? folioEl.offsetWidth : 0, b: world && moment.size === 'folded' && !picked ? momentEl.offsetHeight : 0 });
   // The index, or the key, reaches down to the moment. When it needs the room, the map (never the year) steps aside.
   const keyH = keyEl.classList.contains('on') ? keyEl.scrollHeight : 0;
   root.style.setProperty('--key-h', `${keyH}px`);
   momentEl.classList.remove('aside');
   const left = momentEl.offsetTop - indexEl.offsetTop;
-  if (!phone() && (contents.open ? moment.size === 'large' || contents.height > left : keyH > left)) momentEl.classList.add('aside');
+  if (!phone() && moment.size !== 'folded' && (contents.open ? moment.size === 'large' || contents.height > left : keyH > left)) momentEl.classList.add('aside');
   root.style.setProperty('--moment-h', `${momentEl.offsetHeight}px`);
   // With the key above and the map below, the left column is as good as shut: fly beside it.
   const corners = keyH + momentEl.offsetHeight, beside = window.innerWidth - momentEl.offsetLeft - momentEl.offsetWidth - (picked ? folioEl.offsetWidth : 0);
-  viewer.aimLeft = !phone() && corners > window.innerHeight * 0.42 && beside > 280 ? momentEl.offsetWidth : 0;
+  viewer.aimLeft = !phone() && corners > atlas.clientHeight * 0.42 && beside > 280 ? momentEl.offsetWidth : 0;
 }
 contents.onPage = () => layout();
-window.addEventListener('resize', () => layout());
+window.addEventListener('resize', () => {
+  if (!roomForBoth() && contents.open && panel.current) select(null);
+  layout();
+});
 // A pinch over a sheet must not blow up the whole page.
 window.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 
@@ -308,7 +370,7 @@ viewer.onPoint = (ref, x, y, textPx) => {
   const show = () => {
     if (tip.dataset.ref !== ref) { tip.innerHTML = `${amp(e.title)}<span>${inEras(plainDates(e.dates))}</span>`; tip.dataset.ref = ref!; }
     const w = tip.offsetWidth, h = tip.offsetHeight;
-    tip.style.transform = `translate(${Math.round(x + 18 + w > window.innerWidth - 8 ? x - w - 14 : x + 18)}px, ${Math.round(y + 20 + h > window.innerHeight - 8 ? y - h - 14 : y + 20)}px)`;
+    tip.style.transform = `translate(${Math.round(x + 18 + w > atlas.clientWidth - 8 ? x - w - 14 : x + 18)}px, ${Math.round(y + 20 + h > atlas.clientHeight - 8 ? y - h - 14 : y + 20)}px)`;
     tip.classList.add('on');
   };
   if (tip.classList.contains('on')) show(); else tipTimer = window.setTimeout(show, 90);
@@ -369,7 +431,7 @@ contents.onBorn = (text) => {
 // ---- keys. Escape empties the find field, then closes the index; only then does it reach the chart (and put the
 // sheet away).
 window.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || !contents.open) return;
+  if (atlas.inert || e.key !== 'Escape' || !contents.open) return;
   e.stopImmediatePropagation();
   contents.back();
   if (!contents.open) rose.focus({ preventScroll: true });
@@ -378,10 +440,14 @@ const typing = (e: KeyboardEvent) => !!(e.target as HTMLElement).closest?.('inpu
 const page = (tab: Tab) => { if (contents.open && contents.page === tab) contents.toggle(false); else contents.toggle(true, tab); };
 const foldMap = () => moment.resize(moment.size === 'folded' ? 'small' : 'folded');
 window.addEventListener('keydown', (e) => {
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); contents.focus(); return; }
-  if (typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (!typing(e) && e.key === '/')) {
+    e.preventDefault();
+    searchAtlas();
+    return;
+  }
+  if (atlas.inert || typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
   const act: Record<string, () => void> = {
-    '/': () => { e.preventDefault(); contents.focus(); }, '.': () => contents.toggle(),
+    '.': () => contents.toggle(),
     k: () => page('lenses'), t: () => page('threads'), l: () => page('time'),
     a: foldMap, y: () => showMeanwhile(roundYear(cursorYear ?? viewer.centerYear)),
   };
@@ -390,12 +456,47 @@ window.addEventListener('keydown', (e) => {
 
 // ---- begin
 setBorn(born);
-moment.resize((recall('mt-map') as MapSize | null) ?? (recall('mt-atlas') === '0' || phone() ? 'folded' : 'small'));
+const freshOpening = world && (!location.hash || location.hash === '#home');
+moment.resize(freshOpening ? 'folded' : (recall('mt-map') as MapSize | null) ?? 'folded');
 applyLayers();
-contents.toggle(recall('mt-tools') === 'open' && !phone());
-readHash(true);
-// Pasted links and back/forward (our own replaceState writes don't fire this).
-window.addEventListener('hashchange', () => readHash());
+contents.toggle(!freshOpening && recall('mt-tools') === 'open' && !phone());
+const museum = world ? createMuseum(folio, {
+  y: year => yearToY(dl, year),
+  paint: (canvas,x,y,scale) => viewer.excerpt(canvas,x,y,scale),
+}) : null;
+
+function searchAtlas() {
+  if (atlas.inert) {
+    history.pushState(null,'','#timeline');
+    navigate();
+  }
+  contents.focus();
+}
+$('search-all').addEventListener('click', searchAtlas);
+$('scale-tools').querySelectorAll<HTMLButtonElement>('button').forEach(b => {
+  b.onclick = () => viewer.zoomBy(Number(b.dataset.scale));
+});
+
+function navigate(first = false) {
+  clearTimeout(hashTimer);
+  if (museum?.(lastView(), first)) return;
+  const hash = location.hash.slice(1);
+  const thread = new URLSearchParams(hash).get('follow');
+  if (frame && (!hash || hash === 'home')) {
+    contents.toggle(false);
+    if (panel.current) select(null);
+    if (moment.size !== 'folded') moment.resize('folded');
+    frame.open();
+    clearTimeout(hashTimer);
+    offerGuide();
+  } else if (thread && folio.threads.some(t=>t.id === thread)) follow(thread);
+  else if (hash === 'resume') readHash(true, lastView() ?? '');
+  else if (hash === 'timeline') { offerGuide(); writeHash(); }
+  else readHash(first);
+  layout();
+}
+navigate(true);
+window.addEventListener('hashchange', () => navigate());
 
 // Handy for debugging from the console.
 Object.assign(window, { viewer });

@@ -1,0 +1,82 @@
+# Mappa Temporis — handover for Claude Code
+
+## Start here
+
+Rojan likes **Direction III, the Living Atlas**, and the first working slice of it. Open [the live explorer](http://localhost:5317/) at the root URL, with no hash. That is the design baseline. Continue in the real explorer, in small, reviewable passes. The immediate scope is the first viewport.
+
+**The chart is the hero.** Visitors should be able to see civilizations coexisting, follow time down the page, move across regions and zoom into individual stories from the moment the chart loads. Preserve the historical content, lane design, layer behavior and continuous deep zoom. The work is in how people enter, orient themselves and explore.
+
+The current work is local and uncommitted. Run `git status --short` and inspect untracked files as well as the diff. In particular, `frame.ts` and `frame.css` are new. A checkout of the last commit alone will miss the work Rojan reviewed. Read `CLAUDE.md`, `docs/PLAN.md` and `docs/DECISIONS.md` for project conventions.
+
+## Why the direction changed
+
+The earlier hybrid combined a museum homepage, cream-and-green book spreads, a dark object gallery and a separate comparison page. Each had its own visual identity. Rojan found the result fragmented and the entry page generic. It obscured what was special about Mappa Temporis. Decision 76 records that experiment. The Living Atlas supersedes it as the design direction.
+
+Use the experience of navigating a single illustrated historical document as the organizing idea. A first-time visitor should quickly progress from “How much history is here?” to “How do I read this?” to “I didn't realize those things happened at the same time.”
+
+Keep the paper warm, the text in charcoal, secondary information in graphite and the current position in vermilion. Leave the rich colors to the civilizations. Use expressive serif typography for history and identity, quiet functional lettering for controls, and carefully aligned numerals. Preserve the chart's native lettering. Let rules, scales, inscriptions and marks earn their place by helping the reader navigate. Avoid a hero banner, feature cards, promotional copy, automatic tours, simulated bindings and abrupt changes of theme.
+
+## The small slice already implemented
+
+| Area | Current behavior |
+| --- | --- |
+| Entry | The world sheet at `/` and `#home` opens directly on the live canvas. The compass and wordmark return to this composition. The index starts closed and the map folded. Existing chart deep links still open their saved views. |
+| Composition | The camera uses the real Roman Empire lane as a horizontal anchor and **44 BCE** as the center year. The initial 117 CE crop clipped inscriptions. The revised view gives Rome, Greece, neighboring regions, portraits and engravings room together. Phones use a tighter crop around Rome and the coins. |
+| Top margin | A compass rose and wordmark, current historical age and dates, earlier/later age controls, search and zoom. The age name opens its existing reading panel. The age controls are hidden at widths of 900 px or less. |
+| Right margin | A first working chronology navigator compresses the actual civilization lanes into a vertical strip from 10,000 BCE to today. A red outline marks the visible years, with a horizontal position indicator inside. Drag or click to move through time at the current zoom. Keyboard navigation is supported. It appears from 1024 px wide and 550 px high. |
+| Bottom margin | The folded map gives the center year, Explore year and World map. Desktop has a first-use gesture hint. The year ruler and pointer line still belong to the canvas. |
+
+This is a working design study inside the app. The older experimental routes and components still exist, including `#gallery`, `#collection`, `#chapters`, `#object=…` and `#compare=117`. Some panel links still reach them. They were left in place to keep this pass small. Their presence does not imply approval of those designs. The illustration, object and comparison capabilities may be useful later within the atlas.
+
+## Recommended next pass — first viewport only
+
+1. **Inspect the real opening before editing.** Capture it at a wide desktop size, a short laptop size, a tablet and a narrow phone. Look for clipped inscriptions, awkward edges, dead space and tiny labels. Judge whether the direction of time and the relationship between regions are clear without explanation.
+2. **Refine the composition.** Keep 44 BCE as the reference. Tune the responsive framing against meaningful landmarks on the chart. Check whether a single zoom step reveals useful new detail. Avoid changing historical data or hand-positioning lanes to fix a crop.
+3. **Unify the margins.** Check the alignment of the masthead, region headings, index, ruler, navigator and bottom strip. Reduce competition between labels. Make the active year and current period easy to distinguish. Check how much vertical space the headers consume on phones and short screens.
+4. **Make the navigator legible.** Check whether a first-time reader can recognize the visible window and discover that it drags. Inspect the density of the miniature lanes, contrast, focus state, and alignment at both ends of time. Check what age switching does at minimum zoom. Consider a compact orientation cue on phones only if the chart retains enough room.
+5. **Review the result in the app.** Share the localhost root link, a short explanation of the changes and anything still unresolved. Keep this review focused on the opening. Defer the broader redesign until the opening feels convincing.
+
+## Longer-term sequence
+
+1. **Permanent frame.** Settle the minimum always-visible instruments, universal search and reference index.
+2. **Navigation through time.** Refine the overview and the relationship among ruler, year, age and historical world map. Explore a pinned shared-year line so readers can travel across regions at one moment.
+3. **Interaction.** Make zoom, camera travel, selection, return to overview and retracing a previous view predictable. Respect reduced motion.
+4. **Reading and inspection.** Keep the selected lane and surrounding history in view while reading. Enlarge objects in context with original credits. Bring comparisons and guided journeys into the continuous chart.
+5. **Finishing.** Review typography, scale transitions, keyboard and touch behavior, loading, responsive layouts and performance together.
+
+## Code map
+
+All explorer paths below are relative to `apps/explorer/`. This is a TypeScript/Vite app using CanvasKit and workers.
+
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Masthead, period controls, overview, chart canvas and sheets |
+| `src/frame.ts` | `bindFrame()`, opening camera, live period, miniature lanes and scrubbing |
+| `src/frame.css` | New frame styling and responsive rules. Loaded after `style.css` and `museum.css`, so check the cascade. |
+| `src/main.ts` | `freshOpening`, `navigate()`, hash restoration, layout insets and focus updates |
+| `src/viewer.ts` | Camera, input, zoom, tile rendering, ruler and pinned headings. The frame uses `bounds`, `openAt()` and `seek()`. |
+| `src/moment.ts`, `src/contents.ts`, `src/panel.ts` | Year and world map, index and search, reading panel |
+| `src/museum.ts`, `src/museum.css` | Earlier experiment plus shared header and routing. Inspect dependencies before removing anything. |
+
+Use `packages/core/src/dates.ts` for historical dates. Astronomical year 0 is 1 BCE and −43 is 44 BCE. The time scale varies along the sheet. Use `yearToY` and `yToYear` from `packages/render/src/displaylist.ts` for chart coordinates.
+
+## Run and verify
+
+Reuse the running server if available. With generated chart files present, this command starts the explorer from the repository root.
+
+```sh
+pnpm --filter explorer dev --host 127.0.0.1 --port 5317 --strictPort
+```
+
+If the chart data is missing, run `pnpm build:chart` first. Use these checks after editing.
+
+```sh
+pnpm typecheck
+pnpm test
+BASE_PATH=/mappa-temporis/ pnpm --filter explorer build
+git diff --check
+```
+
+The last viewport pass passed type checking, all 37 unit tests and the production build. Chromium checks covered 1440×900, 1024×768 and 390×844, including the opening year, zoom, search, index and year panel. Desktop checks also exercised age changes, the overview and return home. These were browser checks at simulated sizes. Physical touch devices and Safari remain unverified.
+
+After changes, also test a pasted chart URL, reload after panning, wheel and pinch zoom, the world map, and transitions across 1 BCE and 1 CE. Check that switching between the opening and a saved view preserves the intended camera. The root URL is the review entry point. An existing tab with a `#v=…` hash will intentionally restore a different view.
