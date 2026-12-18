@@ -54,6 +54,10 @@ Done: the sheet no longer links to the old museum pages (routes kept, unlinked);
 
 Done: the world map opens above the year strip instead of replacing it; a "meanwhile" page holds its year as a red line across the chart (with its year on the ruler), and while it is held the strip and the map show that year; the ruler marks the middle of the chart with the strip's red diamond. Still to explore: dragging the held line itself up and down, and whether the age should follow the held year.
 
+## Interaction, 18 December (decision 84)
+
+Done: Back and Forward retrace steps (pages, flights, jumps) while panning and zooming stay out of history; 0 flies out to the whole of time from where you are; home travels; a picked thing stays in sight beside its page; reduced motion makes every change immediate. Unverified: Safari's swipe-back and real trackpad gestures.
+
 ## Longer-term sequence
 
 1. **Permanent frame.** Settle the minimum always-visible instruments, universal search and reference index.

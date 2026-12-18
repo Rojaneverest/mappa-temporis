@@ -84,7 +84,7 @@ export class Contents {
             <p>The scale in the right margin is the whole of time. Click it, or drag its red mark, to travel through it.</p>
             <p>Search finds names, places, regions, themes, years and centuries.</p>
             <p>Lenses highlight a theme. Threads follow a story across places. Ages mark a period on the chart.</p>
-            <p class="keys">Use the arrow keys to move, + and − to zoom, 0 to reset, and / to search.</p>
+            <p class="keys">Use the arrow keys to move, + and − to zoom, 0 for the whole of time and / to search. The browser's Back returns to where you were.</p>
             ${silk?.events?.length ? word('Follow the Silk Road', 'data-example') : ''}
             ${years.first <= exampleYear && years.last >= exampleYear ? word('Explore 70 BCE', 'data-example-year') : ''}
           </div>

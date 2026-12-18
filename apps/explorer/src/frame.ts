@@ -10,7 +10,8 @@ import { esc, plainDates } from './words.ts';
  * engraved like the ruler on the left: one line, a few years, the age you are in drawn firmer, and in red the stretch
  * on screen, which can be taken hold of and moved.
  */
-export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (Age & {id:string})[], read: (id:string) => void) {
+export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (Age & {id:string})[], read: (id:string) => void,
+  jump: () => void = () => {}) {
   const track = document.getElementById('chronology')!;
   const mark = document.getElementById('window-mark')!;
   const period = document.getElementById('period-name')!;
@@ -54,6 +55,7 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
   function go(by: number) {
     const age = ages[current + by];
     if (!age) return;
+    jump();
     const b = viewer.bounds, cx = (b.left+b.right)/2, cy = (age.top+age.bottom)/2, half = (b.bottom-b.top)/2;
     // Where the camera can stand with the age in the middle, slide there at the same scale. Zoomed far out (or at
     // either end of time), it cannot: then the age comes up to fill the height, so the step is never dead.
@@ -70,7 +72,9 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
   };
   let offset = 0;
   track.onpointerdown = e => {
-    track.setPointerCapture(e.pointerId);
+    try { track.setPointerCapture(e.pointerId); } catch { /* a pointer already gone: the click still counts */ }
+    // Taking hold of the scale is a step: Back returns to where you were before.
+    jump();
     offset = e.target === mark ? at(e)-yearToY(dl,viewer.centerYear) : 0;
     viewer.seek(at(e)-offset);
   };
@@ -96,7 +100,7 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
     viewer.seek(yearToY(dl,viewer.centerYear) + dest[e.key]!);
   };
 
-  function open() {
+  function open(travel = false) {
     // Keep the portrait, Rome and its neighbours together on the page as the window narrows.
     const canvas = document.getElementById('view')!;
     const rome = folio.lanes.find(l => l.id === 'roman-empire')!;
@@ -109,7 +113,7 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
     const scale = Math.max(.052, Math.min(.104, room/10100, width/16700));
     // Leave room west of Rome for the Pax Romana inscription. On a phone frame the coins and portrait.
     const west = Math.min(7750, width/scale * .60);
-    viewer.openAt(rome.cx - west + width/(2*scale), yearToY(dl,-43), scale);
+    viewer.openAt(rome.cx - west + width/(2*scale), yearToY(dl,-43), scale, travel);
   }
   return { open, update };
 }
