@@ -502,6 +502,9 @@ viewer.onFocus = (year, y, hover, selected, pointing) => {
   viewer.markCenter(held === null && (moment.size === 'folded' || !pointing));
 };
 moment.onExplore = (year) => showMeanwhile(year);
+// The map and the chart point at each other: a state pointed at on the map is marked on the chart (decision 90).
+moment.onHoverLane = (lane) => viewer.indicate(lane && folio.entries[lane] ? lane : null);
+moment.onView = () => writeHash();
 moment.onPickLane = (laneId) => select(laneId, true);
 moment.onSize = (size) => {
   remember('mt-map', size);

@@ -1,0 +1,8 @@
+/* The map as a map (moment.ts, decision 90): it can be dragged and zoomed, and says what its borders can tell. */
+#moment .map canvas { cursor: grab; touch-action: none; outline-offset: -3px; }
+#moment .map canvas.moving { cursor: grabbing; }
+#moment .map-more { padding: 0 12px 6px; font-size: 13.5px; line-height: 1.35; }
+#moment .map-more .then { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 0; }
+#moment .map-more .word { font-size: 14px; }
+#moment .map-more .other { font-style: italic; color: var(--red); }
+#moment .map-more .note { min-height: 1.35em; margin: 2px 0 0; font-style: italic; color: var(--soft); }
