@@ -19,6 +19,8 @@ const MAX_TILES = 260;
 const HEADER_H = 42;
 /** The frame's double line, from the chart's edge to the outside of its fine line. */
 const FRAME_OUT = 4.9;
+/** A reader who asks for less motion gets every change at once: flights land, zooms apply, sheets are simply there. */
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LANE_HEADER_H = 26;
 const RED = '#B8392D';
 /** The frame is lettered like the interface (decision 71): names in carved capitals, everything else in the book face. */
@@ -59,6 +61,8 @@ export class Viewer {
   private cursor: { x: number; y: number } | null = null;
   /** Height on screen of the year being held while the pointer visits the map. */
   private held: number | null = null;
+  /** A zoom being eased in (double click, + and −): a new gesture stops it. */
+  private zooming: number | null = null;
   private velocity = { x: 0, y: 0 };
   private patterns: { mottle: CanvasPattern; grain: CanvasPattern } | null = null;
   private status: HTMLElement;
@@ -187,7 +191,7 @@ export class Viewer {
   }
 
   zoomBy(factor: number) {
-    if (!factor) { this.stopFlight(); this.velocity = { x: 0, y: 0 }; this.fit(); this.userMoved = false; this.onViewChange(this.view); return; }
+    if (!factor) { this.overview(); return; }
     const { x, y } = this.middle;
     this.animateZoom(x, y, factor);
   }
@@ -203,12 +207,33 @@ export class Viewer {
   }
 
   /** Compose the first view relative to the actual lanes and scale of this sheet. */
-  openAt(x: number, y: number, scale: number) {
-    this.setView({
-      cx: x - this.rulerW / (2 * scale),
-      cy: y - (HEADER_H - this.insetGoal.b) / (2 * scale),
-      z: scale / this.fitScale,
-    });
+  openAt(x: number, y: number, scale: number, travel = false) {
+    const v = { cx: x - this.rulerW / (2 * scale), cy: y - (HEADER_H - this.insetGoal.b) / (2 * scale), z: scale / this.fitScale };
+    if (travel) this.glideTo(v); else this.setView(v);
+  }
+
+  /** Travel to a saved view (going back, going home), as a flight; at once for a reader who asks for less motion. */
+  glideTo(v: ViewState) {
+    const at = { x: this.cssW / 2, y: this.cssH / 2 };
+    this.velocity = { x: 0, y: 0 };
+    this.glide({ s: this.s, cx: this.x0 + at.x / this.s, cy: this.y0 + at.y / this.s }, { s: Math.min(MAX_SCALE, Math.max(this.fitScale, v.z * this.fitScale)), cx: v.cx, cy: v.cy }, at);
+  }
+
+  /** All of time, from where you are: out to the smallest scale, keeping the longitude, as a flight. */
+  overview() {
+    const at = this.middle;
+    this.velocity = { x: 0, y: 0 };
+    this.glide({ s: this.s, cx: this.x0 + at.x / this.s, cy: this.y0 + at.y / this.s }, { s: this.fitScale, cx: this.x0 + at.x / this.s, cy: this.dl.height / 2 }, at);
+  }
+
+  /** Keep a chosen thing in sight when a sheet opens over the chart: slide just far enough, at the same scale. */
+  reveal(box: [number, number, number, number]) {
+    const g = this.insetGoal, left = this.rulerW + g.l + 24, right = this.cssW - g.r - FRAME_OUT - 24;
+    const a = (box[0] - this.x0) * this.s, b = (box[0] + box[2] - this.x0) * this.s;
+    if (right - left < 80 || (a >= left && b <= right)) return;
+    const dx = b - a > right - left ? (a + b - left - right) / 2 : b > right ? b - right : a - left;
+    const at = { x: this.cssW / 2, y: this.cssH / 2 }, from = { s: this.s, cx: this.x0 + at.x / this.s, cy: this.y0 + at.y / this.s };
+    this.glide(from, { ...from, cx: from.cx + dx / this.s }, at);
   }
 
   /** Scrub vertically without changing longitude or magnification. */
@@ -259,8 +284,9 @@ export class Viewer {
   setInsets(goal: Insets) {
     const g = this.insetGoal;
     if (g.l === goal.l && g.r === goal.r && g.b === goal.b) return;
-    this.insetFrom = { at: performance.now(), inset: { ...this.inset } };
+    this.insetFrom = calm() ? null : { at: performance.now(), inset: { ...this.inset } };
     this.insetGoal = goal;
+    if (!this.insetFrom) this.inset = { ...goal };
     this.dirty = true;
   }
 
@@ -322,7 +348,8 @@ export class Viewer {
 
   private stopFlight() {
     if (this.flight) cancelAnimationFrame(this.flight);
-    this.flight = null;
+    if (this.zooming) cancelAnimationFrame(this.zooming);
+    this.flight = this.zooming = null;
   }
 
   /** Travel from one camera to another, both given as the world point under the screen point `at`. */
@@ -334,7 +361,6 @@ export class Viewer {
     const dist = Math.hypot(target.cx - from.cx, target.cy - from.cy);
     const peak = Math.min(from.s, target.s, (Math.min(this.cssW, this.cssH) * 0.9) / Math.max(dist, 1));
     const start = performance.now();
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dur = Math.min(1400, 450 + Math.sqrt(dist * from.s) * 18);
     this.stopFlight();
     const step = (now: number) => {
@@ -349,7 +375,7 @@ export class Viewer {
       if (t < 1) this.flight = requestAnimationFrame(step);
       else { this.flight = null; this.moved(); }
     };
-    if (instant || calm) {
+    if (instant || calm()) {
       this.settle();
       step(Infinity);
     } else this.flight = requestAnimationFrame(step);
@@ -489,7 +515,7 @@ export class Viewer {
       fingers.delete(e.pointerId);
       if (drag) {
         const still = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4;
-        if (performance.now() - drag.t > 80 || still) this.velocity = { x: 0, y: 0 };
+        if (performance.now() - drag.t > 80 || still || calm()) this.velocity = { x: 0, y: 0 };
         if (still && e.type === 'pointerup') {
           const r = c.getBoundingClientRect();
           const px = e.clientX - r.left, py = e.clientY - r.top;
@@ -541,6 +567,9 @@ export class Viewer {
   }
 
   private animateZoom(px: number, py: number, factor: number) {
+    this.stopFlight();
+    this.velocity = { x: 0, y: 0 };
+    if (calm()) { this.zoomAt(px, py, factor); return; }
     const start = performance.now();
     let applied = 1;
     const step = (now: number) => {
@@ -549,9 +578,9 @@ export class Viewer {
       const target = factor ** eased;
       this.zoomAt(px, py, target / applied);
       applied = target;
-      if (t < 1) requestAnimationFrame(step);
+      this.zooming = t < 1 ? requestAnimationFrame(step) : null;
     };
-    requestAnimationFrame(step);
+    this.zooming = requestAnimationFrame(step);
   }
 
   // ------------------------------------------------------------------ tiles

@@ -80,6 +80,7 @@ viewer.onFail = () => failed("This browser couldn't draw the chart.");
 const panel = new Panel($('folio'), folio, (id, fly) => select(id || null, fly), inkOf, lensColor);
 
 function select(id: string | null, fly: boolean | 'instant' = false) {
+  if (id && id !== panel.current) step();
   const era = id && folio.entries[id]?.kind === 'era';
   // An age is marked rather than flown to: ten centuries of every region have no middle worth landing on.
   if (era) setAge(id);
@@ -94,7 +95,7 @@ function select(id: string | null, fly: boolean | 'instant' = false) {
     const [x, y, w, h] = e.box;
     const pad = e.kind === 'lane' || e.kind === 'thread' ? [400, 200] : [900, 700];
     viewer.flyTo([x - pad[0]!, y - pad[1]!, w + 2 * pad[0]!, h + 2 * pad[1]!], { maxZ: e.kind === 'event' || e.kind === 'image' ? 11 : 5, instant: fly === 'instant' });
-  }
+  } else if (id && !era && !phone() && folio.entries[id]) viewer.reveal(folio.entries[id]!.box);
   writeHash();
 }
 viewer.onPick = (ref) => {
@@ -134,28 +135,50 @@ function pinnedYear(): number | null {
   return c?.startsWith('meanwhile:') && Number.isFinite(Number(c.slice(10))) ? Number(c.slice(10)) : null;
 }
 function syncPin() { viewer.setPinned(pinnedYear()); }
+function hashNow(): string {
+  const v = viewer.view;
+  const parts = [`v=${Math.round(v.cx)},${Math.round(v.cy)},${v.z.toFixed(2)}`];
+  if (panel.current) parts.push(`s=${encodeURIComponent(panel.current)}`);
+  if (panel.current && folio.entries[panel.current]) parts.push(`at=${placeOf(panel.current)}`);
+  return parts.join('&');
+}
+/**
+ * Retracing (decision 84): a deliberate step (another page, a flight, a jump to a region, an age or the whole of time)
+ * starts a new entry in the browser's history, so Back and Forward return to the views before and after it. Panning
+ * and zooming only rewrite the entry you are on. Going back must not itself become a step.
+ */
+let pushNext = false, retracing = false;
+function step() {
+  if (atlas.inert || retracing) return;
+  clearTimeout(hashTimer);
+  history.replaceState(null, '', `#${hashNow()}`);
+  pushNext = true;
+}
 function writeHash() {
   clearTimeout(hashTimer);
   syncPin();
   if (atlas.inert) return;
   hashTimer = window.setTimeout(() => {
     if (atlas.inert) return;
-    const v = viewer.view;
-    const parts = [`v=${Math.round(v.cx)},${Math.round(v.cy)},${v.z.toFixed(2)}`];
-    if (panel.current) parts.push(`s=${encodeURIComponent(panel.current)}`);
-    if (panel.current && folio.entries[panel.current]) parts.push(`at=${placeOf(panel.current)}`);
-    history.replaceState(null, '', `#${parts.join('&')}`);
-    if (world) remember('mt-view', parts.join('&'));
+    const hash = hashNow();
+    if (pushNext && hash !== location.hash.slice(1)) history.pushState(null, '', `#${hash}`);
+    else history.replaceState(null, '', `#${hash}`);
+    pushNext = false;
+    if (world) remember('mt-view', hash);
     const c = panel.current, name = !c ? '' : folio.entries[c]?.title ?? (c === 'credits' ? 'Credits' : c.startsWith('meanwhile:') ? `Around ${formatYear(Number(c.slice(10)))}` : 'Your lifetime');
     document.title = name ? `${name} – Mappa Temporis` : 'Mappa Temporis';
   }, 250);
 }
 viewer.onViewChange = writeHash;
 
-function readHash(opened = false, hash = location.hash.slice(1)) {
+function readHash(opened = false, hash = location.hash.slice(1), travel = false) {
   const params = new URLSearchParams(hash);
   const v = params.get('v')?.split(',').map(Number), s = params.get('s');
-  const view = () => { if (v && v.length === 3 && v.every(Number.isFinite)) viewer.setView({ cx: v[0]!, cy: v[1]!, z: v[2]! } satisfies ViewState); };
+  const view = () => {
+    if (!v || v.length !== 3 || !v.every(Number.isFinite)) return;
+    const to = { cx: v[0]!, cy: v[1]!, z: v[2]! } satisfies ViewState;
+    if (travel) viewer.glideTo(to); else viewer.setView(to);
+  };
   if (s && folio.entries[s] && (!v || params.get('at') !== placeOf(s))) { view(); select(s, opened ? 'instant' : true); return; }
   // First the page, then the view: how far the paper can be pulled depends on what lies over it.
   if (s === 'credits') void showCredits();
@@ -262,6 +285,7 @@ contents.onPick = (id) => { select(id, true); panel.offerResults(); };
 contents.near = () => viewer.centerYear;
 contents.onFoundLens = (id) => { setLens(id); contents.toggle(false); };
 contents.onRegion = (i) => {
+  step();
   contents.toggle(false);
   const r = dl.regions[i]!, cy = yearToY(dl, viewer.centerYear), [x0, x1] = regionExtentAt(r, cy) ?? [r.x0, r.x1];
   viewer.slideTo((x0 + x1) / 2, cy);
@@ -280,6 +304,7 @@ contents.onAge = (id) => {
 contents.onRead = (id) => select(id);
 contents.onCredits = () => { if (phone()) contents.toggle(false); void showCredits(); };
 async function showCredits() {
+  if (panel.current !== 'credits') step();
   viewer.select(null);
   panel.showHtml('credits', await renderCredits(`${BASE}img/manifest.json`, new Map([
     ...Object.values(folio.entries).flatMap((e) => (e.image ? [[e.picture ?? e.id, e.image.caption] as [string, string]] : [])),
@@ -321,7 +346,7 @@ const laneOf = (ref: string | null) => {
   const e = ref ? folio.entries[ref] : undefined;
   return e ? (e.kind === 'lane' ? e.id : e.laneId || null) : null;
 };
-const frame = world ? bindFrame(viewer, dl, folio, ages, id => select(id, true)) : null;
+const frame = world ? bindFrame(viewer, dl, folio, ages, id => select(id, true), step) : null;
 let cursorYear: number | null = null;
 viewer.onFocus = (year, y, hover, selected, pointing) => {
   cursorYear = Math.round(year);
@@ -418,6 +443,7 @@ panel.onFollow = follow;
 const meanwhile = new Meanwhile(folio, dl.regions.map((r) => r.name), inkOf);
 let cameFrom: string | null = null;
 function showMeanwhile(year: number) {
+  if (panel.current !== `meanwhile:${year}`) step();
   // It leads back to the page it was opened from, also after some steps through the years.
   if (!panel.current?.startsWith('meanwhile:')) cameFrom = panel.current && folio.entries[panel.current] ? panel.current : null;
   viewer.select(null);
@@ -436,6 +462,7 @@ function setBorn(year: number | null) {
   contents.set({ born });
 }
 function showLifetime(fly: boolean) {
+  if (panel.current !== 'lifetime') step();
   viewer.select(null);
   panel.showHtml('lifetime', renderLifetime(folio, born!, THIS_YEAR), RED);
   if (fly) {
@@ -473,7 +500,7 @@ window.addEventListener('keydown', (e) => {
   }
   if (atlas.inert || typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
   const act: Record<string, () => void> = {
-    '.': () => contents.toggle(),
+    '.': () => contents.toggle(), '0': step,
     k: () => page('lenses'), t: () => page('threads'), l: () => page('time'),
     a: foldMap, y: () => showMeanwhile(roundYear(cursorYear ?? viewer.centerYear)),
   };
@@ -511,17 +538,22 @@ function navigate(first = false) {
     contents.toggle(false);
     if (panel.current) select(null);
     if (moment.size !== 'folded') moment.resize('folded');
-    frame.open();
+    frame.open(!first);
     clearTimeout(hashTimer);
     offerGuide();
   } else if (thread && folio.threads.some(t=>t.id === thread)) follow(thread);
   else if (hash === 'resume') readHash(true, lastView() ?? '');
   else if (hash === 'timeline') { offerGuide(); writeHash(); }
-  else readHash(first);
+  else readHash(first, location.hash.slice(1), !first);
   layout();
 }
-navigate(true);
-window.addEventListener('hashchange', () => navigate());
+// Arriving is not a step either: the address you came by is where you are.
+retracing = true;
+try { navigate(true); } finally { retracing = false; }
+window.addEventListener('hashchange', () => {
+  retracing = true;
+  try { navigate(); } finally { retracing = false; }
+});
 
 // Handy for debugging from the console.
 Object.assign(window, { viewer });
