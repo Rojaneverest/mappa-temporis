@@ -76,7 +76,8 @@ export class Meanwhile {
     const parts: string[] = [
       `<header class="head plain year">${from ? `<p class="return"><button type="button" class="word" data-back="${esc(from.id)}"><span>back to ${esc(from.title)}${RULE}</span></button></p>` : ''}<p class="over">Meanwhile, around</p><h2>${Number(n).toLocaleString('en-US', { useGrouping: Number(n) >= 10000 })}${era || year < 1000 ? `<span class="ce">${era ?? 'CE'}</span>` : ''}</h2>
         <p class="dates">${count(states.length, 'state or people', 'states and peoples')}, ${count(people.length, 'person we know', 'people we know')}, and ${count(events.length, 'event', 'events')} within ${w} years</p>
-        <p class="turns"><button type="button" class="word" data-mw="${year - w}"><span>${w} years earlier${RULE}</span></button><button type="button" class="word" data-mw="${year + w}"><span>${w} years later${RULE}</span></button></p></header>`,
+        <p class="turns"><button type="button" class="word" data-mw="${year - w}"><span>${w} years earlier${RULE}</span></button><button type="button" class="word" data-mw="${year + w}"><span>${w} years later${RULE}</span></button></p>
+        <p class="remark held">The red line holds this year across the chart. Drag the chart sideways to travel along it.</p></header>`,
     ];
     for (const region of this.regions) {
       const inRegion = (e: FolioEntry) => e.region === region;

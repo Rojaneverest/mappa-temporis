@@ -128,8 +128,15 @@ function findAge(id: string) {
 // is only trusted while its item is still there; otherwise the link goes to wherever the item is now.
 const placeOf = (id: string) => folio.entries[id]!.box.slice(0, 2).map(Math.round).join(',');
 let hashTimer = 0;
+/** A "meanwhile" page holds its year across the chart for as long as it is open. */
+function pinnedYear(): number | null {
+  const c = panel.current;
+  return c?.startsWith('meanwhile:') && Number.isFinite(Number(c.slice(10))) ? Number(c.slice(10)) : null;
+}
+function syncPin() { viewer.setPinned(pinnedYear()); }
 function writeHash() {
   clearTimeout(hashTimer);
+  syncPin();
   if (atlas.inert) return;
   hashTimer = window.setTimeout(() => {
     if (atlas.inert) return;
@@ -319,11 +326,16 @@ let cursorYear: number | null = null;
 viewer.onFocus = (year, y, hover, selected, pointing) => {
   cursorYear = Math.round(year);
   frame?.update();
+  // A held year (a "meanwhile" page is open) is the moment everywhere: the line, the strip and the map agree on it.
+  const held = pinnedYear();
+  if (held !== null) moment.set(held, yearToY(dl, held), laneOf(selected), 'held');
   // The folded year's link stays put while the pointer travels to it.
-  if (moment.size === 'folded') {
+  else if (moment.size === 'folded') {
     const center = viewer.centerYear;
     moment.set(center, yearToY(dl, center), laneOf(selected));
-  } else moment.set(year, y, laneOf(hover) ?? laneOf(selected), pointing);
+  } else moment.set(year, y, laneOf(hover) ?? laneOf(selected), pointing ? 'pointer' : 'center');
+  // The ruler marks the middle only while the strip gives the middle's year.
+  viewer.markCenter(held === null && (moment.size === 'folded' || !pointing));
 };
 moment.onExplore = (year) => showMeanwhile(year);
 moment.onPickLane = (laneId) => select(laneId, true);
@@ -337,28 +349,34 @@ moment.onSize = (size) => {
 // ---- the sheets share the screen: the chart keeps to what they leave open.
 const folioEl = $('folio'), indexEl = $('index'), momentEl = $('moment');
 panel.onToggle = (open) => {
+  syncPin();
   // A new page completes the selection. The index can still be reopened explicitly.
   if (open && phone() && keyOpen) { keyOpen = false; renderKey(); }
   if (open && contents.open) contents.toggle(false);
   layout();
 };
+const mapEl = momentEl.querySelector<HTMLElement>('.map')!;
 function layout() {
   const picked = folioEl.classList.contains('open');
   momentEl.inert = phone() && (picked || contents.open);
   root.classList.toggle('picked', picked);
+  // On the world sheet the year strip is always there, the width of the chart, and the chart stands on it; the map,
+  // when it is open, hangs above the strip like any other sheet laid on the chart.
+  const strip = world && !phone();
   viewer.setInsets(phone()
     ? { l: 0, r: 0, b: picked ? folioEl.offsetHeight : momentEl.offsetHeight }
-    : { l: contents.open ? indexEl.offsetWidth : 0, r: picked ? folioEl.offsetWidth : 0, b: world && moment.size === 'folded' ? momentEl.offsetHeight : 0 });
+    : { l: contents.open ? indexEl.offsetWidth : 0, r: picked ? folioEl.offsetWidth : 0, b: strip ? momentEl.offsetHeight : 0 });
   // The index, or the key, reaches down to the moment. When it needs the room, the map (never the year) steps aside.
   const keyH = keyEl.classList.contains('on') ? keyEl.scrollHeight : 0;
   root.style.setProperty('--key-h', `${keyH}px`);
   momentEl.classList.remove('aside');
-  const left = momentEl.offsetTop - indexEl.offsetTop;
+  const sheet = strip ? mapEl : momentEl, sheetH = () => (strip ? mapEl.offsetHeight : momentEl.offsetHeight);
+  const left = momentEl.offsetTop - (strip ? mapEl.offsetHeight : 0) - indexEl.offsetTop;
   if (!phone() && moment.size !== 'folded' && (contents.open ? moment.size === 'large' || contents.height > left : keyH > left)) momentEl.classList.add('aside');
-  root.style.setProperty('--moment-h', `${momentEl.offsetHeight}px`);
+  root.style.setProperty('--moment-h', `${momentEl.offsetHeight + (strip ? mapEl.offsetHeight : 0)}px`);
   // With the key above and the map below, the left column is as good as shut: fly beside it.
-  const corners = keyH + momentEl.offsetHeight, beside = window.innerWidth - momentEl.offsetLeft - momentEl.offsetWidth - (picked ? folioEl.offsetWidth : 0);
-  viewer.aimLeft = !phone() && corners > atlas.clientHeight * 0.42 && beside > 280 ? momentEl.offsetWidth : 0;
+  const corners = keyH + sheetH(), beside = window.innerWidth - sheet.getBoundingClientRect().right - (picked ? folioEl.offsetWidth : 0);
+  viewer.aimLeft = !phone() && sheetH() > 0 && corners > atlas.clientHeight * 0.42 && beside > 280 ? sheet.offsetWidth : 0;
 }
 contents.onPage = () => layout();
 window.addEventListener('resize', () => {

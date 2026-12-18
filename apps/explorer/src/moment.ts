@@ -35,12 +35,14 @@ export class Moment {
     this.el = el;
     this.ages = ages;
     this.indexUrl = indexUrl;
+    // The map is a sheet of its own: on the world sheet it hangs above the year strip, which stays where it is.
     el.innerHTML = `
-      <div class="map"><canvas role="img" aria-label="The world in this year"></canvas><p class="credit">Borders: Cliopatria (Seshat), CC BY 4.0</p></div>
+      <div class="map"><canvas role="img" aria-label="The world in this year"></canvas><p class="credit">Borders: Cliopatria (Seshat), CC BY 4.0</p>
+        <div class="map-foot"><p class="where"><span class="age"></span><span class="place"></span></p>
+          <p class="map-tools">${quiet('larger', 'large', '')}${quiet('fold', 'folded', 'Fold the map away (A)')}</p></div></div>
       <div class="when"><div class="date"><span class="origin">At center</span><span class="era"></span><output class="year"></output></div>
         <button type="button" class="explore"><span>Explore year${RULE}</span></button>
-        <p class="where"><span class="age"></span><span class="place"></span></p>
-        <p class="map-tools">${quiet('larger', 'large', '')}${quiet('fold', 'folded', 'Fold the map away (A)')}${quiet('World map', 'small', 'The world in this year (A)', ' unfold')}</p></div>`;
+        ${quiet('World map', 'small', 'The world in this year (A)', ' unfold')}</div>`;
     this.canvas = el.querySelector('canvas')!;
     el.querySelector('.explore')!.addEventListener('click', () => this.onExplore(this.now.year));
     this.origin = el.querySelector('.origin')!;
@@ -50,7 +52,9 @@ export class Moment {
     this.placeEl = el.querySelector('.place')!;
     el.addEventListener('click', (e) => {
       const t = (e.target as HTMLElement).closest('button');
-      if (t?.dataset.size) this.resize(this.size === 'large' && t.dataset.size === 'large' ? 'small' : (t.dataset.size as MapSize));
+      // "World map" opens the map and, pressed again, folds it; "larger" goes back to the corner from large.
+      const want = t?.dataset.size as MapSize | undefined;
+      if (t && want) this.resize(t.classList.contains('unfold') && this.size !== 'folded' ? 'folded' : this.size === 'large' && want === 'large' ? 'small' : want);
       else if (e.target === this.canvas && this.hoverLane) this.onPickLane(this.hoverLane);
     });
     // Pointer moves arrive far more often than frames: forward at most one per frame.
@@ -108,6 +112,9 @@ export class Moment {
     larger.innerHTML = `<span>${size === 'large' ? 'smaller' : 'larger'}${RULE}</span>`;
     larger.title = size === 'large' ? 'Back to the corner' : 'A closer look at the borders';
     if (size === 'folded') this.placeEl.textContent = '';
+    const unfold = this.el.querySelector('.unfold') as HTMLButtonElement;
+    unfold.setAttribute('aria-pressed', String(size !== 'folded'));
+    unfold.title = size === 'folded' ? 'The world in this year (A)' : 'Fold the map away (A)';
     this.onSize(size);
     this.fit();
   }
@@ -118,9 +125,10 @@ export class Moment {
     this.post({ type: 'lens', inks });
   }
 
-  /** The year (astronomical), its height on the chart, and the lane in focus; only changes are passed on. */
-  set(year: number, y: number, focus: string | null, pointing = false) {
-    const label = pointing ? 'At pointer' : 'At center';
+  /** The year (astronomical), its height on the chart, the lane in focus, and where the year comes from: the middle of
+   *  the chart, the pointer, or a year held by the page that is open. Only changes are passed on. */
+  set(year: number, y: number, focus: string | null, origin: 'center' | 'pointer' | 'held' = 'center') {
+    const label = { center: 'At center', pointer: 'At pointer', held: 'Held' }[origin];
     if (this.origin.textContent !== label) this.origin.textContent = label;
     const yr = Math.round(year);
     this.now = { year: yr, y, focus };

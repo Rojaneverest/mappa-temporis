@@ -87,6 +87,8 @@ export class Viewer {
   private hudH = 0;
   /** A stretch of years marked across the whole chart (your lifetime). */
   private band: { from: number; to: number; label: string } | null = null;
+  /** The year a page is about ("meanwhile"): held by a line across the chart while the page is open. */
+  private pinned: number | null = null;
   /** The age that is marked: its stretch of the sheet, with everything before and after it stepping back. */
   private age: Age | null = null;
 
@@ -351,6 +353,21 @@ export class Viewer {
       this.settle();
       step(Infinity);
     } else this.flight = requestAnimationFrame(step);
+  }
+
+  /** Whether the strip gives the middle's year: then the middle is marked on the ruler. */
+  private center = true;
+  markCenter(on: boolean) {
+    if (on === this.center) return;
+    this.center = on;
+    this.dirty = true;
+  }
+
+  /** Hold a year with a line across the chart (null lets it go). Travel sideways along it to see one moment everywhere. */
+  setPinned(year: number | null) {
+    if (year === this.pinned) return;
+    this.pinned = year;
+    this.dirty = true;
   }
 
   setBand(band: { from: number; to: number; label: string } | null) {
@@ -1044,6 +1061,8 @@ export class Viewer {
     // The ticks hang from the outer line of the frame; the years stand beside them.
     const slim = R < 68, size = slim ? 12 : 13.5, long = slim ? 6 : 9, short = slim ? 3 : 5;
     const edge = R - FRAME_OUT, right = edge - long - 3, bottom = this.cssH - this.inset.b;
+    const pinY = this.pinned === null ? null : yOf(this.pinned), pinShown = pinY !== null && pinY > headerH + 6 && pinY < bottom - FRAME_OUT;
+    const tags = [tagY, pinShown ? pinY : null].filter((v): v is number => v !== null);
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, headerH, R, bottom - headerH);
@@ -1065,8 +1084,8 @@ export class Viewer {
         ctx.fillRect(edge - (major ? long : short), py - 0.5, major ? long : short, 1);
         if (!major) continue;
         lastLabel = py;
-        // The year under the pointer takes the place of any year it would cover.
-        if (tagY !== null && Math.abs(tagY - py) < 17) continue;
+        // The year under the pointer, and a held year, take the place of any year they would cover.
+        if (tags.some((ty) => Math.abs(ty - py) < 17)) continue;
         this.letterYear(yr, right, py + 0.5, size, INK, INK_SOFT);
       }
     }
@@ -1074,6 +1093,21 @@ export class Viewer {
       const a = yOf(this.band.from), b = yOf(this.band.to);
       ctx.fillStyle = RED;
       ctx.fillRect(edge - 4, a, 4, Math.max(2, b - a));
+    }
+    // The middle of the chart, whose year the strip gives: a small red diamond on the ruler's edge, like the strip's.
+    if (this.center) {
+      ctx.save();
+      ctx.translate(edge - 3.5, Math.round(this.middle.y) + 0.5);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = RED;
+      ctx.fillRect(-2.5, -2.5, 5, 5);
+      ctx.restore();
+    }
+    // A held year: its number in red at the ruler, unless the pointer's own stands there.
+    if (pinShown && !(tagY !== null && Math.abs(tagY - pinY!) < 17)) {
+      ctx.fillStyle = RED;
+      ctx.fillRect(edge - long, pinY! - 0.75, long, 1.5);
+      this.letterYear(this.pinned!, right, pinY! + 0.5, size + 0.5, RED, RED);
     }
     // The year under the pointer, in red, with a hairline across the chart.
     if (tagY !== null) {
@@ -1085,6 +1119,11 @@ export class Viewer {
       }
     }
     ctx.restore();
+    // The held year's line is firm and stays; the pointer's is a hairline that follows the hand.
+    if (pinShown) {
+      ctx.fillStyle = 'rgba(184, 57, 45, 0.85)';
+      ctx.fillRect(R, pinY! - 0.5, this.cssW - FRAME_OUT - R, 1);
+    }
     if (tagY !== null && tagY < bottom - FRAME_OUT) {
       ctx.fillStyle = 'rgba(184, 57, 45, 0.55)';
       ctx.fillRect(R, tagY, this.cssW - FRAME_OUT - R, 0.75);

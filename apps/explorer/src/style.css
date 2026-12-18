@@ -144,14 +144,14 @@ svg { display: block; } [hidden] { display: none !important; }
 #moment .origin { display: block; font-size: 14px; line-height: 18px; color: var(--soft); }
 #moment .year { font: 600 28px/1.1 var(--caps); white-space: nowrap; }
 #moment .year .ce { margin-left: 5px; font: 500 17px/1 var(--serif); font-variant-caps: all-small-caps; }
-#moment .where { grid-column: 1/-1; display: flex; gap: 10px; font-size: 16px; line-height: 21px; white-space: nowrap; overflow: hidden; }
+#moment .map-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 14px 10px 14px; }
+#moment .where { flex: 1; min-width: 0; display: flex; gap: 10px; font-size: 16px; line-height: 21px; white-space: nowrap; overflow: hidden; }
 #moment .age { font-style: italic; color: var(--soft); }
 #moment .place { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
-#moment .map-tools { display: flex; justify-content: flex-end; gap: 16px; grid-area: 1 / 2; }
+#moment .map-tools { flex: none; display: flex; justify-content: flex-end; gap: 16px; }
 #moment .map-tools .word { font-style: normal; font-weight: 500; color: var(--ink); }
 #moment .rule, #moment .unfold, #moment .explore, #moment[data-size="folded"] :is(.map,.where,.word:not(.unfold)), #moment.aside :is(.map,.map-tools) { display: none; }
 #moment[data-size="folded"] .when { grid-template-columns: 1fr auto auto; }
-#moment[data-size="folded"] .map-tools { grid-column: 3; }
 #moment[data-size="folded"] .explore, #moment[data-size="folded"] .unfold { display: inline-flex; align-items: center; }
 #moment .word > span { padding: 0; }
 #moment .explore, #moment .map-tools .word { font-size: 15px; }
