@@ -6,10 +6,16 @@ import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
 import { formatYear } from '../../../packages/core/src/dates.ts';
 import { inked } from './inks.ts';
 import { GLASS, RULE, SHUT, TICK, word } from './marks.ts';
-import { Search, typedPeriod, typedYear, type Hit } from './search.ts';
+import { Search, SHELVES, asked, shelfOf, typedPeriod, typedYear, type Found, type Hit, type Look, type Shelf } from './search.ts';
+import { forget, isStrings, load, save } from './store.ts';
+import './finding.css';
 import { amp, esc, firstSentences, inEras, plainDates, plateUrl } from './words.ts';
 
 export type Tab = 'lenses' | 'threads' | 'time';
+/** A line in the list of finds: a find, or the rest of a shelf. */
+type Item = Hit | { kind: 'more'; shelf: Shelf };
+/** How many recent searches are kept. */
+const RECENT = 6;
 type Lens = NonNullable<DisplayList['lenses']>[number];
 const TABS: [Tab, string, string][] = [['lenses', 'Lenses', 'K'], ['threads', 'Threads', 'T'], ['time', 'Ages', 'L']];
 
@@ -26,8 +32,17 @@ export class Contents {
   private folio: Folio;
   private search: Search;
   private tab: Tab = 'lenses';
-  private hits: Hit[] = [];
+  private hits: Item[] = [];
   private active = 0;
+  private look: Look | null = null;
+  /** The years typed: "1492", "the 5th century". */
+  private dates: Hit[] = [];
+  /** The year a question asked about ("China in 1200"): finds are taken to it. */
+  private told: number | null = null;
+  /** Shelves opened in full. */
+  private opened = new Set<Shelf>();
+  private recent: string[] = load('mt-searches', isStrings, []).slice(0, RECENT);
+  private recentEl!: HTMLElement;
   private years = { first: 0, last: 0 };
   private marksOf: (e: FolioEntry) => string;
   state: ContentsState = { lens: null, threads: new Set(), engravings: true, born: null, age: null };
@@ -35,10 +50,11 @@ export class Contents {
   onLens: (id: string | null) => void = () => {};
   onKey: () => void = () => {};
   onThread: (id: string) => void = () => {};
-  onPick: (id: string) => void = () => {};
+  /** A thing found; with the year a question asked about, if it asked. */
+  onPick: (id: string, year?: number) => void = () => {};
   /** A lens or a region found by name. */
   onFoundLens: (id: string) => void = () => {};
-  onRegion: (index: number) => void = () => {};
+  onRegion: (index: number, year?: number) => void = () => {};
   /** The year on screen: where names tie, what existed then is found first. */
   near: () => number | undefined = () => undefined;
   onYear: (year: number, fromSearch: boolean) => void = () => {};
@@ -67,6 +83,7 @@ export class Contents {
       <form class="find" role="search">${GLASS}
         <input type="text" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Find a name, place or year" aria-label="Find a name, a place or a year" role="combobox" aria-expanded="false" aria-controls="found">
         <button type="button" class="word quiet clear" hidden><span>clear${RULE}</span></button></form>
+      <p class="recent" hidden><span class="said">Recently</span> <span class="was"></span> <button type="button" class="word quiet" data-forget title="Forget these searches (they are kept only in this browser)"><span>forget${RULE}</span></button></p>
       <button type="button" class="shut" aria-label="Close the index" title="Close the index (Esc)">${SHUT}</button>
       <div id="found" role="listbox" aria-label="Found"></div>
       <div class="contents">
@@ -91,6 +108,13 @@ export class Contents {
         </details>
       </div>`;
     this.input = el.querySelector('input')!;
+    this.recentEl = el.querySelector('.recent')!;
+    this.recentEl.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('[data-forget]')) { this.recent = []; forget('mt-searches'); this.renderRecent(); this.input.focus(); return; }
+      const again = t.closest<HTMLElement>('[data-again]')?.dataset.again;
+      if (again !== undefined) this.retype(again);
+    });
     this.found = el.querySelector('#found')!;
     this.pages = el.querySelector('.page')!;
     this.say = el.querySelector('.say')!;
@@ -112,6 +136,8 @@ export class Contents {
     clear.addEventListener('click', () => { this.clear(); this.input.focus(); });
     el.querySelector('.shut')!.addEventListener('click', () => this.toggle(false));
     this.found.addEventListener('click', (e) => {
+      const retype = (e.target as HTMLElement).closest<HTMLElement>('[data-retype]')?.dataset.retype;
+      if (retype !== undefined) { this.retype(retype); return; }
       const i = (e.target as HTMLElement).closest<HTMLElement>('[data-hit]')?.dataset.hit;
       if (i !== undefined) {
         this.highlight(Number(i));
@@ -180,7 +206,7 @@ export class Contents {
     if (tab) { this.clear(); this.tab = tab; }
     this.el.classList.toggle('open', open);
     this.el.inert = !open;
-    if (open) this.render();
+    if (open) { this.render(); this.renderRecent(); }
     this.onToggle(open);
   }
 
@@ -201,9 +227,9 @@ export class Contents {
   get height(): number {
     const of = (s: string) => this.el.querySelector<HTMLElement>(s)!.offsetHeight;
     if (this.el.classList.contains('finding')) return of('.find') + 350; // seven finds
-    if (this.el.querySelector('details')!.open) return of('.find') + 460;
+    if (this.el.querySelector('details')!.open) return of('.find') + of('.recent') + 460;
     // The threads and the ages are long lists: there the world map steps aside for their pictures.
-    return of('.find') + of('.tabs') + this.pages.scrollHeight + of('.say') + 12 + of('.under') + of('footer') + of('.guide') + (this.tab === 'lenses' ? 0 : 150);
+    return of('.find') + of('.recent') + of('.tabs') + this.pages.scrollHeight + of('.say') + 12 + of('.under') + of('footer') + of('.guide') + (this.tab === 'lenses' ? 0 : 150);
   }
 
   set(state: Partial<ContentsState>) {
@@ -213,17 +239,28 @@ export class Contents {
 
   // ------------------------------------------------------------------ finding
   private run() {
-    const q = this.input.value, year = typedYear(q), period = typedPeriod(q), { first, last } = this.years;
-    const dates: Hit[] = [...(year !== null && year >= first && year <= last ? [{ kind: 'year' as const, year }] : []),
+    const q = this.input.value, typing = !!q.trim(), { first, last } = this.years;
+    const { subject, year: told } = asked(q), only = typedYear(subject), period = typedPeriod(subject);
+    const within = (y: number) => y >= first && y <= last;
+    this.dates = [...(only !== null && within(only) ? [{ kind: 'year' as const, year: only }] : []),
       ...(period ? [{ kind: 'year' as const, year: Math.min(last, Math.max(first, period.year)), label: period.label }] : [])];
-    this.hits = [...dates, ...this.search.find(q, { near: this.near() })];
+    this.told = only === null && told !== null && within(told) ? told : null;
+    this.look = typing ? this.search.look(q, { near: this.near(), limit: 80 }) : null;
+    this.opened.clear();
     this.active = 0;
-    const typing = !!q.trim();
     this.el.classList.toggle('finding', typing);
     this.input.setAttribute('aria-expanded', String(typing));
     (this.el.querySelector('.clear') as HTMLElement).hidden = !typing;
     this.renderFound();
+    this.renderRecent();
     this.found.scrollTop = 0;
+  }
+
+  /** Put other words in the field, and look for them. */
+  private retype(text: string) {
+    this.input.value = text;
+    this.run();
+    this.input.focus();
   }
 
   private clear() {
@@ -249,26 +286,94 @@ export class Contents {
     this.found.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
   }
 
-  private take(hit: Hit | undefined) {
+  private take(hit: Item | undefined) {
     if (hit === undefined) return;
+    if (hit.kind === 'more') {
+      // The rest of a shelf takes the place of its last line, and the choice stays where it was.
+      this.opened.add(hit.shelf);
+      this.renderFound();
+      this.found.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    this.keep(this.input.value);
     this.input.blur();
+    const year = this.told ?? undefined;
     if (hit.kind === 'year') this.onYear(hit.year, true);
     else if (hit.kind === 'lens') this.onFoundLens(hit.lens.id);
-    else if (hit.kind === 'region') this.onRegion(hit.index);
-    else this.onPick(hit.e.id);
+    else if (hit.kind === 'region') this.onRegion(hit.index, year);
+    else this.onPick(hit.e.id, year);
+  }
+
+  /** Remember what was looked for (in this browser only), most recent first. */
+  private keep(text: string) {
+    const t = text.trim().slice(0, 80);
+    if (!t) return;
+    this.recent = [t, ...this.recent.filter((r) => r.toLowerCase() !== t.toLowerCase())].slice(0, RECENT);
+    save('mt-searches', this.recent);
+  }
+
+  /** Forget the recent searches (when everything kept in this browser is cleared). */
+  forgetRecent() {
+    this.recent = [];
+    this.renderRecent();
+  }
+
+  private renderRecent() {
+    const show = !this.input.value.trim() && this.recent.length > 0;
+    this.recentEl.hidden = !show;
+    this.recentEl.querySelector('.was')!.innerHTML = show ? this.recent.map((r) => `<button type="button" data-again="${esc(r)}">${esc(r)}</button>`).join('<i class="dot"> · </i>') : '';
   }
 
   private renderFound() {
-    const typing = !!this.input.value.trim();
-    if (typing && this.hits.length) this.input.setAttribute('aria-activedescendant', 'hit-' + this.active);
+    const typing = !!this.input.value.trim(), look = this.look;
+    if (!typing || !look) {
+      this.hits = [];
+      this.found.innerHTML = '';
+      this.input.removeAttribute('aria-activedescendant');
+      return;
+    }
+    const items: Item[] = [...this.dates], row = (h: Item) => this.row(h, items.push(h) - 1);
+    let html = this.dates.map((h, i) => this.row(h, i)).join('');
+    // When the words were read otherwise, say so, and offer them back.
+    if (look.dropped?.length) html = `<p class="told">Nothing for “${esc(look.dropped.join(' '))}”. Showing <i>${esc(look.mended!)}</i>.</p>` + html;
+    else if (look.mended) html = `<p class="told">Not found as typed. Showing <i>${esc(look.mended)}</i>.</p>` + html;
+    // Finds sorted onto shelves (states, events, lives…), the best shelf first, when there are enough to sort.
+    const shelves = new Map<Shelf, Found[]>();
+    for (const f of look.found) { const k = shelfOf(f.hit); if (!shelves.has(k)) shelves.set(k, []); shelves.get(k)!.push(f); }
+    if (this.told !== null) {
+      // A question about a year: that year is offered with the regions.
+      const ways = shelves.get('ways') ?? [];
+      shelves.set('ways', [{ hit: { kind: 'year', year: this.told }, score: ways[0]?.score ?? 0 }, ...ways]);
+    }
+    const order = [...shelves].sort((a, b) => b[1][0]!.score - a[1][0]!.score);
+    const many = look.found.length > 6 && shelves.size > 1;
+    if (!many) html += order.flatMap(([, list]) => list).slice(0, 16).map((f) => row(f.hit)).join('');
+    else order.forEach(([shelf, list], n) => {
+      const room = this.opened.has(shelf) ? 40 : n === 0 ? 5 : 3;
+      const rest = list.length - room;
+      html += `<div class="shelf" role="group" aria-label="${SHELVES[shelf]}"><p class="shelf-name" aria-hidden="true">${amp(SHELVES[shelf])}</p>${list.slice(0, room).map((f) => row(f.hit)).join('')}${rest > 0 ? row({ kind: 'more', shelf }).replace('%n', String(rest)) : ''}</div>`;
+    });
+    if (!items.length) {
+      const perhaps = look.perhaps ?? [];
+      html += `<p class="none">Of that the chart is silent.${perhaps.length ? ` Perhaps ${perhaps.map((p) => `<button type="button" data-retype="${esc(p)}">${esc(p)}</button>`).join(', ')}?` : ''}</p>
+        <p class="tip">Try part of a name, another spelling, a year such as <button type="button" data-retype="1492">1492</button>, or a century such as <button type="button" data-retype="the 5th century BCE">the 5th century <span class="ce">BCE</span></button>.</p>`;
+    }
+    this.hits = items;
+    this.active = Math.min(this.active, Math.max(0, items.length - 1));
+    if (items.length) this.input.setAttribute('aria-activedescendant', 'hit-' + this.active);
     else this.input.removeAttribute('aria-activedescendant');
-    this.found.innerHTML = !typing ? '' : this.hits.map((h, i) => {
-      const [m, title, sub] = h.kind === 'year' ? ['<i class="mark year"></i>', inEras(h.label ?? formatYear(h.year)), h.label ? 'Everything happening then' : 'Everything happening around this year']
-        : h.kind === 'lens' ? [`<i class="mark" style="--c:${h.lens.color}"><i class="patch"></i></i>`, amp(h.lens.name), `A lens: ${esc(h.lens.note)}`]
-        : h.kind === 'region' ? ['<i class="mark region"></i>', amp(h.name), 'A region: the chart moves there, at the same year']
-        : [this.marksOf(h.e), esc(h.e.title), inEras(about(h.e))];
-      return `<button type="button" class="hit" id="hit-${i}" role="option" data-hit="${i}"${h.kind === 'entry' ? ` data-ref="${esc(h.e.id)}"` : ''} aria-selected="${i === this.active}" tabindex="-1">${m}<span><b>${title}</b>${sub}</span></button>`;
-    }).join('') || '<p class="none">Of that the chart is silent. Try part of the name, or a year.</p>';
+    this.found.innerHTML = html;
+    this.found.querySelector(`#hit-${this.active}`)?.setAttribute('aria-selected', 'true');
+  }
+
+  /** One line of finds, as an option of the list. */
+  private row(h: Item, i: number): string {
+    if (h.kind === 'more') return `<button type="button" class="hit more" id="hit-${i}" role="option" data-hit="${i}" aria-selected="false" tabindex="-1"><span>and %n more</span></button>`;
+    const [m, title, sub] = h.kind === 'year' ? ['<i class="mark year"></i>', inEras(h.label ?? formatYear(h.year)), h.label ? 'Everything happening then' : 'Everything happening around this year']
+      : h.kind === 'lens' ? [`<i class="mark" style="--c:${h.lens.color}"><i class="patch"></i></i>`, amp(h.lens.name), `A lens: ${esc(h.lens.note)}`]
+      : h.kind === 'region' ? ['<i class="mark region"></i>', amp(h.name), this.told !== null ? `A region: the chart moves there, to ${inEras(formatYear(this.told))}` : 'A region: the chart moves there, at the same year']
+      : [this.marksOf(h.e), esc(h.e.title), inEras(about(h.e))];
+    return `<button type="button" class="hit" id="hit-${i}" role="option" data-hit="${i}"${h.kind === 'entry' ? ` data-ref="${esc(h.e.id)}"` : ''} aria-selected="false" tabindex="-1">${m}<span><b>${title}</b>${sub}</span></button>`;
   }
 
   // ------------------------------------------------------------------ the three pages

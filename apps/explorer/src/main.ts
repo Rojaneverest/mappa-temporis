@@ -285,14 +285,21 @@ contents.onKey = () => {
   keyEl.querySelector<HTMLButtonElement>('.toggle-key')?.focus();
 };
 contents.onEngravings = (yes) => { if (yes) on.add('atmosphere'); else on.delete('atmosphere'); applyLayers(); };
-contents.onPick = (id) => { select(id, true); panel.offerResults(); };
+contents.onPick = (id, year) => { select(id, true); if (year !== undefined) toYear(id, year); panel.offerResults(); };
+/** A state found by a question about a year ("China in 1200") is shown at that year, not as a whole. */
+function toYear(id: string, year: number) {
+  const e = folio.entries[id];
+  if (!e || e.kind !== 'lane') return;
+  const [x, , w] = e.box, y = yearToY(dl, year);
+  viewer.flyTo([x - 400, y - 900, w + 800, 1800], { maxZ: 5 });
+}
 // A lens or a region found by name: the index steps aside so the chart can show it.
 contents.near = () => viewer.centerYear;
 contents.onFoundLens = (id) => { setLens(id); contents.toggle(false); };
-contents.onRegion = (i) => {
+contents.onRegion = (i, year) => {
   step();
   contents.toggle(false);
-  const r = dl.regions[i]!, cy = yearToY(dl, viewer.centerYear), [x0, x1] = regionExtentAt(r, cy) ?? [r.x0, r.x1];
+  const r = dl.regions[i]!, cy = yearToY(dl, year ?? viewer.centerYear), [x0, x1] = regionExtentAt(r, cy) ?? [r.x0, r.x1];
   viewer.slideTo((x0 + x1) / 2, cy);
 };
 panel.onResults = () => {
