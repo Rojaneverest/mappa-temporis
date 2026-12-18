@@ -6,7 +6,7 @@ import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
 import { formatYear } from '../../../packages/core/src/dates.ts';
 import { inked } from './inks.ts';
 import { GLASS, RULE, SHUT, TICK, word } from './marks.ts';
-import { Search, typedYear } from './search.ts';
+import { Search, typedPeriod, typedYear, type Hit } from './search.ts';
 import { amp, esc, firstSentences, inEras, plainDates, plateUrl } from './words.ts';
 
 export type Tab = 'lenses' | 'threads' | 'time';
@@ -26,7 +26,7 @@ export class Contents {
   private folio: Folio;
   private search: Search;
   private tab: Tab = 'lenses';
-  private hits: (FolioEntry | number)[] = [];
+  private hits: Hit[] = [];
   private active = 0;
   private years = { first: 0, last: 0 };
   private marksOf: (e: FolioEntry) => string;
@@ -36,6 +36,11 @@ export class Contents {
   onKey: () => void = () => {};
   onThread: (id: string) => void = () => {};
   onPick: (id: string) => void = () => {};
+  /** A lens or a region found by name. */
+  onFoundLens: (id: string) => void = () => {};
+  onRegion: (index: number) => void = () => {};
+  /** The year on screen: where names tie, what existed then is found first. */
+  near: () => number | undefined = () => undefined;
   onYear: (year: number, fromSearch: boolean) => void = () => {};
   onExample: (id: string) => void = () => {};
   /** An age is marked on the chart, or taken off; its page is asked for separately. */
@@ -54,7 +59,7 @@ export class Contents {
     this.dl = dl;
     this.folio = folio;
     this.years = years;
-    this.search = new Search(folio);
+    this.search = new Search(folio, dl.lenses ?? [], dl.regions);
     this.marksOf = (e) => mark(e, colorOf(e));
     const silk = folio.entries['thread:silk-road'];
     const exampleYear = typedYear('70 BCE')!;
@@ -76,6 +81,8 @@ export class Contents {
           <div>
             <p>Time runs down the page. Drag left to travel east, or drag right to travel west. Recent centuries have more space per year.</p>
             <p>Pinch, use the wheel or double-click to zoom in. Select a colored line to read its history. Select a year on the ruler to see what happened elsewhere.</p>
+            <p>The scale in the right margin is the whole of time. Click it, or drag its red mark, to travel through it.</p>
+            <p>Search finds names, places, regions, themes, years and centuries.</p>
             <p>Lenses highlight a theme. Threads follow a story across places. Ages mark a period on the chart.</p>
             <p class="keys">Use the arrow keys to move, + and − to zoom, 0 to reset, and / to search.</p>
             ${silk?.events?.length ? word('Follow the Silk Road', 'data-example') : ''}
@@ -206,8 +213,10 @@ export class Contents {
 
   // ------------------------------------------------------------------ finding
   private run() {
-    const q = this.input.value, year = typedYear(q);
-    this.hits = [...(year !== null && year >= this.years.first && year <= this.years.last ? [year] : []), ...this.search.find(q)];
+    const q = this.input.value, year = typedYear(q), period = typedPeriod(q), { first, last } = this.years;
+    const dates: Hit[] = [...(year !== null && year >= first && year <= last ? [{ kind: 'year' as const, year }] : []),
+      ...(period ? [{ kind: 'year' as const, year: Math.min(last, Math.max(first, period.year)), label: period.label }] : [])];
+    this.hits = [...dates, ...this.search.find(q, { near: this.near() })];
     this.active = 0;
     const typing = !!q.trim();
     this.el.classList.toggle('finding', typing);
@@ -240,10 +249,13 @@ export class Contents {
     this.found.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
   }
 
-  private take(hit: FolioEntry | number | undefined) {
+  private take(hit: Hit | undefined) {
     if (hit === undefined) return;
     this.input.blur();
-    if (typeof hit === 'number') this.onYear(hit, true); else this.onPick(hit.id);
+    if (hit.kind === 'year') this.onYear(hit.year, true);
+    else if (hit.kind === 'lens') this.onFoundLens(hit.lens.id);
+    else if (hit.kind === 'region') this.onRegion(hit.index);
+    else this.onPick(hit.e.id);
   }
 
   private renderFound() {
@@ -251,9 +263,10 @@ export class Contents {
     if (typing && this.hits.length) this.input.setAttribute('aria-activedescendant', 'hit-' + this.active);
     else this.input.removeAttribute('aria-activedescendant');
     this.found.innerHTML = !typing ? '' : this.hits.map((h, i) => {
-      const [m, title, sub] = typeof h === 'number'
-        ? ['<i class="mark year"></i>', inEras(formatYear(h)), 'Everything happening around this year']
-        : [this.marksOf(h), esc(h.title), inEras(about(h))];
+      const [m, title, sub] = h.kind === 'year' ? ['<i class="mark year"></i>', inEras(h.label ?? formatYear(h.year)), h.label ? 'Everything happening then' : 'Everything happening around this year']
+        : h.kind === 'lens' ? [`<i class="mark" style="--c:${h.lens.color}"><i class="patch"></i></i>`, amp(h.lens.name), `A lens: ${esc(h.lens.note)}`]
+        : h.kind === 'region' ? ['<i class="mark region"></i>', amp(h.name), 'A region: the chart moves there, at the same year']
+        : [this.marksOf(h.e), esc(h.e.title), inEras(about(h.e))];
       return `<button type="button" class="hit" id="hit-${i}" role="option" data-hit="${i}" aria-selected="${i === this.active}" tabindex="-1">${m}<span><b>${title}</b>${sub}</span></button>`;
     }).join('') || '<p class="none">Of that the chart is silent. Try part of the name, or a year.</p>';
   }

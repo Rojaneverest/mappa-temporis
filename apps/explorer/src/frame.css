@@ -100,15 +100,17 @@ body:not(.sheet-only) #opening .sub { font-size:18px; pointer-events:auto }
   #moment[data-size=folded] .year { font-size:19px }
 }
 
-/* The year strip runs the width of the chart, on the margin's paper, under the neatline. */
+/* The year strip runs the width of the chart, on the margin's paper, under the neatline. It stays put when a page
+   opens beside the chart (decision 82): it only ends where the page begins. */
 @media(min-width:720px) {
-  :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] { width:100%; left:0; border:0; background-color:var(--paper); background-image:var(--grain,none); background-size:var(--grain-size,128px) }
-  :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] .when { display:flex; height:36px; padding:0 5px 0 calc(var(--ruler) / 2 - 3.5px); gap:28px }
+  body:not(.sheet-only) #moment[data-size=folded] { width:100%; left:0; border:0; background-color:var(--paper); background-image:var(--grain,none); background-size:var(--grain-size,128px) }
+  body:not(.sheet-only) #moment[data-size=folded] .when { display:flex; height:36px; padding:0 5px 0 calc(var(--ruler) / 2 - 3.5px); gap:28px }
   /* The red mark stands on the left axis, under Index; the words start on the left edge, the last ends on the right. */
-  :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] .date { display:flex; align-items:center; gap:10px; margin-right:auto }
-  :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] .date::before { content:""; width:7px; height:7px; margin-right:calc(var(--ruler) / 2 - 13.5px); background:var(--red); transform:rotate(45deg) }
-  :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] .year { font-size:18px; line-height:1 }
-  :root:not(.picked) body:not(.sheet-only) #moment[data-size=folded] .map-tools { padding-left:0 }
+  body:not(.sheet-only) #moment[data-size=folded] .date { display:flex; align-items:center; gap:10px; margin-right:auto }
+  body:not(.sheet-only) #moment[data-size=folded] .date::before { content:""; width:7px; height:7px; margin-right:calc(var(--ruler) / 2 - 13.5px); background:var(--red); transform:rotate(45deg) }
+  body:not(.sheet-only) #moment[data-size=folded] .year { font-size:18px; line-height:1 }
+  body:not(.sheet-only) #moment[data-size=folded] .map-tools { padding-left:0 }
   #guide { bottom:0; z-index:4; background:none; padding:0; border:0; font:italic 14px/36px var(--serif); color:var(--soft) }
+  .picked body:not(.sheet-only) #moment[data-size=folded] { width:calc(100% - var(--folio)) }
   .picked #guide, #atlas:has(#moment:not([data-size=folded])) #guide { display:none }
 }

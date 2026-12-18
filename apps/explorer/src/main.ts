@@ -1,5 +1,5 @@
 import { formatYear } from '../../../packages/core/src/dates.ts';
-import { yearToY, type DisplayList } from '../../../packages/render/src/displaylist.ts';
+import { regionExtentAt, yearToY, type DisplayList } from '../../../packages/render/src/displaylist.ts';
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
 import { Viewer, type ViewState } from './viewer.ts';
 import { Panel } from './panel.ts';
@@ -251,6 +251,14 @@ contents.onKey = () => {
 };
 contents.onEngravings = (yes) => { if (yes) on.add('atmosphere'); else on.delete('atmosphere'); applyLayers(); };
 contents.onPick = (id) => { select(id, true); panel.offerResults(); };
+// A lens or a region found by name: the index steps aside so the chart can show it.
+contents.near = () => viewer.centerYear;
+contents.onFoundLens = (id) => { setLens(id); contents.toggle(false); };
+contents.onRegion = (i) => {
+  contents.toggle(false);
+  const r = dl.regions[i]!, cy = yearToY(dl, viewer.centerYear), [x0, x1] = regionExtentAt(r, cy) ?? [r.x0, r.x1];
+  viewer.slideTo((x0 + x1) / 2, cy);
+};
 panel.onResults = () => {
   select(null);
   contents.focus();
@@ -340,7 +348,7 @@ function layout() {
   root.classList.toggle('picked', picked);
   viewer.setInsets(phone()
     ? { l: 0, r: 0, b: picked ? folioEl.offsetHeight : momentEl.offsetHeight }
-    : { l: contents.open ? indexEl.offsetWidth : 0, r: picked ? folioEl.offsetWidth : 0, b: world && moment.size === 'folded' && !picked ? momentEl.offsetHeight : 0 });
+    : { l: contents.open ? indexEl.offsetWidth : 0, r: picked ? folioEl.offsetWidth : 0, b: world && moment.size === 'folded' ? momentEl.offsetHeight : 0 });
   // The index, or the key, reaches down to the moment. When it needs the room, the map (never the year) steps aside.
   const keyH = keyEl.classList.contains('on') ? keyEl.scrollHeight : 0;
   root.style.setProperty('--key-h', `${keyH}px`);

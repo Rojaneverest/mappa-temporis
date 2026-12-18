@@ -2,7 +2,6 @@
 // the years, then the engraving and the words. The lane's colour runs down the margin as it runs
 // down the chart, changing where the chart changes, and fine lines lead from it to the dates.
 import type { Folio, FolioEntry } from '../../../packages/render/src/folio.ts';
-import { illustrated } from './collection.ts';
 import { inked } from './inks.ts';
 import { LEAF, RULE, SHUT, word } from './marks.ts';
 import { amp, esc, firstSentences, inEras, plainDates, plateUrl } from './words.ts';
@@ -168,10 +167,6 @@ export class Panel {
     const title = e.kind === 'voice' ? esc(e.quote!.speaker) : amp(e.title);
     parts.push(`<header class="head entry"><p class="over${bookFace(what ?? place)}">${what ?? place}</p>${native}<h2 class="${size}${bookFace(title)}">${title}</h2><p class="dates">${inEras(plainDates(e.dates))}${e.kind === 'turning-point' ? `<span class="of">${place}</span>` : ''}</p></header>`);
     if (picture) parts.push(picture);
-    if (!document.body.classList.contains('sheet-only')) {
-      if (illustrated(e)) parts.push(`<a class="full-page" href="#chapter=${esc(e.id)}">Open illustrated chapter ↗</a>`);
-      if (e.kind === 'image' && e.image) parts.push(`<a class="full-page" href="#object=${esc(e.id)}">Inspect object ↗</a>`);
-    }
 
     // First the words that are ours: what it was, why it happened, what it changed.
     const own: string[] = [];
@@ -251,8 +246,7 @@ export class Panel {
     // Some Commons works are titled only by their file name ("HouMuWuDingFullView"): leave that out.
     const title = /\s/.test(img.title) && img.title !== img.caption ? img.title : '';
     const photo = `<img src="${imageUrl(e.picture ?? e.id, img.sizes, 900)}" alt="${esc(img.caption)}" width="${img.width}" height="${img.height}">`;
-    const inspect = e.kind === 'image' && !document.body.classList.contains('sheet-only');
-    return `<figure class="mount${onPaper(img.treatment) ? ' thing' : ''}">${inspect ? `<a href="#object=${esc(e.id)}">${photo}</a>` : photo}<figcaption>${title ? `${esc(title)}. ` : ''}${esc(img.credit)}, ${esc(img.license)}</figcaption></figure>`;
+    return `<figure class="mount${onPaper(img.treatment) ? ' thing' : ''}">${photo}<figcaption>${title ? `${esc(title)}. ` : ''}${esc(img.credit)}, ${esc(img.license)}</figcaption></figure>`;
   }
 }
 

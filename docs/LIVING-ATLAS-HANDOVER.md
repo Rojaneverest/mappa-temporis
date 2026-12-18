@@ -46,6 +46,10 @@ Third pass (decisions 79–81, desktop): thinner margins; then one printed sheet
 
 Still open: the phone crop clips "Christianity spreads" at the left edge; Safari and physical touch devices remain unverified.
 
+## Permanent frame pass, 18 December (decision 82)
+
+Done: the sheet no longer links to the old museum pages (routes kept, unlinked); search finds periods, lenses and regions as well as every entry and year, and ranks states named by the query first; the year strip stays put when a page opens; the index's guide names the scale and what search finds. Next in the sequence: navigation through time, starting with how the world map relates to the year strip (opening the map still replaces the strip).
+
 ## Longer-term sequence
 
 1. **Permanent frame.** Settle the minimum always-visible instruments, universal search and reference index.
