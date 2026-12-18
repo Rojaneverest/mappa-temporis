@@ -440,8 +440,10 @@ window.addEventListener('resize', () => {
   if (!roomForBoth() && contents.open && panel.current) select(null);
   layout();
 });
-// A pinch over a sheet must not blow up the whole page.
+// A pinch over a sheet must not blow up the whole page: neither as a wheel with the control key, nor, in Safari,
+// as a gesture.
 window.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---- what is pointed at, named beside the pointer wherever the chart's own words are too small to read.
 const tip = $('tip');
