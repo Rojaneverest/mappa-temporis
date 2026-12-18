@@ -17,6 +17,7 @@ export class Moment {
   private origin: HTMLElement;
   private yearEl: HTMLElement;
   private ageEl: HTMLElement;
+  private eraEl: HTMLElement;
   private placeEl: HTMLElement;
   private ages: Age[];
   private indexUrl: string;
@@ -36,7 +37,7 @@ export class Moment {
     this.indexUrl = indexUrl;
     el.innerHTML = `
       <div class="map"><canvas role="img" aria-label="The world in this year"></canvas><p class="credit">Borders: Cliopatria (Seshat), CC BY 4.0</p></div>
-      <div class="when"><div class="date"><span class="origin">At center</span><output class="year"></output></div>
+      <div class="when"><div class="date"><span class="origin">At center</span><span class="era"></span><output class="year"></output></div>
         <button type="button" class="explore">Explore year</button>
         <p class="where"><span class="age"></span><span class="place"></span></p>
         <p class="map-tools">${quiet('larger', 'large', '')}${quiet('fold', 'folded', 'Fold the map away (A)')}${quiet('World map', 'small', 'The world in this year (A)', ' unfold')}</p></div>`;
@@ -45,6 +46,7 @@ export class Moment {
     this.origin = el.querySelector('.origin')!;
     this.yearEl = el.querySelector('.year')!;
     this.ageEl = el.querySelector('.age')!;
+    this.eraEl = el.querySelector('.era')!;
     this.placeEl = el.querySelector('.place')!;
     el.addEventListener('click', (e) => {
       const t = (e.target as HTMLElement).closest('button');
@@ -129,6 +131,7 @@ export class Moment {
     this.yearEl.innerHTML = `${Number(n) >= 10000 ? Number(n).toLocaleString('en-US') : n}${era === 'BCE' ? '<span class="ce">BCE</span>' : yr <= 999 ? '<span class="ce">CE</span>' : ''}`;
     const age = this.ages.find((a) => y < a.bottom) ?? this.ages[this.ages.length - 1];
     if (age && this.ageEl.textContent !== age.name) this.ageEl.textContent = age.name;
+    if (age && this.eraEl.textContent !== age.name) this.eraEl.textContent = age.name;
     this.post({ type: 'set', year: yr, y, focus });
   }
 }

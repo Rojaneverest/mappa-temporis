@@ -1,5 +1,5 @@
 import { formatYear } from '../../../packages/core/src/dates.ts';
-import { yearToY, type DisplayList } from '../../../packages/render/src/displaylist.ts';
+import { yearToY, yToYear, type DisplayList } from '../../../packages/render/src/displaylist.ts';
 import type { Folio } from '../../../packages/render/src/folio.ts';
 import type { Age } from './moment.ts';
 import type { Viewer } from './viewer.ts';
@@ -15,10 +15,19 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
   document.getElementById('period')!.hidden = false;
   document.getElementById('overview')!.hidden = false;
 
-  // A compressed print of every lane in the same vertical projection as the chart.
-  track.querySelector('svg')!.innerHTML = folio.lanes.map(l =>
-    `<path d="M${100*l.cx/dl.width} ${1000*l.top/dl.height}V${1000*l.bottom/dl.height}" stroke="${ink(l.id)}" stroke-width="${l.prominence === 1 ? 2.4 : 1.1}"/>`
-  ).join('') + ages.map(a => `<path d="M0 ${1000*a.top/dl.height}h100" stroke="#463321" stroke-width=".8"/>`).join('');
+  const ageMark = document.getElementById('age-mark')!;
+  const hover = document.getElementById('chron-hover')!;
+  const pct = (y: number) => `${(100*y/dl.height).toFixed(2)}%`;
+  // A compressed print of the landmark lanes in the same vertical projection as the chart: the great states read as
+  // threads; the rest of the chart would only be noise at this size.
+  track.querySelector('svg')!.innerHTML = folio.lanes.filter(l => l.prominence <= 2).sort((a,b) => b.prominence-a.prominence).map(l =>
+    `<path d="M${100*l.cx/dl.width} ${1000*l.top/dl.height}V${1000*Math.min(l.bottom,dl.height)/dl.height}" stroke="${ink(l.id)}" stroke-width="${l.prominence === 1 ? 2.2 : 1}"${l.prominence === 1 ? '' : ' opacity=".6"'} vector-effect="non-scaling-stroke"/>`
+  ).join('') + ages.slice(1).map(a => `<path d="M0 ${1000*a.top/dl.height}h100" stroke="#463321" stroke-width=".6" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>`).join('');
+  // A few years, as on the ruler: they also show how the scale opens out towards today.
+  const yearLabel = (year: number) => { const [n, era] = formatYear(year).split(' '); return `${n}${era === 'BCE' ? '<small>BCE</small>' : year === 1 ? '<small>CE</small>' : ''}`; };
+  const marks = [-2999, -999, 1, 1000, 1500, 1800].map(year => yearToY(dl,year));
+  const years = document.getElementById('chron-years')!;
+  years.innerHTML = marks.map(y => `<span style="top:${pct(y)}">${yearLabel(Math.round(yToYear(dl,y)))}</span>`).join('');
   track.setAttribute('aria-valuemin',String(dl.time.year0));
   track.setAttribute('aria-valuemax',String(dl.time.year1));
   let current = -1, lastYear = NaN;
@@ -39,6 +48,8 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
     if (index === current) return;
     current = index;
     const age = ages[current]!;
+    ageMark.style.top = pct(age.top);
+    ageMark.style.height = pct(age.bottom-age.top);
     period.innerHTML = `${esc(age.name)}<small>${esc(plainDates(folio.entries[age.id]!.dates))}</small>`;
     earlier.disabled = current === 0;
     later.disabled = current === ages.length-1;
@@ -46,8 +57,12 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
   function go(by: number) {
     const age = ages[current + by];
     if (!age) return;
-    const b = viewer.bounds;
-    viewer.slideTo((b.left+b.right)/2, (age.top+age.bottom)/2);
+    const b = viewer.bounds, cx = (b.left+b.right)/2, cy = (age.top+age.bottom)/2, half = (b.bottom-b.top)/2;
+    // Where the camera can stand with the age in the middle, slide there at the same scale. Zoomed far out (or at
+    // either end of time), it cannot: then the age comes up to fill the height, so the step is never dead.
+    if (cy - half >= 0 && cy + half <= dl.height) { viewer.slideTo(cx, cy); return; }
+    const h = age.bottom-age.top, w = h * (b.right-b.left) / (b.bottom-b.top) * .9;
+    viewer.flyTo([cx - w/2, age.top, w, h]);
   }
   earlier.onclick = () => go(-1);
   later.onclick = () => go(1);
@@ -62,7 +77,19 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
     offset = e.target === mark ? at(e)-yearToY(dl,viewer.centerYear) : 0;
     viewer.seek(at(e)-offset);
   };
-  track.onpointermove = e => { if (track.hasPointerCapture(e.pointerId)) viewer.seek(at(e)-offset); };
+  // Hovering shows the year a click would bring to the middle; dragging the window moves it.
+  track.onpointermove = e => {
+    if (track.hasPointerCapture(e.pointerId)) { viewer.seek(at(e)-offset); hover.classList.remove('on'); return; }
+    if (e.pointerType !== 'mouse' || e.target === mark) { hover.classList.remove('on'); return; }
+    const y = Math.max(0, Math.min(dl.height, at(e)));
+    hover.style.top = pct(y);
+    hover.firstElementChild!.innerHTML = yearLabel(Math.round(yToYear(dl, y)));
+    hover.classList.add('on');
+    // The marks it would touch step aside.
+    const px = track.getBoundingClientRect().height / dl.height;
+    marks.forEach((m, i) => (years.children[i] as HTMLElement).classList.toggle('near', Math.abs(m - y) * px < 13));
+  };
+  track.onpointerleave = () => { hover.classList.remove('on'); for (const m of years.children) m.classList.remove('near'); };
   track.onkeydown = e => {
     const {top,bottom} = viewer.bounds;
     const step = (bottom-top)/5;

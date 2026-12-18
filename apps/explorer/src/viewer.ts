@@ -957,7 +957,17 @@ export class Viewer {
     const viewBottom = this.y0 + this.cssH / this.s;
     const laneHeads = z < 2.2 ? [] : this.folio.lanes.filter((l) =>
       l.top < viewTop && l.bottom > viewTop + 40 / this.s && l.bottom < Infinity && l.top < viewBottom && l.prominence <= (z < 6 ? 2 : z < 15 ? 3 : 4));
-    const headerH = HEADER_H + (laneHeads.length ? LANE_HEADER_H : 0);
+    const leftEdge = R + this.inset.l + 8, rightEdge = this.cssW - this.inset.r - 8;
+    // The weightier lanes choose first; a name that would touch one already there is left out. The row is only
+    // drawn, and only takes its room, when at least one name is set in it.
+    ctx.font = `600 14px ${SERIF}`;
+    const heads = [...laneHeads].sort((a, b) => a.prominence - b.prominence || a.cx - b.cx).reduce<{ l: (typeof laneHeads)[number]; x: number; w: number }[]>((kept, l) => {
+      const x = (l.cx - this.x0) * this.s, w = ctx.measureText(l.name).width;
+      if (x - w / 2 < leftEdge || x + w / 2 > rightEdge || kept.some((k) => Math.abs(k.x - x) < (k.w + w) / 2 + 12)) return kept;
+      kept.push({ l, x, w });
+      return kept;
+    }, []).sort((a, b) => a.x - b.x);
+    const headerH = HEADER_H + (heads.length ? LANE_HEADER_H : 0);
     // The sheets hang from the frame, which is taller while it holds lane heads.
     if (headerH !== this.hudH) { this.hudH = headerH; document.documentElement.style.setProperty('--hud-h', `${headerH}px`); }
 
@@ -972,7 +982,6 @@ export class Viewer {
 
     // Region names, over the part of their column that can be seen; any that would collide are left out.
     ctx.textBaseline = 'middle';
-    const leftEdge = R + this.inset.l + 8, rightEdge = this.cssW - this.inset.r - 8;
     const midY = this.y0 + this.middle.y / this.s;
     const columns = this.dl.regions.flatMap((r) => {
       const ext = regionExtentAt(r, midY);
@@ -994,17 +1003,11 @@ export class Viewer {
       for (const n of names) if (n.fits) this.carve(n.name, n.x, HEADER_H / 2 - 2.5, size);
       break;
     }
-    if (laneHeads.length) {
+    if (heads.length) {
       ctx.font = `600 14px ${SERIF}`;
       ctx.textAlign = 'center';
       let last = -Infinity;
-      for (const l of [...laneHeads].sort((a, b) => a.prominence - b.prominence || a.cx - b.cx).reduce<{ l: (typeof laneHeads)[number]; x: number; w: number }[]>((kept, l) => {
-        // The weightier lanes choose first; a name that would touch one already there is left out.
-        const x = (l.cx - this.x0) * this.s, w = ctx.measureText(l.name).width;
-        if (x - w / 2 < leftEdge || x + w / 2 > rightEdge || kept.some((k) => Math.abs(k.x - x) < (k.w + w) / 2 + 12)) return kept;
-        kept.push({ l, x, w });
-        return kept;
-      }, []).sort((a, b) => a.x - b.x)) {
+      for (const l of heads) {
         if (l.x < last) continue;
         last = l.x;
         ctx.fillStyle = INK;

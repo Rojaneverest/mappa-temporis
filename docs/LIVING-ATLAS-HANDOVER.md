@@ -36,6 +36,12 @@ This is a working design study inside the app. The older experimental routes and
 4. **Make the navigator legible.** Check whether a first-time reader can recognize the visible window and discover that it drags. Inspect the density of the miniature lanes, contrast, focus state, and alignment at both ends of time. Check what age switching does at minimum zoom. Consider a compact orientation cue on phones only if the chart retains enough room.
 5. **Review the result in the app.** Share the localhost root link, a short explanation of the changes and anything still unresolved. Keep this review focused on the opening. Defer the broader redesign until the opening feels convincing.
 
+## Opening pass, 18 December (decision 77)
+
+Done: lane-name row only when a name is set; the age at every width and on phones beside the year; graphite age dates; age arrows that work at full zoom-out; a lower masthead on short screens; a calmer navigator with year marks, an age wash and a hover year. Checked at 1440×900, 1280×640, 1024×768, 768×1024 and 375×812 in Chromium, plus pasted links, reload, wheel zoom, the world map, the 1 BCE / 1 CE crossing and the return home.
+
+Still open: the phone crop clips "Christianity spreads" at the left edge; at 1024 px the rail and the Near East share a tight edge; whether one zoom step from the opening reveals enough; Safari and physical touch devices remain unverified.
+
 ## Longer-term sequence
 
 1. **Permanent frame.** Settle the minimum always-visible instruments, universal search and reference index.
