@@ -38,7 +38,7 @@ export class Moment {
     el.innerHTML = `
       <div class="map"><canvas role="img" aria-label="The world in this year"></canvas><p class="credit">Borders: Cliopatria (Seshat), CC BY 4.0</p></div>
       <div class="when"><div class="date"><span class="origin">At center</span><span class="era"></span><output class="year"></output></div>
-        <button type="button" class="explore">Explore year</button>
+        <button type="button" class="explore"><span>Explore year${RULE}</span></button>
         <p class="where"><span class="age"></span><span class="place"></span></p>
         <p class="map-tools">${quiet('larger', 'large', '')}${quiet('fold', 'folded', 'Fold the map away (A)')}${quiet('World map', 'small', 'The world in this year (A)', ' unfold')}</p></div>`;
     this.canvas = el.querySelector('canvas')!;

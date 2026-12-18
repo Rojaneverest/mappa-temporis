@@ -5,8 +5,12 @@ import type { Age } from './moment.ts';
 import type { Viewer } from './viewer.ts';
 import { esc, plainDates } from './words.ts';
 
-export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (Age & {id:string})[],
-  ink: (id:string) => string, read: (id:string) => void) {
+/**
+ * The frame's instruments: the age in the masthead with its steps, and in the right margin a scale of all the years,
+ * engraved like the ruler on the left: one line, a few years, the age you are in drawn firmer, and in red the stretch
+ * on screen, which can be taken hold of and moved.
+ */
+export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (Age & {id:string})[], read: (id:string) => void) {
   const track = document.getElementById('chronology')!;
   const mark = document.getElementById('window-mark')!;
   const period = document.getElementById('period-name')!;
@@ -18,13 +22,8 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
   const ageMark = document.getElementById('age-mark')!;
   const hover = document.getElementById('chron-hover')!;
   const pct = (y: number) => `${(100*y/dl.height).toFixed(2)}%`;
-  // A compressed print of the landmark lanes in the same vertical projection as the chart: the great states read as
-  // threads; the rest of the chart would only be noise at this size.
-  track.querySelector('svg')!.innerHTML = folio.lanes.filter(l => l.prominence <= 2).sort((a,b) => b.prominence-a.prominence).map(l =>
-    `<path d="M${100*l.cx/dl.width} ${1000*l.top/dl.height}V${1000*Math.min(l.bottom,dl.height)/dl.height}" stroke="${ink(l.id)}" stroke-width="${l.prominence === 1 ? 2.2 : 1}"${l.prominence === 1 ? '' : ' opacity=".6"'} vector-effect="non-scaling-stroke"/>`
-  ).join('') + ages.slice(1).map(a => `<path d="M0 ${1000*a.top/dl.height}h100" stroke="#463321" stroke-width=".6" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>`).join('');
-  // A few years, as on the ruler: they also show how the scale opens out towards today.
-  const yearLabel = (year: number) => { const [n, era] = formatYear(year).split(' '); return `${n}${era === 'BCE' ? '<small class="under">BCE</small>' : year === 1 ? '<small>CE</small>' : ''}`; };
+  // A few years, lettered as on the ruler; their uneven spacing shows how the scale opens out towards today.
+  const yearLabel = (year: number) => { const [n, era] = formatYear(year).split(' '); return `${n}${era === 'BCE' ? '<small>BCE</small>' : year === 1 ? '<small>CE</small>' : ''}`; };
   const marks = [-2999, -999, 1, 1000, 1500, 1800].map(year => yearToY(dl,year));
   const years = document.getElementById('chron-years')!;
   years.innerHTML = marks.map(y => `<span style="top:${pct(y)}">${yearLabel(Math.round(yToYear(dl,y)))}</span>`).join('');
@@ -33,10 +32,8 @@ export function bindFrame(viewer: Viewer, dl: DisplayList, folio: Folio, ages: (
   let current = -1, lastYear = NaN;
   function update() {
     const b = viewer.bounds;
-    mark.style.top = `${100*b.top/dl.height}%`;
-    mark.style.height = `${100*(b.bottom-b.top)/dl.height}%`;
-    mark.style.setProperty('--x', `${100*b.left/dl.width}%`);
-    mark.style.setProperty('--w', `${100*(b.right-b.left)/dl.width}%`);
+    mark.style.top = pct(Math.max(0, b.top));
+    mark.style.height = pct(Math.min(dl.height, b.bottom) - Math.max(0, b.top));
     const year = viewer.centerYear;
     if (lastYear === year) return;
     lastYear = year;
