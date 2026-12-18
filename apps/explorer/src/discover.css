@@ -1,0 +1,34 @@
+#discoveries { position:fixed; inset:0 0 0 auto; margin:0; width:min(430px,100vw); height:100dvh; max-height:none; max-width:none; padding:0 32px 30px; border:none; border-left:1px solid var(--edge); background:var(--reading); color:var(--ink); overscroll-behavior:contain; font:17px/1.35 var(--serif) }
+#discoveries::backdrop { background:#2a1f151c }
+#discoveries header,.journey-stop nav,#discoveries .dis-row { display:flex; align-items:center; justify-content:space-between; gap:15px }
+#discoveries header { position:sticky; top:0; z-index:2; padding:10px 0; background:var(--reading); border-bottom:1px solid var(--hair) }
+#discoveries [data-close] { display:grid; place-items:center; width:38px; height:38px }
+#discoveries [data-close] svg { width:20px }
+#discoveries h2 { font:600 34px/1.15 var(--caps); margin:22px 0 14px }
+#discoveries .dis-print { width:100%; padding-bottom:20px; text-align:left }
+#discoveries img { width:100%; height:clamp(125px,24vh,240px); object-fit:contain; display:block; mix-blend-mode:multiply; margin-bottom:14px }
+#discoveries strong { display:block; font-size:24px; font-weight:500 }
+#discoveries small { display:block; font:italic 15px/1.4 var(--serif); color:var(--soft) }
+#discoveries .dis-print small, #discoveries i, .journey-stop nav, #discoveries figcaption { color:var(--rubric) }
+#discoveries .dis-row { border-top:1px solid var(--hair); padding:13px 0; width:100%; text-align:left }
+#discoveries [data-stop] { justify-content:flex-start }
+#discoveries p { margin-bottom:18px }
+#discoveries button:hover:not(:disabled), .journey-stop button:hover { color:var(--rubric); text-decoration:underline; text-underline-offset:4px }
+#discoveries figure { padding:26px 10px; background:var(--paper); text-align:center; margin-bottom:18px }
+#discoveries figure div { position:relative; height:10px; margin:0 12px 6px; background:#60492f15 }
+#discoveries figure b { position:absolute; height:100%; min-width:3px; background:#564837 }
+#discoveries figure div+div b { background:var(--rubric) }
+#discoveries figcaption { font-size:25px; margin-top:20px }
+#discoveries .examples { margin-top:24px }
+#discoveries .examples button { display:block; text-align:left; padding:8px 0; text-decoration:underline; text-underline-offset:3px }
+#interval input { width:75%; padding:8px; margin:0 4% 16px 0; background:transparent; border:1px solid var(--edge) }
+#folio .journey-stop { order:-5; margin:0 25px 10px 38px; padding-bottom:14px; border-bottom:1px solid var(--hair) }
+.journey-stop nav { font-size:15px; margin-bottom:8px }
+.journey-stop button { min-height:36px }
+.journey-stop button:disabled { opacity:.45 }
+.journey-stop p { font-style:italic; font-size:18px }
+@media(max-width:420px) { #discoveries { padding-inline:20px } }
+#discoveries .shared-date { font-size:26px; color:var(--rubric); margin:12px 0; font-variant-numeric:lining-nums }
+#interval [data-edit] { position:relative; padding-left:20px }
+#interval [data-edit]::before { content:""; position:absolute; left:0; top:19px; width:10px; height:10px; background:#564837 }
+#interval [data-edit]+[data-edit]::before { background:var(--rubric) }

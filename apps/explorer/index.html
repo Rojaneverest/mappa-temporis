@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#EFE6D2" />
+    <link rel="icon" href="/compass.svg" />
+    <meta name="description" content="Explore 12,000 years of world history on one continuous illustrated timeline. Compare civilizations, follow ideas and see the world in any year." />
     <title>Mappa Temporis</title>
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ui/cinzel.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ui/serif-i.woff2" />
@@ -28,12 +30,14 @@
         <a href="#compare=117">Compare</a>
       </nav>
       <div class="utilities">
+        <button id="discover" aria-haspopup="dialog" hidden>Discover</button>
         <button id="search-all" class="word quiet" aria-label="Search the atlas" title="Search the atlas (/)"><span>Search</span></button>
         <button id="menu" aria-controls="sections" aria-expanded="false" aria-label="Menu">
           <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
         </button>
       </div>
     </header>
+    <dialog id="discoveries" aria-label="Discover the atlas"></dialog>
     <main id="museum" tabindex="-1" hidden></main>
     <div id="atlas">
       <canvas id="view" aria-label="Mappa Temporis, a map of time"></canvas>

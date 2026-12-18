@@ -1,0 +1,21 @@
+# Claude Code handover — Living Atlas features
+
+Rojan approved the audit and asked for parallel work. Implement the five functional areas below in the real explorer. Codex is working on the other five areas. The reviewed baseline is 67b3de8 on main. Read CLAUDE.md and decisions 77–86. Use a separate worktree from that baseline if working concurrently. Keep changes on your own feature branch for integration and use another port such as 5321. The existing working tree and port 5317 are in use. Do not stage another contributor’s edits.
+
+## Your five workstreams
+
+1. **Search and retrieval.** In search.ts, search.test.ts and contents.ts add typo tolerance, historical aliases, alternate spellings, abbreviations and ranked results by kind. Verify that WWII, World War 2 and Second World War agree, Julius Ceasar suggests Caesar, and Han China surfaces the dynasty. Keep year, period, theme, region, native name and keyboard navigation working. Add clear no-match suggestions and optional locally clearable recent searches. Group or filter results when helpful.
+2. **Saved views.** Add browser-local bookmarks, recent places, resume, private notes and named collections of chart views. Start with a saved view that survives reload, rename and deletion. Reuse the existing index and mt-view. Provide a way to clear or export this data. Handle disabled storage and old records. Keep birth year and private text out of public URLs.
+3. **Sharing and export.** A shared link should restore camera, selection, comparison, active lens, threads, current stop, held year and relevant map state in a fresh browser. Today a Rome and Han comparison loses Rome on reload. Keep old #v, #s and #at links valid. Validate IDs and finite bounds. Include copy link with fallback, a clean printable image of the current chart with dates and attribution, and presentation or print support. Preserve source credits. Never send notes or history externally.
+4. **Geography.** Extend atlas-worker.ts and moment.ts with geographical pan, zoom, fit, touch picking and bidirectional highlighting. Keep the year synchronized with the chart. Support comparing two dates and optional modern context where the data permits. Check data coverage and label uncertain boundaries. Retain map attribution.
+5. **Watch time pass.** Add manual year scrubbing and optional play, pause, speed and step controls within the map. Use the chart’s time conversion helpers. Keep the year line, map and timeline synchronized. Avoid autoplay, stop at the bounds, pause on manual navigation or hidden tabs and respect reduced motion. Avoid one browser history entry per frame.
+
+## Collaboration boundaries
+
+Codex owns the first viewport and mobile layouts, object inspection, visual polish, discovery and historical connections, guided journeys, and measuring time and overlap. Codex is editing frame.css, frame.ts, beside.ts, plate.ts, index.html, viewer.ts and new discovery files. Leave these intact. Use separate modules and scoped CSS imported by your modules. Both sides need main.ts. Keep your wiring isolated in main.ts, especially hashNow/readHash, storage, and map callbacks. Integrate against the final combined version of layout, showMeanwhile and viewer.onFocus. Preserve Codex’s mobile year handling. Keep the existing #moment .when and .map hooks. Coordinate any further shared changes in your handback.
+
+Use the same restrained paper and ink vocabulary. Prefer controls inside the existing index or map. No separate homepage or additional persistent toolbar. Keep the live chart and actual historical dataset central. Keep functional changes small enough to test separately. For natural-language lookup begin with deterministic known questions. Flag anything requiring new data or external services.
+
+## Verification and handback
+
+Run pnpm build:chart if generated chart files are absent, then pnpm --filter explorer dev --host 127.0.0.1 --port 5321 --strictPort. Run pnpm typecheck, pnpm test and BASE_PATH=/mappa-temporis/ pnpm --filter explorer build. Test at phone, tablet and desktop widths, especially browser Back, 1 BCE to 1 CE, keyboard use, cross-browser sharing and a fresh profile. Return changes, tests, known limits and exact integration points. Keep the project local.

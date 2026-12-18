@@ -127,12 +127,12 @@ body:not(.sheet-only) #opening .sub { font-size:18px; pointer-events:auto }
 #beside header { position: absolute; z-index: 1; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 12px; background: var(--reading); border-bottom: 1px solid var(--hair); font: 600 14px/1.2 var(--serif); }
 #beside .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #beside .shut { flex: none; display: grid; place-items: center; width: 26px; height: 26px; color: var(--soft); }
-#beside .strip { position: relative; flex: 1; overflow: hidden; }
+#beside .comparison-print { position: relative; flex: 1; overflow: hidden; }
 #beside canvas { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 50% 0; }
 /* A picture enlarged: a sheet laid on the open chart, its page still beside it. */
 #plate { z-index: 7; top: calc(var(--hud-h) + 16px); bottom: 52px; left: calc(var(--ruler) + 16px); right: calc(var(--taken) + 16px); display: flex; flex-direction: column; background: var(--reading); border: 1px solid var(--edge); }
 #plate .shut { position: absolute; z-index: 1; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; background: var(--reading); color: var(--ink); }
-#plate .stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; margin: 14px 14px 0; touch-action: none; user-select: none; }
+#plate .plate-stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; margin: 14px 14px 0; touch-action: none; user-select: none; }
 #plate img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; }
 #plate .caption { flex: none; margin: 10px 18px 14px; font-style: italic; font-size: 15px; line-height: 1.35; color: var(--soft); text-wrap: balance; }
 #plate .caption b { font-style: normal; font-weight: 600; color: var(--ink); }
@@ -140,3 +140,41 @@ body:not(.sheet-only) #opening .sub { font-size:18px; pointer-events:auto }
 /* In a page: the picture says it can be opened larger; a state says it can be kept beside. */
 #folio .enlarge { display: block; width: 100%; cursor: zoom-in; }
 #folio .keep { margin: -8px 28px 14px 40px; } #folio .keep .kept { font-style: italic; font-size: 15px; color: var(--soft); }
+
+/* Keep the actual mount inside the space left by the caption, even for tall portraits. */
+#plate .plate-stage { grid-template: minmax(0,1fr) / minmax(0,1fr) }
+#plate .caption { max-height:30%; overflow:auto }
+#mast #search-all span { display:inline-block }
+#mast #discover { color:var(--soft); min-height:40px }
+#mast #discover:hover { color:var(--rubric); text-decoration:underline; text-underline-offset:4px }
+body:not([data-section=timeline]) #discover { display:none }
+@media(max-width:900px) {
+  #period small { display:none }
+  #beside { width: min(185px, 22vw) }
+}
+@media(max-width:719px) {
+  body[data-section=timeline] #mast .signature { font-size:clamp(17px,5vw,21px) }
+  #mast .utilities { gap:13px }
+  #mast #search-all, #mast #discover { font-size:14px; min-height:42px }
+  #plate { inset:0; border:0 }
+  #plate .shut { width:44px; height:44px }
+  #beside { right:0; width:32vw; bottom:var(--moment-h) }
+  .picked #beside { bottom:62dvh }
+  #beside header { padding:2px 3px 2px 7px; font-size:12px }
+  #beside .shut { width:30px; height:34px }
+  #moment[data-size] { left:0; width:100vw; border:0; background:var(--paper) }
+  #moment[data-size] .map { position:absolute; bottom:100%; left:0; width:100%; background:var(--reading); border-block:1px solid var(--edge) }
+  #moment[data-size] .when { grid-template-columns:1fr auto auto; gap:10px; padding:8px 12px calc(8px + env(safe-area-inset-bottom)) }
+  #moment[data-size] .when :is(.explore,.unfold) { display:inline-flex; min-height:40px; align-items:center }
+  #moment[data-size] .origin { display:none }
+  #moment[data-size] .year { font:500 20px/1.15 var(--serif) }
+  #moment[data-size] .era { display:block; font:400 12px/1.2 var(--serif); color:var(--soft); white-space:normal; overflow:visible; letter-spacing:0 }
+  #moment .map-foot .where { min-width:0 }
+  #moment .map-foot .age { display:none }
+  .picked #moment { visibility:hidden }
+  #guide { display:none }
+}
+@media(max-width:359px) {
+  #moment[data-size] .when :is(.explore,.unfold) { font-size:13px }
+  #moment[data-size] .when { padding-inline:7px; gap:7px }
+}

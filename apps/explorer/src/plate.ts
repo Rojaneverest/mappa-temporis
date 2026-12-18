@@ -21,8 +21,8 @@ export class Plate {
   constructor(el: HTMLElement) {
     this.el = el;
     el.innerHTML = `<button type="button" class="shut" aria-label="Put the picture away" title="Put the picture away (Esc)">${SHUT}</button>
-      <div class="stage"><img alt="" draggable="false"></div><p class="caption"></p>`;
-    this.stage = el.querySelector('.stage')!;
+      <div class="plate-stage"><img alt="" draggable="false"></div><p class="caption"></p>`;
+    this.stage = el.querySelector('.plate-stage')!;
     this.img = el.querySelector('img')!;
     this.caption = el.querySelector('.caption')!;
     el.querySelector('.shut')!.addEventListener('click', () => this.close());
@@ -123,7 +123,7 @@ export class Plate {
     stage.addEventListener('pointercancel', lift);
     // While the plate is out, its keys come first: Escape puts it away rather than closing the page beneath.
     window.addEventListener('keydown', (e) => {
-      if (!this.open || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement)?.closest?.('input, textarea')) return;
+      if (!this.open || (e.target as HTMLElement)?.closest?.('dialog') || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement)?.closest?.('input, textarea')) return;
       const keys: Record<string, () => void> = {
         Escape: () => this.close(), '0': () => this.zoom(0), '+': () => this.zoom(1.5), '=': () => this.zoom(1.5), '-': () => this.zoom(1 / 1.5),
         ArrowLeft: () => { this.x += 60; this.draw(); }, ArrowRight: () => { this.x -= 60; this.draw(); },

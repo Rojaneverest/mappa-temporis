@@ -12,6 +12,7 @@ import { Meanwhile, roundYear } from './meanwhile.ts';
 import { birthYear, renderLifetime } from './lifetime.ts';
 import type { LensInks } from './atlas-worker.ts';
 import { ask } from './ask.ts';
+import { discoveries } from './discover.ts';
 import { bindFrame } from './frame.ts';
 import { Plate } from './plate.ts';
 import { Beside } from './beside.ts';
@@ -382,9 +383,11 @@ const folioEl = $('folio'), indexEl = $('index'), momentEl = $('moment');
 panel.onToggle = (open) => {
   syncPin();
   // A new page completes the selection. The index can still be reopened explicitly.
+  const keepYear = !open && phone() && root.classList.contains('picked') ? viewer.centerYear : null;
   if (open && phone() && keyOpen) { keyOpen = false; renderKey(); }
   if (open && contents.open) contents.toggle(false);
   layout();
+  if (keepYear !== null) viewer.seek(yearToY(dl,keepYear));
 };
 const mapEl = momentEl.querySelector<HTMLElement>('.map')!;
 
@@ -406,6 +409,7 @@ panel.onEnlarge = (id) => { const e = folio.entries[id]; if (e?.image) plate.sho
 const beside = new Beside($('beside'), viewer);
 function keepBeside(id: string | null) {
   const e = id ? folio.entries[id] : undefined, l = id ? folio.lanes.find((x) => x.id === id) : undefined;
+  if (e && phone() && moment.size !== 'folded') moment.resize('folded');
   if (e) beside.show({ id: e.id, name: e.title, cx: l ? l.cx : e.box[0] + e.box[2] / 2 });
   panel.beside = e ? e.id : null;
   if (panel.current && folio.entries[panel.current]) panel.show(panel.current, true);
@@ -421,7 +425,7 @@ function layout() {
   // when it is open, hangs above the strip like any other sheet laid on the chart.
   const strip = world && !phone();
   viewer.setInsets(phone()
-    ? { l: 0, r: 0, b: picked ? folioEl.offsetHeight : momentEl.offsetHeight }
+    ? { l: 0, r: beside.width, b: picked ? folioEl.offsetHeight : momentEl.offsetHeight }
     : { l: contents.open ? indexEl.offsetWidth : 0, r: (picked ? folioEl.offsetWidth : 0) + beside.width, b: strip ? momentEl.offsetHeight : 0 });
   // The index, or the key, reaches down to the moment. When it needs the room, the map (never the year) steps aside.
   const keyH = keyEl.classList.contains('on') ? keyEl.scrollHeight : 0;
@@ -482,6 +486,7 @@ function showMeanwhile(year: number) {
   if (!panel.current?.startsWith('meanwhile:')) cameFrom = panel.current && folio.entries[panel.current] ? panel.current : null;
   viewer.select(null);
   panel.showHtml(`meanwhile:${year}`, meanwhile.render(year, cameFrom ? folio.entries[cameFrom] : undefined));
+  if (phone()) viewer.seek(yearToY(dl,year));
   writeHash();
 }
 panel.onMeanwhile = showMeanwhile;
@@ -518,7 +523,7 @@ contents.onBorn = (text) => {
 // ---- keys. Escape empties the find field, then closes the index; only then does it reach the chart (and put the
 // sheet away).
 window.addEventListener('keydown', (e) => {
-  if (atlas.inert || e.key !== 'Escape' || !contents.open) return;
+  if ($<HTMLDialogElement>('discoveries').open || atlas.inert || e.key !== 'Escape' || !contents.open) return;
   e.stopImmediatePropagation();
   contents.back();
   if (!contents.open) rose.focus({ preventScroll: true });
@@ -527,6 +532,7 @@ const typing = (e: KeyboardEvent) => !!(e.target as HTMLElement).closest?.('inpu
 const page = (tab: Tab) => { if (contents.open && contents.page === tab) contents.toggle(false); else contents.toggle(true, tab); };
 const foldMap = () => moment.resize(moment.size === 'folded' ? 'small' : 'folded');
 window.addEventListener('keydown', (e) => {
+  if ($<HTMLDialogElement>('discoveries').open) return;
   if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (!typing(e) && e.key === '/')) {
     e.preventDefault();
     searchAtlas();
@@ -543,6 +549,13 @@ window.addEventListener('keydown', (e) => {
 
 // ---- begin
 setBorn(born);
+if (world) discoveries(folio, viewer, {
+  open: id => { contents.toggle(false); setAge(null); select(id,true); },
+  year: year => { contents.toggle(false); setAge(null); contents.onYear(year, false); },
+  overview: () => { step(); select(null); contents.toggle(false); viewer.overview(); },
+  follow: id => { contents.toggle(false); setAge(null); follow(id); },
+  current: () => panel.current,
+});
 const freshOpening = world && (!location.hash || location.hash === '#home');
 moment.resize(freshOpening ? 'folded' : (recall('mt-map') as MapSize | null) ?? 'folded');
 applyLayers();
@@ -571,6 +584,7 @@ function navigate(first = false) {
   if (frame && (!hash || hash === 'home')) {
     contents.toggle(false);
     if (panel.current) select(null);
+    setAge(null);
     if (moment.size !== 'folded') moment.resize('folded');
     frame.open(!first);
     clearTimeout(hashTimer);

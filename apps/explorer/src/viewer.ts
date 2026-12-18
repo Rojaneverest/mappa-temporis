@@ -242,6 +242,7 @@ export class Viewer {
 
   /** Scrub vertically without changing longitude or magnification. */
   seek(y: number) {
+    this.settle();
     this.stopFlight();
     this.velocity = { x: 0, y: 0 };
     this.y0 = y - this.middle.y / this.s;
@@ -574,7 +575,7 @@ export class Viewer {
     });
     window.addEventListener('keydown', (e) => {
       const at = e.target as HTMLElement;
-      if (e.defaultPrevented || c.closest('[inert]') || at?.closest?.('input, textarea')) return;
+      if (at?.closest?.('dialog') || e.defaultPrevented || c.closest('[inert]') || at?.closest?.('input, textarea')) return;
       // Inside a page, a list or the strip, the arrow keys are the reader's: they scroll or move there, not the chart.
       if (e.key.startsWith('Arrow') && at?.closest?.('.sheet')) return;
       const step = 120;

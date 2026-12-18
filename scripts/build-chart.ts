@@ -37,7 +37,9 @@ const require = createRequire(import.meta.url);
 
 // ---------------------------------------------------------------- design constants (world units)
 const UNITS_PER_YEAR = 10;
-const HEADER = 2400;
+// The world atlas already has a masthead. Reserve only the region lettering and rule here.
+const PRINT_TITLE = SHEET_ID !== 'world';
+const HEADER = PRINT_TITLE ? 2400 : 576;
 const FOOTER = 900;
 const REGION_GAP = 200;
 const GROUP_GAP = 80;
@@ -576,8 +578,8 @@ function text(spec: TextSpec & { x: number; y: number; rot?: 0 | -90; fade?: Fad
 const fitWidth = (spec: Omit<TextSpec, 'w'>) => measure(ck, fonts, { ...spec, w: 1e6 }).longest;
 
 // ---------------------------------------------------------------- frame: title, regions, eras, grid
-// The sheet's own title stands in the top margin, large enough to be read with the whole wall in view (decision 71).
-{
+// Standalone sheets retain their printed title.
+if (PRINT_TITLE) {
   const room = (width - MARGIN_L - MARGIN_R) * 0.46;
   const size = Math.min(1560, (1560 * room) / fitWidth({ role: 'title', text: sheet.title, size: 1560, color: INK, align: 'left' }));
   const w = Math.ceil(fitWidth({ role: 'title', text: sheet.title, size, color: INK, align: 'left' })) + 40, x = MARGIN_L - 60, base = 1560;

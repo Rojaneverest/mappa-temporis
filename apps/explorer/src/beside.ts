@@ -23,10 +23,10 @@ export class Beside {
     this.el = el;
     this.viewer = viewer;
     el.innerHTML = `<header><span class="name"></span><button type="button" class="shut" aria-label="Stop keeping this state beside the chart" title="Put it away">${SHUT}</button></header>
-      <div class="strip"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas></div>`;
+      <div class="comparison-print"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas></div>`;
     this.sheets = [...el.querySelectorAll('canvas')] as [HTMLCanvasElement, HTMLCanvasElement];
     el.querySelector('.shut')!.addEventListener('click', () => this.hide());
-    new ResizeObserver(() => { this.shown = null; this.update(); }).observe(el.querySelector('.strip')!);
+    new ResizeObserver(() => { this.shown = null; this.update(); }).observe(el.querySelector('.comparison-print')!);
   }
 
   /** Its width while it is out, for the chart to keep clear of it. */
@@ -52,7 +52,7 @@ export class Beside {
   /** On every move of the chart: keep the print level with it, and print anew when it runs short or the scale changed. */
   update() {
     if (!this.lane) return;
-    const strip = this.el.querySelector<HTMLElement>('.strip')!, H = strip.clientHeight;
+    const strip = this.el.querySelector<HTMLElement>('.comparison-print')!, H = strip.clientHeight;
     if (!H) return;
     const top = this.viewer.bounds.top, s = this.viewer.scale;
     const p = this.shown;
@@ -70,7 +70,7 @@ export class Beside {
 
   private print() {
     if (!this.lane) return;
-    const strip = this.el.querySelector<HTMLElement>('.strip')!, H = strip.clientHeight, s = this.viewer.scale;
+    const strip = this.el.querySelector<HTMLElement>('.comparison-print')!, H = strip.clientHeight, s = this.viewer.scale;
     const want: Print = { top: this.viewer.bounds.top - H / s, s, h: 3 * H };
     if (this.asked && this.asked.top === want.top && this.asked.s === want.s) return;
     this.asked = want;
