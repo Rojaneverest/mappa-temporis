@@ -161,7 +161,7 @@ export class Moment {
     const note = m && m.states === 0 && year < newest ? 'No states are mapped for this year: the record of borders begins about 3400 <span class="ce">BCE</span>.'
       : year > newest ? `Borders as they were in ${newest}.`
       : year < 1500 ? 'Borders this old are approximate; peoples without a state are not drawn.' : '';
-    this.moreEl.innerHTML = `<p class="then">${then}${this.view ? word('whole world', 'data-whole title="Back to the whole world (0)"') : ''}</p><p class="note">${note}</p>`;
+    this.moreEl.innerHTML = `<p class="then">${then}${this.view ? word('whole world', 'data-whole title="Back to the whole world (0)"') : ''}</p>${note ? `<p class="note">${note}</p>` : ''}`;
   }
 
   /** Drag to move the map, wheel or pinch to zoom, double-click a state to fit it, a tap or click to pick it. */

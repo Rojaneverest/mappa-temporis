@@ -533,6 +533,9 @@ panel.onToggle = (open) => {
   layout();
 };
 const mapEl = momentEl.querySelector<HTMLElement>('.map')!;
+// The map's sheet grows a line when it has something to say about its borders: the corner is laid out again.
+let mapH = 0;
+new ResizeObserver(() => { if (mapEl.offsetHeight !== mapH) { mapH = mapEl.offsetHeight; layout(); } }).observe(mapEl);
 
 // ---- reading (decision 85): a name in a page or in the found list is marked on the chart while the pointer rests on
 // it; a picture opens larger over the chart beside its page; a state can be kept beside the chart.

@@ -50,7 +50,7 @@ export class Watch {
     const [first, last] = chart.years, at = (year: number) => `${this.frac(year) * 100}%`;
     el.innerHTML = `<div class="scale" role="slider" tabindex="0" aria-label="The year of the chart and the map" aria-valuemin="${first}" aria-valuemax="${last}">
         <i class="line"></i>${MARKS.filter((y) => y > first && y < last).map((y) => `<i class="tick" style="left:${at(y)}"><b>${eras(formatYear(y))}</b></i>`).join('')}<i class="mark"></i></div>
-      <p class="deck">${word('back', 'data-back')}${word('play', 'data-play aria-pressed="false"')}${word('on', 'data-on')}<span class="sep" aria-hidden="true"></span>${word('slower', 'data-slower')}${word('faster', 'data-faster')}<span class="pace"></span></p>`;
+      <p class="deck">${word('back', 'data-back')}${word('play', 'data-play aria-pressed="false"')}${word('on', 'data-on')}<span class="speed">${word('slower', 'data-slower')}<span class="pace"></span>${word('faster', 'data-faster')}</span></p>`;
     this.scale = el.querySelector('.scale')!;
     this.mark = el.querySelector('.mark')!;
     el.addEventListener('click', (e) => {

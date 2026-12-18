@@ -1,5 +1,5 @@
 /* Watching time pass (watch.ts): a scale of years under the world map, as on a printed time chart, with words. */
-#moment .watch { padding: 2px 18px 0 12px; }
+#moment .watch { padding: 0 14px 0 12px; }
 #moment .watch .scale { position: relative; height: 30px; margin: 0 8px; cursor: pointer; touch-action: none; outline-offset: 3px; }
 #moment .watch .line { position: absolute; left: 0; right: 0; top: 8px; height: 1.2px; background: var(--ink); }
 #moment .watch .line::before, #moment .watch .line::after { content: ''; position: absolute; top: -4px; width: 1.2px; height: 9px; background: var(--ink); }
@@ -9,9 +9,11 @@
 #moment .watch .tick .ce { font-size: 10px; }
 #moment .watch .mark { position: absolute; top: 2px; width: 3px; height: 13px; margin-left: -1.5px; background: var(--red); }
 #moment .watch .scale.dragging .mark, #moment .watch .scale:focus-visible .mark { width: 4px; margin-left: -2px; }
-#moment .watch .deck { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; }
-#moment .watch .deck .sep { width: 4px; }
-#moment .watch .deck .word { font-size: 14px; }
+#moment .watch .deck { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 11px; margin: 0; }
+#moment .watch .speed { display: flex; align-items: baseline; gap: 7px; margin-left: auto; }
+#moment .watch .deck .word { font-size: 13.5px; }
 #moment .watch .deck .word:disabled { opacity: .4; cursor: default; }
 #moment .watch .deck [data-play] { font-weight: 600; }
-#moment .watch .pace { margin-left: auto; font-style: italic; font-size: 13.5px; color: var(--soft); }
+#moment .watch .pace { font-style: italic; font-size: 12.5px; white-space: nowrap; color: var(--soft); }
+/* With a mouse the words need not be finger-tall. */
+@media (pointer: fine) { #moment :is(.watch, .map-more) .word { min-height: 28px; } }
