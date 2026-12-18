@@ -50,6 +50,10 @@ Still open: the phone crop clips "Christianity spreads" at the left edge; Safari
 
 Done: the sheet no longer links to the old museum pages (routes kept, unlinked); search finds periods, lenses and regions as well as every entry and year, and ranks states named by the query first; the year strip stays put when a page opens; the index's guide names the scale and what search finds. Next in the sequence: navigation through time, starting with how the world map relates to the year strip (opening the map still replaces the strip).
 
+## Moving through time, 18 December (decision 83)
+
+Done: the world map opens above the year strip instead of replacing it; a "meanwhile" page holds its year as a red line across the chart (with its year on the ruler), and while it is held the strip and the map show that year; the ruler marks the middle of the chart with the strip's red diamond. Still to explore: dragging the held line itself up and down, and whether the age should follow the held year.
+
 ## Longer-term sequence
 
 1. **Permanent frame.** Settle the minimum always-visible instruments, universal search and reference index.

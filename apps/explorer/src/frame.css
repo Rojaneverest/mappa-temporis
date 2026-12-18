@@ -21,11 +21,12 @@ body[data-section=timeline] #mast :is(#sections,#menu),body:not([data-section=ti
 #period small { font:400 13.5px/1 var(--serif); font-variant-numeric:lining-nums; font-variant-caps:all-small-caps; letter-spacing:.04em; color:var(--soft) }
 
 /* The frame's words: graphite, with the swelled rule coming under them on the way in. */
-#mast #search-all, #rose, #moment[data-size=folded] :is(.explore,.unfold) { font:400 15px/1.2 var(--serif); color:var(--soft); white-space:nowrap; text-decoration:none; min-height:0 }
+#mast #search-all, #rose, #moment :is(.explore,.unfold) { font:400 15px/1.2 var(--serif); color:var(--soft); white-space:nowrap; text-decoration:none; min-height:0 }
 :is(#search-all,#rose,#moment .explore,#moment .unfold) > span { position:relative; padding:2px 1px }
 :is(#search-all,#rose,#moment .explore,#moment .unfold) .rule { bottom:-3px }
-#moment[data-size=folded] :is(.explore,.unfold) .rule { display:block; transform:scaleX(0) }
-@media (hover:hover) { #moment[data-size=folded] :is(.explore,.unfold):hover { color:var(--rubric) } #moment[data-size=folded] :is(.explore,.unfold):hover .rule { transform:none } }
+#moment :is(.explore,.unfold) .rule { display:block; transform:scaleX(0) }
+#moment .unfold[aria-pressed=true] { color:var(--ink) } #moment .unfold[aria-pressed=true] .rule { transform:none }
+@media (hover:hover) { #moment :is(.explore,.unfold):hover { color:var(--rubric) } #moment :is(.explore,.unfold):hover .rule { transform:none } }
 /* Index, in the top-left corner, on the left axis and the line of the region names. */
 #rose { top:0; height:37px; place-content:center }
 #rose .rule { width:calc(100% + 4px); height:2.6px; overflow:hidden }
@@ -100,17 +101,22 @@ body:not(.sheet-only) #opening .sub { font-size:18px; pointer-events:auto }
   #moment[data-size=folded] .year { font-size:19px }
 }
 
-/* The year strip runs the width of the chart, on the margin's paper, under the neatline. It stays put when a page
-   opens beside the chart (decision 82): it only ends where the page begins. */
+/* The year strip runs the width of the chart, on the margin's paper, under the neatline, whatever else is open: a page
+   beside the chart only shortens it (decision 82), and the world map hangs above it (decision 83). */
 @media(min-width:720px) {
-  body:not(.sheet-only) #moment[data-size=folded] { width:100%; left:0; border:0; background-color:var(--paper); background-image:var(--grain,none); background-size:var(--grain-size,128px) }
-  body:not(.sheet-only) #moment[data-size=folded] .when { display:flex; height:36px; padding:0 5px 0 calc(var(--ruler) / 2 - 3.5px); gap:28px }
+  body:not(.sheet-only) #moment[data-size] { width:100%; left:0; border:0; background-color:var(--paper); background-image:var(--grain,none); background-size:var(--grain-size,128px) }
+  .picked body:not(.sheet-only) #moment[data-size] { width:calc(100% - var(--folio)) }
+  body:not(.sheet-only) #moment[data-size] .when { display:flex; height:36px; padding:0 5px 0 calc(var(--ruler) / 2 - 3.5px); gap:28px }
   /* The red mark stands on the left axis, under Index; the words start on the left edge, the last ends on the right. */
-  body:not(.sheet-only) #moment[data-size=folded] .date { display:flex; align-items:center; gap:10px; margin-right:auto }
-  body:not(.sheet-only) #moment[data-size=folded] .date::before { content:""; width:7px; height:7px; margin-right:calc(var(--ruler) / 2 - 13.5px); background:var(--red); transform:rotate(45deg) }
-  body:not(.sheet-only) #moment[data-size=folded] .year { font-size:18px; line-height:1 }
-  body:not(.sheet-only) #moment[data-size=folded] .map-tools { padding-left:0 }
+  body:not(.sheet-only) #moment[data-size] .date { display:flex; align-items:center; gap:10px; margin-right:auto }
+  body:not(.sheet-only) #moment[data-size] .date::before { content:""; width:7px; height:7px; margin-right:calc(var(--ruler) / 2 - 13.5px); background:var(--red); transform:rotate(45deg) }
+  body:not(.sheet-only) #moment[data-size] .origin { display:inline; font:400 13.5px/1 var(--serif); font-variant-caps:all-small-caps; letter-spacing:.06em; color:var(--soft) }
+  body:not(.sheet-only) #moment[data-size] .year { font:500 18px/1 var(--serif); font-variant-numeric:lining-nums }
+  body:not(.sheet-only) #moment[data-size] :is(.explore,.unfold) { display:inline-flex; align-items:center }
+  /* The map: a sheet laid on the chart at its left, standing on the strip; its place and its tools under it. */
+  body:not(.sheet-only) #moment[data-size] .map { position:absolute; left:var(--ruler); bottom:100%; width:var(--col); padding:9px 9px 0 6px; background:var(--reading); border:solid var(--edge); border-width:1px 1px 0 0 }
+  body:not(.sheet-only) #moment[data-size=large]:not(.aside) .map { width:max(var(--col), min(900px, 100vw - var(--ruler) - var(--rail,0px) - var(--taken) - 40px, (100vh - var(--mast) - var(--hud-h) - var(--key-h) - 36px - 150px) / .47)) }
+  body:not(.sheet-only) #moment .map-foot { padding:7px 10px 9px 12px }
   #guide { bottom:0; z-index:4; background:none; padding:0; border:0; font:italic 14px/36px var(--serif); color:var(--soft) }
-  .picked body:not(.sheet-only) #moment[data-size=folded] { width:calc(100% - var(--folio)) }
   .picked #guide, #atlas:has(#moment:not([data-size=folded])) #guide { display:none }
 }
