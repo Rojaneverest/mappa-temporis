@@ -89,6 +89,10 @@ export class Viewer {
   private stale = new Map<string, CachedTile>();
   /** Height of the frozen header last drawn (region names, plus lane names when zoomed in). */
   private hudH = 0;
+  /** The lane-name row: its height now, the height it is going to, and where its easing began. */
+  private headAt = 0;
+  private headTo = -1;
+  private headFrom: { at: number; from: number } | null = null;
   /** A stretch of years marked across the whole chart (your lifetime). */
   private band: { from: number; to: number; label: string } | null = null;
   /** The year a page is about ("meanwhile"): held by a line across the chart while the page is open. */
@@ -460,8 +464,21 @@ export class Viewer {
 
   private bindInput() {
     const c = this.canvas;
+    // Safari on a Mac sends a trackpad pinch as gesture events, not as a wheel with the control key; while one lasts,
+    // any wheel it also sends is ignored, so the pinch is never counted twice.
+    let gesture: number | null = null;
+    type Pinch = Event & { scale: number; clientX: number; clientY: number };
+    c.addEventListener('gesturestart', (e) => { e.preventDefault(); this.stopFlight(); gesture = 1; });
+    c.addEventListener('gesturechange', (e) => {
+      e.preventDefault();
+      const g = e as Pinch, r = c.getBoundingClientRect();
+      if (gesture && g.scale > 0) this.zoomAt(g.clientX - r.left, g.clientY - r.top, g.scale / gesture);
+      gesture = g.scale;
+    });
+    c.addEventListener('gestureend', (e) => { e.preventDefault(); gesture = null; });
     c.addEventListener('wheel', (e) => {
       e.preventDefault();
+      if (gesture && e.ctrlKey) return;
       this.stopFlight();
       const r = c.getBoundingClientRect();
       const px = e.clientX - r.left, py = e.clientY - r.top;
@@ -556,7 +573,10 @@ export class Viewer {
       this.animateZoom(e.clientX - r.left, e.clientY - r.top, e.shiftKey ? 0.5 : 2);
     });
     window.addEventListener('keydown', (e) => {
-      if (e.defaultPrevented || c.closest('[inert]') || (e.target as HTMLElement)?.closest?.('input, textarea')) return;
+      const at = e.target as HTMLElement;
+      if (e.defaultPrevented || c.closest('[inert]') || at?.closest?.('input, textarea')) return;
+      // Inside a page, a list or the strip, the arrow keys are the reader's: they scroll or move there, not the chart.
+      if (e.key.startsWith('Arrow') && at?.closest?.('.sheet')) return;
       const step = 120;
       if (e.key === '0') this.zoomBy(0);
       else if (e.key === '+' || e.key === '=') this.zoomBy(2);
@@ -1064,9 +1084,21 @@ export class Viewer {
       kept.push({ l, x, w });
       return kept;
     }, []).sort((a, b) => a.x - b.x);
-    const headerH = HEADER_H + (heads.length ? LANE_HEADER_H : 0);
-    // The sheets hang from the frame, which is taller while it holds lane heads.
-    if (headerH !== this.hudH) { this.hudH = headerH; document.documentElement.style.setProperty('--hud-h', `${headerH}px`); }
+    // The row of lane names eases in and out as the scale passes the point where they appear, rather than jumping; the
+    // sheets, which hang from the frame, follow it by their own short transition to the height it is going to.
+    const want = heads.length ? LANE_HEADER_H : 0;
+    if (want !== this.headTo) {
+      this.headTo = want;
+      this.headFrom = { at: performance.now(), from: this.headAt };
+      document.documentElement.style.setProperty('--hud-h', `${HEADER_H + want}px`);
+    }
+    if (this.headFrom) {
+      const t = calm() ? 1 : Math.min(1, (performance.now() - this.headFrom.at) / 180), e = 1 - (1 - t) ** 3;
+      this.headAt = this.headFrom.from + (want - this.headFrom.from) * e;
+      if (t < 1) this.dirty = true; else this.headFrom = null;
+    }
+    const headerH = HEADER_H + Math.round(this.headAt);
+    this.hudH = headerH;
 
     ctx.fillStyle = PAPER;
     ctx.fillRect(0, 0, this.cssW, headerH);
@@ -1105,6 +1137,7 @@ export class Viewer {
       ctx.font = `600 14px ${SERIF}`;
       ctx.textAlign = 'center';
       let last = -Infinity;
+      ctx.globalAlpha = Math.min(1, this.headAt / LANE_HEADER_H);
       for (const l of heads) {
         if (l.x < last) continue;
         last = l.x;
@@ -1119,6 +1152,7 @@ export class Viewer {
         ctx.roundRect(l.x - lw / 2, headerH - 12.5, lw, 7.5, [r, r, 0, 0]);
         ctx.fill();
       }
+      ctx.globalAlpha = 1;
     }
 
     // The years: a short stroke for each, a shorter one for those between. Steps adapt to the local scale, as each

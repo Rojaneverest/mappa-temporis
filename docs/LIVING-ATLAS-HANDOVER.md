@@ -62,6 +62,10 @@ Done: Back and Forward retrace steps (pages, flights, jumps) while panning and z
 
 Done: names in pages and in the found list mark their item on the chart (or point to it with an arrowhead on the frame); pictures open larger over the chart beside their page with their credits; a state can be kept beside the chart as a strip held at the same years; following a thread is the guided journey, retraced by Back. The old #compare, #object and #chapter routes are now superseded in the chart; they remain in the code, unlinked. Not yet: engravings (plates) do not enlarge; the strip shows only the atmosphere layer, not lenses or threads.
 
+## Finishing, 18 December (decision 86)
+
+Done: Safari trackpad pinch on the chart and pictures (gesture events) without page zoom; arrow keys stay with the focused page; focus returns from an enlarged picture; the lane-name row eases in and out; the last interface shadow removed. Measured and left: data requests start at 27 ms, the chart is ready in about 1.7 s locally, a frame costs about 0.45 ms. Unverified on real hardware: Safari's gestures (simulated here in Chromium) and swipe-back.
+
 ## Longer-term sequence
 
 1. **Permanent frame.** Settle the minimum always-visible instruments, universal search and reference index.

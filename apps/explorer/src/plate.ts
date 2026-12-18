@@ -13,8 +13,9 @@ export class Plate {
   private scale = 1;
   private x = 0;
   private y = 0;
-  /** The entry shown, if any. */
+  /** The entry shown, if any, and what had the focus before, to give it back. */
   current: string | null = null;
+  private opener: HTMLElement | null = null;
   onClose: () => void = () => {};
 
   constructor(el: HTMLElement) {
@@ -42,6 +43,7 @@ export class Plate {
     const title = /\s/.test(im.title) && im.title !== im.caption ? `${esc(im.title)}. ` : '';
     this.caption.innerHTML = `<b>${inEras(im.caption)}</b> ${title}${esc(im.credit)}, ${esc(im.license)}${im.url ? `. <a href="${esc(im.url)}" target="_blank" rel="noopener">Source</a>` : ''}`;
     this.scale = 1; this.x = 0; this.y = 0;
+    this.opener = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
     this.el.hidden = false;
     this.draw();
     this.el.querySelector<HTMLElement>('.shut')!.focus({ preventScroll: true });
@@ -49,8 +51,11 @@ export class Plate {
 
   close() {
     if (!this.open) return;
+    const back = this.el.contains(document.activeElement) ? this.opener : null;
     this.el.hidden = true;
     this.current = null;
+    if (back?.isConnected) back.focus({ preventScroll: true });
+    this.opener = null;
     this.onClose();
   }
 
@@ -79,10 +84,22 @@ export class Plate {
     };
     stage.addEventListener('wheel', (e) => {
       e.preventDefault();
+      if (pinch && e.ctrlKey) return;
       const p = point(e);
       this.zoom(Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.003)), p.x, p.y);
     }, { passive: false });
     stage.addEventListener('dblclick', (e) => { const p = point(e); this.zoom(this.scale > 1.5 ? 0 : 2.5, p.x, p.y); });
+    // Safari's trackpad pinch.
+    let pinch: number | null = null;
+    type Pinch = Event & { scale: number; clientX: number; clientY: number };
+    stage.addEventListener('gesturestart', (e) => { e.preventDefault(); pinch = 1; });
+    stage.addEventListener('gesturechange', (e) => {
+      e.preventDefault();
+      const g = e as Pinch, p = point(g as unknown as MouseEvent);
+      if (pinch && g.scale > 0) this.zoom(g.scale / pinch, p.x, p.y);
+      pinch = g.scale;
+    });
+    stage.addEventListener('gestureend', (e) => { e.preventDefault(); pinch = null; });
     const touches = new Map<number, { x: number; y: number }>();
     const gesture = () => {
       const [a, b] = touches.values();
