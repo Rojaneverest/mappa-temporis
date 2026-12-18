@@ -12,6 +12,7 @@ import { Meanwhile, roundYear } from './meanwhile.ts';
 import { birthYear, renderLifetime } from './lifetime.ts';
 import type { LensInks } from './atlas-worker.ts';
 import { ask } from './ask.ts';
+import { renderCredits } from './credits.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const remember = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* private mode */ } };
@@ -128,7 +129,7 @@ function writeHash() {
     if (panel.current) parts.push(`s=${encodeURIComponent(panel.current)}`);
     if (panel.current && folio.entries[panel.current]) parts.push(`at=${placeOf(panel.current)}`);
     history.replaceState(null, '', `#${parts.join('&')}`);
-    const c = panel.current, name = !c ? '' : folio.entries[c]?.title ?? (c.startsWith('meanwhile:') ? `Around ${formatYear(Number(c.slice(10)))}` : 'Your lifetime');
+    const c = panel.current, name = !c ? '' : folio.entries[c]?.title ?? (c === 'credits' ? 'Credits' : c.startsWith('meanwhile:') ? `Around ${formatYear(Number(c.slice(10)))}` : 'Your lifetime');
     document.title = name ? `${name} – Mappa Temporis` : 'Mappa Temporis';
   }, 250);
 }
@@ -140,7 +141,8 @@ function readHash(opened = false) {
   const view = () => { if (v && v.length === 3 && v.every(Number.isFinite)) viewer.setView({ cx: v[0]!, cy: v[1]!, z: v[2]! } satisfies ViewState); };
   if (s && folio.entries[s] && (!v || params.get('at') !== placeOf(s))) { view(); select(s, opened ? 'instant' : true); return; }
   // First the page, then the view: how far the paper can be pulled depends on what lies over it.
-  if (s === 'lifetime') { if (born) showLifetime(false); }
+  if (s === 'credits') void showCredits();
+  else if (s === 'lifetime') { if (born) showLifetime(false); }
   else if (s?.startsWith('meanwhile:') && Number.isFinite(Number(s.slice(10)))) showMeanwhile(Number(s.slice(10)));
   else select(s && folio.entries[s] ? s : null);
   view();
@@ -221,6 +223,15 @@ contents.onAge = (id) => {
   findAge(id);
 };
 contents.onRead = (id) => select(id);
+contents.onCredits = () => { if (phone()) contents.toggle(false); void showCredits(); };
+async function showCredits() {
+  viewer.select(null);
+  panel.showHtml('credits', await renderCredits(`${BASE}img/manifest.json`, new Map([
+    ...Object.values(folio.entries).flatMap((e) => (e.image ? [[e.picture ?? e.id, e.image.caption] as [string, string]] : [])),
+    ...Object.entries(folio.plates).map(([id, p]) => [id, p.caption] as [string, string]),
+  ])));
+  writeHash();
+}
 contents.onThread = (id) => {
   const key = `thread:${id}`;
   if (on.has(key)) { on.delete(key); if (panel.following === id) panel.following = null; applyLayers(); if (panel.current === key) select(null); return; }
