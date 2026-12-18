@@ -20,6 +20,7 @@ import { renderCredits } from './credits.ts';
 import { Saved } from './saved.ts';
 import { readPlace, writePlace, type Known, type Place } from './share.ts';
 import { copyText, cut, download, lay, picture, unlay, type Sheet } from './print.ts';
+import { Watch } from './watch.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const remember = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* private mode */ } };
@@ -220,7 +221,7 @@ function readHash(opened = false, hash = location.hash.slice(1), travel = false,
 }
 /** The map's own view, when it has been moved from where the year puts it (moment.ts). */
 function mapView(): Place['world'] { return moment.view; }
-function setMapView(w: NonNullable<Place['world']>) { moment.look(w); }
+function setMapView(w: Place['world']) { if (JSON.stringify(w ?? null) !== JSON.stringify(moment.view)) moment.look(w ?? null); }
 /** What an address draws: the lens, the threads, the thread followed, the map and the age marked. */
 function drawPlace(p: Place, whole: boolean) {
   const layers = [...on].sort().join();
@@ -235,7 +236,7 @@ function drawPlace(p: Place, whole: boolean) {
   if ([...on].sort().join() !== layers) applyLayers();
   if (whole || p.follow !== undefined) panel.following = p.follow ?? null;
   if (whole || p.map !== undefined) { const m = p.map ?? 'folded'; if (moment.size !== m) moment.resize(m); }
-  if (p.world) setMapView(p.world);
+  if (whole || p.world !== undefined) setMapView(p.world ?? null);
   if (whole || p.age !== undefined) setAge(p.age ?? null);
 }
 
@@ -505,6 +506,14 @@ moment.onExplore = (year) => showMeanwhile(year);
 // The map and the chart point at each other: a state pointed at on the map is marked on the chart (decision 90).
 moment.onHoverLane = (lane) => viewer.indicate(lane && folio.entries[lane] ? lane : null);
 moment.onView = () => writeHash();
+// ---- watching time pass (watch.ts, decision 91): a scale of years, steps and play, under the map.
+const watch = new Watch($('moment').querySelector<HTMLElement>('.watch')!, {
+  years: [dl.time.year0, dl.time.year1], yOf: (year) => yearToY(dl, year), yearOf: (y) => yToYear(dl, y),
+  view: () => viewer.view, center: () => viewer.centerYear, go: (v) => viewer.setView(v),
+  // A year held by a "meanwhile" page lets go, so that the strip and the map follow the chart.
+  starting: () => { if (pinnedYear() !== null) select(null); },
+});
+moment.onShown = (year) => watch.show(year);
 moment.onPickLane = (laneId) => select(laneId, true);
 moment.onSize = (size) => {
   remember('mt-map', size);

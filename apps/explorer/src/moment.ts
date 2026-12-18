@@ -39,6 +39,8 @@ export class Moment {
   onHoverLane: (laneId: string | null) => void = () => {};
   /** The map was moved or zoomed, or put back. */
   onView: () => void = () => {};
+  /** The year the moment shows changed (the scale of years under the map follows it). */
+  onShown: (year: number) => void = () => {};
   onExplore: (year: number) => void = () => {};
   onSize: (size: MapSize) => void = () => {};
 
@@ -51,7 +53,7 @@ export class Moment {
       <div class="map"><canvas role="img" aria-label="The world in this year"></canvas><p class="credit">Borders: Cliopatria (Seshat), CC BY 4.0</p>
         <div class="map-foot"><p class="where"><span class="age"></span><span class="place"></span></p>
           <p class="map-tools">${quiet('larger', 'large', '')}${quiet('fold', 'folded', 'Fold the map away (A)')}</p></div>
-        <div class="map-more"></div></div>
+        <div class="watch"></div><div class="map-more"></div></div>
       <div class="when"><div class="date"><span class="origin">At center</span><span class="era"></span><output class="year"></output></div>
         <button type="button" class="explore"><span>Explore year${RULE}</span></button>
         ${quiet('World map', 'small', 'The world in this year (A)', ' unfold')}</div>`;
@@ -267,5 +269,6 @@ export class Moment {
     if (age && this.ageEl.textContent !== age.name) this.ageEl.textContent = age.name;
     if (age && this.eraEl.textContent !== age.name) this.eraEl.textContent = age.name;
     this.post({ type: 'set', year: yr, y, focus });
+    this.onShown(yr);
   }
 }
